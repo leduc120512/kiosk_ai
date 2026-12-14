@@ -1,0 +1,22 @@
+# kiosk-web-fe: luật cho Claude
+
+Web giới thiệu Next.js 16 (App Router) + Tailwind v4 + GSAP + AOS + Swiper + Zustand. Workspace pnpm: `apps/web`, `packages/shared`. Đọc `docs/*.md` trước khi sửa.
+
+## Luật bắt buộc
+
+1. **Mỗi trang đúng một `<h1>`** qua `TieuDeTrang`. Khối: h2 (`TieuDeKhoi`), thẻ con: h3.
+2. **Mỗi page có metadata** qua `taoMetadata()` (`src/lib/seo.ts`), trang `[slug]` dùng `generateMetadata`.
+3. **Mỗi page khai kiểu render** (`revalidate`, `dynamic = "force-static"` hoặc `"force-dynamic"`), chọn theo `docs/RENDERING.md`. Mặc định ISR; CSR chỉ cho khối tương tác.
+4. **Lấy dữ liệu chỉ qua `duLieu`** (`src/lib/du-lieu.ts`), không import thẳng `@kiosk-web/shared/data` trong page (trừ `CAU_HINH_SITE`).
+5. **Ảnh chỉ `.webp`** trong `public/images`, qua `next/image`, có `alt`.
+6. **Mobile trước**: class không tiền tố là mobile, `md:` trở lên là web. Vuốt: mobile flex `.dai-vuot`, web Swiper (`Slider`). Xem `docs/MOBILE.md`.
+7. **Không hardcode màu**: dùng token ở `@theme` (`text-ink`, `bg-soft`, `text-brand`...). Kích thước bằng rem.
+8. `packages/shared` không import React DOM, Next. Logic dùng chung (tính toán, kiểm form) để ở đó.
+9. `"use client"` chỉ ở component thật sự cần (state, effect, sự kiện, thư viện chạy trình duyệt).
+10. Tiếng Việt có dấu, không em dash, không `any`, không đọc giá trị trong `.env*`.
+
+Dự án Kiosk là dự án RIÊNG, không theo quy ước thư mục, nhánh, deploy của Long Đỗ.
+
+## Gate trước khi báo xong
+
+`pnpm typecheck` và `pnpm build` (xem bảng route đúng kiểu render).

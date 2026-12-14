@@ -1,0 +1,15 @@
+{
+  "name": "kiosk-web-fe",
+  "private": true,
+  "packageManager": "pnpm@11.5.1",
+  "scripts": {
+    "dev": "pnpm --filter @kiosk-web/web dev",
+    "build": "pnpm --filter @kiosk-web/web build",
+    "start": "pnpm --filter @kiosk-web/web start",
+    "typecheck": "pnpm -r typecheck",
+    "webp": "pnpm --filter @kiosk-web/web webp"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

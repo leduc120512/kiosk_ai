@@ -1,0 +1,25 @@
+{
+  "name": "@kiosk-web/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Phần dùng chung cho web (Next.js) và mobile sau này: kiểu dữ liệu, dữ liệu tĩnh, nguồn dữ liệu, store, tiện ích. KHÔNG import React DOM hay Next ở đây.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types/index.ts",
+    "./data": "./src/data/index.ts",
+    "./services": "./src/services/index.ts",
+    "./stores": "./src/stores/index.ts",
+    "./utils": "./src/utils/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "zustand": "^5.0.0"
+  }
+}

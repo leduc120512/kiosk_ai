@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+/*
+ * TOKEN GIAO DIỆN (tạm theo bản khung Kiosk AI, chốt giao diện sau).
+ * Không hardcode màu trong component: dùng class sinh từ token, vd text-ink, bg-soft, border-line.
+ * Breakpoint PHẢI khớp packages/shared/src/utils/breakpoint.ts.
+ */
+@theme {
+  --breakpoint-xsm: 30rem; /* 480px: điện thoại lớn */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem; /* 768px: ranh giới GIAO DIỆN MOBILE | GIAO DIỆN WEB */
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  --color-ink: #0f172a;
+  --color-txt: #475569;
+  --color-mute: #64748b;
+  --color-line: #e2e8f0;
+  --color-soft: #f6f7f9;
+  --color-brand: #2563eb;
+  --color-brand-dam: #1e3a8a;
+  --color-brand-nhat: #eff4ff;
+  --color-highlight: #ffc94d;
+  --color-thanh-cong: #16a34a;
+  --color-loi: #d93a2b;
+  --color-highlight-nhat: #fff1c9;
+  --color-highlight-dam: #f5b83d;
+  --color-thanh-cong-nhat: #f0fbf5;
+  --color-thanh-cong-vien: #bfe6d2;
+  --color-thanh-cong-dam: #178a5b;
+  --color-brand-vien: #c9d8fb;
+  --color-cham: #cbd5e1;
+  --color-nen-demo: #e9eef6;
+  /* Màu thương hiệu kênh chat (nút nổi CtaNoi). */
+  --color-zalo: #0068ff;
+  --color-messenger: #0a7cff;
+
+  /* Hoạt cảnh dùng ở khối demo trang chủ. */
+  --animate-nhay: nhay 1s infinite;
+  --animate-song: song 0.6s ease-in-out infinite alternate;
+  --animate-in-phieu: in-phieu 1.3s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  --animate-con-tro: con-tro 0.8s steps(1) infinite;
+  --animate-chay-net: chay-net 0.45s linear infinite;
+  --animate-nhip: nhip 1s ease-in-out infinite;
+  --animate-hien-vao: hien-vao 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  /* Nút nổi: điện thoại lắc theo nhịp, vòng sóng loang ra. */
+  --animate-lac: lac 2.4s ease-in-out infinite;
+  --animate-loang: loang 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  /* Vệt sáng lướt dọc đường tiến trình (khối 3 bước). */
+  --animate-lot-sang: lot-sang 2.6s ease-in-out infinite;
+
+  @keyframes lot-sang {
+    from {
+      translate: -100% 0;
+    }
+    70%,
+    to {
+      translate: 400% 0;
+    }
+  }
+
+  @keyframes lac {
+    0%,
+    55%,
+    100% {
+      rotate: 0deg;
+    }
+    60% {
+      rotate: -16deg;
+    }
+    65% {
+      rotate: 14deg;
+    }
+    70% {
+      rotate: -10deg;
+    }
+    75% {
+      rotate: 8deg;
+    }
+    80% {
+      rotate: 0deg;
+    }
+  }
+  @keyframes loang {
+    from {
+      opacity: 0.35;
+      scale: 1;
+    }
+    to {
+      opacity: 0;
+      scale: 1.35;
+    }
+  }
+
+  @keyframes hien-vao {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem) scale(0.99);
+    }
+  }
+
+  @keyframes nhay {
+    50% {
+      opacity: 0.2;
+    }
+  }
+  @keyframes song {
+    to {
+      height: 0.875rem;
+    }
+  }
+  @keyframes in-phieu {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes con-tro {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes chay-net {
+    to {
+      background-position: 0.6875rem 0;
+    }
+  }
+  @keyframes nhip {
+    50% {
+      box-shadow: 0 0 0 0.4375rem color-mix(in srgb, var(--color-brand) 14%, transparent);
+    }
+  }
+
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+
+  --radius-the: 1.5rem;
+  /* Chiều rộng tối đa của khung nội dung (.khung). rem co theo cỡ chữ gốc: ~1250px ở màn 1440, 1360px ở màn 1920. */
+  --container-khung: 85rem;
+}
+
+/*
+ * CỠ CHỮ GỐC CO GIÃN THEO MÀN: mọi kích thước viết bằng rem, nên cả giao diện to nhỏ theo cỡ chữ gốc.
+ *   mobile (< 48rem): tỉ lệ đúng theo màn, thiết kế 390px -> 1rem = 100vw * 16 / 390 (16px ở 390px).
+ *   tablet, web (>= 48rem): co giãn NHẸ, 1rem = 11px + 0.26vw:
+ *     768px ~13px, 1024px ~13.7px, 1440px ~14.7px, 1920px = 16px, 2560px ~17.7px.
+ *   Không nhân thẳng theo vw ở web: màn 1920px sẽ phóng 133% so với bản vẽ 1440px, mọi thứ to quá.
+ *   Phần 11px còn giúp Ctrl + zoom của trình duyệt vẫn có tác dụng.
+ * Media query viết bằng rem vẫn tính theo 16px mặc định của trình duyệt, không bị ảnh hưởng.
+ */
+html {
+  font-size: calc(100vw * 16 / 390);
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+@media (min-width: 48rem) {
+  html {
+    font-size: calc(0.6875rem + 0.26vw); /* 0.6875rem = 11px mặc định, theo cỡ chữ người dùng đặt cho trình duyệt */
+  }
+}
+
+body {
+  @apply bg-white font-sans text-ink antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  /* 600 như bản preview (preview chỉ tải font tới 600 nên tiêu đề thực tế hiện 600). */
+  @apply font-semibold tracking-tight text-balance;
+}
+
+:focus-visible {
+  @apply outline-3 outline-offset-3 outline-brand;
+}
+
+/*
+ * Con trỏ bàn tay cho mọi thứ bấm được. Tailwind v4 để nút ở con trỏ mặc định, nên bật lại ở đây.
+ * Link <a href> trình duyệt đã tự có. Nút bị khoá thì để con trỏ "cấm".
+ */
+button,
+[role="button"],
+[role="tab"],
+[type="button"],
+[type="submit"],
+[type="reset"],
+[type="checkbox"],
+[type="radio"],
+[type="range"],
+select,
+summary,
+label:has(> input[type="checkbox"]),
+label:has(> input[type="radio"]) {
+  cursor: pointer;
+}
+:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* Hộp thoại (<dialog class="hop-hien">): hiện lên nhẹ, nền mờ dần. */
+dialog.hop-hien[open] {
+  animation: hien-vao 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+dialog.hop-hien[open]::backdrop {
+  animation: mo-dan 0.3s ease-out;
+}
+@keyframes mo-dan {
+  from {
+    opacity: 0;
+  }
+}
+
+@layer components {
+  .khung {
+    @apply mx-auto w-full max-w-khung px-4 xsm:px-6;
+  }
+  /* Nền chấm bi như bản khung. */
+  .nen-cham-bi {
+    background-image: radial-gradient(rgb(203 213 225) 0.0625rem, transparent 0.0625rem);
+    background-size: 1.375rem 1.375rem;
+  }
+  /* Dải vuốt ngang cho GIAO DIỆN MOBILE: flex + scroll-snap, không dùng Swiper. */
+  .dai-vuot {
+    @apply flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dai-vuot::-webkit-scrollbar {
+    display: none;
+  }
+  .dai-vuot > * {
+    @apply shrink-0 snap-start;
+  }
+
+  /* Dấu tích xanh trước mục danh sách (cam kết hero, quyền lợi gói). */
+  .dau-tich {
+    @apply relative pl-6;
+  }
+  .dau-tich::before {
+    content: "";
+    @apply absolute top-[0.4rem] left-0.5 h-1.5 w-3 -rotate-45 border-b-2 border-l-2 border-thanh-cong;
+  }
+  .dau-tich-brand::before {
+    @apply border-brand;
+  }
+
+  /* ===== Demo trợ lý ở hero ===== */
+  /* Khung vàng khoanh nút cần bấm, phủ mờ phần còn lại. */
+  .vung-chi {
+    @apply pointer-events-none absolute z-3 rounded-[0.625rem] border-2 border-highlight opacity-0;
+    box-shadow:
+      0 0 0 250rem color-mix(in srgb, var(--color-ink) 18%, transparent),
+      0 0 0 0.375rem color-mix(in srgb, var(--color-highlight) 30%, transparent);
+    transition: all 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  /* ===== Thẻ hoạt cảnh "Xem AI làm việc ra sao" ===== */
+  .hien-dan {
+    opacity: 0;
+    transform: translateY(0.625rem) scale(0.96);
+    transition:
+      opacity 0.35s,
+      transform 0.5s cubic-bezier(0.2, 1.25, 0.4, 1);
+  }
+  .hien-dan[data-hien="true"] {
+    opacity: 1;
+    transform: none;
+  }
+  /* Phiếu số in ra từ kiosk: mép dưới răng cưa. */
+  .phieu-rang-cua {
+    mask: radial-gradient(circle 0.25rem at 0.375rem 100%, transparent 98%, #000) 0 0 / 0.75rem 100% repeat-x;
+    clip-path: inset(0 0 100% 0);
+  }
+  /* Mũi tên nét đứt giữa hoá đơn và phiếu ERP. */
+  .mui-ten {
+    @apply relative h-0.5;
+    background: linear-gradient(90deg, var(--color-brand-vien) 0.375rem, transparent 0) 0 0 / 0.6875rem 0.125rem repeat-x;
+  }
+  .mui-ten::after {
+    content: "";
+    @apply absolute -top-1 -right-0.75 border-[0.3125rem] border-transparent border-l-brand-vien;
+  }
+  .mui-ten[data-chay="true"] {
+    @apply animate-chay-net;
+    background-image: linear-gradient(90deg, var(--color-brand) 0.375rem, transparent 0);
+  }
+  .mui-ten[data-chay="true"]::after {
+    @apply border-l-brand;
+  }
+  /* Con trỏ nhấp nháy khi AI đang gõ vào ô. */
+  .dang-go::after {
+    content: "";
+    @apply ml-0.25 inline-block h-[1.05em] w-0.25 animate-con-tro bg-brand align-[-0.125rem];
+  }
+}
+

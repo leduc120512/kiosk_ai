@@ -1,0 +1,67 @@
+import type { DuLieuTrangChu } from "../types";
+import { DS_GIAI_PHAP } from "./giai-phap";
+
+/** Dữ liệu tĩnh trang chủ, lấy theo bản khung Kiosk AI. Nội dung mẫu, chờ chốt. */
+export const DU_LIEU_TRANG_CHU: DuLieuTrangChu = {
+  nganhNghe: [
+    { id: "benh-vien", bieuTuong: "benhvien", ten: "Bệnh viện, phòng khám" },
+    { id: "ngan-hang", bieuTuong: "nganhang", ten: "Ngân hàng, tài chính" },
+    { id: "hanh-chinh", bieuTuong: "hanhchinh", ten: "Hành chính công" },
+    { id: "ban-le", bieuTuong: "banle", ten: "Bán lẻ, chuỗi cửa hàng" },
+    { id: "giao-duc", bieuTuong: "giaoduc", ten: "Giáo dục" },
+    { id: "san-xuat", bieuTuong: "sanxuat", ten: "Sản xuất, kho vận" },
+  ],
+  tinhNang: [
+    { id: "tro-ly", bieuTuong: "chat", tieuDe: "Trợ lý AI trong phần mềm", moTa: "Người dùng hỏi cách làm, trợ lý chỉ từng bước và khoanh đúng nút trên màn hình." },
+    { id: "da-kenh", bieuTuong: "kenh", tieuDe: "Chatbot đa kênh", moTa: "Trả lời khách trên website, Zalo, Messenger từ cùng một kho kiến thức." },
+    { id: "kiosk", bieuTuong: "kiosk", tieuDe: "Kiosk AI tự phục vụ", moTa: "Phần cứng và phần mềm trọn gói, nghe tiếng Việt, đọc CCCD, in phiếu." },
+    { id: "chung-tu", bieuTuong: "chungtu", tieuDe: "AI đọc chứng từ", moTa: "Đọc hoá đơn, phiếu nhập, hợp đồng rồi điền sẵn vào ERP, kế toán." },
+    { id: "quy-trinh", bieuTuong: "agent", tieuDe: "AI tự động hoá quy trình", moTa: "Phân loại yêu cầu, tóm tắt hồ sơ, gợi ý xử lý, chuyển đúng người." },
+    { id: "du-lieu-rieng", bieuTuong: "dulieu", tieuDe: "Huấn luyện trên dữ liệu riêng", moTa: "AI học từ tài liệu nội bộ, chạy trên cloud hoặc máy chủ của bạn." },
+  ],
+  giaiPhapNoiBat: DS_GIAI_PHAP,
+  buocTrienKhai: [
+    { id: "b1", tieuDe: "Khảo sát, gom dữ liệu", moTa: "Gặp đội vận hành, gom tài liệu và những câu người dùng hay hỏi." },
+    { id: "b2", tieuDe: "Huấn luyện, chạy thử", moTa: "AI học tài liệu của bạn, chạy với một nhóm nhỏ để đo độ chính xác." },
+    { id: "b3", tieuDe: "Vận hành, cải tiến", moTa: "Mở cho mọi người dùng, theo dõi và bổ sung kiến thức hằng tháng." },
+  ],
+  goiDichVu: [
+    {
+      id: "dung-thu",
+      ten: "Dùng thử",
+      moTa: "Gắn trợ lý vào một website hoặc phần mềm để thấy hiệu quả trước.",
+      gia: "Miễn phí",
+      ghiChuGia: "Trong thời gian chạy thử",
+      nutBam: "Đăng ký dùng thử",
+      noiBat: false,
+      quyenLoi: ["1 trợ lý AI", "Nạp tài liệu hướng dẫn có sẵn", "Gắn vào website bằng một dòng mã", "Hỗ trợ qua Zalo, email"],
+    },
+    {
+      id: "doanh-nghiep",
+      ten: "Doanh nghiệp",
+      moTa: "Dùng trên cloud của Kiosk AI, mở rộng theo nhu cầu.",
+      gia: "Liên hệ",
+      ghiChuGia: "Báo giá theo số lượt hỏi, số kiosk",
+      nutBam: "Liên hệ tư vấn",
+      noiBat: true,
+      quyenLoi: ["Nhiều trợ lý, nhiều kênh", "Kiosk AI và chatbot đa kênh", "AI đọc chứng từ", "Báo cáo, theo dõi câu chưa trả lời được", "Hỗ trợ ưu tiên"],
+    },
+    {
+      id: "xay-rieng",
+      ten: "Xây riêng",
+      moTa: "Phiên bản AI riêng cho doanh nghiệp, cơ quan cần kiểm soát dữ liệu.",
+      gia: "Liên hệ",
+      ghiChuGia: "Báo giá theo quy mô và yêu cầu",
+      nutBam: "Liên hệ tư vấn",
+      noiBat: false,
+      quyenLoi: ["Toàn bộ tính năng gói Doanh nghiệp", "Cài trên máy chủ của bạn", "Sở hữu mã nguồn", "Tích hợp ERP, CRM, hệ thống nội bộ", "Đào tạo đội vận hành"],
+    },
+  ],
+  cauHoi: [
+    { id: "q1", hoi: "Kiosk AI làm những gì?", dap: "Chúng tôi làm AI cho doanh nghiệp: trợ lý trả lời trong phần mềm, chatbot đa kênh, kiosk tự phục vụ, AI đọc chứng từ và tự động hoá quy trình." },
+    { id: "q2", hoi: "Trợ lý có trả lời sai không?", dap: "Trợ lý chỉ trả lời dựa trên tài liệu bạn cung cấp và ghi rõ nguồn. Khi không chắc, nó nói chưa có thông tin và chuyển cho nhân viên." },
+    { id: "q3", hoi: "Dữ liệu của tôi để ở đâu?", dap: "Gói cloud đặt tại máy chủ trong nước. Gói Xây riêng cài trên hạ tầng của bạn." },
+    { id: "q4", hoi: "Có phải sửa phần mềm đang dùng không?", dap: "Không. Trợ lý gắn bằng một dòng mã hoặc plugin." },
+    { id: "q5", hoi: "Bao lâu thì chạy được?", dap: "Gói Dùng thử chạy trong vài ngày. Dự án kiosk, tích hợp thường vài tuần, tuỳ khảo sát." },
+  ],
+};
