@@ -20,3 +20,13 @@ Biến môi trường: chép `apps/web/.env.example` thành `apps/web/.env.local
 - [Chọn SSG, ISR, SSR, CSR](docs/RENDERING.md)
 - [Luật SEO, một h1 mỗi trang, ảnh webp](docs/SEO.md)
 - [Giao diện mobile (xsm) và web, Swiper và flex](docs/MOBILE.md)
+
+## Deploy lên Vercel
+
+App Next.js nằm ở `apps/web`, thư mục gốc chỉ là workspace pnpm. Trong Vercel, mục Settings > Build and Deployment:
+
+- **Root Directory**: `apps/web`, bật "Include files outside the root directory" (cần `packages/shared`).
+- Framework, lệnh cài và lệnh build đã chốt trong `apps/web/vercel.json`. Output Directory để mặc định, không override.
+- Biến môi trường: xem `apps/web/.env.example` (`NEXT_PUBLIC_URL_GOC` = địa chỉ web thật).
+
+Để Root Directory là thư mục gốc sẽ lỗi `No Output Directory named "public"`.
