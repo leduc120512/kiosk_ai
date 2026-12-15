@@ -20,19 +20,17 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-90 focus:rounded-lg focus:bg-white focus:p-3">
         Bỏ qua menu
       </a>
-      {/* Header, toast, hộp thoại nằm NGOÀI CuonMuot: bên trong bị transform nên position fixed không chạy. */}
       <Header />
-      <CuonMuot>
-        {/* Chừa chỗ cho header cố định (h-16, md:h-19). */}
-        <main id="noi-dung" className="pt-16 md:pt-19">
-          {children}
-        </main>
-        <Footer />
-      </CuonMuot>
+      {/* Chừa chỗ cho header cố định (h-16, md:h-19). */}
+      <main id="noi-dung" className="pt-16 md:pt-19">
+        {children}
+      </main>
+      <Footer />
       <ThongBao />
       <HopDangNhap />
       <HopLienHe />
       <CtaNoi />
+      <CuonMuot />
       <AosKhoiTao />
       <JsonLd
         duLieu={{

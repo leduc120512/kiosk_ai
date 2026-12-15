@@ -19,8 +19,7 @@ const NET_KINH_LUP = (
  * phần trang phía dưới tối mờ. Trong bảng: ô tìm lớn, gợi ý "Tìm nhiều".
  * Đóng: phím Esc, bấm vào vùng tối, hoặc bấm lại nút (lúc mở nút thành dấu X).
  * Chưa có trang kết quả: gửi thì báo "đang phát triển".
- * Bảng và vùng tối render qua portal ra <body>: header có backdrop-blur, mà backdrop-filter biến header thành
- * khối chứa của phần tử `fixed` bên trong, nên để trong header thì vùng tối không phủ được trang.
+ * Bảng và vùng tối render qua portal ra <body> để xếp lớp độc lập với header.
  * Top bằng chiều cao header (h-16, md:h-19).
  */
 export function ThanhTimKiem() {
@@ -84,7 +83,7 @@ export function ThanhTimKiem() {
               aria-hidden="true"
               onClick={() => setMo(false)}
               className={cn(
-                "fixed inset-x-0 top-16 bottom-0 z-20 bg-ink/40 backdrop-blur-[0.125rem] transition-opacity duration-300 md:top-19",
+                "fixed inset-x-0 top-16 bottom-0 z-20 bg-ink/45 transition-opacity duration-300 md:top-19",
                 mo ? "opacity-100" : "pointer-events-none opacity-0",
               )}
             />

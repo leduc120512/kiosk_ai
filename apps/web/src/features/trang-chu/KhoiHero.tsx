@@ -10,7 +10,6 @@ const CAM_KET = ["Không thay hệ thống đang dùng", "Dữ liệu đặt t�
 export function KhoiHero({ nganhNghe }: { nganhNghe: NganhNghe[] }) {
   return (
     <section className="relative overflow-hidden bg-soft">
-      <div className="nen-cham-bi pointer-events-none absolute inset-0 mask-[linear-gradient(#000_55%,transparent)]" />
       {/* Vào trang: các dòng hiện lần lượt từ dưới lên (GSAP). */}
       <GsapHienDan
         boChon=":scope > *"

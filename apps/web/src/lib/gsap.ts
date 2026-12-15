@@ -1,12 +1,11 @@
 "use client";
 
 import gsap from "gsap";
-import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
 // Đăng ký plugin MỘT lần. Component chỉ import gsap từ file này.
-gsap.registerPlugin(ScrollTrigger, ScrollSmoother, useGSAP);
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
  * Điều kiện bật chuyển động cho gsap.matchMedia.
@@ -16,4 +15,4 @@ gsap.registerPlugin(ScrollTrigger, ScrollSmoother, useGSAP);
  */
 export const CO_CHUYEN_DONG = "all";
 
-export { gsap, ScrollSmoother, ScrollTrigger, useGSAP };
+export { gsap, ScrollTrigger, useGSAP };

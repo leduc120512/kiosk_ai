@@ -1,53 +1,58 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect } from "react";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 import { useGiaoDienStore } from "@kiosk-web/shared/stores";
-import { CO_CHUYEN_DONG, gsap, ScrollSmoother, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { rem } from "@/lib/don-vi";
+import { ScrollTrigger } from "@/lib/gsap";
 
 /** id khối form liên hệ ở trang chủ (KhoiLienHe). */
 const ID_FORM_LIEN_HE = "lien-he";
 
-/** Khoảng chừa cho header cố định khi cuộn tới một khối (trả px vì ScrollSmoother cần số px). */
-function khoangChuaHeader(): number {
-  const header = document.querySelector<HTMLElement>("[data-header-co-dinh]");
-  return (header?.offsetHeight ?? rem(4)) + rem(0.5);
-}
+/** Bộ cuộn mượt đang chạy; null ở màn cảm ứng (dùng cuộn gốc của máy). */
+let lenis: Lenis | null = null;
 
-/** Cuộn mượt tới một phần tử: dùng ScrollSmoother nếu đang bật, không thì cuộn mượt của trình duyệt. */
-export function cuonToi(dich: Element) {
-  const s = ScrollSmoother.get();
-  if (s) s.scrollTo(dich, true, `top ${khoangChuaHeader()}px`);
+/** Cuộn mượt tới một phần tử. Khoảng chừa cho header lấy từ scroll-padding-top của html (globals.css). */
+export function cuonToi(dich: HTMLElement) {
+  if (lenis) lenis.scrollTo(dich, { duration: 1 });
   else dich.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+/** Cuộn mượt lên đầu trang. */
+export function cuonLenDau() {
+  if (lenis) lenis.scrollTo(0, { duration: 1 });
+  else window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 /**
- * Cuộn mượt cả trang bằng GSAP ScrollSmoother (cách benhviendongtam.vn làm): cuộn có quán tính,
- * bấm link "#khoi" (kể cả "/#khoi" khi đang ở trang đó) thì trượt mượt tới khối.
- * Phần tử position fixed (header, toast, hộp thoại) PHẢI nằm NGOÀI thẻ này, vì nội dung bên trong bị transform.
- * Chạy trên mọi máy, kể cả máy bật "giảm chuyển động" (xem CO_CHUYEN_DONG trong lib/gsap).
- * Màn cảm ứng (không có chuột): KHÔNG bật, dùng cuộn gốc của máy cho vuốt mượt.
+ * Cuộn mượt cả trang bằng Lenis, và bấm link "#khoi" (kể cả "/#khoi" khi đang ở trang đó) thì trượt mượt tới khối.
+ * Lenis chỉ làm mượt VỊ TRÍ thanh cuộn thật, trang vẫn cuộn gốc nên nhẹ. KHÔNG dùng GSAP ScrollSmoother:
+ * nó dịch cả trang bằng transform ở từng khung hình, máy yếu cuộn chỉ còn khoảng 18 FPS.
+ * Cần có vì máy tắt "Hiệu ứng hoạt ảnh" của Windows thì trình duyệt bỏ cuộn mượt gốc, lăn chuột nhảy từng nấc như bị giật.
  */
-export function CuonMuot({ children }: { children: ReactNode }) {
-  const vo = useRef<HTMLDivElement>(null);
-  const ruot = useRef<HTMLDivElement>(null);
+export function CuonMuot() {
   const duongDan = usePathname();
 
-  useGSAP(() => {
-    const mm = gsap.matchMedia();
-    // Chỉ bật ở máy có chuột. Màn cảm ứng đã có vuốt quán tính gốc; ScrollSmoother chặn vuốt rồi tự cuộn bằng JS
-    // nên trên điện thoại bị trễ, giật. Ở đó dùng cuộn gốc, link "#khoi" vẫn cuộn mượt nhờ scrollIntoView.
-    mm.add(`${CO_CHUYEN_DONG} and (hover: hover) and (pointer: fine)`, () => {
-      const s = ScrollSmoother.create({
-        wrapper: vo.current,
-        content: ruot.current,
-        smooth: 1.2,
-        normalizeScroll: false,
-      });
-      return () => s.kill();
+  useEffect(() => {
+    // Màn cảm ứng đã có vuốt quán tính gốc, không bật.
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const l = new Lenis({
+      autoRaf: true,
+      lerp: 0.12,
+      // Chạy cả trên máy báo "giảm chuyển động" (xem CO_CHUYEN_DONG trong lib/gsap). Mặc định của Lenis là tắt ở máy đó.
+      respectReducedMotion: false,
+      // Khung cuộn con (khung chat demo) cuộn riêng được; hộp thoại thì để trình duyệt tự cuộn.
+      allowNestedScroll: true,
+      prevent: (nut) => nut instanceof HTMLDialogElement,
+      // Bấm link sang trang khác khi còn đang trượt: dừng lại, không kéo trang mới theo.
+      stopInertiaOnNavigate: true,
     });
-    return () => mm.revert();
+    lenis = l;
+    return () => {
+      l.destroy();
+      lenis = null;
+    };
   }, []);
 
   // Đổi trang: chiều cao nội dung đổi, tính lại ScrollTrigger (AOS, GSAP hiện dần).
@@ -85,11 +90,5 @@ export function CuonMuot({ children }: { children: ReactNode }) {
     return () => document.removeEventListener("click", bam, true);
   }, []);
 
-  return (
-    <div ref={vo} id="smooth-wrapper">
-      <div ref={ruot} id="smooth-content">
-        {children}
-      </div>
-    </div>
-  );
+  return null;
 }

@@ -34,7 +34,7 @@ kiosk-web-fe/
    │     │  ├─ layout/          # Header, MenuMobile, Footer
    │     │  ├─ ui/              # TieuDeTrang (h1), TieuDeKhoi (h2), Khoi, NutBam, BieuTuong, ThongBao
    │     │  ├─ slider/          # Slider: mobile flex, web Swiper
-   │     │  ├─ motion/          # AosKhoiTao, GsapHienDan
+   │     │  ├─ motion/          # AosKhoiTao, GsapHienDan, CuonMuot, TheNghieng
    │     │  └─ seo/             # JsonLd
    │     ├─ features/           # khối theo nghiệp vụ: trang-chu, lien-he, dang-nhap
    │     ├─ hooks/              # useLaGiaoDienWeb
@@ -61,6 +61,8 @@ page.tsx (server) ──> lib/du-lieu.ts ──> NguonDuLieu
 |---|---|---|
 | Tailwind CSS v4 | Toàn bộ style, token ở `@theme`, đơn vị rem | `styles/globals.css` |
 | GSAP + ScrollTrigger | Hoạt cảnh phức tạp, timeline, cuộn | `lib/gsap.ts`, `components/motion/GsapHienDan.tsx` |
+| GSAP quickTo | Thẻ nghiêng 3D theo chuột; con nổi lên bằng class `noi-3d`, `noi-3d-cao` | `components/motion/TheNghieng.tsx` |
+| Lenis | Cuộn mượt cả trang (web), không dùng ScrollSmoother vì nặng | `components/motion/CuonMuot.tsx` |
 | AOS | Hiệu ứng xuất hiện đơn giản: `data-aos="fade-up"` | `components/motion/AosKhoiTao.tsx` |
 | Swiper | Slider ở giao diện web | `components/slider/Slider.tsx` |
 | Zustand | Trạng thái giao diện (hộp đăng nhập, menu, thông báo) | `packages/shared/src/stores` |

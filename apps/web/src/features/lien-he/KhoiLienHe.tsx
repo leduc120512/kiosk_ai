@@ -18,7 +18,6 @@ export function KhoiLienHe() {
 
   return (
     <section id="lien-he" className="relative bg-soft py-12 md:py-20">
-      <div className="nen-cham-bi pointer-events-none absolute inset-0 mask-[radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]" />
       <div className="khung relative grid max-w-280 items-center gap-10 md:grid-cols-[1fr_minmax(0,31rem)] md:gap-18">
         <div className="grid content-center gap-4.5" data-aos="fade-up">
           <h2 className="text-3xl md:text-4xl">Liên hệ để được tư vấn giải pháp AI</h2>

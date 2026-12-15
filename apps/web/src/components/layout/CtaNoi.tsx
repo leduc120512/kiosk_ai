@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CAU_HINH_SITE } from "@kiosk-web/shared/data";
 import { useGiaoDienStore } from "@kiosk-web/shared/stores";
+import { cuonLenDau } from "@/components/motion/CuonMuot";
 import { cn } from "@/lib/cn";
-import { ScrollSmoother } from "@/lib/gsap";
 
 const { hotline, zalo, messenger } = CAU_HINH_SITE.lienHe;
 const SO_HOTLINE = hotline.replace(/\D/g, "");
@@ -52,7 +52,6 @@ interface Kenh {
  * - Bấm: các kênh bung lên phía trên kèm nhãn, nút đổi thành dấu X. Esc hoặc bấm ra ngoài để thu lại.
  * - Kênh chưa có số / trang (CAU_HINH_SITE.lienHe) thì mở popup liên hệ thay vì link.
  * - Bên dưới: nút lên đầu trang có vòng tiến độ đọc trang, chỉ hiện khi đã cuộn xuống.
- * Nằm ngoài CuonMuot (position fixed).
  */
 export function CtaNoi() {
   const batLienHe = useGiaoDienStore((s) => s.batLienHe);
@@ -132,12 +131,6 @@ export function CtaNoi() {
       document.removeEventListener("pointerdown", bamNgoai);
     };
   }, [mo]);
-
-  function lenDau() {
-    const s = ScrollSmoother.get();
-    if (s) s.scrollTo(0, true);
-    else window.scrollTo({ top: 0, behavior: "smooth" });
-  }
 
   // Mọi nút tròn trong cụm cùng một cỡ và cùng viền, để cụm đều nhau.
   const lopTron = "relative grid size-12 flex-none place-items-center rounded-full shadow-lg ring-2 ring-white md:size-13";
@@ -241,7 +234,7 @@ export function CtaNoi() {
       {/* Lên đầu trang: vòng tiến độ đọc trang. Thu nhỏ biến mất khi đang ở đầu trang. */}
       <button
         type="button"
-        onClick={lenDau}
+        onClick={cuonLenDau}
         aria-label="Lên đầu trang"
         tabIndex={daCuon ? 0 : -1}
         aria-hidden={!daCuon}

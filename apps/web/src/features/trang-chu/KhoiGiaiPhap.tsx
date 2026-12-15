@@ -23,11 +23,10 @@ function PhanChu({ g }: { g: GiaiPhap }) {
   );
 }
 
-/** Khung chấm bi chứa hoạt cảnh. */
+/** Khung nền xám nhạt chứa hoạt cảnh. */
 function VungMinhHoa({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div className={cn("relative isolate grid min-h-80 place-items-center overflow-hidden rounded-[1.125rem] bg-soft p-6", className)}>
-      <div className="nen-cham-bi absolute inset-0 -z-1 bg-size-[1.125rem_1.125rem] mask-[radial-gradient(ellipse_at_center,#000_35%,transparent_85%)]" />
       {children}
     </div>
   );

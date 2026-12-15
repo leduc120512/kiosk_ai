@@ -51,12 +51,11 @@ export function HopDangNhap() {
         setHienMatKhau(false);
       }}
       onClick={(e) => e.target === hop.current && tat()}
-      className="hop-hien m-auto max-h-[calc(100svh-2rem)] w-[min(30rem,calc(100%-2rem))] overflow-auto rounded-3xl p-0 shadow-2xl backdrop:bg-ink/45 backdrop:backdrop-blur-sm md:w-[min(55rem,calc(100%-2rem))]"
+      className="hop-hien m-auto max-h-[calc(100svh-2rem)] w-[min(30rem,calc(100%-2rem))] overflow-auto rounded-3xl p-0 shadow-2xl backdrop:bg-ink/50 md:w-[min(55rem,calc(100%-2rem))]"
     >
       <div className="grid md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         {/* Cột giới thiệu: chỉ giao diện web. Dùng <p> thay heading để hộp chỉ có một h2. */}
         <aside className="relative hidden content-between gap-8 overflow-hidden bg-soft p-9 md:grid">
-          <div className="nen-cham-bi absolute inset-0 bg-size-[1.25rem_1.25rem] mask-[linear-gradient(#000_40%,transparent)]" />
           <Image
             src="/images/logo.webp"
             alt={CAU_HINH_SITE.tenDayDu}

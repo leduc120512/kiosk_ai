@@ -29,7 +29,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={CAU_HINH_SITE.ngonNgu} className={font.variable}>
+    <html lang={CAU_HINH_SITE.ngonNgu} className={font.variable} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

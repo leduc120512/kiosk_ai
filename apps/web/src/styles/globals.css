@@ -218,11 +218,6 @@ dialog.hop-hien[open]::backdrop {
   .khung {
     @apply mx-auto w-full max-w-khung px-4 xsm:px-6;
   }
-  /* Nền chấm bi như bản khung. */
-  .nen-cham-bi {
-    background-image: radial-gradient(rgb(203 213 225) 0.0625rem, transparent 0.0625rem);
-    background-size: 1.375rem 1.375rem;
-  }
   /* Dải vuốt ngang cho GIAO DIỆN MOBILE: flex + scroll-snap, không dùng Swiper. */
   .dai-vuot {
     @apply flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2;
@@ -234,6 +229,18 @@ dialog.hop-hien[open]::backdrop {
   }
   .dai-vuot > * {
     @apply shrink-0 snap-start;
+  }
+
+  /* Lớp nổi trong thẻ nghiêng 3D (TheNghieng): nhô về phía người xem khi di chuột, đứng yên thì phẳng cho chữ nét. */
+  .noi-3d,
+  .noi-3d-cao {
+    @apply relative transition-transform duration-400 ease-out;
+  }
+  .noi-3d {
+    @apply group-hover/nghieng:translate-z-4;
+  }
+  .noi-3d-cao {
+    @apply group-hover/nghieng:translate-z-8;
   }
 
   /* Dấu tích xanh trước mục danh sách (cam kết hero, quyền lợi gói). */

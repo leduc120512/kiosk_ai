@@ -62,8 +62,11 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-ink text-[0.9375rem] text-white/65">
-      <div className="nen-cham-bi pointer-events-none absolute inset-0 opacity-[0.07] mask-[linear-gradient(transparent,#000_30%,transparent)]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/4 size-[36rem] rounded-full bg-brand/20 blur-3xl" />
+      {/* Quầng sáng bằng gradient, không dùng filter blur cho nhẹ máy. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-52 left-[calc(25%-6rem)] size-[48rem] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-brand)_24%,transparent),color-mix(in_srgb,var(--color-brand)_14%,transparent)_45%,transparent)]"
+      />
 
       <div className="khung relative">
         {/* Dải kêu gọi tư vấn. */}

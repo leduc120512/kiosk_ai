@@ -168,7 +168,6 @@ export function HoatCanhChungTu({ phanChu }: { phanChu: ReactNode }) {
       </div>
 
       <div className="relative isolate grid min-h-80 place-items-center overflow-hidden rounded-[1.125rem] bg-soft p-4 xsm:p-6">
-        <div className="nen-cham-bi absolute inset-0 -z-1 bg-size-[1.125rem_1.125rem] mask-[radial-gradient(ellipse_at_center,#000_35%,transparent_85%)]" />
         <div
           ref={khung}
           role="img"
@@ -179,7 +178,7 @@ export function HoatCanhChungTu({ phanChu }: { phanChu: ReactNode }) {
           <div
             className={cn(
               "relative grid gap-1.75 overflow-hidden rounded-xl bg-white px-3.5 pt-3.5 pb-4 text-xs text-txt transition-[transform,filter,box-shadow] duration-800 ease-[cubic-bezier(.3,1.25,.5,1)]",
-              thang ? "shadow-xl shadow-ink/15" : "translate-y-1.5 -rotate-5 blur-[0.05rem] grayscale-60 shadow-2xl shadow-ink/25",
+              thang ? "shadow-xl shadow-ink/15" : "translate-y-1.5 -rotate-5 grayscale-60 shadow-2xl shadow-ink/25",
             )}
           >
             <div className="mb-0.5 grid gap-0.25 border-b border-dashed border-line pb-2 text-center">

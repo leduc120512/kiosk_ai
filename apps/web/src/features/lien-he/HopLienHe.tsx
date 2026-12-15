@@ -9,7 +9,7 @@ import { FormLienHe } from "./FormLienHe";
  * Popup "Nhận tư vấn" (CSR). Mở khi bấm nút liên hệ mà form ở xa hoặc ở trang khác
  * (CuonMuot chặn link "#lien-he"), hoặc từ cụm nút nổi CtaNoi.
  * Một cột, tiết chế: form + dải thông tin hotline, giờ làm việc ở đáy. Không cột trang trí.
- * Dùng <dialog> có sẵn: khoá focus, Esc để đóng, nằm trên cùng (top layer) nên không vướng ScrollSmoother.
+ * Dùng <dialog> có sẵn: khoá focus, Esc để đóng, nằm trên cùng (top layer).
  * Form bên trong có h3, không thêm heading nào để trang vẫn chỉ một h1.
  */
 export function HopLienHe() {
