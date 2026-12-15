@@ -20,7 +20,8 @@ interface NutLienKetProps {
 
 export function NutLienKet({ href, children, kieu = "dac", className }: NutLienKetProps) {
   return (
-    <Link href={href} className={lopNut(kieu, className)}>
+    // Link tới một khối ("#...") không cần tải sẵn trang: CuonMuot chặn lại để cuộn hoặc mở popup.
+    <Link href={href} prefetch={href.includes("#") ? false : undefined} className={lopNut(kieu, className)}>
       {children}
     </Link>
   );

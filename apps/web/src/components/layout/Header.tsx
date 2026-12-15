@@ -15,7 +15,8 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-30 border-b border-line/70 bg-white">
       <div className="khung relative flex h-16 items-center gap-6 md:h-19 md:gap-9">
         <Link href="/" className="flex-none" aria-label={`${CAU_HINH_SITE.tenDayDu}, về trang chủ`}>
-          <Image src="/images/logo.webp" alt={CAU_HINH_SITE.tenDayDu} width={1625} height={497} preload className="h-10 w-auto md:h-12.5" />
+          {/* width, height là cỡ HIỂN THỊ, để next/image trả bản nhỏ; ghi cỡ ảnh gốc thì trình duyệt tải bản rộng 1920px. */}
+          <Image src="/images/logo.webp" alt={CAU_HINH_SITE.tenDayDu} width={164} height={50} preload className="h-10 w-auto md:h-12.5" />
         </Link>
 
         {/* GIAO DIỆN WEB: menu ngang. Mobile ẩn, dùng MenuMobile. */}

@@ -85,8 +85,8 @@ export function Footer() {
             <Image
               src="/images/logo-nen-toi.webp"
               alt={CAU_HINH_SITE.tenDayDu}
-              width={1436}
-              height={380}
+              width={189}
+              height={50}
               className="h-12 w-auto justify-self-start"
             />
             <p className="font-semibold text-white">{lienHe.tenPhapLy || CAU_HINH_SITE.tenDayDu}</p>

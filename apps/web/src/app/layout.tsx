@@ -7,7 +7,8 @@ import "@/styles/globals.css";
 // Font tự host qua next/font: không gọi Google lúc chạy, không nháy chữ.
 const font = Be_Vietnam_Pro({
   subsets: ["vietnamese", "latin"],
-  weight: ["400", "500", "600", "700"],
+  // Không tải 700: tiêu đề chỉ dùng 600, chữ đậm hơn tự lấy 600. Mỗi độ đậm thêm 3 tệp font (khoảng 25KB).
+  weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-be-vietnam",
 });

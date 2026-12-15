@@ -59,8 +59,8 @@ export function HopDangNhap() {
           <Image
             src="/images/logo.webp"
             alt={CAU_HINH_SITE.tenDayDu}
-            width={1625}
-            height={497}
+            width={164}
+            height={50}
             className="relative h-11.5 w-auto justify-self-start"
           />
           <div className="relative">
