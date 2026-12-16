@@ -1,6 +1,8 @@
 /**
- * Điều kiện bật chuyển động (media query), MỘT chỗ cho cả site: gsap.matchMedia (lib/gsap) và hướng dẫn tự chạy
- * của hình minh hoạ (features/giai-phap/hinh/HuongDan) cùng đọc ở đây. Tách khỏi lib/gsap để hình minh hoạ không kéo gsap theo.
+ * Điều kiện bật chuyển động (media query), MỘT chỗ cho cả site: gsap.matchMedia (lib/gsap), hướng dẫn tự chạy
+ * của hình minh hoạ (features/giai-phap/hinh/HuongDan), trợ lý, dải slide tự chuyển cùng đọc ở đây.
+ * CSS cũng theo: MA_GIAM_CHUYEN_DONG ghi data-giam-chuyen-dong lên <html>, globals.css cho `motion-reduce:` và
+ * `motion-safe:` đọc thuộc tính đó. Tách khỏi lib/gsap để hình minh hoạ không kéo gsap theo.
  * Chủ site muốn animation chạy trên mọi máy, kể cả máy tắt "Hiệu ứng hoạt ảnh" của Windows
  * (máy đó báo prefers-reduced-motion: reduce), nên dùng "all". Muốn tôn trọng lại cài đặt đó
  * thì đổi thành "(prefers-reduced-motion: no-preference)".
@@ -11,3 +13,11 @@ export const CO_CHUYEN_DONG: string = "all";
 export function nenGiamChuyenDong(): boolean {
   return !window.matchMedia(CO_CHUYEN_DONG).matches;
 }
+
+/**
+ * Chèn vào <head> (app/layout): máy không khớp CO_CHUYEN_DONG thì ghi data-giam-chuyen-dong lên <html> trước khi vẽ,
+ * và đổi theo khi người dùng đổi cài đặt. Với "all" thì không bao giờ ghi, mọi `motion-reduce:` thành vô hiệu.
+ */
+export const MA_GIAM_CHUYEN_DONG = `(function(){var m=matchMedia(${JSON.stringify(CO_CHUYEN_DONG)}),g=document.documentElement;
+function d(){if(m.matches)g.removeAttribute("data-giam-chuyen-dong");else g.setAttribute("data-giam-chuyen-dong","")}
+d();m.addEventListener&&m.addEventListener("change",d)})()`;

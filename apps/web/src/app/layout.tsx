@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Google_Sans, Nunito_Sans } from "next/font/google";
 import { CAU_HINH_SITE } from "@kiosk-web/shared/data";
 import { URL_GOC } from "@/lib/seo";
+import { MA_GIAM_CHUYEN_DONG } from "@/lib/chuyen-dong";
 import { MA_THU_PHONG } from "@/lib/thu-phong";
 import "@/styles/globals.css";
 
@@ -41,8 +42,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang={CAU_HINH_SITE.ngonNgu} className={`${fontTieuDe.variable} ${fontDoc.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        {/* Ghi data-phong, --phong lên <html> trước khi vẽ, nên thẻ html cần suppressHydrationWarning. */}
+        {/* Ghi data-phong, --phong, data-giam-chuyen-dong lên <html> trước khi vẽ, nên thẻ html cần suppressHydrationWarning. */}
         <script dangerouslySetInnerHTML={{ __html: MA_THU_PHONG }} />
+        <script dangerouslySetInnerHTML={{ __html: MA_GIAM_CHUYEN_DONG }} />
       </head>
       <body>{children}</body>
     </html>

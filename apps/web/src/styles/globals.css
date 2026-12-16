@@ -30,6 +30,13 @@
     }
   }
 }
+/*
+ * Chuyển động theo MỘT công tắc: CO_CHUYEN_DONG ở src/lib/chuyen-dong.ts. Máy phải giảm chuyển động thì <html> có
+ * data-giam-chuyen-dong (ghi trong <head>). `motion-reduce:`, `motion-safe:` đọc thuộc tính đó, không đọc thẳng cài đặt
+ * của máy: chủ site muốn hiệu ứng chạy cả trên máy tắt "Hiệu ứng hoạt ảnh" của Windows.
+ */
+@custom-variant motion-reduce (:where(html[data-giam-chuyen-dong]) &);
+@custom-variant motion-safe (:where(html:not([data-giam-chuyen-dong])) &);
 /* Header đang ẩn do cuộn xuống (VoHeader ghi data-header-an lên <html>). Phần tử bám header dùng `header-an:top-0`. */
 @custom-variant header-an (:where(html[data-header-an]) &);
 

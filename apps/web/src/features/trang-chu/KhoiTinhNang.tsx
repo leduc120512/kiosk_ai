@@ -4,6 +4,7 @@ import { ChuThayLop, TheDoChu } from "@/components/motion/TheDoChu";
 import { DaiSlide } from "@/components/slider/DaiSlide";
 import { BieuTuong } from "@/components/ui/BieuTuong";
 import { Khoi } from "@/components/ui/Khoi";
+import { cn } from "@/lib/cn";
 import { TieuDeKhoi } from "@/components/ui/TieuDeKhoi";
 
 const MUI_TEN = "M5 12h14M13 6l6 6-6 6";
@@ -37,7 +38,7 @@ export function KhoiTinhNang({ ds }: { ds: TinhNang[] }) {
                 <path d={MUI_TEN} />
               </svg>
               <BieuTuong khoa={t.bieuTuong} />
-              <h3 className="mt-1 text-[1.0625rem] sm:text-lg">{t.tieuDe}</h3>
+              <h3 className="mt-1 text-[1.0625rem] transition-colors duration-500 ease-muot group-hover/the:text-brand sm:text-lg">{t.tieuDe}</h3>
               <ChuThayLop
                 truoc={<p className="text-sm text-txt sm:text-[0.9375rem]">{t.moTa}</p>}
                 sau={
@@ -48,7 +49,14 @@ export function KhoiTinhNang({ ds }: { ds: TinhNang[] }) {
                       <Link
                         href={t.duongDan}
                         prefetch={false}
-                        className="inline-flex items-center gap-1 font-tieu-de text-sm font-semibold whitespace-nowrap text-brand"
+                        className={cn(
+                          "inline-flex items-center gap-1 font-tieu-de text-sm font-semibold whitespace-nowrap text-brand",
+                          // Web: vào sau câu chữ một nhịp, trượt từ trái sang; rời chuột thì tắt ngay cùng lớp chữ.
+                          "transition-[opacity,translate] duration-150 motion-reduce:transition-none",
+                          "pointer-fine:-translate-x-2 pointer-fine:opacity-0 pointer-fine:group-hover/the:translate-x-0 pointer-fine:group-hover/the:opacity-100",
+                          "pointer-fine:group-hover/the:delay-300 pointer-fine:group-hover/the:duration-500 pointer-fine:group-hover/the:ease-muot",
+                          "pointer-fine:group-focus-within/the:translate-x-0 pointer-fine:group-focus-within/the:opacity-100",
+                        )}
                       >
                         Xem giải pháp
                         <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]">

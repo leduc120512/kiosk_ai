@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { CO_CHUYEN_DONG } from "@/lib/chuyen-dong";
 import { laGiaoDienWeb, ngheDoiGiaoDien } from "@/lib/man-hinh";
 
 interface TuChuyenSlide {
@@ -51,7 +52,8 @@ export function useTuChuyenSlide({ ray, batDau = 0, khoang = 5000 }: TuChuyenSli
   useEffect(() => {
     const r = ray.current;
     if (!r) return;
-    const itChuyenDong = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Theo công tắc chung (lib/chuyen-dong): không khớp CO_CHUYEN_DONG thì không tự chuyển.
+    const coChuyenDong = window.matchMedia(CO_CHUYEN_DONG);
     let dongHo = 0;
     let khungHinh = 0;
     let nhinThay = false;
@@ -59,7 +61,7 @@ export function useTuChuyenSlide({ ray, batDau = 0, khoang = 5000 }: TuChuyenSli
 
     const datHen = () => {
       clearTimeout(dongHo);
-      if (!khoang || !nhinThay || dangCham || document.hidden || laGiaoDienWeb() || itChuyenDong.matches) return;
+      if (!khoang || !nhinThay || dangCham || document.hidden || laGiaoDienWeb() || !coChuyenDong.matches) return;
       dongHo = window.setTimeout(() => {
         // Đang đi bằng bàn phím trong dải thì không giật nội dung khỏi tay người dùng.
         if (r.querySelector(":focus-visible")) return datHen();
