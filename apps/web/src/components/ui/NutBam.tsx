@@ -2,12 +2,20 @@ import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type KieuNut = "dac" | "vien";
+/** "trang", "vien-toi": dùng trên nền tối. */
+type KieuNut = "dac" | "vien" | "trang" | "vien-toi";
+
+const LOP_KIEU: Record<KieuNut, string> = {
+  dac: "bg-ink text-white hover:bg-ink/90",
+  vien: "border border-line bg-white text-ink",
+  trang: "bg-white text-ink",
+  "vien-toi": "border border-white/30 text-white hover:bg-white/10",
+};
 
 const lopNut = (kieu: KieuNut, className?: string) =>
   cn(
-    "inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-medium transition hover:-translate-y-0.25 hover:shadow-md",
-    kieu === "dac" ? "bg-ink text-white hover:bg-ink/90" : "border border-line bg-white text-ink",
+    "inline-flex min-h-11 items-center justify-center rounded-full px-5 font-tieu-de text-sm font-medium transition hover:-translate-y-0.25 hover:shadow-md",
+    LOP_KIEU[kieu],
     className,
   );
 

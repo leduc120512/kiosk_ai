@@ -1,24 +1,19 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import type { BuocTrienKhai } from "@kiosk-web/shared/types";
 import { CO_CHUYEN_DONG, gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { rem } from "@/lib/don-vi";
+import { NetBuoc } from "./NetBuoc";
 
 /**
  * Các bước triển khai nối bằng một đường "đổ màu": khi khối hiện ra, đường chạy MỘT LẦN từ bước đầu tới bước cuối
  * (dừng nhẹ ở mỗi bước), tới bước nào bước đó sáng lên. Không theo thanh cuộn nên không chạy qua chạy lại.
  * Chạy xong: đường đứng yên, có vệt sáng lướt dọc theo (chỉ web).
- * Web: các bước nằm ngang, đường ngang qua tâm vòng số. Mobile: các bước xếp dọc, đường dọc bên trái.
+ * Chỉ dùng ở giao diện web: các bước nằm ngang, đường ngang qua tâm vòng số. Mobile dùng CacBuocGhim.
  * Vị trí đường đo từ tâm vòng số đầu và cuối, nên đổi bố cục bằng CSS không phải sửa JS.
  */
-/** Nét biểu tượng theo thứ tự bước: khảo sát (kính lúp + tài liệu), huấn luyện (chip AI), vận hành (biểu đồ đi lên). */
-const NET_BUOC = [
-  '<path d="M5 3h8l4 4v5"/><path d="M13 3v4h4M8 9h4M8 13h2"/><circle cx="15.5" cy="16.5" r="3.5"/><path d="M18 19l3 3M5 3v18h6"/>',
-  '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
-  '<path d="M3 20h18M6 16v-4M11 16V8M16 16v-6"/><path d="M4 9l6-5 4 3 6-4"/><path d="M17 3h3v3"/>',
-];
-
 export function TienTrinhBuoc({ ds }: { ds: BuocTrienKhai[] }) {
   const khung = useRef<HTMLOListElement>(null);
   const ray = useRef<HTMLDivElement>(null);
@@ -118,7 +113,7 @@ export function TienTrinhBuoc({ ds }: { ds: BuocTrienKhai[] }) {
   );
 
   return (
-    <ol ref={khung} className="relative grid gap-9 md:grid-cols-3 md:gap-6">
+    <ol ref={khung} className="relative grid gap-9 sm:grid-cols-3 sm:gap-6">
       {/* Ray xám, dây xanh đổ màu, chấm sáng ở đầu dây. Vị trí đặt bằng JS. */}
       <div ref={ray} aria-hidden="true" className="absolute rounded-full bg-line" />
       <div
@@ -144,33 +139,31 @@ export function TienTrinhBuoc({ ds }: { ds: BuocTrienKhai[] }) {
             key={b.id}
             data-buoc
             data-dat="false"
-            className="group relative grid grid-cols-[4rem_minmax(0,1fr)] items-start gap-x-4 md:grid-cols-1 md:justify-items-center md:gap-y-7"
+            className="group relative grid grid-cols-[4rem_minmax(0,1fr)] items-start gap-x-4 sm:grid-cols-1 sm:justify-items-center sm:gap-y-7"
           >
             {/* Vòng biểu tượng, góc có huy hiệu số bước. */}
             <span
               data-vong
-              className="relative z-2 grid size-16 place-items-center rounded-full border border-line bg-white text-mute shadow-md transition duration-500 group-data-[dat=true]:scale-105 group-data-[dat=true]:border-brand group-data-[dat=true]:bg-brand group-data-[dat=true]:text-white group-data-[dat=true]:shadow-lg group-data-[dat=true]:shadow-brand/30 group-data-[dat=true]:ring-6 group-data-[dat=true]:ring-brand/10 md:size-18"
+              className="relative z-2 grid size-16 place-items-center rounded-full border border-line bg-white text-mute shadow-md transition duration-500 group-data-[dat=true]:scale-105 group-data-[dat=true]:border-brand group-data-[dat=true]:bg-brand group-data-[dat=true]:text-white group-data-[dat=true]:shadow-lg group-data-[dat=true]:shadow-brand/30 group-data-[dat=true]:ring-[0.375rem] group-data-[dat=true]:ring-brand/10 sm:size-18"
             >
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                className="size-6.5 fill-none stroke-current stroke-[1.7] [stroke-linecap:round] [stroke-linejoin:round] md:size-7.5"
-                dangerouslySetInnerHTML={{ __html: NET_BUOC[i % NET_BUOC.length] ?? "" }}
-              />
+              <NetBuoc thuTu={i} className="size-7.5" />
               <b className="absolute -top-1 -right-1 grid size-6.5 place-items-center rounded-full border-2 border-soft bg-ink text-[0.6875rem] text-white transition-colors duration-500 group-data-[dat=true]:bg-highlight-dam group-data-[dat=true]:text-ink">
                 {so}
               </b>
             </span>
 
             {/* Thẻ nội dung: luôn hiện, cao bằng nhau. Đường chạy tới thì viền xanh, thanh màu mép trên chạy ra, thẻ nhấc lên. */}
-            <div className="relative h-full w-full overflow-hidden rounded-2xl border border-line bg-white p-5 shadow-sm transition duration-500 group-data-[dat=true]:-translate-y-1 group-data-[dat=true]:border-brand-vien group-data-[dat=true]:shadow-xl group-data-[dat=true]:shadow-brand/10 md:p-7">
+            <div className="relative h-full w-full overflow-hidden rounded-2xl border border-line bg-white p-5 shadow-sm transition duration-500 group-data-[dat=true]:-translate-y-1 group-data-[dat=true]:border-brand-vien group-data-[dat=true]:shadow-xl group-data-[dat=true]:shadow-brand/10 sm:p-7">
               <span
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r from-brand to-brand-vien transition-transform duration-700 ease-out group-data-[dat=true]:scale-x-100"
+                className="absolute inset-x-0 top-0 z-1 h-1 origin-left scale-x-0 bg-linear-to-r from-brand to-brand-vien transition-transform duration-700 ease-out group-data-[dat=true]:scale-x-100"
               />
+              <div className="relative -mx-5 -mt-5 mb-5 h-40 overflow-hidden bg-line sm:-mx-7 sm:-mt-7 sm:mb-6 sm:h-44">
+                <Image src={b.anh} alt={b.moTaAnh} fill sizes="28vw" className="object-cover transition-transform duration-700 group-hover:scale-103" />
+              </div>
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-1 right-4 text-[4rem] leading-none font-bold tracking-tighter text-ink/[0.04] transition-colors duration-500 group-data-[dat=true]:text-brand/10 md:text-[5rem]"
+                className="pointer-events-none absolute top-38 right-4 text-[4rem] leading-none font-bold tracking-tighter text-ink/[0.04] transition-colors duration-500 group-data-[dat=true]:text-brand/10 sm:top-42 sm:text-[5rem]"
               >
                 {so}
               </span>
@@ -178,7 +171,7 @@ export function TienTrinhBuoc({ ds }: { ds: BuocTrienKhai[] }) {
                 <span className="text-xs font-semibold tracking-[0.14em] text-mute uppercase transition-colors duration-500 group-data-[dat=true]:text-brand">
                   Bước {so}
                 </span>
-                <h3 className="text-lg md:text-xl">{b.tieuDe}</h3>
+                <h3 className="text-lg">{b.tieuDe}</h3>
                 <p className="max-w-[34ch] text-[0.9375rem] leading-relaxed text-txt">{b.moTa}</p>
               </div>
             </div>

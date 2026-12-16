@@ -2,13 +2,11 @@
 
 import { useState, type FormEvent } from "react";
 import { kiemTraYeuCauTuVan } from "@kiosk-web/shared/utils";
+import { LOP_O_NHAP } from "@/components/ui/lop-o-nhap";
 import { NutBam } from "@/components/ui/NutBam";
 import { cn } from "@/lib/cn";
 import { duLieu } from "@/lib/du-lieu";
 import { ChonNhuCau } from "./ChonNhuCau";
-
-const lopO =
-  "min-h-11 w-full min-w-0 rounded-lg border border-line bg-white px-3 text-base text-ink placeholder:text-cham focus:border-brand focus:ring-3 focus:ring-brand/15 focus:outline-none";
 
 /**
  * Form nhận tư vấn (CSR). `trongHop`: dùng trong popup, bỏ khung thẻ (popup đã có khung).
@@ -38,7 +36,7 @@ export function FormLienHe({ trongHop = false }: { trongHop?: boolean }) {
   if (daGui) {
     return (
       <div className={cn("grid content-center justify-items-start gap-3 bg-white", trongHop ? "p-0" : "rounded-2xl p-10 shadow-xl")}>
-        <p className="text-xl font-semibold">Đã nhận yêu cầu tư vấn</p>
+        <p className="text-lg font-semibold">Đã nhận yêu cầu tư vấn</p>
         <p className="text-txt">Chuyên viên sẽ gọi lại cho bạn trong ngày làm việc.</p>
         <NutBam kieu="vien" onClick={() => setDaGui(false)}>
           Gửi yêu cầu khác
@@ -49,36 +47,39 @@ export function FormLienHe({ trongHop = false }: { trongHop?: boolean }) {
 
   return (
     <form
+      // Khối liên hệ trên mobile trỏ tới đây. Popup dùng chung form nên không đặt id, tránh trùng.
+      id={trongHop ? undefined : "form-lien-he"}
       onSubmit={gui}
       noValidate
-      className={cn("grid gap-4 bg-white", !trongHop && "rounded-2xl border border-line p-6 shadow-xl xsm:p-8")}
+      className={cn("grid gap-3.5 bg-white sm:gap-4", !trongHop && "rounded-[0.48125rem] border border-line p-4.5 sm:rounded-2xl sm:p-8 sm:shadow-xl")}
     >
       <div>
-        <h3 className="text-xl">Nhận tư vấn miễn phí</h3>
+        <h3 className="text-lg">Nhận tư vấn miễn phí</h3>
         <p className="mt-1 text-sm text-mute">Chuyên viên sẽ gọi lại cho bạn trong ngày làm việc.</p>
       </div>
-      <div className="grid gap-3 xsm:grid-cols-2">
-        <label className="grid min-w-0 gap-1.5 text-sm font-medium text-txt">
+      {/* Web: họ tên và số điện thoại chung hàng. Mobile: số điện thoại và công ty chung hàng. */}
+      <div className="grid grid-cols-2 gap-3 sm:gap-y-4">
+        <label className="col-span-2 grid min-w-0 sm:col-span-1 gap-1.5 text-sm font-medium text-txt">
           Họ và tên
-          <input name="hoTen" required autoComplete="name" placeholder="Nguyễn Văn A" className={lopO} />
+          <input name="hoTen" required autoComplete="name" placeholder="Nguyễn Văn A" className={LOP_O_NHAP} />
         </label>
         <label className="grid min-w-0 gap-1.5 text-sm font-medium text-txt">
           Số điện thoại
-          <input name="soDienThoai" required inputMode="tel" autoComplete="tel" placeholder="09xx xxx xxx" className={lopO} />
+          <input name="soDienThoai" required inputMode="tel" autoComplete="tel" placeholder="09xx xxx xxx" className={LOP_O_NHAP} />
+        </label>
+        <label className="grid min-w-0 gap-1.5 text-sm font-medium text-txt sm:col-span-2">
+          Công ty, cơ quan
+          <input name="congTy" autoComplete="organization" placeholder="Tên đơn vị" className={LOP_O_NHAP} />
         </label>
       </div>
-      <label className="grid min-w-0 gap-1.5 text-sm font-medium text-txt">
-        Công ty, cơ quan
-        <input name="congTy" autoComplete="organization" placeholder="Tên đơn vị của bạn" className={lopO} />
-      </label>
       <ChonNhuCau />
       <label className="grid min-w-0 gap-1.5 text-sm font-medium text-txt">
         Nhu cầu của bạn
         <textarea
           name="moTa"
-          rows={3}
+          rows={2}
           placeholder="Ví dụ: muốn có trợ lý AI trả lời khách trên website công ty"
-          className={`${lopO} py-2.5`}
+          className={`${LOP_O_NHAP} py-2.5 sm:min-h-24`}
         />
       </label>
       {loi ? (

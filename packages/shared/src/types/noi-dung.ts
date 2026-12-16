@@ -13,7 +13,26 @@ export type KhoaBieuTuong =
   | "kiosk"
   | "chungtu"
   | "agent"
-  | "dulieu";
+  | "dulieu"
+  | "khien"
+  | "bieudo"
+  | "mat"
+  | "lop"
+  | "ma"
+  | "nguoi"
+  | "tainghe"
+  | "sach"
+  | "vi"
+  | "dongho"
+  | "tim"
+  | "tenlua"
+  | "vong"
+  | "phichcam"
+  | "lich"
+  | "sao"
+  | "khoa"
+  | "danhsach"
+  | "qua";
 
 export interface NganhNghe {
   id: string;
@@ -26,6 +45,10 @@ export interface TinhNang {
   bieuTuong: KhoaBieuTuong;
   tieuDe: string;
   moTa: string;
+  /** Câu nói thêm, trên web hiện ra khi rê chuột vào thẻ (ChuDoLen), trên mobile hiện sẵn. */
+  chiTiet?: string;
+  /** Trang giải pháp tương ứng, vd "/giai-phap/chatbot-da-kenh". */
+  duongDan?: string;
 }
 
 export interface GiaiPhap {
@@ -37,12 +60,49 @@ export interface GiaiPhap {
   noiDung: string[];
   /** Ảnh webp trong public/images, vd "/images/giai-phap/tro-ly.webp". */
   anh?: string;
+  /** Ảnh nhỏ webp trên ô chọn nhanh ở banner trang Giải pháp. */
+  anhNho: string;
+  /**
+   * Ảnh nền banner đầu trang chi tiết: webp trong public/images, rộng từ 960px (ảnh nhỏ hơn bị vỡ khi phủ cả banner),
+   * đúng nội dung giải pháp, không trùng ảnh banner trang Giải pháp và không dùng chung với giải pháp khác.
+   * Thiếu thì banner chỉ có nền tối.
+   */
+  anhNen?: string;
+  /** Mô tả ảnh nền (alt). Có `anhNen` thì phải có. */
+  moTaAnhNen?: string;
+  /** Tên gọn, dùng ở ô chọn nhanh và nhãn khối trang Giải pháp. */
+  ten: string;
+  /** Một câu ngắn dưới tên gọn. */
+  tomTat: string;
+  /** Câu nêu lợi ích, làm tiêu đề khối (h2) ở trang Giải pháp. */
+  loiIch: string;
+  gioiThieu: string;
+  phuHop: string[];
+  nhanDuoc: string[];
+  /**
+   * Tình huống minh hoạ (không phải khách hàng thật), hiện ở trang chi tiết. Không ghi tên đơn vị hay con số kết quả.
+   * Để tuỳ chọn vì nguồn API có thể chưa trả trường này; thiếu thì trang chi tiết ẩn khối ví dụ.
+   */
+  viDu?: ViDuGiaiPhap[];
+}
+
+/** Một tình huống minh hoạ cách dùng giải pháp. */
+export interface ViDuGiaiPhap {
+  /** Ngành hoặc loại đơn vị, vd "Shop thời trang online". */
+  nganh: string;
+  /** Việc đang gặp, kể bằng việc hằng ngày. */
+  tinhHuong: string;
+  /** AI làm gì trong tình huống đó. */
+  aiLam: string;
 }
 
 export interface BuocTrienKhai {
   id: string;
   tieuDe: string;
   moTa: string;
+  /** Ảnh webp trong public/images. */
+  anh: string;
+  moTaAnh: string;
 }
 
 export interface GoiDichVu {
@@ -62,12 +122,26 @@ export interface CauHoi {
   dap: string;
 }
 
+/** Màu ảnh bìa vẽ sẵn, dùng khi bài chưa có ảnh. */
+export type MauBia = "xanh" | "toi" | "nhat" | "xam";
+
 export interface BaiViet {
   slug: string;
+  chuDe: string;
   tieuDe: string;
   tomTat: string;
   noiDung: string[];
   anh?: string;
+  /** Mô tả ảnh (alt). Có `anh` thì phải có. */
+  moTaAnh?: string;
+  /** Ảnh bìa vẽ sẵn khi chưa có `anh`. */
+  bieuTuong: KhoaBieuTuong;
+  mauBia: MauBia;
+  phutDoc: number;
+  /** Bài to ở đầu trang Tin tức. */
+  noiBat?: boolean;
+  /** Bài mẫu, chưa biên tập: vẫn xem được nhưng không cho Google lập chỉ mục, không vào sitemap. */
+  banMau?: boolean;
   /** ISO 8601. */
   ngayDang: string;
   tacGia: string;
@@ -76,11 +150,23 @@ export interface BaiViet {
 export interface ViTriTuyenDung {
   id: string;
   ten: string;
+  bieuTuong: KhoaBieuTuong;
+  /** Ngành nghề, cũng là ô lọc ở trang Tuyển dụng. */
   phongBan: string;
   diaDiem: string;
   hinhThuc: "toan-thoi-gian" | "ban-thoi-gian" | "thuc-tap";
+  kinhNghiem: string;
+  /** Triệu đồng mỗi tháng, không có `den` là "từ ... trở lên". Bỏ trống là thoả thuận. */
+  luong?: { tu: number; den?: number };
+  /** ISO 8601. Quá hạn thì không hiện nữa. */
   hanNop: string;
-  moTa: string;
+  viecLam: string[];
+  yeuCau: string[];
+  diemCong: string[];
+  /** Cần người ngay: nhãn "Tuyển gấp" (đỏ, chấm nhấp nháy) thay "Đang tuyển", và được xếp lên đầu danh sách. */
+  tuyenGap?: boolean;
+  /** Tin mẫu, chờ nhân sự chốt. */
+  banMau?: boolean;
 }
 
 export interface DuLieuTrangChu {

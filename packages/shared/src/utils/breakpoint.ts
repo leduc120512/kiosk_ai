@@ -2,13 +2,12 @@
  * Breakpoint dùng chung, PHẢI khớp với @theme trong apps/web/src/styles/globals.css.
  * Đơn vị rem (1rem = 16px gốc trình duyệt khi so media query).
  *
- *   < xsm   (dưới 480px)  : điện thoại nhỏ
- *   xsm..md (480 đến 767) : điện thoại lớn
- *   < md                  : GIAO DIỆN MOBILE (vuốt bằng flex + scroll-snap, menu thu gọn)
- *   >= md                 : GIAO DIỆN WEB (Swiper, menu ngang)
+ * Web chỉ có 2 màn (docs/MOBILE.md):
+ *   < sm  (dưới 640px)     : GIAO DIỆN MOBILE (vuốt bằng flex + scroll-snap, menu thu gọn)
+ *   >= sm (từ 640px)       : GIAO DIỆN WEB
+ * Các mốc còn lại chỉ để code cũ chạy, không dùng để đổi bố cục trong code mới.
  */
 export const BREAKPOINT_REM = {
-  xsm: 30,
   sm: 40,
   md: 48,
   lg: 64,
@@ -18,8 +17,8 @@ export const BREAKPOINT_REM = {
 
 export type TenBreakpoint = keyof typeof BREAKPOINT_REM;
 
-/** Ranh giới mobile và web. Đổi ở đây thì đổi cả `md:` trong CSS các thẻ mobile/web. */
-export const MOC_GIAO_DIEN_WEB: TenBreakpoint = "md";
+/** Ranh giới mobile và web. Đổi ở đây thì đổi cả `sm:` trong CSS các thẻ mobile/web. */
+export const MOC_GIAO_DIEN_WEB: TenBreakpoint = "sm";
 
-/** Media query "đang là giao diện web", dùng cho matchMedia. */
+/** Media query "đang là giao diện web", dùng cho matchMedia. Trong apps/web gọi laGiaoDienWeb() (src/lib/man-hinh.ts) để tính cả lúc zoom. */
 export const MEDIA_GIAO_DIEN_WEB = `(min-width: ${BREAKPOINT_REM[MOC_GIAO_DIEN_WEB]}rem)`;

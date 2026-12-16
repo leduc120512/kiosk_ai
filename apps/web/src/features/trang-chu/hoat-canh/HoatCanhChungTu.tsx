@@ -142,7 +142,8 @@ export function HoatCanhChungTu({ phanChu }: { phanChu: ReactNode }) {
     <>
       <div className="grid content-start gap-3.5">
         {phanChu}
-        <ol className="mt-1.5 grid">
+        {/* Danh sách bước và hoạt cảnh chỉ có ở web; mobile dùng HinhGon. */}
+        <ol className="mt-1.5 hidden sm:grid">
           {CAC_BUOC.map((b, i) => (
             <li
               key={b}
@@ -155,7 +156,7 @@ export function HoatCanhChungTu({ phanChu }: { phanChu: ReactNode }) {
                 aria-hidden="true"
                 className={cn(
                   "absolute top-1/2 left-1 -mt-1.5 size-3 rounded-full border-2 transition",
-                  i < buoc ? "border-thanh-cong bg-thanh-cong" : i === buoc ? "border-brand bg-white ring-4 ring-brand/15" : "border-cham bg-white",
+                  i < buoc ? "border-thanh-cong bg-thanh-cong" : i === buoc ? "border-brand bg-white ring-[0.25rem] ring-brand/15" : "border-cham bg-white",
                 )}
               />
               {i < CAC_BUOC.length - 1 ? (
@@ -167,12 +168,12 @@ export function HoatCanhChungTu({ phanChu }: { phanChu: ReactNode }) {
         </ol>
       </div>
 
-      <div className="relative isolate grid min-h-80 place-items-center overflow-hidden rounded-[1.125rem] bg-soft p-4 xsm:p-6">
+      <div className="relative isolate hidden min-h-80 place-items-center overflow-hidden rounded-[0.39375rem] bg-soft p-6 sm:grid">
         <div
           ref={khung}
           role="img"
           aria-label="Minh hoạ AI đọc hoá đơn rồi điền vào phiếu nhập kho trong ERP"
-          className="relative grid w-full max-w-150 items-center gap-2 xsm:grid-cols-[minmax(0,1fr)_3.25rem_minmax(0,1.08fr)]"
+          className="relative grid w-full max-w-150 items-center grid-cols-[minmax(0,1fr)_3.25rem_minmax(0,1.08fr)] gap-2"
         >
           {/* Ảnh chụp hoá đơn */}
           <div
@@ -194,7 +195,7 @@ export function HoatCanhChungTu({ phanChu }: { phanChu: ReactNode }) {
                       dsSang.current[i] = el;
                     }}
                     className={cn(
-                      "-mr-1.5 rounded-[0.3125rem] px-1.5 py-0.25 whitespace-nowrap text-ink not-italic transition",
+                      "-mr-1.5 rounded-[0.10938rem] px-1.5 py-0.25 whitespace-nowrap text-ink not-italic transition",
                       sang >= i && "bg-highlight-nhat ring-[0.09375rem] ring-highlight-dam",
                     )}
                   >
@@ -205,9 +206,9 @@ export function HoatCanhChungTu({ phanChu }: { phanChu: ReactNode }) {
               // Chèn mấy dòng mờ trước dòng tổng để giống hoá đơn thật.
               return i === 3 ? (
                 <div key={t.nhanHoaDon} className="contents">
-                  <i className="block h-1.5 rounded bg-soft" />
-                  <i className="block h-1.5 w-[78%] rounded bg-soft" />
-                  <i className="block h-1.5 w-[62%] rounded bg-soft" />
+                  <i className="block h-1.5 rounded-sm bg-soft" />
+                  <i className="block h-1.5 w-[78%] rounded-sm bg-soft" />
+                  <i className="block h-1.5 w-[62%] rounded-sm bg-soft" />
                   {dong}
                 </div>
               ) : (
@@ -222,15 +223,15 @@ export function HoatCanhChungTu({ phanChu }: { phanChu: ReactNode }) {
               )}
               style={{ top: quet.y }}
             >
-              <div className="absolute inset-x-1.5 top-3.25 h-0.5 rounded bg-brand shadow-[0_0_0.75rem_0.125rem] shadow-brand/50" />
+              <div className="absolute inset-x-1.5 top-3.25 h-0.5 rounded-sm bg-brand shadow-[0_0_0.75rem_0.125rem] shadow-brand/50" />
             </div>
           </div>
 
           {/* Mũi tên AI */}
-          <div data-chay={chay} aria-hidden="true" className="mui-ten my-6 w-13 justify-self-center rotate-90 xsm:my-0 xsm:w-auto xsm:justify-self-stretch xsm:rotate-0">
+          <div data-chay={chay} aria-hidden="true" className="mui-ten">
             <b
               className={cn(
-                "absolute top-1/2 left-1/2 grid size-8 -translate-1/2 -rotate-90 place-items-center rounded-full border border-line bg-white text-[0.7rem] font-bold text-brand shadow-md shadow-brand/30 xsm:rotate-0",
+                "absolute top-1/2 left-1/2 grid size-8 -translate-1/2 place-items-center rounded-full border border-line bg-white text-[0.7rem] font-bold text-brand shadow-md shadow-brand/30",
                 chay && "animate-nhip",
               )}
             >
@@ -239,7 +240,7 @@ export function HoatCanhChungTu({ phanChu }: { phanChu: ReactNode }) {
           </div>
 
           {/* Phiếu nhập kho trong ERP */}
-          <div className={cn("grid gap-2 overflow-hidden rounded-xl bg-white pb-3.5 text-xs shadow-xl shadow-ink/15 transition-shadow", daDuyet && "ring-2 ring-thanh-cong-vien")}>
+          <div className={cn("grid gap-2 overflow-hidden rounded-xl bg-white pb-3.5 text-xs shadow-xl shadow-ink/15 transition-shadow", daDuyet && "ring-[0.125rem] ring-thanh-cong-vien")}>
             <div className="flex items-center gap-1.25 border-b border-line bg-soft/60 px-3 py-2 text-[0.69rem] text-mute">
               <i className="size-1.75 flex-none rounded-full bg-line" />
               <i className="size-1.75 flex-none rounded-full bg-line" />
@@ -256,8 +257,8 @@ export function HoatCanhChungTu({ phanChu }: { phanChu: ReactNode }) {
                       dsO.current[i] = el;
                     }}
                     className={cn(
-                      "relative block min-h-7 truncate rounded-[0.4375rem] border py-1.25 pr-6.5 pl-2.25 text-ink transition",
-                      tt.kieu === "go" && "dang-go border-brand bg-white ring-3 ring-brand/15",
+                      "relative block min-h-7 truncate rounded-[0.15312rem] border py-1.25 pr-6.5 pl-2.25 text-ink transition",
+                      tt.kieu === "go" && "dang-go border-brand bg-white ring-[0.1875rem] ring-brand/15",
                       tt.kieu === "xong" && "border-thanh-cong-vien bg-thanh-cong-nhat",
                       tt.kieu === "trong" && "border-line bg-soft/40",
                     )}
@@ -276,7 +277,7 @@ export function HoatCanhChungTu({ phanChu }: { phanChu: ReactNode }) {
               </em>
               <span
                 className={cn(
-                  "rounded-[0.4375rem] px-3 py-1.25 font-medium text-white transition",
+                  "rounded-[0.15312rem] px-3 py-1.25 font-medium text-white transition",
                   daDuyet ? "bg-thanh-cong" : "bg-ink",
                   sanSang ? "opacity-100" : "opacity-30",
                   nhanNut && "scale-90",

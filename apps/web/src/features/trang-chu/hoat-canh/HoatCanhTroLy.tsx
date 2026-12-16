@@ -44,7 +44,7 @@ export function HoatCanhTroLy() {
         src="/images/nhom.webp"
         alt="Nhóm nhân viên cùng xem phần mềm trên máy tính"
         fill
-        sizes="(min-width: 48rem) 40vw, 100vw"
+        sizes="(min-width: 40rem) 40vw, 100vw"
         className="object-cover object-[50%_25%]"
       />
       <div className="absolute inset-x-0 top-[35%] bottom-0 bg-linear-to-b from-ink/0 to-ink/50" />

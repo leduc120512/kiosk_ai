@@ -49,7 +49,7 @@ export function HoatCanhKiosk() {
 
   return (
     <div ref={khung} className="grid w-full max-w-80 justify-items-center" role="img" aria-label="Minh hoạ màn hình kiosk in phiếu số thứ tự">
-      <div className="grid w-full gap-2.5 rounded-[1.25rem] border-8 border-soft bg-white p-4.5 text-[0.84rem] shadow-2xl shadow-ink/20 ring-1 ring-line">
+      <div className="grid w-full gap-2.5 rounded-[0.4375rem] border-8 border-soft bg-white p-4.5 text-[0.84rem] shadow-2xl shadow-ink/20 ring-1 ring-line">
         <div className={cn("flex items-center gap-2 border-b border-line pb-2.5 text-xs transition-colors", nghe ? "text-brand" : "text-mute")}>
           <b className="flex h-3.5 items-center gap-0.5" aria-hidden="true">
             {[0, 120, 240, 360].map((tre) => (
@@ -71,13 +71,13 @@ export function HoatCanhKiosk() {
         <div data-hien={buoc >= 3} className="hien-dan mt-1 grid grid-cols-2 gap-2 text-xs font-medium">
           <span
             className={cn(
-              "rounded-[0.625rem] border border-brand bg-brand p-2.5 text-white transition",
-              nhan && "scale-93 ring-4 ring-brand/20",
+              "rounded-[0.21875rem] border border-brand bg-brand p-2.5 text-white transition",
+              nhan && "scale-93 ring-[0.25rem] ring-brand/20",
             )}
           >
             Lấy số quầy 2
           </span>
-          <span className="rounded-[0.625rem] border border-line p-2.5">Giấy tờ cần mang</span>
+          <span className="rounded-[0.21875rem] border border-line p-2.5">Giấy tờ cần mang</span>
         </div>
       </div>
       <div className="mt-3.5 h-2 w-[56%] rounded-full bg-cham" aria-hidden="true" />

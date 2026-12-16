@@ -1,65 +1,93 @@
-import Link from "next/link";
-import { dinhDangNgay } from "@kiosk-web/shared/utils";
+import { DaiBuoc } from "@/components/ui/DaiBuoc";
 import { Khoi } from "@/components/ui/Khoi";
-import { TieuDeTrang } from "@/components/ui/TieuDeTrang";
-import { cn } from "@/lib/cn";
+import { KhoiKeuGoi } from "@/components/ui/KhoiKeuGoi";
+import { NutLienKet } from "@/components/ui/NutBam";
+import { NoiDungBanner } from "@/components/ui/NoiDungBanner";
+import { TieuDeKhoi } from "@/components/ui/TieuDeKhoi";
+import { HopUngTuyen } from "@/features/tuyen-dung/HopUngTuyen";
+import { KhoiViSao } from "@/features/tuyen-dung/KhoiViSao";
+import { NutUngTuyen } from "@/features/tuyen-dung/NutUngTuyen";
+import { TimViec } from "@/features/tuyen-dung/TimViec";
 import { duLieu } from "@/lib/du-lieu";
+import { docTrang } from "@/lib/ghi-link";
 import { taoMetadata } from "@/lib/seo";
 
 /**
- * SSR: dựng mới mỗi lần có người vào, vì danh sách lọc theo ?diaDiem= và
- * (khi có backend) vị trí đóng, mở theo ngày phải luôn đúng.
+ * SSR: dựng mới mỗi lần có người vào, vì vị trí quá hạn nộp phải tự ẩn đúng ngày
+ * và link chia sẻ mở thẳng kết quả tìm (?q=, ?nganh=, ?kinhNghiem=, ?luong=, ?trang=).
  */
 export const dynamic = "force-dynamic";
 
 export const metadata = taoMetadata({
-  tieuDe: "Tuyển dụng",
-  moTa: "Các vị trí đang tuyển tại Kiosk AI: lập trình, AI, kinh doanh. Ứng tuyển để cùng làm AI cho công việc thật của doanh nghiệp.",
+  tieuDe: "Tuyển dụng kỹ sư AI, lập trình, tư vấn giải pháp",
+  moTa: "Các vị trí đang tuyển tại Kiosk AI: kỹ sư AI, backend, frontend, triển khai, tư vấn giải pháp. Cùng làm AI cho công việc thật của doanh nghiệp.",
   duongDan: "/tuyen-dung",
 });
 
+const BUOC = [
+  { tieuDe: "Gửi hồ sơ", moTa: "Điền form hoặc gửi CV, chúng tôi phản hồi trong 5 ngày làm việc." },
+  { tieuDe: "Trao đổi 30 phút", moTa: "Nói chuyện với trưởng nhóm về kinh nghiệm và mong muốn của bạn." },
+  { tieuDe: "Bài thực hành ngắn", moTa: "Một bài gần với việc thật, làm trong 2 đến 3 giờ, làm tại nhà." },
+  { tieuDe: "Gặp đội và nhận thư mời", moTa: "Gặp những người sẽ làm cùng, trao đổi thu nhập và ngày bắt đầu." },
+];
+
 interface ThamSoTrang {
-  searchParams: Promise<{ diaDiem?: string }>;
+  searchParams: Promise<Partial<Record<"q" | "nganh" | "kinhNghiem" | "luong" | "trang", string | string[]>>>;
 }
 
-const HINH_THUC = { "toan-thoi-gian": "Toàn thời gian", "ban-thoi-gian": "Bán thời gian", "thuc-tap": "Thực tập" } as const;
+/** ?q=a&q=b cho ra mảng, chỉ lấy khi là một giá trị. */
+const motGiaTri = (v: string | string[] | undefined) => (typeof v === "string" ? v : "");
 
 export default async function TuyenDung({ searchParams }: ThamSoTrang) {
-  const { diaDiem } = await searchParams;
-  const [tatCa, ds] = await Promise.all([duLieu.layViTriTuyenDung(), duLieu.layViTriTuyenDung(diaDiem)]);
-  const dsDiaDiem = [...new Set(tatCa.map((v) => v.diaDiem))];
-
+  const [tham, ds] = await Promise.all([searchParams, duLieu.layViTriTuyenDung()]);
   return (
-    <Khoi>
-      <TieuDeTrang>Tuyển dụng</TieuDeTrang>
-      <nav aria-label="Lọc theo địa điểm" className="dai-vuot mt-8">
-        {[undefined, ...dsDiaDiem].map((dd) => (
-          <Link
-            key={dd ?? "tat-ca"}
-            href={dd ? `/tuyen-dung?diaDiem=${encodeURIComponent(dd)}` : "/tuyen-dung"}
-            className={cn(
-              "rounded-full border px-4 py-2 text-sm",
-              dd === diaDiem ? "border-brand bg-brand-nhat text-brand" : "border-line text-txt",
-            )}
+    <>
+      <TimViec
+        ds={ds}
+        locDau={{ tuKhoa: motGiaTri(tham.q), nganh: motGiaTri(tham.nganh), kinhNghiem: motGiaTri(tham.kinhNghiem), luong: motGiaTri(tham.luong) }}
+        trangDau={docTrang(motGiaTri(tham.trang))}
+      >
+        <NoiDungBanner
+          anh="/images/banner-tuyen-dung.webp"
+          moTaAnh="Văn phòng mở với cửa kính lớn, vài người đang làm việc tại bàn"
+          lopAnh="object-[45%_60%] sm:object-[50%_55%]"
+          duongDan={[{ nhan: "Tuyển dụng", duongDan: "/tuyen-dung" }]}
+          tieuDe={
+            <>
+              Cùng xây AI cho <span className="whitespace-nowrap text-brand-vien">công việc thật</span>
+            </>
+          }
+          lopTieuDe="max-w-[16ch] text-[2.25rem] sm:text-[3.5rem]"
+          moTa="Sản phẩm bạn làm ở Kiosk AI sẽ chạy trên phần mềm của bệnh viện, ngân hàng, cửa hàng và cơ quan nhà nước. Hồ sơ gửi về được phản hồi trong 5 ngày làm việc."
+        />
+      </TimViec>
+
+      <KhoiViSao />
+
+      <Khoi>
+        <TieuDeKhoi
+          tieuDe={
+            <>
+              Quy trình <span className="text-brand">tuyển dụng</span>
+            </>
+          }
+          moTa="Bốn bước, thường xong trong khoảng hai tuần."
+        />
+        <DaiBuoc nhan="Các bước tuyển dụng" ds={BUOC} />
+        <div className="mt-12 sm:mt-20">
+          <KhoiKeuGoi
+            anh="/images/demo/trao-doi.webp"
+            tieuDe="Chưa thấy vị trí phù hợp?"
+            moTa="Gửi hồ sơ cho chúng tôi. Khi có vị trí hợp với bạn, chúng tôi sẽ liên hệ trước."
           >
-            {dd ?? "Tất cả"}
-          </Link>
-        ))}
-      </nav>
-      <ul className="mt-6 grid gap-4">
-        {ds.map((v) => (
-          <li key={v.id} className="grid gap-1.5 rounded-2xl border border-line p-6 md:grid-cols-[1fr_auto] md:items-center">
-            <div>
-              <h2 className="text-lg">{v.ten}</h2>
-              <p className="text-sm text-mute">
-                {v.phongBan} · {v.diaDiem} · {HINH_THUC[v.hinhThuc]}
-              </p>
-            </div>
-            <p className="text-sm text-txt">Hạn nộp: {dinhDangNgay(v.hanNop)}</p>
-          </li>
-        ))}
-        {ds.length === 0 ? <li className="text-mute">Chưa có vị trí ở địa điểm này.</li> : null}
-      </ul>
-    </Khoi>
+            <NutUngTuyen kieu="trang">Gửi hồ sơ</NutUngTuyen>
+            <NutLienKet href="/ve-chung-toi" kieu="vien-toi">
+              Tìm hiểu Kiosk AI
+            </NutLienKet>
+          </KhoiKeuGoi>
+        </div>
+      </Khoi>
+      <HopUngTuyen ds={ds.map(({ id, ten }) => ({ id, ten }))} />
+    </>
   );
 }

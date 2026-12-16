@@ -9,7 +9,7 @@ Web giới thiệu Next.js 16 (App Router) + Tailwind v4 + GSAP + AOS + Swiper +
 3. **Mỗi page khai kiểu render** (`revalidate`, `dynamic = "force-static"` hoặc `"force-dynamic"`), chọn theo `docs/RENDERING.md`. Mặc định ISR; CSR chỉ cho khối tương tác.
 4. **Lấy dữ liệu chỉ qua `duLieu`** (`src/lib/du-lieu.ts`), không import thẳng `@kiosk-web/shared/data` trong page (trừ `CAU_HINH_SITE`).
 5. **Ảnh chỉ `.webp`** trong `public/images`, qua `next/image`, có `alt`.
-6. **Mobile trước**: class không tiền tố là mobile, `md:` trở lên là web. Vuốt: mobile flex `.dai-vuot`, web Swiper (`Slider`). Xem `docs/MOBILE.md`.
+6. **Chỉ 2 màn, mobile trước**: dưới 640px là mobile (class không tiền tố), từ 640px là desktop (`sm:`). Không dùng `xsm:`, `md:`, `lg:`... để đổi bố cục (chốt 15/12/2026; code cũ còn mốc `md:`, chuyển theo đợt). Vuốt: mobile flex `.dai-vuot`, web Swiper (`Slider`). Xem `docs/MOBILE.md`.
 7. **Không hardcode màu**: dùng token ở `@theme` (`text-ink`, `bg-soft`, `text-brand`...). Kích thước bằng rem.
 8. `packages/shared` không import React DOM, Next. Logic dùng chung (tính toán, kiểm form) để ở đó.
 9. `"use client"` chỉ ở component thật sự cần (state, effect, sự kiện, thư viện chạy trình duyệt).

@@ -33,7 +33,7 @@ export function HopLienHe() {
       onClick={(e) => e.target === hop.current && tat()}
       className="hop-hien m-auto max-h-[calc(100svh-2rem)] w-[min(36rem,calc(100%-2rem))] overflow-auto rounded-2xl p-0 shadow-2xl backdrop:bg-ink/50"
     >
-      <div className="relative px-6 pt-8 pb-7 xsm:px-9">
+      <div className="relative px-6 pt-8 pb-7 sm:px-9">
         <button
           type="button"
           onClick={tat}
@@ -46,7 +46,7 @@ export function HopLienHe() {
         </button>
         <FormLienHe trongHop />
       </div>
-      <div className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-line bg-soft px-6 py-4 text-sm text-txt xsm:px-9">
+      <div className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-line bg-soft px-6 py-4 text-sm text-txt sm:px-9">
         <span>
           Cần gấp? Gọi <b className="font-semibold text-ink">{hotline}</b>
         </span>

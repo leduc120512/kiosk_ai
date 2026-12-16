@@ -20,7 +20,7 @@ const NET_KINH_LUP = (
  * Đóng: phím Esc, bấm vào vùng tối, hoặc bấm lại nút (lúc mở nút thành dấu X).
  * Chưa có trang kết quả: gửi thì báo "đang phát triển".
  * Bảng và vùng tối render qua portal ra <body> để xếp lớp độc lập với header.
- * Top bằng chiều cao header (h-16, md:h-19).
+ * Top bằng chiều cao header (h-16, sm:h-19).
  */
 export function ThanhTimKiem() {
   const [mo, setMo] = useState(false);
@@ -83,7 +83,7 @@ export function ThanhTimKiem() {
               aria-hidden="true"
               onClick={() => setMo(false)}
               className={cn(
-                "fixed inset-x-0 top-16 bottom-0 z-20 bg-ink/45 transition-opacity duration-300 md:top-19",
+                "fixed inset-x-0 top-(--cao-header) bottom-0 z-20 bg-ink/45 transition-opacity duration-300",
                 mo ? "opacity-100" : "pointer-events-none opacity-0",
               )}
             />
@@ -93,7 +93,7 @@ export function ThanhTimKiem() {
               role="search"
               inert={!mo}
               className={cn(
-                "fixed inset-x-0 top-16 z-30 border-b border-line bg-white shadow-2xl shadow-ink/10 md:top-19",
+                "fixed inset-x-0 top-(--cao-header) z-30 border-b border-line bg-white shadow-2xl shadow-ink/10",
                 // Thả xuống: lộ dần từ mép trên bằng clip-path, kèm trượt nhẹ.
                 "transition-[clip-path,translate,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)]",
                 mo
@@ -101,14 +101,14 @@ export function ThanhTimKiem() {
                   : "pointer-events-none -translate-y-2 opacity-0 [clip-path:inset(0_0_100%_0)]",
               )}
             >
-              <div className="khung grid gap-5 py-5 md:gap-6 md:py-7">
+              <div className="khung grid gap-5 py-5 sm:gap-6 sm:py-7">
                 <form onSubmit={tim} className="flex items-center gap-2">
                   <label className="relative flex-1">
                     <span className="sr-only">Từ khoá tìm kiếm</span>
                     <svg
                       viewBox="0 0 24 24"
                       aria-hidden="true"
-                      className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 fill-none stroke-mute stroke-2 [stroke-linecap:round] md:left-5"
+                      className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 fill-none stroke-mute stroke-2 [stroke-linecap:round] sm:left-5"
                     >
                       {NET_KINH_LUP}
                     </svg>
@@ -118,12 +118,12 @@ export function ThanhTimKiem() {
                       value={tuKhoa}
                       onChange={(e) => setTuKhoa(e.target.value)}
                       placeholder="Bạn muốn tìm gì? Giải pháp, tin tức, vị trí tuyển dụng..."
-                      className="h-12 w-full rounded-full border border-line bg-soft pr-4 pl-11 text-base text-ink placeholder:text-mute focus:border-brand focus:bg-white focus:ring-3 focus:ring-brand/15 focus:outline-none md:h-14 md:pl-13 md:text-lg"
+                      className="h-12 w-full rounded-full border border-line bg-soft pr-4 pl-11 text-base text-ink placeholder:text-mute focus:border-brand focus:bg-white focus:ring-[0.1875rem] focus:ring-brand/15 focus:outline-none sm:h-14 sm:pl-13 sm:text-lg"
                     />
                   </label>
                   <button
                     type="submit"
-                    className="h-12 flex-none rounded-full bg-brand px-5 text-sm font-medium text-white transition hover:bg-brand/90 md:h-14 md:px-8 md:text-base"
+                    className="h-12 flex-none rounded-full bg-brand px-5 text-sm font-medium text-white transition hover:bg-brand/90 sm:h-14 sm:px-8 sm:text-base"
                   >
                     Tìm
                   </button>

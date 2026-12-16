@@ -24,22 +24,24 @@ kiosk-web-fe/
    │     │  ├─ layout.tsx       # html, font, metadata gốc
    │     │  ├─ (site)/          # nhóm trang công khai: header, footer
    │     │  │  ├─ page.tsx                 # trang chủ   ISR 1h
-   │     │  │  ├─ ve-chung-toi/            # SSG
+   │     │  │  ├─ ve-chung-toi/            # ISR 10 phút
    │     │  │  ├─ giai-phap/[slug]/        # ISR 1 ngày
    │     │  │  ├─ tin-tuc/[slug]/          # ISR 10 phút
-   │     │  │  └─ tuyen-dung/              # SSR
+   │     │  │  └─ tuyen-dung/              # SSR, [slug] là ISR
    │     │  ├─ sitemap.ts, robots.ts, manifest.ts
    │     │  └─ not-found.tsx, error.tsx
    │     ├─ components/         # thẻ dùng chung, không biết nghiệp vụ
    │     │  ├─ layout/          # Header, MenuMobile, Footer
    │     │  ├─ ui/              # TieuDeTrang (h1), TieuDeKhoi (h2), Khoi, NutBam, BieuTuong, ThongBao
-   │     │  ├─ slider/          # Slider: mobile flex, web Swiper
-   │     │  ├─ motion/          # AosKhoiTao, GsapHienDan, CuonMuot, TheNghieng
+   │     │  │                   # nền khối tự xen kẽ xám, trắng (class `xen-ke` trong globals.css), không đặt nền tay
+   │     │  │                   # trang con: DauTrang (đường dẫn + h1), TheThongTin, DaiBuoc, ThanhTim, PhanTrang, HopThoai, KhoiKeuGoi
+   │     │  ├─ slider/          # DaiSlide: mobile slide tự chuyển, web lưới; Slider: mobile flex, web Swiper
+   │     │  ├─ motion/          # AosKhoiTao, GsapHienDan, CuonMuot, TheDoChu, KhiHien (hình động chỉ chạy khi nhìn thấy)
    │     │  └─ seo/             # JsonLd
-   │     ├─ features/           # khối theo nghiệp vụ: trang-chu, lien-he, dang-nhap
-   │     ├─ hooks/              # useLaGiaoDienWeb
+   │     ├─ features/           # khối theo nghiệp vụ: trang-chu, ve-chung-toi, giai-phap, tin-tuc, tuyen-dung, lien-he, dang-nhap
+   │     ├─ hooks/              # useGiaoDien, useLaGiaoDienWeb, useTuChuyenSlide, useHoatCanhKhiHien
    │     ├─ lib/                # du-lieu (điểm lấy dữ liệu), seo, render, gsap, cn
-   │     └─ styles/globals.css  # Tailwind v4 + token + breakpoint xsm
+   │     └─ styles/globals.css  # Tailwind v4 + token + mốc sm (640px)
    └─ (sau này) backend/        # API thật, trả đúng kiểu ở packages/shared/types
 ```
 
@@ -53,6 +55,8 @@ page.tsx (server) ──> lib/du-lieu.ts ──> NguonDuLieu
 
 - Page và component **không import thẳng** `@kiosk-web/shared/data`, chỉ gọi `duLieu.layXxx()`. Ngoại lệ: `CAU_HINH_SITE` (menu, tên site).
 - Có backend: làm API trả đúng kiểu ở `packages/shared/src/types`, envelope `{ data }` hoặc `{ error: { code, message } }`, rồi đổi env. Giao diện không phải sửa.
+- Nội dung mẫu đánh dấu `banMau: true` (bài viết, vị trí tuyển dụng): bài mẫu có `noindex` và không vào sitemap. Có nội dung thật thì bỏ cờ này.
+- Form chưa có backend: `nguonTinh` trả `chayThu: true`, giao diện phải báo thật là chưa gửi.
 - Thêm loại dữ liệu mới: thêm type, data tĩnh, hàm trong `NguonDuLieu`, cài cho cả `nguonTinh` và `nguonApi`.
 
 ## Thư viện
@@ -61,7 +65,7 @@ page.tsx (server) ──> lib/du-lieu.ts ──> NguonDuLieu
 |---|---|---|
 | Tailwind CSS v4 | Toàn bộ style, token ở `@theme`, đơn vị rem | `styles/globals.css` |
 | GSAP + ScrollTrigger | Hoạt cảnh phức tạp, timeline, cuộn | `lib/gsap.ts`, `components/motion/GsapHienDan.tsx` |
-| GSAP quickTo | Thẻ nghiêng 3D theo chuột; con nổi lên bằng class `noi-3d`, `noi-3d-cao` | `components/motion/TheNghieng.tsx` |
+| CSS thuần | Thẻ "đổ chữ": rê chuột thì nền xanh dâng lên, thẻ nhích lên; phần `ChuDoLen` trượt lên hiện ra (máy cảm ứng hiện sẵn) | `components/motion/TheDoChu.tsx` |
 | Lenis | Cuộn mượt cả trang (web), không dùng ScrollSmoother vì nặng | `components/motion/CuonMuot.tsx` |
 | AOS | Hiệu ứng xuất hiện đơn giản: `data-aos="fade-up"` | `components/motion/AosKhoiTao.tsx` |
 | Swiper | Slider ở giao diện web | `components/slider/Slider.tsx` |
@@ -70,4 +74,5 @@ page.tsx (server) ──> lib/du-lieu.ts ──> NguonDuLieu
 ## Rem
 
 Mọi kích thước viết rem (Tailwind mặc định là rem; giá trị lẻ dùng `[2.5rem]`, không dùng px).
-Cỡ chữ gốc: mobile 16px; từ `lg` giãn theo chiều rộng màn, tối đa 18px, nên cả giao diện phóng to đều trên màn lớn.
+Cỡ chữ gốc (`globals.css`): mobile 16px ở màn 390px, co theo màn; tablet khoảng 13px; máy tính có chuột từ 1024px: 16px ở màn 1920,
+co theo vw, thấp nhất 13px; khung nội dung luôn `85vw`. Đang Ctrl + zoom thì mức 13px chia theo mức zoom (`src/lib/thu-phong.ts`), nên bố cục đứng yên tới 400%.

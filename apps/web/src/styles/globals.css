@@ -5,13 +5,60 @@
  * Không hardcode màu trong component: dùng class sinh từ token, vd text-ink, bg-soft, border-line.
  * Breakpoint PHẢI khớp packages/shared/src/utils/breakpoint.ts.
  */
+/*
+ * Đang Ctrl + zoom to trên máy tính (data-phong, xem src/lib/thu-phong.ts) thì `sm:` và `lg:` vẫn giữ,
+ * để zoom 200%, 300%, 400% vẫn là bố cục desktop. Máy thật sự nhỏ thì theo mốc bình thường.
+ * :where không tăng độ ưu tiên, nên thứ tự đè class như cũ. Khớp với src/lib/man-hinh.ts.
+ */
+@custom-variant sm {
+  @media (min-width: 40rem) {
+    @slot;
+  }
+  @media (width < 40rem) {
+    :where(html[data-phong]) & {
+      @slot;
+    }
+  }
+}
+@custom-variant lg {
+  @media (min-width: 64rem) {
+    @slot;
+  }
+  @media (width < 64rem) {
+    :where(html[data-phong]) & {
+      @slot;
+    }
+  }
+}
+/* Header đang ẩn do cuộn xuống (VoHeader ghi data-header-an lên <html>). Phần tử bám header dùng `header-an:top-0`. */
+@custom-variant header-an (:where(html[data-header-an]) &);
+
 @theme {
-  --breakpoint-xsm: 30rem; /* 480px: điện thoại lớn */
-  --breakpoint-sm: 40rem;
-  --breakpoint-md: 48rem; /* 768px: ranh giới GIAO DIỆN MOBILE | GIAO DIỆN WEB */
+  /* Viền 1px: đang zoom thì chia lại theo mức zoom để không dày lên. */
+  --default-border-width: calc(1px / var(--phong, 1));
+
+  /* Bóng đổ của Tailwind đổi từ px sang rem để co giãn cùng chữ. */
+  --shadow-xs: 0 0.0625rem 0.125rem 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 0.0625rem 0.1875rem 0 rgb(0 0 0 / 0.1), 0 0.0625rem 0.125rem -0.0625rem rgb(0 0 0 / 0.1);
+  --shadow-md: 0 0.25rem 0.375rem -0.0625rem rgb(0 0 0 / 0.1), 0 0.125rem 0.25rem -0.125rem rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 0.625rem 0.9375rem -0.1875rem rgb(0 0 0 / 0.1), 0 0.25rem 0.375rem -0.25rem rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 1.25rem 1.5625rem -0.3125rem rgb(0 0 0 / 0.1), 0 0.5rem 0.625rem -0.375rem rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 1.5625rem 3.125rem -0.75rem rgb(0 0 0 / 0.25);
+
+  --breakpoint-sm: 40rem; /* 640px: ranh giới GIAO DIỆN MOBILE | GIAO DIỆN WEB, mốc duy nhất để đổi bố cục (docs/MOBILE.md) */
+  --breakpoint-md: 48rem; /* từ đây trở xuống chỉ để code cũ chạy */
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
   --breakpoint-2xl: 96rem;
+
+  /* Bo góc: bằng 35% mặc định của Tailwind (giảm một nửa, rồi giảm thêm 30%). Muốn cả web tròn hay vuông hơn thì sửa ở đây. `rounded-full` (nút, nhãn) không đổi. */
+  --radius-xs: 0.04375rem;
+  --radius-sm: 0.0875rem;
+  --radius-md: 0.13125rem;
+  --radius-lg: 0.175rem;
+  --radius-xl: 0.2625rem;
+  --radius-2xl: 0.35rem;
+  --radius-3xl: 0.525rem;
 
   --color-ink: #0f172a;
   --color-txt: #475569;
@@ -49,6 +96,53 @@
   --animate-loang: loang 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
   /* Vệt sáng lướt dọc đường tiến trình (khối 3 bước). */
   --animate-lot-sang: lot-sang 2.6s ease-in-out infinite;
+  /* Easing mềm cho chuyển động "vào" (đổ chữ, thẻ nhích lên): nhanh lúc đầu, lắng dần. Lúc rời dùng ease-in có sẵn. */
+  --ease-muot: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-tien-do: tien-do 7s linear forwards;
+  /* Trang con: chấm chạy dọc ống nối, tia quét hoá đơn, thẻ trôi nhẹ, viền vàng khoanh nút. */
+  --animate-chay-doc: chay-doc 1.8s ease-in-out infinite;
+  --animate-quet: quet 2.6s ease-in-out infinite;
+  --animate-troi: troi 6s ease-in-out infinite;
+  --animate-khoanh: khoanh 1.8s ease-in-out infinite;
+
+  @keyframes chay-doc {
+    from {
+      translate: 0 -0.25rem;
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+    to {
+      translate: 0 2.375rem;
+      opacity: 0;
+    }
+  }
+  @keyframes quet {
+    from {
+      translate: 0 -100%;
+      opacity: 0;
+    }
+    10%,
+    90% {
+      opacity: 1;
+    }
+    to {
+      translate: 0 0;
+      opacity: 0;
+    }
+  }
+  @keyframes troi {
+    50% {
+      translate: 0 -0.375rem;
+    }
+  }
+  @keyframes khoanh {
+    50% {
+      opacity: 0.45;
+      scale: 1.04;
+    }
+  }
 
   @keyframes lot-sang {
     from {
@@ -133,44 +227,105 @@
       box-shadow: 0 0 0 0.4375rem color-mix(in srgb, var(--color-brand) 14%, transparent);
     }
   }
+  /* Vạch tiến độ tự chuyển tab (khối Câu chuyện): chạy hết vạch thì sang tab kế (bắt animationend). */
+  @keyframes tien-do {
+    from {
+      scale: 0 1;
+    }
+    to {
+      scale: 1 1;
+    }
+  }
 
-  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+  /* Chữ đọc (mặc định cả trang). Tiêu đề, nút, menu, nhãn dùng `font-tieu-de`. */
+  --font-sans: var(--font-nunito-sans), system-ui, sans-serif;
+  --font-tieu-de: var(--font-google-sans), system-ui, sans-serif;
 
-  --radius-the: 1.5rem;
-  /* Chiều rộng tối đa của khung nội dung (.khung). rem co theo cỡ chữ gốc: ~1250px ở màn 1440, 1360px ở màn 1920. */
+  --radius-the: var(--radius-3xl);
+  /* Chiều rộng tối đa của khung nội dung (.khung). Ở máy tính đổi thành 85vw (xem CỠ CHỮ GỐC bên dưới). */
   --container-khung: 85rem;
 }
 
 /*
  * CỠ CHỮ GỐC CO GIÃN THEO MÀN: mọi kích thước viết bằng rem, nên cả giao diện to nhỏ theo cỡ chữ gốc.
- *   mobile (< 48rem): tỉ lệ đúng theo màn, thiết kế 390px -> 1rem = 100vw * 16 / 390 (16px ở 390px).
- *   tablet, web (>= 48rem): co giãn NHẸ, 1rem = 11px + 0.26vw:
- *     768px ~13px, 1024px ~13.7px, 1440px ~14.7px, 1920px = 16px, 2560px ~17.7px.
- *   Không nhân thẳng theo vw ở web: màn 1920px sẽ phóng 133% so với bản vẽ 1440px, mọi thứ to quá.
- *   Phần 11px còn giúp Ctrl + zoom của trình duyệt vẫn có tác dụng.
+ *   mobile (< 40rem): tỉ lệ đúng theo màn, thiết kế 390px -> 1rem = 100vw * 16 / 390 (16px ở 390px).
+ *   tablet, màn cảm ứng (>= 40rem, mốc desktop trong docs/MOBILE.md): co giãn NHẸ, 1rem = 11px + 0.26vw (768px ~13px, 1024px ~13.7px) cho chữ đủ đọc.
+ *   máy tính có chuột (>= 64rem): chữ và khung đều tính theo vw, nên Ctrl + zoom to nhỏ bố cục đứng yên, không đổi chỗ.
+ *     Khung luôn 85vw. Chữ: 1rem = 100vw * 16 / 1920 (16px ở màn 1920). Muốn cả web to hay nhỏ hơn thì chỉ đổi số 16 này.
+ *     Không để 1rem = 1vw: màn 1920 thành 19.2px, chữ nào cũng to quá.
+ *     Sàn 13px (màn dưới 1560px) cho chữ trên laptop nhỏ đủ đọc.
+ *   đang Ctrl + zoom (html[data-phong]): sàn 13px chia theo mức zoom, nên zoom tới 400% bố cục vẫn y như 100%.
  * Media query viết bằng rem vẫn tính theo 16px mặc định của trình duyệt, không bị ảnh hưởng.
  */
 html {
   font-size: calc(100vw * 16 / 390);
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: calc(var(--cao-header) + 0.25rem);
 }
-@media (min-width: 48rem) {
+@media (min-width: 40rem) {
   html {
     font-size: calc(0.6875rem + 0.26vw); /* 0.6875rem = 11px mặc định, theo cỡ chữ người dùng đặt cho trình duyệt */
   }
 }
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  html {
+    --container-khung: 85vw;
+    font-size: max(100vw * 16 / 1920, 0.8125rem); /* 0.8125rem = 13px mặc định */
+  }
+}
+html[data-phong] {
+  --container-khung: 85vw;
+  font-size: max(100vw * 16 / 1920, 0.8125rem / var(--phong, 1));
+}
+
+/*
+ * Chiều cao header cố định (Header.tsx). Dưới 1024px header có hai hàng: hàng logo (h-14, từ 640px h-19) và hàng menu NavMobile (h-10).
+ * Từ 1024px menu nằm cùng hàng logo nên chỉ còn h-19. Dùng cho: pt của main, ô tìm kiếm, khối ghim, banner cao full màn, scroll-padding.
+ */
+:root {
+  --cao-header: 6rem;
+  @variant sm {
+    --cao-header: 7.25rem;
+  }
+  @variant lg {
+    --cao-header: 4.75rem;
+  }
+}
 
 body {
-  @apply bg-white font-sans text-ink antialiased;
+  /* Mobile nền xám nhạt để thẻ trắng nổi lên, web nền trắng. */
+  @apply bg-soft font-sans text-ink antialiased sm:bg-white;
   overflow-x: clip;
+}
+
+/*
+ * Nền các khối tự xen kẽ theo thứ tự trong trang: khối đầu xám, khối kế trắng, cứ thế tiếp. Chỉ ở web, mobile cả trang nền xám.
+ * Khối nào muốn tính vào lượt thì gắn class `xen-ke` (Khoi và DauTrang đã có). Banner ảnh tối không gắn.
+ */
+main > .xen-ke {
+  @variant sm {
+    background-color: var(--color-white);
+  }
+}
+main > :nth-child(odd of .xen-ke) {
+  @variant sm {
+    background-color: var(--color-soft);
+  }
 }
 
 h1,
 h2,
 h3 {
   /* 600 như bản preview (preview chỉ tải font tới 600 nên tiêu đề thực tế hiện 600). */
-  @apply font-semibold tracking-tight text-balance;
+  @apply font-tieu-de font-semibold tracking-tight text-balance;
+}
+
+/* Nút bấm, tab cũng dùng font tiêu đề. Đặt ở layer base để class tiện ích vẫn ghi đè được. */
+@layer base {
+  button,
+  [role="tab"] {
+    font-family: var(--font-tieu-de);
+  }
 }
 
 :focus-visible {
@@ -216,7 +371,7 @@ dialog.hop-hien[open]::backdrop {
 
 @layer components {
   .khung {
-    @apply mx-auto w-full max-w-khung px-4 xsm:px-6;
+    @apply mx-auto w-full max-w-khung px-4 sm:px-6;
   }
   /* Dải vuốt ngang cho GIAO DIỆN MOBILE: flex + scroll-snap, không dùng Swiper. */
   .dai-vuot {
@@ -231,28 +386,45 @@ dialog.hop-hien[open]::backdrop {
     @apply shrink-0 snap-start;
   }
 
-  /* Lớp nổi trong thẻ nghiêng 3D (TheNghieng): nhô về phía người xem khi di chuột, đứng yên thì phẳng cho chữ nét. */
-  .noi-3d,
-  .noi-3d-cao {
-    @apply relative transition-transform duration-400 ease-out;
-  }
-  .noi-3d {
-    @apply group-hover/nghieng:translate-z-4;
-  }
-  .noi-3d-cao {
-    @apply group-hover/nghieng:translate-z-8;
-  }
-
   /* Dấu tích xanh trước mục danh sách (cam kết hero, quyền lợi gói). */
   .dau-tich {
     @apply relative pl-6;
   }
   .dau-tich::before {
     content: "";
-    @apply absolute top-[0.4rem] left-0.5 h-1.5 w-3 -rotate-45 border-b-2 border-l-2 border-thanh-cong;
+    @apply absolute top-[0.4rem] left-0.5 h-1.5 w-3 -rotate-45 border-b-[length:calc(2px/var(--phong,1))] border-l-[length:calc(2px/var(--phong,1))] border-thanh-cong;
   }
   .dau-tich-brand::before {
     @apply border-brand;
+  }
+
+  /* ===== Hình minh hoạ trang con (bọc trong KhiHien) ===== */
+  /* Hiện lần lượt khi cuộn tới: đặt thứ tự bằng style={{ "--tt": 2 }}. */
+  .hien-lan {
+    opacity: 0;
+    transform: translateY(0.5rem);
+    transition:
+      opacity 0.45s,
+      transform 0.45s;
+    transition-delay: calc(var(--tt, 0) * 0.6s);
+  }
+  [data-xem="true"] .hien-lan {
+    opacity: 1;
+    transform: none;
+  }
+  /* Khối ra khỏi màn thì dừng mọi hoạt cảnh lặp, đỡ tốn máy. */
+  [data-chay="false"] *,
+  [data-chay="false"] *::before,
+  [data-chay="false"] *::after {
+    animation-play-state: paused;
+  }
+  /* Viền vàng khoanh nút cần bấm. */
+  .khoanh-vang {
+    @apply relative;
+  }
+  .khoanh-vang::after {
+    content: "";
+    @apply absolute -inset-1.5 animate-khoanh rounded-xl border-3 border-highlight;
   }
 
   /* ===== Demo trợ lý ở hero ===== */

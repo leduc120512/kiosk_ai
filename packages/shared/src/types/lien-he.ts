@@ -16,6 +16,13 @@ export interface YeuCauTuVan {
   moTa?: string;
 }
 
+/** Kết quả gửi đăng ký nhận tin, hồ sơ ứng tuyển. */
+export interface KetQuaGui {
+  daNhan: boolean;
+  /** true: web đang chạy dữ liệu tĩnh, CHƯA gửi đi đâu. Giao diện phải báo thật cho người dùng. */
+  chayThu?: boolean;
+}
+
 export interface KetQuaGuiTuVan {
   daNhan: boolean;
   maYeuCau?: string;

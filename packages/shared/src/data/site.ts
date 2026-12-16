@@ -9,7 +9,8 @@ export const CAU_HINH_SITE: CauHinhSite = {
   urlGoc: "http://localhost:3050",
   ngonNgu: "vi",
   menuChinh: [
-    { nhan: "Về chúng tôi", duongDan: "/ve-chung-toi" },
+    { nhan: "Trang chủ", duongDan: "/" },
+    { nhan: "Giới thiệu", duongDan: "/ve-chung-toi" },
     { nhan: "Giải pháp dịch vụ", duongDan: "/giai-phap" },
     { nhan: "Tin tức", duongDan: "/tin-tuc" },
     { nhan: "Tuyển dụng", duongDan: "/tuyen-dung" },

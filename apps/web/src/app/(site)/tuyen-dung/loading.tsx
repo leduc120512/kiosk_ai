@@ -1,11 +1,11 @@
-/** Khung chờ cho trang SSR (hiện ngay trong lúc server dựng trang). */
+/** Khung chờ cho trang SSR (hiện ngay trong lúc server dựng trang): nền tối cao bằng banner. */
 export default function DangTai() {
   return (
-    <div className="khung grid gap-4 py-16" aria-busy="true" aria-label="Đang tải">
-      <div className="h-12 w-64 animate-pulse rounded-xl bg-soft" />
-      {[1, 2, 3].map((i) => (
-        <div key={i} className="h-24 animate-pulse rounded-2xl bg-soft" />
-      ))}
+    <div className="flex min-h-[calc(100svh-var(--cao-header))] bg-ink" aria-busy="true" aria-label="Đang tải">
+      <div className="khung my-auto grid gap-5">
+        <div className="h-14 w-120 max-w-full animate-pulse rounded-xl bg-white/10" />
+        <div className="h-16 w-160 max-w-full animate-pulse rounded-xl bg-white/10" />
+      </div>
     </div>
   );
 }

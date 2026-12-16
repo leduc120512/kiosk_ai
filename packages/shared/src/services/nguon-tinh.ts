@@ -18,12 +18,19 @@ export const nguonTinh: NguonDuLieu = {
   async layBaiViet(slug) {
     return DS_BAI_VIET.find((b) => b.slug === slug) ?? null;
   },
-  async layViTriTuyenDung(locTheoDiaDiem) {
-    if (!locTheoDiaDiem) return DS_VI_TRI_TUYEN_DUNG;
-    return DS_VI_TRI_TUYEN_DUNG.filter((v) => v.diaDiem === locTheoDiaDiem);
+  async layViTriTuyenDung() {
+    const homNay = new Date().toISOString().slice(0, 10);
+    // Vị trí tuyển gấp lên đầu, còn lại giữ thứ tự trong data (sort ổn định).
+    return DS_VI_TRI_TUYEN_DUNG.filter((v) => v.hanNop >= homNay).sort((a, b) => Number(Boolean(b.tuyenGap)) - Number(Boolean(a.tuyenGap)));
   },
   async guiYeuCauTuVan() {
     // Chưa có backend: chỉ báo đã nhận, không gửi đi đâu.
     return { daNhan: true };
+  },
+  async dangKyNhanTin() {
+    return { daNhan: false, chayThu: true };
+  },
+  async guiHoSoUngTuyen() {
+    return { daNhan: false, chayThu: true };
   },
 };

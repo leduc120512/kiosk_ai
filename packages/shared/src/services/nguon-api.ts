@@ -2,6 +2,7 @@ import type {
   BaiViet,
   DuLieuTrangChu,
   GiaiPhap,
+  KetQuaGui,
   KetQuaGuiTuVan,
   ViTriTuyenDung,
 } from "../types";
@@ -43,7 +44,8 @@ export function taoNguonApi({ urlGoc, tuyChonMacDinh }: CauHinhNguonApi): NguonD
     const res = await fetch(`${urlGoc}${duongDan}`, {
       ...tuyChonMacDinh,
       ...tuyChon,
-      headers: { "Content-Type": "application/json", ...tuyChon?.headers },
+      // FormData (kèm tệp): để trình duyệt tự đặt Content-Type có boundary.
+      headers: { ...(tuyChon?.body instanceof FormData ? {} : { "Content-Type": "application/json" }), ...tuyChon?.headers },
     });
     const body: unknown = await res.json().catch(() => null);
     if (!res.ok) {
@@ -68,11 +70,15 @@ export function taoNguonApi({ urlGoc, tuyChonMacDinh }: CauHinhNguonApi): NguonD
     layGiaiPhap: (slug) => goiHoacNull<GiaiPhap>(`/giai-phap/${encodeURIComponent(slug)}`),
     layDanhSachBaiViet: () => goi<BaiViet[]>("/tin-tuc"),
     layBaiViet: (slug) => goiHoacNull<BaiViet>(`/tin-tuc/${encodeURIComponent(slug)}`),
-    layViTriTuyenDung: (diaDiem) =>
-      goi<ViTriTuyenDung[]>(`/tuyen-dung${diaDiem ? `?diaDiem=${encodeURIComponent(diaDiem)}` : ""}`, {
-        cache: "no-store",
-      }),
+    layViTriTuyenDung: () => goi<ViTriTuyenDung[]>("/tuyen-dung", { cache: "no-store" }),
     guiYeuCauTuVan: (yeuCau) =>
       goi<KetQuaGuiTuVan>("/lien-he", { method: "POST", body: JSON.stringify(yeuCau), cache: "no-store" }),
+    dangKyNhanTin: (email) =>
+      goi<KetQuaGui>("/nhan-tin", { method: "POST", body: JSON.stringify({ email }), cache: "no-store" }),
+    guiHoSoUngTuyen: (hoSo) => {
+      const form = new FormData();
+      for (const [khoa, giaTri] of Object.entries(hoSo)) if (giaTri) form.append(khoa, giaTri);
+      return goi<KetQuaGui>("/tuyen-dung/ho-so", { method: "POST", body: form, cache: "no-store" });
+    },
   };
 }

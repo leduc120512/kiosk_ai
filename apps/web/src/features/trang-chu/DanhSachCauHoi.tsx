@@ -23,14 +23,14 @@ export function DanhSachCauHoi({ ds }: { ds: CauHoi[] }) {
           // AOS gắn class lên thẻ có data-aos: thẻ đó giữ className cố định, class đổi theo trạng thái để ở thẻ con,
           // nếu không React viết lại className sẽ xoá class của AOS và thẻ bị ẩn.
           <li key={c.id} data-aos="fade-up" data-aos-delay={i * 60} className="border-t border-line">
-            <h3 className="text-base md:text-lg">
+            <h3 className="text-base">
               <button
                 id={idNut}
                 type="button"
                 aria-expanded={dangMo}
                 aria-controls={idDap}
                 onClick={() => setMo(dangMo ? null : c.id)}
-                className="group flex w-full items-baseline gap-4 py-5 text-left font-medium md:gap-6 md:py-6"
+                className="group flex w-full items-baseline gap-3 py-4 text-left font-medium sm:gap-6 sm:py-6"
               >
                 <span
                   className={cn("w-6 flex-none text-sm tabular-nums transition-colors duration-300", dangMo ? "text-brand" : "text-mute")}
@@ -62,7 +62,7 @@ export function DanhSachCauHoi({ ds }: { ds: CauHoi[] }) {
               <div className="overflow-hidden" inert={!dangMo}>
                 <p
                   className={cn(
-                    "max-w-[60ch] pr-9 pb-6 pl-10 leading-relaxed text-txt transition-transform duration-500 md:pl-12",
+                    "max-w-[60ch] pr-8 pb-4 pl-9 text-sm leading-relaxed text-txt transition-transform duration-500 sm:pb-6 sm:pl-12 sm:text-base",
                     dangMo ? "translate-y-0" : "-translate-y-2",
                   )}
                 >

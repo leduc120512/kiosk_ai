@@ -4,6 +4,7 @@ import { CAU_HINH_SITE } from "@kiosk-web/shared/data";
 import type { MangXaHoi, MucMenu } from "@kiosk-web/shared/types";
 import { NutLienKet } from "@/components/ui/NutBam";
 import { LienKetFooter } from "./LienKetFooter";
+import { NhomGap } from "./NhomGap";
 
 const CONG_TY: MucMenu[] = [
   ...CAU_HINH_SITE.menuChinh,
@@ -44,15 +45,11 @@ function BieuTuongDong({ children }: { children: ReactNode }) {
   );
 }
 
-function TieuDeCot({ children }: { children: ReactNode }) {
-  // Footer dùng <p> thay h4 để không làm rối cây heading của trang.
-  return <p className="mb-4 text-sm font-semibold tracking-[0.12em] text-white uppercase">{children}</p>;
-}
-
 const lopLink = "inline-block py-1 text-white/65 transition hover:translate-x-0.5 hover:text-white";
 
 /**
  * Footer nền tối: dải kêu gọi tư vấn, 4 cột (thương hiệu, công ty, chính sách, liên hệ), dòng bản quyền.
+ * Mobile: ba nhóm liên kết gập lại, bấm mới mở (NhomGap).
  * Mọi thông tin lấy từ CAU_HINH_SITE (packages/shared/src/data/site.ts): đổi ở đó, không sửa ở đây.
  */
 export function Footer() {
@@ -70,9 +67,9 @@ export function Footer() {
 
       <div className="khung relative">
         {/* Dải kêu gọi tư vấn. */}
-        <div className="flex flex-col items-start justify-between gap-5 border-b border-white/10 py-10 md:flex-row md:items-center md:py-12">
+        <div className="flex flex-col items-start justify-between gap-5 border-b border-white/10 py-8 sm:flex-row sm:items-center sm:py-12">
           <div>
-            <p className="text-2xl font-semibold tracking-tight text-white md:text-[1.75rem]">Sẵn sàng đưa AI vào công việc của bạn?</p>
+            <p className="text-xl font-semibold tracking-tight text-balance text-white sm:text-2xl">Sẵn sàng đưa AI vào công việc của bạn?</p>
             <p className="mt-1.5">Chuyên viên gọi lại trong ngày làm việc, tư vấn miễn phí.</p>
           </div>
           <NutLienKet href="/#lien-he" className="bg-white text-ink hover:bg-white/90">
@@ -80,8 +77,8 @@ export function Footer() {
           </NutLienKet>
         </div>
 
-        <div className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_1.05fr_1.3fr] lg:gap-12">
-          <div className="grid content-start gap-4">
+        <div className="grid pt-8 pb-2 sm:grid-cols-2 sm:gap-10 sm:py-12 lg:grid-cols-[1.35fr_0.8fr_1.05fr_1.3fr] lg:gap-12">
+          <div className="grid content-start gap-3 pb-5 sm:gap-4 sm:pb-0">
             <Image
               src="/images/logo-nen-toi.webp"
               alt={CAU_HINH_SITE.tenDayDu}
@@ -114,29 +111,30 @@ export function Footer() {
           </div>
 
           <nav aria-label="Công ty">
-            <TieuDeCot>Kiosk AI</TieuDeCot>
-            <ul className="grid gap-1">
-              {CONG_TY.map((m) => (
-                <li key={m.duongDan}>
-                  <LienKetFooter muc={m} className={lopLink} />
-                </li>
-              ))}
-            </ul>
+            <NhomGap tieuDe="Kiosk AI">
+              <ul className="grid gap-1">
+                {CONG_TY.map((m) => (
+                  <li key={m.duongDan}>
+                    <LienKetFooter muc={m} className={lopLink} />
+                  </li>
+                ))}
+              </ul>
+            </NhomGap>
           </nav>
 
           <nav aria-label="Chính sách và điều khoản">
-            <TieuDeCot>Chính sách &amp; điều khoản</TieuDeCot>
-            <ul className="grid gap-1">
-              {chinhSach.map((m) => (
-                <li key={m.duongDan}>
-                  <LienKetFooter muc={m} className={lopLink} />
-                </li>
-              ))}
-            </ul>
+            <NhomGap tieuDe="Chính sách và điều khoản">
+              <ul className="grid gap-1">
+                {chinhSach.map((m) => (
+                  <li key={m.duongDan}>
+                    <LienKetFooter muc={m} className={lopLink} />
+                  </li>
+                ))}
+              </ul>
+            </NhomGap>
           </nav>
 
-          <div>
-            <TieuDeCot>Thông tin liên hệ</TieuDeCot>
+          <NhomGap tieuDe="Thông tin liên hệ">
             <address className="grid gap-4 not-italic">
               <p className="flex gap-3">
                 <BieuTuongDong>
@@ -188,10 +186,10 @@ export function Footer() {
                 </div>
               </div>
             </address>
-          </div>
+          </NhomGap>
         </div>
 
-        <div className="flex flex-col justify-between gap-2 border-t border-white/10 py-6 text-sm text-white/45 md:flex-row">
+        <div className="flex flex-col justify-between gap-2 pt-5 pb-24 text-xs text-white/45 sm:border-t sm:border-white/10 sm:py-6 sm:text-sm sm:flex-row">
           <span>
             © {new Date().getFullYear()} {CAU_HINH_SITE.ten}. Bảo lưu mọi quyền.
           </span>

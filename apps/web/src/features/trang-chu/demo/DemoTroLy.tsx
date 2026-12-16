@@ -9,7 +9,7 @@ import { rem } from "@/lib/don-vi";
 
 /*
  * Một phần mềm mẫu + khung chat: khách bấm câu gợi ý, AI trả lời từng bước và khoanh đúng nút.
- * Kịch bản minh hoạ chạy ở trình duyệt, không gọi AI thật. Đổi ngành: thẻ cha đổi `key` để dựng lại từ đầu.
+ * Chỉ ở giao diện web, mobile dùng DemoTroLyGon. Kịch bản minh hoạ chạy ở trình duyệt, không gọi AI thật. Đổi ngành: thẻ cha đổi `key` để dựng lại từ đầu.
  */
 
 type TinNhan =
@@ -176,19 +176,19 @@ export function DemoTroLy({ kb, treTuHoi = 1200 }: DemoTroLyProps) {
     <div
       role="group"
       aria-label={`Bản chạy thử trợ lý AI trong phần mềm ${kb.tenPhanMem.toLowerCase()}`}
-      className="flex flex-1 flex-col overflow-hidden rounded-[0.875rem] border border-line bg-white text-left"
+      className="flex flex-1 flex-col overflow-hidden rounded-[0.30625rem] border border-line bg-white text-left"
     >
       <div className="flex items-center gap-1.5 border-b border-line px-3.5 py-2.5" aria-hidden="true">
         <i className="size-2.5 rounded-full bg-line" />
         <i className="size-2.5 rounded-full bg-line" />
         <i className="size-2.5 rounded-full bg-line" />
-        <span className="mx-auto truncate rounded-md bg-soft px-6 py-0.5 text-xs text-mute xsm:px-10">{kb.url}</span>
+        <span className="mx-auto truncate rounded-md bg-soft px-6 py-0.5 text-xs text-mute sm:px-10">{kb.url}</span>
       </div>
 
-      <div className="grid min-h-0 flex-1 md:grid-cols-[minmax(0,1fr)_minmax(18rem,22.5rem)]">
+      <div className="grid min-h-0 flex-1 sm:grid-cols-[minmax(0,1fr)_minmax(18rem,22.5rem)]">
         {/* Phần mềm mẫu */}
-        <div ref={khungApp} className="relative grid h-80 min-h-0 text-sm md:h-auto md:grid-cols-[10.5rem_minmax(0,1fr)]">
-          <div className="hidden content-start gap-0.5 border-r border-line bg-soft/60 px-2.5 py-4 md:grid">
+        <div ref={khungApp} className="relative grid h-80 min-h-0 text-sm sm:h-auto sm:grid-cols-[10.5rem_minmax(0,1fr)]">
+          <div className="hidden content-start gap-0.5 border-r border-line bg-soft/60 px-2.5 py-4 sm:grid">
             <div className="px-2.5 pb-3.5 font-semibold">{kb.tenPhanMem}</div>
             {kb.menu.map((m) => {
               const mo = m === kb.menuMo;
@@ -214,7 +214,7 @@ export function DemoTroLy({ kb, treTuHoi = 1200 }: DemoTroLyProps) {
                     key={t}
                     ref={gan(khoa)}
                     className={cn(
-                      "-mb-0.25 border-b-2 px-3 py-2 whitespace-nowrap transition-colors duration-300",
+                      "-mb-0.25 border-b-[length:calc(2px/var(--phong,1))] px-3 py-2 whitespace-nowrap transition-colors duration-300",
                       theMo === khoa ? "border-ink font-medium text-ink" : "border-transparent text-mute",
                     )}
                   >
@@ -247,7 +247,7 @@ export function DemoTroLy({ kb, treTuHoi = 1200 }: DemoTroLyProps) {
                       className={cn(
                         "border-b border-line px-2.5 py-2 font-medium",
                         i === 2 && "text-right",
-                        i === 3 && "hidden md:table-cell",
+                        i === 3 && "hidden sm:table-cell",
                       )}
                     >
                       {c}
@@ -261,7 +261,7 @@ export function DemoTroLy({ kb, treTuHoi = 1200 }: DemoTroLyProps) {
                     <td className={cn(lopO, "text-mute")}>{d.o[0]}</td>
                     <td className={cn(lopO, "text-ink")}>{d.o[1]}</td>
                     <td className={cn(lopO, "text-right", d.canhBao && "font-medium text-loi")}>{d.o[2]}</td>
-                    <td className={cn(lopO, "hidden md:table-cell")}>{d.o[3]}</td>
+                    <td className={cn(lopO, "hidden sm:table-cell")}>{d.o[3]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -280,7 +280,7 @@ export function DemoTroLy({ kb, treTuHoi = 1200 }: DemoTroLyProps) {
         </div>
 
         {/* Khung chat */}
-        <div className="flex h-[26.25rem] min-h-0 flex-col border-t border-line bg-linear-to-b from-soft/60 to-white md:h-auto md:border-t-0 md:border-l">
+        <div className="flex h-[26.25rem] min-h-0 flex-col border-t border-line bg-linear-to-b from-soft/60 to-white sm:h-auto sm:border-t-0 sm:border-l">
           <div className="flex items-center gap-2.5 border-b border-line px-4 py-3.5 text-sm">
             <Image src="/images/logo-k.webp" alt="" width={30} height={29} className="size-7.5 flex-none object-contain" />
             <div>

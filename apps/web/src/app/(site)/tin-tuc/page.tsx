@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { dinhDangNgay } from "@kiosk-web/shared/utils";
 import { Khoi } from "@/components/ui/Khoi";
-import { TieuDeTrang } from "@/components/ui/TieuDeTrang";
+import { KhoiKeuGoi } from "@/components/ui/KhoiKeuGoi";
+import { NoiDungBanner } from "@/components/ui/NoiDungBanner";
+import { FormNhanTin } from "@/features/tin-tuc/FormNhanTin";
+import { TimBai } from "@/features/tin-tuc/TimBai";
 import { duLieu } from "@/lib/du-lieu";
 import { taoMetadata } from "@/lib/seo";
 
@@ -9,29 +11,46 @@ import { taoMetadata } from "@/lib/seo";
 export const revalidate = 600;
 
 export const metadata = taoMetadata({
-  tieuDe: "Tin tức",
-  moTa: "Tin tức, bài viết về trợ lý AI, kiosk tự phục vụ và AI đọc chứng từ cho doanh nghiệp Việt Nam.",
+  tieuDe: "Tin tức và góc kiến thức AI cho doanh nghiệp",
+  moTa: "Tin từ Kiosk AI, kinh nghiệm đưa AI vào phần mềm và ghi chép từ các dự án triển khai: trợ lý AI, kiosk tự phục vụ, AI đọc chứng từ.",
   duongDan: "/tin-tuc",
 });
 
 export default async function DanhSachTinTuc() {
   const ds = await duLieu.layDanhSachBaiViet();
   return (
-    <Khoi>
-      <TieuDeTrang>Tin tức</TieuDeTrang>
-      <ul className="mt-10 grid gap-5 md:grid-cols-2">
-        {ds.map((b) => (
-          <li key={b.slug}>
-            <article className="grid gap-2 rounded-2xl border border-line p-7">
-              <time dateTime={b.ngayDang} className="text-sm text-mute">{dinhDangNgay(b.ngayDang)}</time>
-              <h2 className="text-xl">
-                <Link href={`/tin-tuc/${b.slug}`} className="hover:text-brand">{b.tieuDe}</Link>
-              </h2>
-              <p className="text-txt">{b.tomTat}</p>
-            </article>
-          </li>
-        ))}
-      </ul>
-    </Khoi>
+    <>
+      {/* Bỏ nội dung bài trước khi gửi xuống client: thẻ chỉ cần phần tóm tắt. */}
+      <TimBai ds={ds.map(({ noiDung: _noiDung, ...b }) => b)}>
+        <NoiDungBanner
+          anh="/images/banner-tin-tuc.webp"
+          moTaAnh="Bàn làm việc có máy tính xách tay, giấy ghi chú và tài liệu"
+          lopAnh="object-[70%_50%] sm:object-[50%_60%]"
+          duongDan={[{ nhan: "Tin tức", duongDan: "/tin-tuc" }]}
+          tieuDe={
+            <>
+              Tin tức và <span className="whitespace-nowrap text-brand-vien">góc kiến thức</span>
+            </>
+          }
+          lopTieuDe="text-[2rem] sm:text-5xl"
+          moTa="Tin từ Kiosk AI, kinh nghiệm đưa AI vào phần mềm và ghi chép từ các dự án triển khai thật."
+        />
+      </TimBai>
+      <Khoi className="pt-0">
+        <KhoiKeuGoi
+          anh="/images/demo/ghi-tai-lieu.webp"
+          tieuDe="Nhận bài viết mới"
+          moTa="Mỗi tháng một email tổng hợp, không quảng cáo. Huỷ đăng ký bất cứ lúc nào."
+        >
+          <FormNhanTin />
+        </KhoiKeuGoi>
+        <p className="mt-5 text-center text-sm text-mute">
+          Muốn viết bài cùng chúng tôi hoặc cần thông tin báo chí?{" "}
+          <Link href="/#lien-he" prefetch={false} className="font-medium whitespace-nowrap text-brand hover:underline">
+            Liên hệ với chúng tôi
+          </Link>
+        </p>
+      </Khoi>
+    </>
   );
 }

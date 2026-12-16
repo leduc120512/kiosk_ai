@@ -19,11 +19,14 @@ export function cuonToi(dich: HTMLElement) {
   else dich.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-/** Cuộn mượt lên đầu trang. */
-export function cuonLenDau() {
-  if (lenis) lenis.scrollTo(0, { duration: 1 });
-  else window.scrollTo({ top: 0, behavior: "smooth" });
+/** Cuộn mượt trang tới vị trí y (px từ đầu trang). */
+export function cuonToiViTri(y: number) {
+  if (lenis) lenis.scrollTo(y, { duration: 1 });
+  else window.scrollTo({ top: y, behavior: "smooth" });
 }
+
+/** Cuộn mượt lên đầu trang. */
+export const cuonLenDau = () => cuonToiViTri(0);
 
 /**
  * Cuộn mượt cả trang bằng Lenis, và bấm link "#khoi" (kể cả "/#khoi" khi đang ở trang đó) thì trượt mượt tới khối.

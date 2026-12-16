@@ -51,11 +51,11 @@ export function HopDangNhap() {
         setHienMatKhau(false);
       }}
       onClick={(e) => e.target === hop.current && tat()}
-      className="hop-hien m-auto max-h-[calc(100svh-2rem)] w-[min(30rem,calc(100%-2rem))] overflow-auto rounded-3xl p-0 shadow-2xl backdrop:bg-ink/50 md:w-[min(55rem,calc(100%-2rem))]"
+      className="hop-hien m-auto max-h-[calc(100svh-2rem)] w-[min(30rem,calc(100%-2rem))] overflow-auto rounded-3xl p-0 shadow-2xl backdrop:bg-ink/50 sm:w-[min(55rem,calc(100%-2rem))]"
     >
-      <div className="grid md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+      <div className="grid sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         {/* Cột giới thiệu: chỉ giao diện web. Dùng <p> thay heading để hộp chỉ có một h2. */}
-        <aside className="relative hidden content-between gap-8 overflow-hidden bg-soft p-9 md:grid">
+        <aside className="relative hidden content-between gap-8 overflow-hidden bg-soft p-9 sm:grid">
           <Image
             src="/images/logo.webp"
             alt={CAU_HINH_SITE.tenDayDu}
@@ -64,7 +64,7 @@ export function HopDangNhap() {
             className="relative h-11.5 w-auto justify-self-start"
           />
           <div className="relative">
-            <p className="text-2xl font-bold tracking-tight">Trang quản trị Kiosk AI</p>
+            <p className="text-xl font-bold tracking-tight">Trang quản trị Kiosk AI</p>
             <p className="mt-2.5 text-[0.9375rem] text-txt">
               Theo dõi câu hỏi người dùng, cập nhật kho kiến thức và quản lý kiosk ở một nơi.
             </p>
@@ -75,7 +75,7 @@ export function HopDangNhap() {
             <li className="dau-tich">Theo dõi kiosk đang chạy</li>
           </ul>
         </aside>
-        <form onSubmit={gui} noValidate className="relative grid content-start gap-4 px-6 pt-13 pb-7 xsm:px-9 xsm:pt-11">
+        <form onSubmit={gui} noValidate className="relative grid content-start gap-4 px-6 pt-13 pb-7 sm:px-9 sm:pt-11">
           <button
             type="button"
             onClick={tat}
@@ -85,7 +85,7 @@ export function HopDangNhap() {
             ✕
           </button>
           <div>
-            <h2 id="tieu-de-dang-nhap" className="text-2xl">
+            <h2 id="tieu-de-dang-nhap" className="text-xl">
               Đăng nhập
             </h2>
             <p className="mt-1 text-sm text-mute">Dùng tài khoản Kiosk AI cấp cho đơn vị bạn.</p>

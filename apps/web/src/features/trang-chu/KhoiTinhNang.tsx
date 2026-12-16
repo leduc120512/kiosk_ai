@@ -1,30 +1,68 @@
+import Link from "next/link";
 import type { TinhNang } from "@kiosk-web/shared/types";
-import { TheNghieng } from "@/components/motion/TheNghieng";
+import { ChuThayLop, TheDoChu } from "@/components/motion/TheDoChu";
+import { DaiSlide } from "@/components/slider/DaiSlide";
 import { BieuTuong } from "@/components/ui/BieuTuong";
 import { Khoi } from "@/components/ui/Khoi";
 import { TieuDeKhoi } from "@/components/ui/TieuDeKhoi";
 
-/** Lưới thẻ tính năng: mobile 1 cột, xsm 2 cột, lg 3 cột. Di chuột vào thẻ thì nghiêng 3D (TheNghieng). */
+const MUI_TEN = "M5 12h14M13 6l6 6-6 6";
+
+/**
+ * Thẻ tính năng: mobile là dải slide tự chuyển, hé mép thẻ kế; web là lưới 3 cột, thẻ gọn theo nội dung.
+ * Web, rê chuột (TheDoChu): nền xanh nhạt dâng lên, mũi tên góc phải hiện ra, mô tả cuộn lên khuất và câu `chiTiet`
+ * cùng link "Xem giải pháp" đổ lên thế chỗ (ChuThayLop), thẻ không đổi chiều cao. Mobile: mô tả và link, không có `chiTiet`.
+ */
 export function KhoiTinhNang({ ds }: { ds: TinhNang[] }) {
   return (
     <Khoi id="tinh-nang">
       <TieuDeKhoi
-        tieuDe={<>Chúng tôi làm AI cho <span className="text-brand">công việc thật</span> của doanh nghiệp</>}
-        moTa="Từ trợ lý trả lời người dùng đến AI đọc chứng từ, tự động hoá quy trình. Làm theo đúng hệ thống bạn đang có."
+        tieuDe={<>Chúng tôi làm AI cho <span className="whitespace-nowrap text-brand">công việc thật</span> của doanh nghiệp</>}
+        moTa={
+          <>
+            Từ trợ lý trả lời người dùng đến AI đọc chứng từ, tự động hoá quy trình.{" "}
+            <span className="hidden sm:inline">Làm theo đúng hệ thống bạn đang có.</span>
+          </>
+        }
       />
-      <div className="grid gap-4 xsm:grid-cols-2 lg:grid-cols-3">
+      <DaiSlide nhan="Tính năng" ten={ds.map((t) => t.tieuDe)} className="sm:grid-cols-3 sm:gap-4">
         {ds.map((t, i) => (
-          <article key={t.id} data-aos="fade-up" data-aos-delay={(i % 3) * 80}>
-            <TheNghieng goc={6} className="grid content-start gap-3 rounded-2xl border border-line bg-white p-7">
-              <div className="noi-3d-cao">
-                <BieuTuong khoa={t.bieuTuong} />
-              </div>
-              <h3 className="noi-3d mt-1.5 text-lg">{t.tieuDe}</h3>
-              <p className="relative text-[0.9375rem] text-txt">{t.moTa}</p>
-            </TheNghieng>
+          <article key={t.id} data-aos="fade-up" data-aos-delay={(i % 3) * 80} className="w-[80%] sm:w-auto">
+            <TheDoChu className="grid content-start gap-3 rounded-[0.4375rem] border border-line bg-white p-5 sm:rounded-2xl sm:p-6">
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="absolute top-6 right-6 hidden size-5 -translate-x-1.5 fill-none stroke-brand stroke-2 opacity-0 transition duration-300 [stroke-linecap:round] [stroke-linejoin:round] group-hover/the:translate-x-0 group-hover/the:opacity-100 pointer-fine:block"
+              >
+                <path d={MUI_TEN} />
+              </svg>
+              <BieuTuong khoa={t.bieuTuong} />
+              <h3 className="mt-1 text-[1.0625rem] sm:text-lg">{t.tieuDe}</h3>
+              <ChuThayLop
+                truoc={<p className="text-sm text-txt sm:text-[0.9375rem]">{t.moTa}</p>}
+                sau={
+                  // Link nối liền cuối câu chi tiết, để lớp sau dài xấp xỉ mô tả và thẻ không thừa chỗ trống lúc đứng yên.
+                  <p className="pt-2 text-sm text-ink sm:text-[0.9375rem] pointer-fine:pt-0">
+                    {t.chiTiet ? <span className="hidden pointer-fine:inline">{t.chiTiet} </span> : null}
+                    {t.duongDan ? (
+                      <Link
+                        href={t.duongDan}
+                        prefetch={false}
+                        className="inline-flex items-center gap-1 font-tieu-de text-sm font-semibold whitespace-nowrap text-brand"
+                      >
+                        Xem giải pháp
+                        <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]">
+                          <path d={MUI_TEN} />
+                        </svg>
+                      </Link>
+                    ) : null}
+                  </p>
+                }
+              />
+            </TheDoChu>
           </article>
         ))}
-      </div>
+      </DaiSlide>
     </Khoi>
   );
 }

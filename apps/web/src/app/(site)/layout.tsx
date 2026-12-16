@@ -21,8 +21,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         Bỏ qua menu
       </a>
       <Header />
-      {/* Chừa chỗ cho header cố định (h-16, md:h-19). */}
-      <main id="noi-dung" className="pt-16 md:pt-19">
+      {/* Chừa chỗ cho header cố định (--cao-header trong globals.css). */}
+      <main id="noi-dung" className="pt-(--cao-header)">
         {children}
       </main>
       <Footer />

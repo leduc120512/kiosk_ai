@@ -11,9 +11,9 @@ interface TieuDeKhoiProps {
 /** Tiêu đề một khối (h2) + đoạn mô tả. */
 export function TieuDeKhoi({ tieuDe, moTa, canGiua = true, className }: TieuDeKhoiProps) {
   return (
-    <div className={cn("mb-8 grid max-w-2xl gap-2.5 md:mb-10", canGiua && "mx-auto text-center", className)} data-aos="fade-up">
-      <h2 className="text-[1.75rem] leading-tight md:text-[2.25rem]">{tieuDe}</h2>
-      {moTa ? <p className="text-[1.0625rem] leading-relaxed text-txt">{moTa}</p> : null}
+    <div className={cn("mb-6 grid max-w-2xl gap-2 sm:mb-10 sm:gap-2.5", canGiua && "mx-auto text-center", className)} data-aos="fade-up">
+      <h2 className="text-2xl leading-tight sm:text-3xl">{tieuDe}</h2>
+      {moTa ? <p className="text-[0.9375rem] leading-relaxed text-pretty text-txt sm:text-[1.0625rem]">{moTa}</p> : null}
     </div>
   );
 }

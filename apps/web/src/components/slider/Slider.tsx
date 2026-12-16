@@ -24,8 +24,8 @@ interface SliderProps<T> {
 
 /**
  * Slider dùng chung:
- *  - GIAO DIỆN MOBILE (< md): dải flex + scroll-snap, vuốt bằng tay, không tải logic Swiper.
- *  - GIAO DIỆN WEB (>= md): Swiper có nút, chấm trang, phím mũi tên.
+ *  - GIAO DIỆN MOBILE (dưới sm): dải flex + scroll-snap, vuốt bằng tay, không tải logic Swiper.
+ *  - GIAO DIỆN WEB (từ sm): Swiper có nút, chấm trang, phím mũi tên.
  * Hai bản cùng nội dung nên SEO không bị trùng (chỉ render một bản tại một thời điểm).
  */
 export function Slider<T>({
@@ -34,7 +34,7 @@ export function Slider<T>({
   veMuc,
   nhan,
   soTheWeb = 3,
-  rongTheMobile = "w-[85%] xsm:w-[70%]",
+  rongTheMobile = "w-[85%]",
   className,
 }: SliderProps<T>) {
   const laWeb = useLaGiaoDienWeb();

@@ -17,10 +17,11 @@
 | Route | Kiểu | Lý do |
 |---|---|---|
 | `/` trang chủ | ISR 1 giờ | Cần SEO tốt nhất, nội dung đổi ít |
-| `/ve-chung-toi` | SSG | Giới thiệu gần như cố định |
+| `/ve-chung-toi` | ISR 10 phút | Giới thiệu cố định, có khối tin tức theo bài mới |
 | `/giai-phap`, `/giai-phap/[slug]` | ISR 1 ngày | Trang bán hàng, đổi ít; slug mới tự dựng khi có người vào (`dynamicParams = true`) |
-| `/tin-tuc`, `/tin-tuc/[slug]` | ISR 10 phút | Bài mới lên mà không phải build lại |
-| `/tuyen-dung` | SSR | Lọc theo `?diaDiem=`, vị trí đóng hay mở phải đúng ngay |
+| `/tin-tuc`, `/tin-tuc/[slug]` | ISR 10 phút | Bài mới lên mà không phải build lại; ô lọc và số trang ở `/tin-tuc` (`?q=`, `?chuDe=`, `?thang=`, `?trang=`) đọc ở trình duyệt |
+| `/tuyen-dung` | SSR | Vị trí quá hạn nộp tự ẩn đúng ngày; link chia sẻ mở sẵn kết quả tìm (`?q=`, `?nganh=`, `?kinhNghiem=`, `?luong=`, `?trang=`) |
+| `/tuyen-dung/[slug]` | ISR, 10 phút | Chi tiết một vị trí, slug là `id` của vị trí; quá hạn thì 404 trong vòng 10 phút |
 | `sitemap.xml` | ISR 10 phút | Theo nhịp tin tức |
 | Bộ ước tính, form liên hệ, hộp đăng nhập, menu mobile | CSR (khối trong trang) | Tương tác thuần ở trình duyệt; trang chứa chúng vẫn ISR nên SEO không mất |
 

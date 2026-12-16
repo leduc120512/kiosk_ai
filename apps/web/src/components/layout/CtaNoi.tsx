@@ -1,60 +1,37 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { CAU_HINH_SITE } from "@kiosk-web/shared/data";
-import { useGiaoDienStore } from "@kiosk-web/shared/stores";
+import { useEffect, useRef, useState } from "react";
+import { CHU_TRO_LY } from "@kiosk-web/shared/data";
+import { useGiaoDienStore, useTroLyStore } from "@kiosk-web/shared/stores";
 import { cuonLenDau } from "@/components/motion/CuonMuot";
+import { ID_KHUNG_TRO_LY, ID_NUT_TRO_LY } from "@/features/tro-ly/hang-so";
+import { KhungTroLy, taiNoiDungTroLy } from "@/features/tro-ly/KhungTroLy";
 import { cn } from "@/lib/cn";
-
-const { hotline, zalo, messenger } = CAU_HINH_SITE.lienHe;
-const SO_HOTLINE = hotline.replace(/\D/g, "");
-const SO_ZALO = zalo.replace(/\D/g, "");
+import { DS_KENH, IconAI, IconDienThoai, IconLich, IconMessenger, IconZalo } from "./kenh-lien-he";
 
 /** Vòng tiến độ quanh nút lên đầu trang (viewBox 0 0 48 48, bán kính 22). */
 const CHU_VI = 2 * Math.PI * 22;
 
-const IconDienThoai = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" aria-hidden="true" className={cn("size-6 fill-current", className)}>
-    <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" />
-  </svg>
-);
-const IconMessenger = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" aria-hidden="true" className={cn("size-6 fill-current", className)}>
-    <path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.2 5.42 3.15 7.16.16.15.26.35.27.57l.05 1.78a.8.8 0 0 0 1.12.71l1.99-.88a.8.8 0 0 1 .53-.04c.91.25 1.88.39 2.89.39 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm6 7.46-2.94 4.66a1.5 1.5 0 0 1-2.17.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.18-.69-.63l2.94-4.66a1.5 1.5 0 0 1 2.17-.4l2.34 1.75a.6.6 0 0 0 .72 0l3.16-2.4c.42-.32.97.18.69.63z" />
-  </svg>
-);
-const IconZalo = ({ className }: { className?: string }) => (
-  <span aria-hidden="true" className={cn("text-[0.8125rem] font-bold tracking-tight", className)}>
-    Zalo
-  </span>
-);
-const IconLich = ({ className }: { className?: string }) => (
-  <svg
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-    className={cn("size-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]", className)}
-  >
-    <rect x="3.5" y="5" width="17" height="15" rx="3" />
-    <path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4" />
-  </svg>
-);
+const { giaoDien: CHU_AI } = CHU_TRO_LY;
 
-interface Kenh {
-  nhan: string;
-  href?: string;
-  mauNen: string;
-  icon: ReactNode;
-}
+/** Lò xo mềm dùng chung cho nút trợ lý và khung chat. */
+const EASE_LO_XO = "ease-[cubic-bezier(.22,1,.36,1)]";
 
 /**
- * Cụm liên hệ nổi góc phải dưới (theo mẫu nút "liên hệ" thu gọn):
- * - Thu gọn: một nút tròn, biểu tượng tự đổi lần lượt (gọi, Zalo, Messenger, đặt lịch) để gợi ý có nhiều kênh.
- * - Bấm: các kênh bung lên phía trên kèm nhãn, nút đổi thành dấu X. Esc hoặc bấm ra ngoài để thu lại.
- * - Kênh chưa có số / trang (CAU_HINH_SITE.lienHe) thì mở popup liên hệ thay vì link.
- * - Bên dưới: nút lên đầu trang có vòng tiến độ đọc trang, chỉ hiện khi đã cuộn xuống.
+ * Cụm nút nổi góc phải dưới, từ trên xuống:
+ * 1. Nút Trợ lý Kiosk AI (riêng): bấm mở khung chat ngay phía trên (mobile: tấm trượt từ đáy), nút đổi thành dấu X.
+ * 2. Nút liên hệ (như cũ): thu gọn thì biểu tượng tự đổi lần lượt (gọi, Zalo, Messenger, đặt lịch); bấm thì các kênh bung lên
+ *    phía trên kèm nhãn, nút đổi thành dấu X. Esc hoặc bấm ra ngoài để thu lại. Kênh chưa có số / trang thì mở popup liên hệ.
+ * 3. Nút lên đầu trang có vòng tiến độ đọc trang, chỉ hiện khi đã cuộn xuống.
+ * Khung chat và danh sách kênh không mở cùng lúc (cùng chỗ phía trên). Khung nút không nhận chuột, chỉ các nút nhận.
+ * Khung nav không dùng transform: khung chat trên mobile là `fixed` theo màn hình, transform ở tổ tiên sẽ làm lệch.
  */
 export function CtaNoi() {
   const batLienHe = useGiaoDienStore((s) => s.batLienHe);
+  const moTroLy = useTroLyStore((s) => s.mo);
+  const daMoTroLy = useTroLyStore((s) => s.daMo);
+  const doiTroLy = useTroLyStore((s) => s.doi);
+  const tatTroLy = useTroLyStore((s) => s.tat);
   const [vao, setVao] = useState(false);
   const [mo, setMo] = useState(false);
   const [thuTuIcon, setThuTuIcon] = useState(0);
@@ -62,28 +39,7 @@ export function CtaNoi() {
   const [daCuon, setDaCuon] = useState(false);
   const goc = useRef<HTMLElement>(null);
 
-  const kenh: Kenh[] = [
-    { nhan: "Đặt lịch tư vấn", mauNen: "bg-highlight-dam text-ink shadow-highlight-dam/40", icon: <IconLich /> },
-    {
-      nhan: SO_HOTLINE ? `Gọi ${hotline}` : "Gọi tư vấn",
-      href: SO_HOTLINE ? `tel:${SO_HOTLINE}` : undefined,
-      mauNen: "bg-thanh-cong-dam text-white shadow-thanh-cong-dam/40",
-      icon: <IconDienThoai className="animate-lac" />,
-    },
-    {
-      nhan: "Chat Zalo",
-      href: SO_ZALO ? `https://zalo.me/${SO_ZALO}` : undefined,
-      mauNen: "bg-zalo text-white shadow-zalo/40",
-      icon: <IconZalo />,
-    },
-    {
-      nhan: "Chat Messenger",
-      href: messenger ? `https://m.me/${messenger}` : undefined,
-      mauNen: "bg-linear-to-br from-messenger to-brand text-white shadow-messenger/40",
-      icon: <IconMessenger />,
-    },
-  ];
-  // Biểu tượng xoay vòng trên nút thu gọn.
+  // Biểu tượng xoay vòng trên nút liên hệ thu gọn.
   const XOAY = [<IconDienThoai key="g" />, <IconZalo key="z" />, <IconMessenger key="m" />, <IconLich key="l" />];
 
   useEffect(() => {
@@ -117,7 +73,7 @@ export function CtaNoi() {
     return () => clearInterval(nhip);
   }, [mo, XOAY.length]);
 
-  // Đang mở: Esc hoặc bấm ra ngoài để thu lại.
+  // Danh sách kênh đang mở: Esc hoặc bấm ra ngoài để thu lại.
   useEffect(() => {
     if (!mo) return;
     const phim = (e: KeyboardEvent) => e.key === "Escape" && setMo(false);
@@ -133,135 +89,241 @@ export function CtaNoi() {
   }, [mo]);
 
   // Mọi nút tròn trong cụm cùng một cỡ và cùng viền, để cụm đều nhau.
-  const lopTron = "relative grid size-12 flex-none place-items-center rounded-full shadow-lg ring-2 ring-white md:size-13";
+  const lopTron = "relative grid size-12 flex-none place-items-center rounded-full shadow-lg ring-2 ring-white sm:size-13";
+  // Hiện dần lúc vào trang. Mobile: khung chat là tấm phủ đáy màn, các nút mờ đi bên dưới.
+  const lopVao = cn(
+    "transition duration-700 ease-[cubic-bezier(.2,.8,.2,1)]",
+    vao ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0",
+    vao && moTroLy && "opacity-0 sm:opacity-100",
+  );
 
   return (
-    <nav
-      ref={goc}
-      aria-label="Liên hệ nhanh"
-      className={cn(
-        // Khung không nhận chuột (phần trống không che trang), chỉ các nút nhận.
-        "pointer-events-none fixed right-3 bottom-4 z-40 grid justify-items-end gap-3 transition duration-700 ease-[cubic-bezier(.2,.8,.2,1)] md:right-6 md:bottom-6",
-        vao ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0",
-      )}
-    >
-      {/* Các kênh: bung lên phía trên nút chính, lần lượt từ dưới lên. */}
-      <ul id="cta-kenh" className="grid justify-items-end gap-3" inert={!mo}>
-        {kenh.map((k, i) => {
-          const tre = (kenh.length - 1 - i) * 60;
-          const noiDung = (
-            <>
-              <span className="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium whitespace-nowrap text-ink shadow-lg ring-1 ring-line">
-                {k.nhan}
-              </span>
-              <span className={cn(lopTron, k.mauNen)}>{k.icon}</span>
-            </>
-          );
-          const lop = "flex items-center gap-3 transition hover:-translate-x-0.5";
-          return (
-            <li
-              key={k.nhan}
-              className={cn(
-                "transition duration-400 ease-[cubic-bezier(.2,.8,.2,1.2)]",
-                mo ? "pointer-events-auto translate-y-0 scale-100 opacity-100" : "translate-y-6 scale-75 opacity-0",
-              )}
-              style={{ transitionDelay: mo ? `${tre}ms` : "0ms" }}
-            >
-              {k.href ? (
-                <a href={k.href} target={k.href.startsWith("http") ? "_blank" : undefined} rel="noopener" className={lop}>
-                  {noiDung}
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  className={lop}
-                  onClick={() => {
-                    setMo(false);
-                    batLienHe();
-                  }}
-                >
-                  {noiDung}
-                </button>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-
-      {/* Nút chính: thu gọn thì biểu tượng tự đổi, mở thì thành dấu X. */}
-      <button
-        type="button"
-        aria-label={mo ? "Đóng liên hệ nhanh" : "Mở liên hệ nhanh"}
-        aria-expanded={mo}
-        aria-controls="cta-kenh"
-        onClick={() => setMo((v) => !v)}
+    <>
+      {/* Mobile: phủ tối trang khi khung chat mở. Chạm vào nền thì khung chat tự thu (bắt pointerdown ngoài khung).
+          Nền nhận chạm thay cho trang bên dưới, và còn nhận đến hết lúc mờ đi (visibility tắt sau cùng),
+          để cú chạm thu khung không bấm nhầm vào link ở đầu trang. */}
+      <div
+        aria-hidden="true"
         className={cn(
-          "pointer-events-auto relative grid size-12 place-items-center rounded-full text-white shadow-lg ring-2 ring-white transition duration-500 hover:scale-105 md:size-13",
-          mo ? "bg-ink shadow-ink/30" : "bg-linear-to-br from-brand to-messenger shadow-brand/40",
+          "fixed inset-0 z-39 bg-ink/45 sm:hidden",
+          moTroLy
+            ? "visible opacity-100 transition-opacity duration-380"
+            : "invisible opacity-0 transition-[opacity,visibility] duration-240",
+        )}
+      />
+      <nav
+        ref={goc}
+        aria-label="Liên hệ nhanh"
+        className={cn(
+          "pointer-events-none fixed z-40 grid justify-items-end gap-3 sm:right-6 sm:bottom-6",
+          // Mobile: chừa vùng an toàn (tai thỏ, thanh home) khi máy có.
+          "right-[max(0.75rem,env(safe-area-inset-right))] bottom-[max(1rem,calc(env(safe-area-inset-bottom)_+_0.5rem))]",
         )}
       >
-        {!mo ? <span aria-hidden="true" className="absolute inset-0 animate-loang rounded-full bg-brand" /> : null}
-        <span className="relative grid size-full place-items-center overflow-hidden rounded-full">
-          {XOAY.map((icon, i) => (
-            <span
-              key={i}
-              aria-hidden="true"
+        {/* 1. Trợ lý Kiosk AI. Khung chat nằm trong khối này để neo ngay trên nút (web). */}
+        <div className="relative grid justify-items-end">
+          {daMoTroLy ? <KhungTroLy /> : null}
+          {/* Danh sách kênh liên hệ đang bung đè lên chỗ này: nút trợ lý tạm ẩn. */}
+          <div inert={mo} className={cn(lopVao, mo && "translate-y-4 scale-75 opacity-0")}>
+            <button
+              id={ID_NUT_TRO_LY}
+              type="button"
+              aria-label={moTroLy ? CHU_AI.dongNut : CHU_AI.moNut}
+              aria-expanded={moTroLy}
+              aria-controls={daMoTroLy ? ID_KHUNG_TRO_LY : undefined}
+              onClick={() => {
+                setMo(false);
+                doiTroLy();
+              }}
+              onPointerEnter={() => void taiNoiDungTroLy()}
+              onFocus={() => void taiNoiDungTroLy()}
               className={cn(
-                "absolute inset-0 grid place-items-center transition duration-500 ease-[cubic-bezier(.2,.8,.2,1)]",
-                !mo && i === thuTuIcon
-                  ? "translate-y-0 rotate-0 opacity-100"
-                  : !mo && i === (thuTuIcon + XOAY.length - 1) % XOAY.length
-                    ? "-translate-y-full -rotate-45 opacity-0"
-                    : "translate-y-full rotate-45 opacity-0",
+                lopTron,
+                "group pointer-events-auto bg-ink text-white transition duration-320 hover:scale-105",
+                EASE_LO_XO,
+                moTroLy ? "shadow-ink/30" : "shadow-brand-dam/40",
               )}
             >
-              {icon}
-            </span>
-          ))}
-          <svg
-            viewBox="0 0 24 24"
-            aria-hidden="true"
+              {/* Nền chuyển màu mờ dần thành nền tối khi mở (gradient không chuyển tiếp được). */}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "absolute inset-0 rounded-full bg-linear-to-br from-ink via-brand-dam to-brand transition-opacity duration-320",
+                  moTroLy ? "opacity-0" : "opacity-100",
+                )}
+              />
+              {/* Nhãn khi rê chuột (web). */}
+              {!moTroLy ? (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 right-[calc(100%+0.75rem)] hidden -translate-y-1/2 translate-x-1 rounded-full bg-ink px-3.5 py-1.5 font-tieu-de text-sm font-medium whitespace-nowrap text-white opacity-0 shadow-lg transition duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 sm:block"
+                >
+                  {CHU_AI.nhanNut}
+                </span>
+              ) : null}
+              <span className="relative grid size-full place-items-center overflow-hidden rounded-full">
+                {/* Tia sáng xoay thành dấu X khi mở, và ngược lại. */}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute inset-0 grid place-items-center transition duration-320",
+                    EASE_LO_XO,
+                    moTroLy ? "scale-50 rotate-90 opacity-0" : "scale-100 rotate-0 opacity-100",
+                  )}
+                >
+                  <IconAI />
+                </span>
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute size-6 fill-none stroke-current stroke-[2.4] [stroke-linecap:round] transition duration-320",
+                    EASE_LO_XO,
+                    moTroLy ? "scale-100 rotate-0 opacity-100" : "scale-50 -rotate-90 opacity-0",
+                  )}
+                >
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </span>
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "absolute -top-1 -right-1.5 rounded-full bg-highlight px-1.5 py-0.5 font-tieu-de text-[0.625rem] leading-none font-bold text-ink ring-2 ring-white transition duration-320",
+                  EASE_LO_XO,
+                  moTroLy ? "scale-0 opacity-0" : "scale-100 opacity-100",
+                )}
+              >
+                {CHU_AI.huyHieuNut}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {/* 2. Liên hệ: các kênh bung lên phía trên nút, lần lượt từ dưới lên. */}
+        <div className={cn("relative grid justify-items-end", lopVao)}>
+          <ul id="cta-kenh" className="absolute right-0 bottom-[calc(100%+0.75rem)] grid justify-items-end gap-3" inert={!mo}>
+            {DS_KENH.map((k, i) => {
+              const tre = (DS_KENH.length - 1 - i) * 60;
+              const noiDung = (
+                <>
+                  <span className="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium whitespace-nowrap text-ink shadow-lg ring-1 ring-line">
+                    {k.nhan}
+                  </span>
+                  <span className={cn(lopTron, k.mauNen)}>{k.icon(k.lopIcon)}</span>
+                </>
+              );
+              const lop = "flex items-center gap-3 transition hover:-translate-x-0.5";
+              return (
+                <li
+                  key={k.nhan}
+                  className={cn(
+                    "transition duration-400 ease-[cubic-bezier(.2,.8,.2,1.2)]",
+                    mo ? "pointer-events-auto translate-y-0 scale-100 opacity-100" : "translate-y-6 scale-75 opacity-0",
+                  )}
+                  style={{ transitionDelay: mo ? `${tre}ms` : "0ms" }}
+                >
+                  {k.href ? (
+                    <a href={k.href} target={k.href.startsWith("http") ? "_blank" : undefined} rel="noopener" className={lop}>
+                      {noiDung}
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      className={lop}
+                      onClick={() => {
+                        setMo(false);
+                        batLienHe();
+                      }}
+                    >
+                      {noiDung}
+                    </button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* Nút liên hệ: thu gọn thì biểu tượng tự đổi, mở thì thành dấu X. */}
+          <button
+            type="button"
+            aria-label={mo ? "Đóng liên hệ nhanh" : "Mở liên hệ nhanh"}
+            aria-expanded={mo}
+            aria-controls="cta-kenh"
+            onClick={() => {
+              tatTroLy();
+              setMo((v) => !v);
+            }}
             className={cn(
-              "absolute size-6 fill-none stroke-current stroke-[2.4] [stroke-linecap:round] transition duration-500",
-              mo ? "scale-100 rotate-0 opacity-100" : "scale-50 -rotate-90 opacity-0",
+              "pointer-events-auto relative grid size-12 place-items-center rounded-full text-white shadow-lg ring-2 ring-white transition duration-500 hover:scale-105 sm:size-13",
+              mo ? "bg-ink shadow-ink/30" : "bg-linear-to-br from-brand to-messenger shadow-brand/40",
             )}
           >
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </span>
-      </button>
+            {!mo ? <span aria-hidden="true" className="absolute inset-0 animate-loang rounded-full bg-brand" /> : null}
+            <span className="relative grid size-full place-items-center overflow-hidden rounded-full">
+              {XOAY.map((icon, i) => (
+                <span
+                  key={i}
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute inset-0 grid place-items-center transition duration-500 ease-[cubic-bezier(.2,.8,.2,1)]",
+                    !mo && i === thuTuIcon
+                      ? "translate-y-0 rotate-0 opacity-100"
+                      : !mo && i === (thuTuIcon + XOAY.length - 1) % XOAY.length
+                        ? "-translate-y-full -rotate-45 opacity-0"
+                        : "translate-y-full rotate-45 opacity-0",
+                  )}
+                >
+                  {icon}
+                </span>
+              ))}
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className={cn(
+                  "absolute size-6 fill-none stroke-current stroke-[2.4] [stroke-linecap:round] transition duration-500",
+                  mo ? "scale-100 rotate-0 opacity-100" : "scale-50 -rotate-90 opacity-0",
+                )}
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </span>
+          </button>
+        </div>
 
-      {/* Lên đầu trang: vòng tiến độ đọc trang. Thu nhỏ biến mất khi đang ở đầu trang. */}
-      <button
-        type="button"
-        onClick={cuonLenDau}
-        aria-label="Lên đầu trang"
-        tabIndex={daCuon ? 0 : -1}
-        aria-hidden={!daCuon}
-        className={cn(
-          "relative grid place-items-center overflow-hidden rounded-full bg-white text-brand shadow-lg ring-2 ring-white transition-all duration-500 hover:-translate-y-0.5",
-          daCuon ? "pointer-events-auto size-12 opacity-100 md:size-13" : "size-0 opacity-0",
-        )}
-      >
-        <svg viewBox="0 0 48 48" aria-hidden="true" className="absolute inset-0 size-full -rotate-90">
-          <circle cx="24" cy="24" r="22" className="fill-none stroke-line stroke-2" />
-          <circle
-            cx="24"
-            cy="24"
-            r="22"
-            className="fill-none stroke-brand stroke-2 [stroke-linecap:round]"
-            strokeDasharray={CHU_VI}
-            strokeDashoffset={CHU_VI * (1 - tienDo)}
-          />
-        </svg>
-        <svg
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          className="relative size-5 fill-none stroke-current stroke-[2.4] [stroke-linecap:round] [stroke-linejoin:round]"
-        >
-          <path d="M12 19V5M5 12l7-7 7 7" />
-        </svg>
-      </button>
-    </nav>
+        {/* 3. Lên đầu trang: vòng tiến độ đọc trang. Thu nhỏ biến mất khi đang ở đầu trang. */}
+        <div className={lopVao}>
+          <button
+            type="button"
+            onClick={cuonLenDau}
+            aria-label="Lên đầu trang"
+            tabIndex={daCuon ? 0 : -1}
+            aria-hidden={!daCuon}
+            className={cn(
+              "relative grid place-items-center overflow-hidden rounded-full bg-white text-brand shadow-lg ring-2 ring-white transition-all duration-500 hover:-translate-y-0.5",
+              daCuon ? "pointer-events-auto size-12 opacity-100 sm:size-13" : "size-0 opacity-0",
+            )}
+          >
+            <svg viewBox="0 0 48 48" aria-hidden="true" className="absolute inset-0 size-full -rotate-90">
+              <circle cx="24" cy="24" r="22" className="fill-none stroke-line stroke-2" />
+              <circle
+                cx="24"
+                cy="24"
+                r="22"
+                className="fill-none stroke-brand stroke-2 [stroke-linecap:round]"
+                strokeDasharray={CHU_VI}
+                strokeDashoffset={CHU_VI * (1 - tienDo)}
+              />
+            </svg>
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className="relative size-5 fill-none stroke-current stroke-[2.4] [stroke-linecap:round] [stroke-linejoin:round]"
+            >
+              <path d="M12 19V5M5 12l7-7 7 7" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </>
   );
 }

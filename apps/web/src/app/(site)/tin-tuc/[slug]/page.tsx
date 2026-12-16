@@ -1,15 +1,24 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { dinhDangNgay } from "@kiosk-web/shared/utils";
+import { baiLienQuan } from "@kiosk-web/shared/utils";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { DuongDan } from "@/components/ui/DuongDan";
 import { Khoi } from "@/components/ui/Khoi";
+import { NutLienKet } from "@/components/ui/NutBam";
 import { TieuDeTrang } from "@/components/ui/TieuDeTrang";
+import { BiaBai } from "@/features/tin-tuc/BiaBai";
+import { CotTinTuc } from "@/features/tin-tuc/CotTinTuc";
+import { DongMeta } from "@/features/tin-tuc/DongMeta";
+import { TheViTri } from "@/features/tuyen-dung/TheViTri";
 import { duLieu } from "@/lib/du-lieu";
 import { taoMetadata, URL_GOC } from "@/lib/seo";
 
 /** ISR theo slug, làm mới 10 phút. */
 export const revalidate = 600;
 export const dynamicParams = true;
+
+const SO_BAI_LIEN_QUAN = 5;
+const SO_VI_TRI = 3;
 
 interface ThamSoTrang {
   params: Promise<{ slug: string }>;
@@ -23,24 +32,60 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: ThamSoTrang): Promise<Metadata> {
   const b = await duLieu.layBaiViet((await params).slug);
   if (!b) return taoMetadata({ tieuDe: "Không tìm thấy bài viết", moTa: "", duongDan: "/tin-tuc", khongIndex: true });
-  return taoMetadata({ tieuDe: b.tieuDe, moTa: b.tomTat, duongDan: `/tin-tuc/${b.slug}`, anh: b.anh, kieu: "article" });
+  return taoMetadata({ tieuDe: b.tieuDe, moTa: b.tomTat, duongDan: `/tin-tuc/${b.slug}`, anh: b.anh, kieu: "article", khongIndex: b.banMau });
 }
 
 export default async function ChiTietBaiViet({ params }: ThamSoTrang) {
-  const b = await duLieu.layBaiViet((await params).slug);
+  const { slug } = await params;
+  const [b, ds, viTri] = await Promise.all([duLieu.layBaiViet(slug), duLieu.layDanhSachBaiViet(), duLieu.layViTriTuyenDung()]);
   if (!b) notFound();
+
   return (
-    <Khoi>
-      <article className="mx-auto max-w-3xl">
-        <time dateTime={b.ngayDang} className="text-sm text-mute">{dinhDangNgay(b.ngayDang)}</time>
-        <TieuDeTrang className="mt-2 text-3xl md:text-4xl lg:text-5xl">{b.tieuDe}</TieuDeTrang>
-        <p className="mt-5 text-lg text-txt">{b.tomTat}</p>
-        <div className="mt-8 grid gap-4 text-txt">
-          {b.noiDung.map((doan) => (
-            <p key={doan}>{doan}</p>
-          ))}
+    <>
+      <Khoi className="pt-5 sm:pt-12">
+        <div className="grid items-start gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(17rem,25rem)] sm:gap-6">
+          <article className="rounded-2xl bg-white p-5 shadow-lg shadow-ink/5 sm:px-10 sm:py-12">
+            <div className="mx-auto grid max-w-4xl gap-3.5 sm:gap-5">
+              <DuongDan
+                ds={[
+                  { nhan: "Tin tức", duongDan: "/tin-tuc" },
+                  { nhan: b.tieuDe, duongDan: `/tin-tuc/${b.slug}` },
+                ]}
+              />
+              <DongMeta b={b} />
+              <TieuDeTrang className="text-2xl sm:text-3xl">{b.tieuDe}</TieuDeTrang>
+              <p className="text-[1.0625rem] leading-relaxed text-txt">{b.tomTat}</p>
+              <BiaBai b={b} preload sizes="(min-width: 40rem) 56rem, 100vw" className="my-2 aspect-video rounded-3xl" />
+              <div className="grid gap-4 leading-relaxed text-txt sm:text-[1.0625rem]">
+                {b.noiDung.map((doan) => (
+                  <p key={doan}>{doan}</p>
+                ))}
+              </div>
+            </div>
+          </article>
+          <CotTinTuc ds={baiLienQuan(ds, b, SO_BAI_LIEN_QUAN)} tatCa={ds} chuDe={b.chuDe} />
         </div>
-      </article>
+
+        {viTri.length > 0 ? (
+          <section className="mt-10 sm:mt-18">
+            <div className="mb-4 flex items-center justify-between gap-4 sm:mb-7">
+              <h2 className="text-xl sm:text-2xl">
+                Kiosk AI <span className="text-brand">đang tuyển</span>
+              </h2>
+              <NutLienKet href="/tuyen-dung" kieu="vien" className="min-h-10 flex-none">
+                Xem tất cả
+              </NutLienKet>
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-[repeat(auto-fit,minmax(18rem,1fr))] sm:gap-6">
+              {viTri.slice(0, SO_VI_TRI).map((v) => (
+                <li key={v.id}>
+                  <TheViTri v={v} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+      </Khoi>
       <JsonLd
         duLieu={{
           "@context": "https://schema.org",
@@ -48,10 +93,11 @@ export default async function ChiTietBaiViet({ params }: ThamSoTrang) {
           headline: b.tieuDe,
           description: b.tomTat,
           datePublished: b.ngayDang,
+          ...(b.anh ? { image: `${URL_GOC}${b.anh}` } : {}),
           author: { "@type": "Organization", name: b.tacGia },
           mainEntityOfPage: `${URL_GOC}/tin-tuc/${b.slug}`,
         }}
       />
-    </Khoi>
+    </>
   );
 }

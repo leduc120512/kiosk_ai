@@ -1,6 +1,9 @@
 import type { DuLieuTrangChu } from "../types";
 import { DS_GIAI_PHAP } from "./giai-phap";
 
+/** Ba giải pháp có hoạt cảnh ở khối "Xem AI làm việc ra sao". */
+const SLUG_NOI_BAT = ["tro-ly-ai-trong-phan-mem", "kiosk-ai-tu-phuc-vu", "ai-doc-chung-tu"];
+
 /** Dữ liệu tĩnh trang chủ, lấy theo bản khung Kiosk AI. Nội dung mẫu, chờ chốt. */
 export const DU_LIEU_TRANG_CHU: DuLieuTrangChu = {
   nganhNghe: [
@@ -12,18 +15,60 @@ export const DU_LIEU_TRANG_CHU: DuLieuTrangChu = {
     { id: "san-xuat", bieuTuong: "sanxuat", ten: "Sản xuất, kho vận" },
   ],
   tinhNang: [
-    { id: "tro-ly", bieuTuong: "chat", tieuDe: "Trợ lý AI trong phần mềm", moTa: "Người dùng hỏi cách làm, trợ lý chỉ từng bước và khoanh đúng nút trên màn hình." },
-    { id: "da-kenh", bieuTuong: "kenh", tieuDe: "Chatbot đa kênh", moTa: "Trả lời khách trên website, Zalo, Messenger từ cùng một kho kiến thức." },
-    { id: "kiosk", bieuTuong: "kiosk", tieuDe: "Kiosk AI tự phục vụ", moTa: "Phần cứng và phần mềm trọn gói, nghe tiếng Việt, đọc CCCD, in phiếu." },
-    { id: "chung-tu", bieuTuong: "chungtu", tieuDe: "AI đọc chứng từ", moTa: "Đọc hoá đơn, phiếu nhập, hợp đồng rồi điền sẵn vào ERP, kế toán." },
-    { id: "quy-trinh", bieuTuong: "agent", tieuDe: "AI tự động hoá quy trình", moTa: "Phân loại yêu cầu, tóm tắt hồ sơ, gợi ý xử lý, chuyển đúng người." },
-    { id: "du-lieu-rieng", bieuTuong: "dulieu", tieuDe: "Huấn luyện trên dữ liệu riêng", moTa: "AI học từ tài liệu nội bộ, chạy trên cloud hoặc máy chủ của bạn." },
+    {
+      id: "tro-ly",
+      bieuTuong: "chat",
+      tieuDe: "Trợ lý AI trong phần mềm",
+      moTa: "Người dùng hỏi cách làm, trợ lý chỉ từng bước và khoanh đúng nút trên màn hình.",
+      chiTiet: "Gắn vào website hoặc phần mềm đang dùng bằng một dòng mã, học từ file hướng dẫn và video có sẵn.",
+      duongDan: "/giai-phap/tro-ly-ai-trong-phan-mem",
+    },
+    {
+      id: "da-kenh",
+      bieuTuong: "kenh",
+      tieuDe: "Chatbot đa kênh",
+      moTa: "Trả lời khách trên website, Zalo, Messenger từ cùng một kho kiến thức.",
+      chiTiet: "Câu khó thì chuyển cho nhân viên trực, kèm tóm tắt để khách không phải kể lại từ đầu.",
+      duongDan: "/giai-phap/chatbot-da-kenh",
+    },
+    {
+      id: "kiosk",
+      bieuTuong: "kiosk",
+      tieuDe: "Kiosk AI tự phục vụ",
+      moTa: "Phần cứng và phần mềm trọn gói, nghe tiếng Việt, đọc CCCD, in phiếu.",
+      chiTiet: "Đặt ở sảnh bệnh viện, ngân hàng, bộ phận một cửa, nối với hệ thống xếp hàng có sẵn.",
+      duongDan: "/giai-phap/kiosk-ai-tu-phuc-vu",
+    },
+    {
+      id: "chung-tu",
+      bieuTuong: "chungtu",
+      tieuDe: "AI đọc chứng từ",
+      moTa: "Đọc hoá đơn, phiếu nhập, hợp đồng rồi điền sẵn vào ERP, kế toán.",
+      chiTiet: "Ô nào AI chưa chắc thì tô vàng để kế toán kiểm lại, còn lại chỉ việc bấm duyệt.",
+      duongDan: "/giai-phap/ai-doc-chung-tu",
+    },
+    {
+      id: "quy-trinh",
+      bieuTuong: "agent",
+      tieuDe: "AI tự động hoá quy trình",
+      moTa: "Phân loại yêu cầu, tóm tắt hồ sơ, gợi ý xử lý, chuyển đúng người.",
+      chiTiet: "Email, phiếu yêu cầu, đơn từ về một chỗ; người nhận việc thấy ngay tóm tắt và hạn xử lý.",
+      duongDan: "/giai-phap/tu-dong-hoa-quy-trinh",
+    },
+    {
+      id: "du-lieu-rieng",
+      bieuTuong: "dulieu",
+      tieuDe: "Huấn luyện trên dữ liệu riêng",
+      moTa: "AI học từ tài liệu nội bộ, chạy trên cloud hoặc máy chủ của bạn.",
+      chiTiet: "Dữ liệu không ra ngoài, phân quyền theo phòng ban; chọn gói xây riêng thì bạn giữ mã nguồn.",
+      duongDan: "/giai-phap/ai-rieng-tren-du-lieu-rieng",
+    },
   ],
-  giaiPhapNoiBat: DS_GIAI_PHAP,
+  giaiPhapNoiBat: DS_GIAI_PHAP.filter((g) => SLUG_NOI_BAT.includes(g.slug)),
   buocTrienKhai: [
-    { id: "b1", tieuDe: "Khảo sát, gom dữ liệu", moTa: "Gặp đội vận hành, gom tài liệu và những câu người dùng hay hỏi." },
-    { id: "b2", tieuDe: "Huấn luyện, chạy thử", moTa: "AI học tài liệu của bạn, chạy với một nhóm nhỏ để đo độ chính xác." },
-    { id: "b3", tieuDe: "Vận hành, cải tiến", moTa: "Mở cho mọi người dùng, theo dõi và bổ sung kiến thức hằng tháng." },
+    { id: "b1", tieuDe: "Khảo sát, gom dữ liệu", moTa: "Gặp đội vận hành, gom tài liệu và những câu người dùng hay hỏi.", anh: "/images/demo/khao-sat.webp", moTaAnh: "Nhóm người ngồi quanh bàn, ghi ý kiến lên giấy nhớ" },
+    { id: "b2", tieuDe: "Huấn luyện, chạy thử", moTa: "AI học tài liệu của bạn, chạy với một nhóm nhỏ để đo độ chính xác.", anh: "/images/demo/huan-luyen.webp", moTaAnh: "Hai bàn tay đang gõ trên máy tính xách tay" },
+    { id: "b3", tieuDe: "Vận hành, cải tiến", moTa: "Mở cho mọi người dùng, theo dõi và bổ sung kiến thức hằng tháng.", anh: "/images/demo/van-hanh.webp", moTaAnh: "Người dùng xem biểu đồ theo dõi trên máy tính xách tay" },
   ],
   goiDichVu: [
     {
