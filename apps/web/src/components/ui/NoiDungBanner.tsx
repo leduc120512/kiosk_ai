@@ -1,7 +1,7 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { GsapHienDan } from "@/components/motion/GsapHienDan";
 import { cn } from "@/lib/cn";
+import { AnhTheoMan } from "./AnhTheoMan";
 import { DuongDan, type MucDuongDan } from "./DuongDan";
 import { TieuDeTrang } from "./TieuDeTrang";
 
@@ -9,8 +9,13 @@ import { TieuDeTrang } from "./TieuDeTrang";
 export const LOP_BANNER = "relative isolate flex flex-col bg-ink text-white";
 
 interface NoiDungBannerProps {
-  /** Ảnh nền .webp trong public/images, nên rộng từ 1400px. */
+  /** Ảnh nền .webp trong public/images cho web (từ 640px), nên rộng từ 1400px. */
   anh: string;
+  /**
+   * Ảnh riêng cho mobile (dưới 640px), khung dọc, vd "/images/banner-tin-tuc-mobile.webp"; tỉ lệ từng banner ở docs/ANH.md.
+   * Cùng nội dung nên dùng chung `moTaAnh`. Thiếu thì mobile dùng `anh` (cắt giữa ảnh).
+   */
+  anhMobile?: string;
   moTaAnh: string;
   /** Điểm giữ lại khi ảnh bị cắt, vd "object-[50%_55%]". */
   lopAnh?: string;
@@ -32,7 +37,7 @@ interface NoiDungBannerProps {
 }
 
 /** Ảnh nền phủ tối, đường dẫn, h1 và mô tả của banner đầu trang. Đặt trong section có LOP_BANNER. */
-export function NoiDungBanner({ anh, moTaAnh, lopAnh, anhBenPhai = false, duongDan, tieuDe, moTa, nhan, lopTieuDe, nut, children, ben }: NoiDungBannerProps) {
+export function NoiDungBanner({ anh, anhMobile, moTaAnh, lopAnh, anhBenPhai = false, duongDan, tieuDe, moTa, nhan, lopTieuDe, nut, children, ben }: NoiDungBannerProps) {
   const chu = (
     <GsapHienDan boChon=":scope > *" className={cn("grid gap-4 sm:gap-5", ben ? "content-center" : "my-auto pt-6")}>
       {nhan ? <div className="justify-self-start">{nhan}</div> : null}
@@ -45,7 +50,7 @@ export function NoiDungBanner({ anh, moTaAnh, lopAnh, anhBenPhai = false, duongD
     <>
       {/* Phủ tối cho chữ dễ đọc: mobile đều cả ảnh, desktop đậm bên trái rồi nhạt dần để lộ ảnh. */}
       <div className={cn("absolute inset-y-0 right-0 -z-1 w-full", anhBenPhai && "sm:w-3/5")}>
-        <Image src={anh} alt={moTaAnh} fill preload sizes={anhBenPhai ? "(min-width: 40rem) 60vw, 100vw" : "100vw"} className={cn("object-cover", lopAnh)} />
+        <AnhTheoMan anh={anh} anhMobile={anhMobile} alt={moTaAnh} sizesWeb={anhBenPhai ? "60vw" : "100vw"} uuTien className={cn("object-cover", lopAnh)} />
         <div
           aria-hidden="true"
           className={cn(

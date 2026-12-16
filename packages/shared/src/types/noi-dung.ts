@@ -70,6 +70,8 @@ export interface GiaiPhap {
   anhNen?: string;
   /** Mô tả ảnh nền (alt). Có `anhNen` thì phải có. */
   moTaAnhNen?: string;
+  /** Ảnh nền riêng cho mobile (dưới 640px), khung dọc 3:4. Thiếu thì mobile dùng `anhNen`. Cùng nội dung nên dùng chung alt. */
+  anhNenMobile?: string;
   /** Tên gọn, dùng ở ô chọn nhanh và nhãn khối trang Giải pháp. */
   ten: string;
   /** Một câu ngắn dưới tên gọn. */

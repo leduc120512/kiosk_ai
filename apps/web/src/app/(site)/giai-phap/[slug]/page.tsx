@@ -45,6 +45,7 @@ export default async function ChiTietGiaiPhap({ params }: ThamSoTrang) {
       <section className={LOP_BANNER}>
         <NoiDungBanner
           anh={g.anhNen ?? ANH_NEN_MAC_DINH.anh}
+          anhMobile={g.anhNen ? g.anhNenMobile : undefined}
           moTaAnh={g.anhNen ? (g.moTaAnhNen ?? "") : ANH_NEN_MAC_DINH.moTa}
           duongDan={[
             { nhan: "Giải pháp dịch vụ", duongDan: "/giai-phap" },
