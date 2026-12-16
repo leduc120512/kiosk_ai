@@ -4,6 +4,7 @@ import { nguonTinh } from "./nguon-tinh";
 
 export * from "./nguon-du-lieu";
 export * from "./nguon-api";
+export * from "./nguon-gui";
 export { nguonTinh } from "./nguon-tinh";
 export * from "./tro-ly";
 

@@ -1,5 +1,6 @@
 import { DS_BAI_VIET, DS_GIAI_PHAP, DS_VI_TRI_TUYEN_DUNG, DU_LIEU_TRANG_CHU } from "../data";
 import type { NguonDuLieu } from "./nguon-du-lieu";
+import { guiTinh } from "./nguon-gui";
 
 /** Nguồn dữ liệu tĩnh: dùng trong lúc chưa có backend. */
 export const nguonTinh: NguonDuLieu = {
@@ -23,14 +24,6 @@ export const nguonTinh: NguonDuLieu = {
     // Vị trí tuyển gấp lên đầu, còn lại giữ thứ tự trong data (sort ổn định).
     return DS_VI_TRI_TUYEN_DUNG.filter((v) => v.hanNop >= homNay).sort((a, b) => Number(Boolean(b.tuyenGap)) - Number(Boolean(a.tuyenGap)));
   },
-  async guiYeuCauTuVan() {
-    // Chưa có backend: chỉ báo đã nhận, không gửi đi đâu.
-    return { daNhan: true };
-  },
-  async dangKyNhanTin() {
-    return { daNhan: false, chayThu: true };
-  },
-  async guiHoSoUngTuyen() {
-    return { daNhan: false, chayThu: true };
-  },
+  // Gửi form: dùng chung với guiTinh (form ở trình duyệt gọi guiTinh, không kéo data tĩnh theo).
+  ...guiTinh,
 };

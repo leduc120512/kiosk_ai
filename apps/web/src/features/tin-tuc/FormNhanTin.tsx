@@ -4,7 +4,7 @@ import { useId, useState, type FormEvent } from "react";
 import { laEmail } from "@kiosk-web/shared/utils";
 import { LOP_O_NHAP } from "@/components/ui/lop-o-nhap";
 import { NutBam } from "@/components/ui/NutBam";
-import { duLieu } from "@/lib/du-lieu";
+import { guiDuLieu } from "@/lib/gui-du-lieu";
 
 /** Ô đăng ký nhận bài viết mới qua email, đặt trong khối nền tối (KhoiKeuGoi). Chưa có backend thì báo thật là chưa ghi nhận. */
 export function FormNhanTin() {
@@ -25,7 +25,7 @@ export function FormNhanTin() {
     setLoi("");
     setDangGui(true);
     try {
-      const kq = await duLieu.dangKyNhanTin(o.value.trim());
+      const kq = await guiDuLieu.dangKyNhanTin(o.value.trim());
       setTin(
         kq.chayThu
           ? "Trang đang chạy thử nên email của bạn chưa được ghi nhận. Mời bạn quay lại khi trang mở chính thức."

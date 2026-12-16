@@ -19,7 +19,7 @@ export function LuoiGiaiPhap({ ds, toi, className }: LuoiGiaiPhapProps) {
           <Link
             href={toi === "khoi" ? `#${g.slug}` : `/giai-phap/${g.slug}`}
             prefetch={false}
-            className="flex h-full items-center gap-3.5 rounded-2xl border border-line bg-white p-3.5 transition duration-300 hover:-translate-y-0.5 hover:border-brand-vien hover:shadow-xl hover:shadow-brand/10 sm:items-start sm:p-5"
+            className="bong-the flex h-full items-center gap-3.5 rounded-2xl border border-line bg-white p-3.5 transition duration-300 active:scale-[0.98] hover:-translate-y-0.5 hover:border-brand-vien hover:shadow-xl hover:shadow-brand/10 sm:items-start sm:p-5"
           >
             <BieuTuong khoa={g.bieuTuong} />
             <span className="min-w-0 flex-1">

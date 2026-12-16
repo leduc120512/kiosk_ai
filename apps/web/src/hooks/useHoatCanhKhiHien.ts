@@ -10,7 +10,7 @@ export type KichBan = (conChay: () => boolean) => Promise<void>;
 
 /**
  * Lặp kịch bản hoạt cảnh khi khối hiện trên màn (từ 30% diện tích), ra khỏi màn thì dừng.
- * `banTinh()` giữ lại để bật lại chế độ giảm chuyển động khi cần (xem CO_CHUYEN_DONG trong lib/gsap).
+ * `banTinh()` giữ lại để bật lại chế độ giảm chuyển động khi cần (xem CO_CHUYEN_DONG trong lib/chuyen-dong).
  * Mỗi vòng kịch bản PHẢI có ít nhất một lần `await cho(...)` để không lặp nghẽn.
  */
 export function useHoatCanhKhiHien(khung: RefObject<HTMLElement | null>, kichBan: KichBan, banTinh: () => void) {

@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "sideEffects": false,
   "description": "Phần dùng chung cho web (Next.js) và mobile sau này: kiểu dữ liệu, dữ liệu tĩnh, nguồn dữ liệu, store, tiện ích. KHÔNG import React DOM hay Next ở đây.",
   "exports": {
     ".": "./src/index.ts",

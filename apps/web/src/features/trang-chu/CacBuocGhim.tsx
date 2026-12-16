@@ -99,10 +99,26 @@ export function CacBuocGhim({ ds }: { ds: BuocTrienKhai[] }) {
           style={{ transform: `translateX(calc(${-dang} * (100% + 0.5rem)))` }}
         >
           {ds.map((b, i) => (
-            <li key={b.id} className="flex w-full flex-none flex-col overflow-hidden rounded-[0.4375rem] border border-line bg-white">
+            <li
+              key={b.id}
+              // Thẻ rời đi lùi nhỏ và mờ, thẻ tới tiến lên: chuyển bước như lật chồng thẻ, không trượt phẳng.
+              className={cn(
+                "bong-the flex w-full flex-none flex-col overflow-hidden rounded-[0.4375rem] border border-line bg-white transition-[scale,opacity] duration-600 ease-muot motion-reduce:transition-none",
+                i === dang ? "scale-100 opacity-100" : "scale-[0.92] opacity-40",
+              )}
+            >
               {/* Ảnh ăn hết phần cao còn lại nên khối luôn kín màn, máy cao hay thấp đều không hở nền. */}
-              <div className="relative min-h-0 flex-1 bg-line">
-                <Image src={b.anh} alt={b.moTaAnh} fill sizes="92vw" className="object-cover" />
+              <div className="relative min-h-0 flex-1 overflow-hidden bg-line">
+                <Image
+                  src={b.anh}
+                  alt={b.moTaAnh}
+                  fill
+                  sizes="92vw"
+                  className={cn(
+                    "object-cover transition-[scale] duration-[1.4s] ease-muot motion-reduce:transition-none",
+                    i === dang ? "scale-100" : "scale-110",
+                  )}
+                />
               </div>
               <div className="relative flex-none p-5 pt-8">
                 <span className="absolute -top-6 left-5 grid size-12 place-items-center rounded-2xl border-3 border-white bg-brand text-white">

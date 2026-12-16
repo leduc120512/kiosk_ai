@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { GsapHienDan } from "@/components/motion/GsapHienDan";
+import { VaoLanLuot } from "@/components/motion/VaoLanLuot";
 import { cn } from "@/lib/cn";
 import { DuongDan, type MucDuongDan } from "./DuongDan";
 import { TieuDeTrang } from "./TieuDeTrang";
@@ -23,8 +23,7 @@ export function DauTrang({ duongDan, tieuDe, moTa, nhan, children, ben, classNam
   return (
     <section className={cn("xen-ke overflow-hidden", className)}>
       <div className={cn("khung pt-6 pb-4 sm:pt-12 sm:pb-16", ben != null && "grid items-center gap-8 sm:grid-cols-2 sm:gap-16")}>
-        <GsapHienDan
-          boChon=":scope > *"
+        <VaoLanLuot
           className={cn("grid justify-items-start gap-3 sm:gap-5", !ben && "sm:justify-items-center sm:text-center")}
         >
           <DuongDan ds={duongDan} />
@@ -32,7 +31,7 @@ export function DauTrang({ duongDan, tieuDe, moTa, nhan, children, ben, classNam
           <TieuDeTrang className={ben ? "sm:max-w-[20ch]" : "sm:max-w-[24ch]"}>{tieuDe}</TieuDeTrang>
           <p className="max-w-[62ch] text-[0.9375rem] text-pretty leading-relaxed text-txt sm:text-[1.0625rem]">{moTa}</p>
           {children}
-        </GsapHienDan>
+        </VaoLanLuot>
         {ben}
       </div>
     </section>

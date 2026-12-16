@@ -9,7 +9,7 @@ export type TomTatBai = Omit<BaiViet, "noiDung">;
 /** Thẻ bài viết. Mobile: một dòng, ảnh nhỏ bên trái; desktop: ảnh bìa ở trên. */
 export function TheBai({ b }: { b: TomTatBai }) {
   return (
-    <article className="group relative grid grid-cols-[5.75rem_minmax(0,1fr)] content-start items-center gap-3.5 rounded-2xl border border-line bg-white p-3 sm:grid-cols-1 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
+    <article className="group bong-the relative grid grid-cols-[5.75rem_minmax(0,1fr)] content-start items-center gap-3.5 rounded-2xl border border-line bg-white p-3 transition-transform active:scale-[0.98] sm:grid-cols-1 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
       <BiaBai b={b} nho sizes="(min-width: 40rem) 28vw, 6rem" className="aspect-square rounded-xl sm:aspect-16/10 sm:rounded-2xl" />
       <div className="grid gap-1 sm:gap-2.5">
         <DongMeta b={b} gon className="text-xs sm:text-[0.8125rem]" />

@@ -249,6 +249,10 @@
   --font-tieu-de: var(--font-google-sans), system-ui, sans-serif;
 
   --radius-the: var(--radius-3xl);
+  /* Bóng thẻ trắng trên nền xám ở mobile (class `bong-the`): sát mép một lớp mảnh, dưới đáy loang rộng và nhạt. */
+  --shadow-the:
+    0 0.0625rem 0.125rem color-mix(in srgb, var(--color-ink) 5%, transparent),
+    0 0.75rem 1.5rem -0.75rem color-mix(in srgb, var(--color-ink) 16%, transparent);
   /* Chiều rộng tối đa của khung nội dung (.khung). Ở máy tính đổi thành 85vw (xem CỠ CHỮ GỐC bên dưới). */
   --container-khung: 85rem;
 }
@@ -268,6 +272,8 @@ html {
   font-size: calc(100vw * 16 / 390);
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--cao-header) + 0.25rem);
+  /* Bỏ ô xám nháy lên khi chạm trên điện thoại: nút, thẻ đã có phản hồi riêng (active:scale). */
+  -webkit-tap-highlight-color: transparent;
 }
 @media (min-width: 40rem) {
   html {
@@ -376,6 +382,121 @@ dialog.hop-hien[open]::backdrop {
   }
 }
 
+/*
+ * HIỆU ỨNG XUẤT HIỆN, thuần CSS, không thư viện (thay GSAP ở đầu trang và thư viện AOS).
+ * Viết bằng `animation` và để ngoài @layer: không đè `transition` của chính phần tử (hover nhích lên, đổi viền vẫn mượt).
+ * Chỉ chạy khi không phải giảm chuyển động (data-giam-chuyen-dong, xem src/lib/chuyen-dong.ts).
+ *
+ * 1. Vào trang (VaoLanLuot): các con trực tiếp của `.vao-lan-luot` trồi lên lần lượt ngay khi trang hiện, không chờ JS.
+ */
+:where(html:not([data-giam-chuyen-dong])) .vao-lan-luot > * {
+  animation: troi-len-nhe 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
+}
+.vao-lan-luot > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+.vao-lan-luot > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+.vao-lan-luot > :nth-child(4) {
+  animation-delay: 0.24s;
+}
+.vao-lan-luot > :nth-child(n + 5) {
+  animation-delay: 0.32s;
+}
+@keyframes troi-len-nhe {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+/*
+ * 2. Hiện khi cuộn tới: `data-aos="fade-up"` (tuỳ chọn `data-aos-delay`, ms). Ẩn tới khi HienKhiCuon gắn `data-aos-hien`.
+ *    Chỉ ẩn khi trình duyệt chạy JS (scripting: enabled): máy tắt JS vẫn thấy nội dung.
+ */
+@media (scripting: enabled) {
+  :where(html:not([data-giam-chuyen-dong])) [data-aos]:not([data-aos-hien]) {
+    opacity: 0;
+  }
+}
+:where(html:not([data-giam-chuyen-dong])) [data-aos][data-aos-hien] {
+  animation: troi-len 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+}
+/*
+ * Mobile: trồi lên quãng ngắn hơn (6.25rem gần bằng 1/4 màn điện thoại, khối nào cũng nhảy một cú như nhau, trông cứng),
+ * hơi phóng từ 97%, chạy lâu hơn và lắng dần (ease-muot) cho mềm.
+ */
+@media (width < 40rem) {
+  :where(html:not([data-giam-chuyen-dong]):not([data-phong])) [data-aos][data-aos-hien] {
+    --troi-xa: 1.75rem;
+    --troi-co: 0.97;
+    animation-duration: 0.8s;
+    animation-timing-function: var(--ease-muot);
+  }
+}
+@keyframes troi-len {
+  from {
+    opacity: 0;
+    translate: 0 var(--troi-xa, 6.25rem);
+    scale: var(--troi-co, 1);
+  }
+}
+
+/*
+ * 3. Dải slide mobile (`.dai-truot`, DaiSlide): thẻ đang xem rõ, thẻ hé bên cạnh lùi nhẹ và mờ đi; vuốt thì thẻ mới tiến lên.
+ *    Chạy theo vị trí cuộn ngang (scroll-driven animation), không JS. Trình duyệt chưa hỗ trợ thì thẻ đứng yên như cũ.
+ *    Gốc phóng ở mép trái: mép trái là điểm hít (snap-start), giữ nguyên thì vị trí hít không lệch khi thẻ đang co.
+ *    Thẻ còn chờ hiện khi cuộn tới (data-aos) thì giữ ẩn; lúc đang trồi lên thì chạy cả hai hiệu ứng.
+ */
+@supports (animation-timeline: view()) {
+  @media (width < 40rem) {
+    :where(html:not([data-giam-chuyen-dong]):not([data-phong])) .dai-truot > * {
+      transform-origin: 0 50%;
+      animation: the-lui linear both;
+      animation-timeline: view(inline);
+    }
+    :where(html:not([data-giam-chuyen-dong]):not([data-phong])) .dai-truot > [data-aos]:not([data-aos-hien]) {
+      animation: none;
+    }
+    :where(html:not([data-giam-chuyen-dong]):not([data-phong])) .dai-truot > [data-aos][data-aos-hien] {
+      animation:
+        the-lui linear both,
+        troi-len 0.8s var(--ease-muot) backwards;
+      animation-timeline: view(inline), auto;
+    }
+  }
+}
+@keyframes the-lui {
+  entry 0% {
+    scale: 0.92;
+    opacity: 0.5;
+  }
+  entry 100% {
+    scale: 1;
+    opacity: 1;
+  }
+  exit 0% {
+    scale: 1;
+    opacity: 1;
+  }
+  exit 100% {
+    scale: 0.92;
+    opacity: 0.5;
+  }
+}
+
+/*
+ * 4. Cụm nút nổi (CtaNoi) ở mobile: cuộn xuống đọc thì trượt ra mép phải cho khỏi che chữ, cuộn lên thì về chỗ.
+ *    Đi cùng header (data-header-an do VoHeader ghi). Viết ngoài @layer để thắng class translate của chính nút.
+ */
+@media (width < 40rem) {
+  :where(html[data-header-an]:not([data-phong])) .lui-khi-cuon {
+    translate: calc(100% + 1.25rem) 0;
+    opacity: 0;
+  }
+}
+
 @layer components {
   .khung {
     @apply mx-auto w-full max-w-khung px-4 sm:px-6;
@@ -391,6 +512,13 @@ dialog.hop-hien[open]::backdrop {
   }
   .dai-vuot > * {
     @apply shrink-0 snap-start;
+  }
+
+  /* Thẻ trắng nổi khỏi nền xám ở mobile (mobile cả trang nền xám). Web giữ thẻ phẳng như thiết kế, chỉ đổ bóng khi rê chuột. */
+  @media (width < 40rem) {
+    :where(html:not([data-phong])) .bong-the {
+      box-shadow: var(--shadow-the);
+    }
   }
 
   /* Dấu tích xanh trước mục danh sách (cam kết hero, quyền lợi gói). */

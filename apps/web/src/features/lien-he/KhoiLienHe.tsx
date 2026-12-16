@@ -47,7 +47,7 @@ export function KhoiLienHe() {
                 <a
                   href={n.href}
                   {...(n.khoa === "diaChi" ? { target: "_blank", rel: "noopener" } : {})}
-                  className="grid justify-items-center gap-1.5 rounded-2xl border border-line bg-white px-1.5 py-3 text-[0.8125rem] font-medium"
+                  className="bong-the grid justify-items-center gap-1.5 rounded-2xl border border-line bg-white px-1.5 py-3 text-[0.8125rem] font-medium transition-transform active:scale-[0.96]"
                 >
                   <span className="grid size-10 place-items-center rounded-xl bg-brand-nhat">
                     <Net khoa={n.khoa} className="size-5" />

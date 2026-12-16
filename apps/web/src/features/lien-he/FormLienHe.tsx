@@ -5,7 +5,7 @@ import { kiemTraYeuCauTuVan } from "@kiosk-web/shared/utils";
 import { LOP_O_NHAP } from "@/components/ui/lop-o-nhap";
 import { NutBam } from "@/components/ui/NutBam";
 import { cn } from "@/lib/cn";
-import { duLieu } from "@/lib/du-lieu";
+import { guiDuLieu } from "@/lib/gui-du-lieu";
 import { ChonNhuCau } from "./ChonNhuCau";
 
 /**
@@ -24,7 +24,7 @@ export function FormLienHe({ trongHop = false }: { trongHop?: boolean }) {
     setLoi("");
     setDangGui(true);
     try {
-      await duLieu.guiYeuCauTuVan(kt.duLieu);
+      await guiDuLieu.guiYeuCauTuVan(kt.duLieu);
       setDaGui(true);
     } catch {
       setLoi("Chưa gửi được, bạn thử lại sau ít phút.");
@@ -51,7 +51,7 @@ export function FormLienHe({ trongHop = false }: { trongHop?: boolean }) {
       id={trongHop ? undefined : "form-lien-he"}
       onSubmit={gui}
       noValidate
-      className={cn("grid gap-3.5 bg-white sm:gap-4", !trongHop && "rounded-[0.48125rem] border border-line p-4.5 sm:rounded-2xl sm:p-8 sm:shadow-xl")}
+      className={cn("grid gap-3.5 bg-white sm:gap-4", !trongHop && "bong-the rounded-[0.48125rem] border border-line p-4.5 sm:rounded-2xl sm:p-8 sm:shadow-xl")}
     >
       <div>
         <h3 className="text-lg">Nhận tư vấn miễn phí</h3>

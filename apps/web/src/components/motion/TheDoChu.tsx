@@ -25,7 +25,7 @@ export function TheDoChu({ children, className, lopNen }: TheDoChuProps) {
   return (
     <div
       className={cn(
-        "group/the relative isolate h-full overflow-hidden rounded-3xl transition duration-200 ease-in motion-reduce:transition-none",
+        "group/the bong-the relative isolate h-full overflow-hidden rounded-3xl transition duration-200 ease-in motion-reduce:transition-none",
         "pointer-fine:hover:-translate-y-1 pointer-fine:hover:border-brand-vien pointer-fine:hover:shadow-xl pointer-fine:hover:shadow-brand/10 pointer-fine:hover:duration-500 pointer-fine:hover:ease-muot",
         className,
       )}

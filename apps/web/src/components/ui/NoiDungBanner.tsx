@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { GsapHienDan } from "@/components/motion/GsapHienDan";
+import { VaoLanLuot } from "@/components/motion/VaoLanLuot";
 import { cn } from "@/lib/cn";
 import { AnhTheoMan } from "./AnhTheoMan";
 import { DuongDan, type MucDuongDan } from "./DuongDan";
@@ -39,12 +39,12 @@ interface NoiDungBannerProps {
 /** Ảnh nền phủ tối, đường dẫn, h1 và mô tả của banner đầu trang. Đặt trong section có LOP_BANNER. */
 export function NoiDungBanner({ anh, anhMobile, moTaAnh, lopAnh, anhBenPhai = false, duongDan, tieuDe, moTa, nhan, lopTieuDe, nut, children, ben }: NoiDungBannerProps) {
   const chu = (
-    <GsapHienDan boChon=":scope > *" className={cn("grid gap-4 sm:gap-5", ben ? "content-center" : "my-auto pt-6")}>
+    <VaoLanLuot className={cn("grid gap-4 sm:gap-5", ben ? "content-center" : "my-auto pt-6")}>
       {nhan ? <div className="justify-self-start">{nhan}</div> : null}
       <TieuDeTrang className={cn(lopTieuDe, "leading-[1.15] text-balance sm:leading-[1.15]")}>{tieuDe}</TieuDeTrang>
       <p className="max-w-[54ch] text-[0.9375rem] leading-relaxed text-pretty text-white/85 sm:text-lg">{moTa}</p>
       {nut ? <div className="mt-1.5 flex flex-wrap gap-2 sm:mt-2 sm:gap-2.5">{nut}</div> : null}
-    </GsapHienDan>
+    </VaoLanLuot>
   );
   return (
     <>

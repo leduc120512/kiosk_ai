@@ -13,7 +13,7 @@ export function DaiBuoc({ ds, nhan }: { ds: Buoc[]; nhan: string }) {
         {ds.map((b, i) => (
           <div
             key={b.tieuDe}
-            className="group relative grid w-[80%] content-start gap-1.5 overflow-hidden rounded-2xl border border-line bg-white p-5 sm:w-auto sm:justify-items-center sm:gap-2 sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-center"
+            className="group bong-the relative grid w-[80%] content-start gap-1.5 overflow-hidden rounded-2xl border border-line bg-white p-5 sm:w-auto sm:justify-items-center sm:gap-2 sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-center"
           >
             {/* Đường nối sang bước sau, chỉ ở web. */}
             <span

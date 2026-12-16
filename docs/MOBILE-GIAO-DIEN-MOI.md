@@ -20,6 +20,8 @@ Trang chủ mobile hiện dài 12.842px, khoảng 15 màn hình điện thoại.
 6. **Thẻ vừa khung.** Khối chỉ xem từng thẻ một thì thẻ rộng bằng khung trừ lề 1rem mỗi bên. Khối tính năng thì thẻ rộng khoảng 80% để lộ mép thẻ kế, báo hiệu vuốt được.
 7. **Không chặn cuộn dọc.** Dải slide chỉ bắt vuốt ngang, vuốt dọc vẫn cuộn trang bình thường.
 
+8. **Chuyển động cho mềm** (16/12/2026): chấm trang đang xem có vạch tiến độ chạy đúng 5 giây, người xem biết slide sắp tự chuyển; nền xanh của tab trượt sang tab mới; thẻ hé bên cạnh lùi nhẹ và mờ, vuốt thì tiến lên (`.dai-truot`, scroll-driven animation, trình duyệt chưa hỗ trợ thì đứng yên). Hàng tab vừa một dòng (`tabGiua`) là thanh chọn bo tròn, hàng tab dài là dải chip vuốt sát mép.
+
 Đã làm: hook `hooks/useTuChuyenSlide.ts` và thẻ `components/slider/DaiSlide.tsx` (mobile là slide, web là lưới, cùng một HTML). Gợi ý ban đầu: gắn hook vào nhánh mobile của `components/slider/Slider.tsx`. Nhánh mobile vẫn là `.dai-vuot` (flex + scroll-snap), hook chỉ gọi `scrollTo` lên slide kế. Không tải Swiper ở mobile.
 
 ## Từng khối trang chủ
@@ -51,6 +53,15 @@ Chốt ngày 15/12/2026. Khối này KHÔNG vuốt ngang và KHÔNG tự chuyể
 8. Máy bật giảm chuyển động: vẫn ghim và đổi bước theo cuộn, chỉ bỏ hiệu ứng trượt và vệt sáng.
 
 Đã làm bằng CSS sticky và tính tiến độ lúc cuộn (`KhoiCacBuoc.tsx`, `CacBuocGhim.tsx`). Bản web giữ `TienTrinhBuoc.tsx` như hiện tại.
+
+## Cảm giác chung trên mobile (16/12/2026)
+
+- **Nút nổi** (trợ lý, liên hệ, lên đầu trang): mobile cỡ 2,75rem; cuộn xuống đọc thì cả cụm trượt ra mép phải cùng lúc header ẩn, cuộn lên thì về (`lui-khi-cuon` trong `globals.css`). Đang mở khung chat hoặc danh sách kênh thì đứng yên.
+- **Hiện khi cuộn tới** (`data-aos`): mobile trồi lên 1,75rem, phóng từ 97%, 0,8 giây, lắng dần. Web giữ quãng 6,25rem như cũ.
+- **Thẻ trắng** trên nền xám có bóng nhẹ (`bong-the`, chỉ mobile); web giữ thẻ phẳng, đổ bóng khi rê chuột.
+- **Chạm**: nút, tab, chấm, thẻ bấm được lún nhẹ khi chạm (`active:scale`); đã tắt ô xám nháy mặc định của trình duyệt.
+- **Menu ngang dưới header**: một vạch gạch chân chung, đổi trang thì trượt sang mục mới; mép phải mờ dần báo còn mục.
+- **Khối 3 bước**: đổi bước như lật chồng thẻ (thẻ cũ lùi nhỏ và mờ, ảnh thẻ mới phóng nhẹ về cỡ thật).
 
 ## Các trang khác
 

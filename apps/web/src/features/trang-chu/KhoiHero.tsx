@@ -1,4 +1,4 @@
-import { GsapHienDan } from "@/components/motion/GsapHienDan";
+import { VaoLanLuot } from "@/components/motion/VaoLanLuot";
 import { NutLienKet } from "@/components/ui/NutBam";
 import { TieuDeTrang } from "@/components/ui/TieuDeTrang";
 import type { NganhNghe } from "@kiosk-web/shared/types";
@@ -10,9 +10,13 @@ const CAM_KET = ["Không thay hệ thống đang dùng", "Dữ liệu đặt t�
 export function KhoiHero({ nganhNghe }: { nganhNghe: NganhNghe[] }) {
   return (
     <section className="xen-ke relative overflow-hidden">
-      {/* Vào trang: các dòng hiện lần lượt từ dưới lên (GSAP). */}
-      <GsapHienDan
-        boChon=":scope > *"
+      {/* Mobile: quầng sáng xanh rất nhạt sau tiêu đề cho màn đầu đỡ phẳng (gradient, không filter blur cho nhẹ máy). */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[26rem] bg-[radial-gradient(70%_60%_at_50%_0%,color-mix(in_srgb,var(--color-brand)_13%,transparent),transparent)] sm:hidden"
+      />
+      {/* Vào trang: các dòng hiện lần lượt từ dưới lên (CSS, không chờ JS). */}
+      <VaoLanLuot
         className="khung relative grid justify-items-center gap-3.5 pt-7 pb-8 text-center sm:gap-6 sm:pt-16 sm:pb-16"
       >
         <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white py-1 pr-3.5 pl-1.5 text-[0.8125rem] text-txt sm:text-sm shadow-xs">
@@ -40,7 +44,7 @@ export function KhoiHero({ nganhNghe }: { nganhNghe: NganhNghe[] }) {
           </ul>
         </div>
         <DemoNganh ds={nganhNghe} />
-      </GsapHienDan>
+      </VaoLanLuot>
     </section>
   );
 }

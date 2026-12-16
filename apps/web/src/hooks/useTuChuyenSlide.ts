@@ -11,6 +11,11 @@ interface TuChuyenSlide {
   batDau?: number;
   /** Mỗi slide đứng bao lâu (ms) rồi sang slide kế. 0: không tự chuyển. */
   khoang?: number;
+  /**
+   * Hàng chấm trang, mỗi con ứng một slide. Phần tử `[data-vach]` trong chấm đang xem chạy từ rỗng tới đầy đúng bằng `khoang`,
+   * để người xem biết slide sắp tự chuyển. Dừng tự chuyển (đang chạm, ngoài màn...) thì vạch đầy sẵn.
+   */
+  hangCham?: RefObject<HTMLElement | null>;
 }
 
 /** Vị trí cuộn để slide thứ i nằm sát lề trái của dải. */
@@ -37,7 +42,7 @@ const slideDangXem = (r: HTMLElement) => {
  *   máy bật giảm chuyển động, hoặc đang ở giao diện web (dải thành lưới).
  * Vẫn là cuộn ngang gốc của trình duyệt, không chặn vuốt dọc, không tải Swiper.
  */
-export function useTuChuyenSlide({ ray, batDau = 0, khoang = 5000 }: TuChuyenSlide) {
+export function useTuChuyenSlide({ ray, batDau = 0, khoang = 5000, hangCham }: TuChuyenSlide) {
   const [dang, setDang] = useState(batDau);
   const hen = useRef<() => void>(() => {});
 
@@ -58,10 +63,22 @@ export function useTuChuyenSlide({ ray, batDau = 0, khoang = 5000 }: TuChuyenSli
     let khungHinh = 0;
     let nhinThay = false;
     let dangCham = false;
+    /** Vạch tiến độ đang chạy trong chấm trang. Web Animations, không qua state: cuộn không vẽ lại component. */
+    let vach: Animation | undefined;
+
+    const chayVach = () => {
+      vach?.cancel();
+      const el = hangCham?.current?.children[slideDangXem(r)]?.querySelector("[data-vach]");
+      vach = el?.animate([{ scale: "0 1" }, { scale: "1 1" }], { duration: khoang, easing: "linear" });
+    };
 
     const datHen = () => {
       clearTimeout(dongHo);
-      if (!khoang || !nhinThay || dangCham || document.hidden || laGiaoDienWeb() || !coChuyenDong.matches) return;
+      if (!khoang || !nhinThay || dangCham || document.hidden || laGiaoDienWeb() || !coChuyenDong.matches) {
+        vach?.cancel();
+        return;
+      }
+      chayVach();
       dongHo = window.setTimeout(() => {
         // Đang đi bằng bàn phím trong dải thì không giật nội dung khỏi tay người dùng.
         if (r.querySelector(":focus-visible")) return datHen();
@@ -108,6 +125,7 @@ export function useTuChuyenSlide({ ray, batDau = 0, khoang = 5000 }: TuChuyenSli
     const huyNghe = ngheDoiGiaoDien(doiMan);
     return () => {
       clearTimeout(dongHo);
+      vach?.cancel();
       cancelAnimationFrame(khungHinh);
       io.disconnect();
       r.removeEventListener("scroll", cuon);
@@ -117,7 +135,7 @@ export function useTuChuyenSlide({ ray, batDau = 0, khoang = 5000 }: TuChuyenSli
       document.removeEventListener("visibilitychange", datHen);
       huyNghe();
     };
-  }, [ray, batDau, khoang, toi]);
+  }, [ray, batDau, khoang, toi, hangCham]);
 
   /** Bấm tab, chấm trang: nhảy tới slide và đếm lại thời gian. */
   const chon = useCallback(

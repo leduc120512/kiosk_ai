@@ -36,11 +36,11 @@ kiosk-web-fe/
    │     │  │                   # nền khối tự xen kẽ xám, trắng (class `xen-ke` trong globals.css), không đặt nền tay
    │     │  │                   # trang con: DauTrang (đường dẫn + h1), TheThongTin, DaiBuoc, ThanhTim, PhanTrang, HopThoai, KhoiKeuGoi
    │     │  ├─ slider/          # DaiSlide: mobile slide tự chuyển, web lưới; Slider: mobile flex, web Swiper
-   │     │  ├─ motion/          # AosKhoiTao, GsapHienDan, CuonMuot, TheDoChu, KhiHien (hình động chỉ chạy khi nhìn thấy)
+   │     │  ├─ motion/          # VaoLanLuot, HienKhiCuon, CuonMuot, TheDoChu, KhiHien (hình động chỉ chạy khi nhìn thấy)
    │     │  └─ seo/             # JsonLd
    │     ├─ features/           # khối theo nghiệp vụ: trang-chu, ve-chung-toi, giai-phap, tin-tuc, tuyen-dung, lien-he, dang-nhap
    │     ├─ hooks/              # useGiaoDien, useLaGiaoDienWeb, useTuChuyenSlide, useHoatCanhKhiHien
-   │     ├─ lib/                # du-lieu (điểm lấy dữ liệu), seo, render, gsap, cn
+   │     ├─ lib/                # du-lieu (điểm lấy dữ liệu, server), gui-du-lieu (form gửi đi, client), seo, render, gsap, cn
    │     └─ styles/globals.css  # Tailwind v4 + token + mốc sm (640px)
    └─ (sau này) backend/        # API thật, trả đúng kiểu ở packages/shared/types
 ```
@@ -54,6 +54,7 @@ page.tsx (server) ──> lib/du-lieu.ts ──> NguonDuLieu
 ```
 
 - Page và component **không import thẳng** `@kiosk-web/shared/data`, chỉ gọi `duLieu.layXxx()`. Ngoại lệ: `CAU_HINH_SITE` (menu, tên site).
+- Form ở trình duyệt (component `"use client"`) gửi qua `guiDuLieu.guiXxx()` (`lib/gui-du-lieu.ts`), KHÔNG import `duLieu`: `nguonTinh` import toàn bộ data tĩnh, kéo theo vào JS của mọi trang có form.
 - Có backend: làm API trả đúng kiểu ở `packages/shared/src/types`, envelope `{ data }` hoặc `{ error: { code, message } }`, rồi đổi env. Giao diện không phải sửa.
 - Nội dung mẫu đánh dấu `banMau: true` (bài viết, vị trí tuyển dụng): bài mẫu có `noindex` và không vào sitemap. Có nội dung thật thì bỏ cờ này.
 - Form chưa có backend: `nguonTinh` trả `chayThu: true`, giao diện phải báo thật là chưa gửi.
@@ -64,10 +65,11 @@ page.tsx (server) ──> lib/du-lieu.ts ──> NguonDuLieu
 | Thư viện | Dùng cho | Chỗ dùng mẫu |
 |---|---|---|
 | Tailwind CSS v4 | Toàn bộ style, token ở `@theme`, đơn vị rem | `styles/globals.css` |
-| GSAP + ScrollTrigger | Hoạt cảnh phức tạp, timeline, cuộn | `lib/gsap.ts`, `components/motion/GsapHienDan.tsx` |
+| GSAP + ScrollTrigger | Tạm không dùng (nặng khoảng 44 KB JS nén ở mọi trang). Cần hoạt cảnh phức tạp thì import ĐỘNG trong effect: `await import("@/lib/gsap")` | `lib/gsap.ts` |
+| CSS thuần | Vào trang: các dòng đầu trang, hero trồi lên lần lượt, không chờ JS | `components/motion/VaoLanLuot.tsx` |
 | CSS thuần | Thẻ "đổ chữ": rê chuột thì nền xanh dâng lên, thẻ nhích lên; phần `ChuDoLen` trượt lên hiện ra (máy cảm ứng hiện sẵn) | `components/motion/TheDoChu.tsx` |
-| Lenis | Cuộn mượt cả trang (web), không dùng ScrollSmoother vì nặng | `components/motion/CuonMuot.tsx` |
-| AOS | Hiệu ứng xuất hiện đơn giản: `data-aos="fade-up"` | `components/motion/AosKhoiTao.tsx` |
+| Lenis | Cuộn mượt cả trang (máy có chuột), không dùng ScrollSmoother vì nặng. Import động: máy cảm ứng không tải | `components/motion/CuonMuot.tsx` |
+| Tự viết (thay thư viện AOS) | Hiện khi cuộn tới: `data-aos="fade-up"`, tuỳ chọn `data-aos-delay` (ms). Một IntersectionObserver, animation ở globals.css | `components/motion/HienKhiCuon.tsx` |
 | Swiper | Slider ở giao diện web | `components/slider/Slider.tsx` |
 | Zustand | Trạng thái giao diện (hộp đăng nhập, menu, thông báo) | `packages/shared/src/stores` |
 
@@ -76,3 +78,12 @@ page.tsx (server) ──> lib/du-lieu.ts ──> NguonDuLieu
 Mọi kích thước viết rem (Tailwind mặc định là rem; giá trị lẻ dùng `[2.5rem]`, không dùng px).
 Cỡ chữ gốc (`globals.css`): mobile 16px ở màn 390px, co theo màn; tablet khoảng 13px; máy tính có chuột từ 1024px: 16px ở màn 1920,
 co theo vw, thấp nhất 13px; khung nội dung luôn `85vw`. Đang Ctrl + zoom thì mức 13px chia theo mức zoom (`src/lib/thu-phong.ts`), nên bố cục đứng yên tới 400%.
+
+## Tải JS theo nhu cầu
+
+JS tải lúc vào trang chỉ gồm phần cần ngay. Đo bằng `pnpm build` rồi xem các file `.js` trong HTML của trang (`.next/server/app/*.html`).
+
+- **Hộp thoại, form trong popup: bấm mới tải.** Hộp đăng nhập, popup liên hệ: `components/layout/CacHopTaiSau.tsx` (`next/dynamic`, `ssr: false`, chỉ gắn từ lần mở đầu). Form ứng tuyển: `HopUngTuyen`. Trợ lý: `KhungTroLy` tải `NoiDungTroLy`.
+- **Tải trước khi sắp bấm**: nút mở gọi `taiHopDangNhap()`, `taiHopLienHe()`, `taiFormUngTuyen()` ở `onPointerEnter`, `onFocus` (chạm trên điện thoại cũng có pointerenter trước click), nên lúc bấm code thường đã về.
+- **Thư viện nặng**: import động trong effect, đúng chỗ cần (vd Lenis trong `CuonMuot`). Không import tĩnh ở component nằm trong layout, vì layout có mặt ở mọi trang.
+- **Hiệu ứng xuất hiện**: CSS (`VaoLanLuot`, `data-aos`), không thêm thư viện.

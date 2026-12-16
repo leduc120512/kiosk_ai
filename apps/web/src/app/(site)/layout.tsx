@@ -1,13 +1,12 @@
 import { CAU_HINH_SITE } from "@kiosk-web/shared/data";
+import { CacHopTaiSau } from "@/components/layout/CacHopTaiSau";
 import { CtaNoi } from "@/components/layout/CtaNoi";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { AosKhoiTao } from "@/components/motion/AosKhoiTao";
 import { CuonMuot } from "@/components/motion/CuonMuot";
+import { HienKhiCuon } from "@/components/motion/HienKhiCuon";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ThongBao } from "@/components/ui/ThongBao";
-import { HopDangNhap } from "@/features/dang-nhap/HopDangNhap";
-import { HopLienHe } from "@/features/lien-he/HopLienHe";
 import { URL_GOC } from "@/lib/seo";
 
 /**
@@ -27,11 +26,11 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       </main>
       <Footer />
       <ThongBao />
-      <HopDangNhap />
-      <HopLienHe />
+      {/* Hộp đăng nhập, popup liên hệ: chỉ tải khi có người mở. */}
+      <CacHopTaiSau />
       <CtaNoi />
       <CuonMuot />
-      <AosKhoiTao />
+      <HienKhiCuon />
       <JsonLd
         duLieu={{
           "@context": "https://schema.org",

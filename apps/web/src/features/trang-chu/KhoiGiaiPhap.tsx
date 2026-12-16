@@ -10,7 +10,7 @@ import { HoatCanhKiosk } from "./hoat-canh/HoatCanhKiosk";
 import { HoatCanhTroLy } from "./hoat-canh/HoatCanhTroLy";
 
 const LOP_THE =
-  "grid w-full content-start overflow-hidden rounded-3xl border border-line bg-white transition duration-300 sm:w-auto sm:gap-5 sm:p-7 sm:shadow-xs sm:hover:-translate-y-0.75 sm:hover:border-brand-vien sm:hover:shadow-2xl sm:hover:shadow-brand/20";
+  "bong-the grid w-full content-start overflow-hidden rounded-3xl border border-line bg-white transition duration-300 sm:w-auto sm:gap-5 sm:p-7 sm:shadow-xs sm:hover:-translate-y-0.75 sm:hover:border-brand-vien sm:hover:shadow-2xl sm:hover:shadow-brand/20";
 
 /** Phần chữ của một thẻ: nhãn, h3, mô tả, link chi tiết (chỉ mobile). Render ở server, hai giao diện dùng chung. */
 function PhanChu({ g }: { g: GiaiPhap }) {

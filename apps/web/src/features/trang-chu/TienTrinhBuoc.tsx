@@ -1,11 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import type { BuocTrienKhai } from "@kiosk-web/shared/types";
-import { CO_CHUYEN_DONG, gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { nenGiamChuyenDong } from "@/lib/chuyen-dong";
 import { rem } from "@/lib/don-vi";
 import { NetBuoc } from "./NetBuoc";
+
+/** Nhịp chạy đường (giây): dừng ở mỗi bước, rồi chạy tới bước kế. */
+const CHO = 0.25;
+const DOAN = 0.9;
+/** Nhanh dần rồi chậm dần (như power2.inOut của GSAP trước đây). */
+const emVaoRa = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
 /**
  * Các bước triển khai nối bằng một đường "đổ màu": khi khối hiện ra, đường chạy MỘT LẦN từ bước đầu tới bước cuối
@@ -13,6 +19,7 @@ import { NetBuoc } from "./NetBuoc";
  * Chạy xong: đường đứng yên, có vệt sáng lướt dọc theo (chỉ web).
  * Chỉ dùng ở giao diện web: các bước nằm ngang, đường ngang qua tâm vòng số. Mobile dùng CacBuocGhim.
  * Vị trí đường đo từ tâm vòng số đầu và cuối, nên đổi bố cục bằng CSS không phải sửa JS.
+ * Tự chạy bằng requestAnimationFrame, không dùng GSAP (đỡ khoảng 44 KB JS nén cho cả trang).
  */
 export function TienTrinhBuoc({ ds }: { ds: BuocTrienKhai[] }) {
   const khung = useRef<HTMLOListElement>(null);
@@ -20,97 +27,116 @@ export function TienTrinhBuoc({ ds }: { ds: BuocTrienKhai[] }) {
   const day = useRef<HTMLDivElement>(null);
   const dau = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      const goc = khung.current;
-      const r = ray.current;
-      const d = day.current;
-      const h = dau.current;
-      if (!goc || !r || !d || !h) return;
-      const vong = gsap.utils.toArray<HTMLElement>("[data-vong]", goc);
-      const buoc = gsap.utils.toArray<HTMLElement>("[data-buoc]", goc);
-      const dauTien = vong[0];
-      const cuoiCung = vong[vong.length - 1];
-      if (!dauTien || !cuoiCung) return;
+  useEffect(() => {
+    const goc = khung.current;
+    const r = ray.current;
+    const d = day.current;
+    const h = dau.current;
+    if (!goc || !r || !d || !h) return;
+    const vong = goc.querySelectorAll<HTMLElement>("[data-vong]");
+    const buoc = [...goc.querySelectorAll<HTMLElement>("[data-buoc]")];
+    const dauTien = vong[0];
+    const cuoiCung = vong[vong.length - 1];
+    if (!dauTien || !cuoiCung) return;
 
-      type ViTri = { left: number; top: number; width: number; height: number };
-      /** Đặt ray nối tâm vòng đầu và vòng cuối; trả về hướng và vị trí. */
-      const doDuong = (): { ngang: boolean; vt: ViTri } => {
-        const g = goc.getBoundingClientRect();
-        const a = dauTien.getBoundingClientRect();
-        const b = cuoiCung.getBoundingClientRect();
-        const ax = a.left + a.width / 2 - g.left;
-        const ay = a.top + a.height / 2 - g.top;
-        const bx = b.left + b.width / 2 - g.left;
-        const by = b.top + b.height / 2 - g.top;
-        const ngang = Math.abs(by - ay) < rem(0.25);
-        const day = rem(0.1875); // độ dày ray 0.1875rem
-        const vt: ViTri = ngang
-          ? { left: ax, top: ay - day / 2, width: bx - ax, height: day }
-          : { left: ax - day / 2, top: ay, width: day, height: by - ay };
-        gsap.set([r, d], vt);
-        for (const el of [r, d, h]) el.dataset.huong = ngang ? "ngang" : "doc";
-        return { ngang, vt };
-      };
+    type ViTri = { left: number; top: number; width: number; height: number };
+    /** Đặt ray nối tâm vòng đầu và vòng cuối; trả về hướng và vị trí. */
+    const doDuong = (): { ngang: boolean; vt: ViTri } => {
+      const g = goc.getBoundingClientRect();
+      const a = dauTien.getBoundingClientRect();
+      const b = cuoiCung.getBoundingClientRect();
+      const ax = a.left + a.width / 2 - g.left;
+      const ay = a.top + a.height / 2 - g.top;
+      const bx = b.left + b.width / 2 - g.left;
+      const by = b.top + b.height / 2 - g.top;
+      const ngang = Math.abs(by - ay) < rem(0.25);
+      const day = rem(0.1875); // độ dày ray 0.1875rem
+      const vt: ViTri = ngang
+        ? { left: ax, top: ay - day / 2, width: bx - ax, height: day }
+        : { left: ax - day / 2, top: ay, width: day, height: by - ay };
+      for (const el of [r, d]) {
+        el.style.left = `${vt.left}px`;
+        el.style.top = `${vt.top}px`;
+        el.style.width = `${vt.width}px`;
+        el.style.height = `${vt.height}px`;
+      }
+      for (const el of [r, d, h]) el.dataset.huong = ngang ? "ngang" : "doc";
+      return { ngang, vt };
+    };
 
-      const sang = (tienDo: number) => {
-        const n = buoc.length - 1 || 1;
-        buoc.forEach((el, i) => {
-          // Bước đầu sáng khi đường bắt đầu chạy, các bước sau sáng khi đường chạm tới.
-          el.dataset.dat = String(i === 0 ? tienDo > 0.001 : tienDo >= i / n - 0.02);
-        });
-      };
+    const n = Math.max(1, buoc.length - 1);
+    /** Đường đã bắt đầu chạy: bước đầu sáng ngay, các bước sau sáng khi đường chạm tới. */
+    let daChay = false;
+    /** Tiến độ đường, 0 tới 1. */
+    let p = 0;
+    let duong = doDuong();
 
-      let duong = doDuong();
-      gsap.set(d, { scaleX: 0, scaleY: 0 });
-      const mm = gsap.matchMedia();
-
-      mm.add(CO_CHUYEN_DONG, () => {
-        const td = { p: 0 };
-        const capNhat = () => {
-          const { ngang, vt } = duong;
-          const p = td.p;
-          gsap.set(d, ngang ? { scaleX: p, scaleY: 1 } : { scaleY: p, scaleX: 1 });
-          // Chấm sáng ở đầu đường đang chạy.
-          const x = ngang ? vt.left + vt.width * p : vt.left + vt.width / 2;
-          const y = ngang ? vt.top + vt.height / 2 : vt.top + vt.height * p;
-          gsap.set(h, { left: x, top: y, autoAlpha: p > 0.001 && p < 0.999 ? 1 : 0 });
-          sang(p);
-        };
-
-        // Chạy từng đoạn: tới mỗi bước dừng một nhịp cho bước đó sáng lên.
-        const n = Math.max(1, buoc.length - 1);
-        const tl = gsap.timeline({
-          paused: true,
-          onStart: () => sang(0.01),
-          onComplete: () => {
-            d.dataset.xong = "true";
-          },
-        });
-        for (let k = 1; k <= n; k++) {
-          tl.to(td, { p: k / n, duration: 0.9, ease: "power2.inOut", onUpdate: capNhat }, k === 1 ? 0.25 : "+=0.25");
-        }
-
-        const st = ScrollTrigger.create({
-          trigger: goc,
-          start: "top 70%",
-          once: true,
-          onEnter: () => tl.play(),
-          // Đổi khổ màn: đo lại đường, giữ nguyên tiến độ đang có.
-          onRefresh: () => {
-            duong = doDuong();
-            capNhat();
-          },
-        });
-        capNhat();
-        return () => {
-          st.kill();
-          tl.kill();
-        };
+    const capNhat = () => {
+      const { ngang, vt } = duong;
+      d.style.transform = ngang ? `scale(${p}, 1)` : `scale(1, ${p})`;
+      // Chấm sáng ở đầu đường đang chạy.
+      const x = ngang ? vt.left + vt.width * p : vt.left + vt.width / 2;
+      const y = ngang ? vt.top + vt.height / 2 : vt.top + vt.height * p;
+      const hienDau = p > 0.001 && p < 0.999;
+      h.style.left = `${x}px`;
+      h.style.top = `${y}px`;
+      h.style.opacity = hienDau ? "1" : "0";
+      h.style.visibility = hienDau ? "visible" : "hidden";
+      buoc.forEach((el, i) => {
+        el.dataset.dat = String(i === 0 ? daChay : p >= i / n - 0.02);
       });
-    },
-    { scope: khung, dependencies: [ds.length] },
-  );
+    };
+    capNhat();
+
+    // Đổi khổ màn: đo lại đường, giữ nguyên tiến độ đang có.
+    const ro = new ResizeObserver(() => {
+      duong = doDuong();
+      capNhat();
+    });
+    ro.observe(goc);
+
+    // Chạy từng đoạn: tới mỗi bước dừng một nhịp cho bước đó sáng lên (dừng CHO giây rồi chạy DOAN giây, lặp n lần).
+    let khungHinh = 0;
+    const chay = () => {
+      daChay = true;
+      let batDau = 0;
+      const ve = (t: number) => {
+        batDau ||= t;
+        const giay = (t - batDau) / 1000;
+        const k = Math.min(n, Math.floor(giay / (CHO + DOAN)));
+        const trongDoan = Math.min(1, Math.max(0, (giay - k * (CHO + DOAN) - CHO) / DOAN));
+        p = k >= n ? 1 : (k + emVaoRa(trongDoan)) / n;
+        capNhat();
+        if (k < n) khungHinh = requestAnimationFrame(ve);
+        else d.dataset.xong = "true";
+      };
+      khungHinh = requestAnimationFrame(ve);
+    };
+
+    // Chạy MỘT lần khi mép trên khối lên tới 70% chiều cao màn.
+    const io = new IntersectionObserver(
+      ([muc]) => {
+        if (!muc?.isIntersecting) return;
+        io.disconnect();
+        chay();
+      },
+      { rootMargin: "0px 0px -30% 0px" },
+    );
+    if (nenGiamChuyenDong()) {
+      daChay = true;
+      p = 1;
+      capNhat();
+      d.dataset.xong = "true";
+    } else {
+      io.observe(goc);
+    }
+
+    return () => {
+      io.disconnect();
+      ro.disconnect();
+      cancelAnimationFrame(khungHinh);
+    };
+  }, [ds.length]);
 
   return (
     <ol ref={khung} className="relative grid gap-9 sm:grid-cols-3 sm:gap-6">

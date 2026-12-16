@@ -1,8 +1,8 @@
 /**
- * Điều kiện bật chuyển động (media query), MỘT chỗ cho cả site: gsap.matchMedia (lib/gsap), hướng dẫn tự chạy
+ * Điều kiện bật chuyển động (media query), MỘT chỗ cho cả site: đường tiến trình 3 bước, hướng dẫn tự chạy
  * của hình minh hoạ (features/giai-phap/hinh/HuongDan), trợ lý, dải slide tự chuyển cùng đọc ở đây.
  * CSS cũng theo: MA_GIAM_CHUYEN_DONG ghi data-giam-chuyen-dong lên <html>, globals.css cho `motion-reduce:` và
- * `motion-safe:` đọc thuộc tính đó. Tách khỏi lib/gsap để hình minh hoạ không kéo gsap theo.
+ * `motion-safe:` đọc thuộc tính đó, hiệu ứng xuất hiện (`.vao-lan-luot`, `data-aos`) cũng vậy.
  * Chủ site muốn animation chạy trên mọi máy, kể cả máy tắt "Hiệu ứng hoạt ảnh" của Windows
  * (máy đó báo prefers-reduced-motion: reduce), nên dùng "all". Muốn tôn trọng lại cài đặt đó
  * thì đổi thành "(prefers-reduced-motion: no-preference)".

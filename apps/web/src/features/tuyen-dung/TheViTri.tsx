@@ -11,7 +11,7 @@ export function TheViTri({ v }: { v: ViTriTuyenDung }) {
     { nhan: "Kinh nghiệm", giaTri: v.kinhNghiem },
   ];
   return (
-    <article className="group relative flex h-full w-full flex-col items-start rounded-2xl bg-white p-5 shadow-lg shadow-ink/5 transition duration-300 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-brand/12 sm:p-7">
+    <article className="group relative flex h-full w-full flex-col items-start rounded-2xl bg-white p-5 shadow-lg shadow-ink/5 transition duration-300 active:scale-[0.98] hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-brand/12 sm:p-7">
       <NhanTuyen gap={v.tuyenGap} />
       <h3 className="mt-3.5 mb-6 text-lg leading-snug transition-colors duration-300 group-hover:text-brand sm:mb-9 sm:text-xl">
         {/* Vùng bấm phủ cả thẻ. */}

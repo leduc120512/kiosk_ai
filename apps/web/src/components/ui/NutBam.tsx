@@ -14,7 +14,8 @@ const LOP_KIEU: Record<KieuNut, string> = {
 
 const lopNut = (kieu: KieuNut, className?: string) =>
   cn(
-    "inline-flex min-h-11 items-center justify-center rounded-full px-5 font-tieu-de text-sm font-medium transition hover:-translate-y-0.25 hover:shadow-md",
+    // active:scale: chạm trên điện thoại thì nút lún nhẹ (hover chỉ chạy ở máy có chuột).
+    "inline-flex min-h-11 items-center justify-center rounded-full px-5 font-tieu-de text-sm font-medium transition hover:-translate-y-0.25 hover:shadow-md active:scale-[0.97]",
     LOP_KIEU[kieu],
     className,
   );

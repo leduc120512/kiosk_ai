@@ -24,6 +24,8 @@ const EASE_LO_XO = "ease-[cubic-bezier(.22,1,.36,1)]";
  *    phía trên kèm nhãn, nút đổi thành dấu X. Esc hoặc bấm ra ngoài để thu lại. Kênh chưa có số / trang thì mở popup liên hệ.
  * 3. Nút lên đầu trang có vòng tiến độ đọc trang, chỉ hiện khi đã cuộn xuống.
  * Khung chat và danh sách kênh không mở cùng lúc (cùng chỗ phía trên). Khung nút không nhận chuột, chỉ các nút nhận.
+ * Mobile: nút nhỏ hơn web; cuộn xuống đọc thì cả cụm trượt ra mép phải cho khỏi che chữ, cuộn lên thì về (`lui-khi-cuon`, đi cùng header).
+ *   Đang mở khung chat hoặc danh sách kênh thì đứng yên.
  * Khung nav không dùng transform: khung chat trên mobile là `fixed` theo màn hình, transform ở tổ tiên sẽ làm lệch.
  */
 export function CtaNoi() {
@@ -35,23 +37,25 @@ export function CtaNoi() {
   const [vao, setVao] = useState(false);
   const [mo, setMo] = useState(false);
   const [thuTuIcon, setThuTuIcon] = useState(0);
-  const [tienDo, setTienDo] = useState(0);
   const [daCuon, setDaCuon] = useState(false);
   const goc = useRef<HTMLElement>(null);
+  /** Vòng tiến độ đọc trang: ghi thẳng vào SVG, không qua state, để cuộn không vẽ lại cả cụm nút. */
+  const vongTienDo = useRef<SVGCircleElement>(null);
 
   // Biểu tượng xoay vòng trên nút liên hệ thu gọn.
   const XOAY = [<IconDienThoai key="g" />, <IconZalo key="z" />, <IconMessenger key="m" />, <IconLich key="l" />];
 
   useEffect(() => {
     const hen = setTimeout(() => setVao(true), 800);
-    // Gom các sự kiện cuộn: tính tối đa 1 lần mỗi khung hình, làm tròn để React không vẽ lại liên tục.
+    // Gom các sự kiện cuộn: tính tối đa 1 lần mỗi khung hình. Chỉ `daCuon` là state (ít khi đổi).
     let khung = 0;
     const doCuon = () => {
       if (khung) return;
       khung = requestAnimationFrame(() => {
         khung = 0;
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        setTienDo(max > 0 ? Math.round(Math.min(1, window.scrollY / max) * 200) / 200 : 0);
+        const tienDo = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+        vongTienDo.current?.setAttribute("stroke-dashoffset", String(CHU_VI * (1 - tienDo)));
         setDaCuon(window.scrollY > window.innerHeight * 0.6);
       });
     };
@@ -89,12 +93,13 @@ export function CtaNoi() {
   }, [mo]);
 
   // Mọi nút tròn trong cụm cùng một cỡ và cùng viền, để cụm đều nhau.
-  const lopTron = "relative grid size-12 flex-none place-items-center rounded-full shadow-lg ring-2 ring-white sm:size-13";
+  const lopTron = "relative grid size-11 flex-none place-items-center rounded-full shadow-lg ring-2 ring-white sm:size-13";
   // Hiện dần lúc vào trang. Mobile: khung chat là tấm phủ đáy màn, các nút mờ đi bên dưới.
   const lopVao = cn(
     "transition duration-700 ease-[cubic-bezier(.2,.8,.2,1)]",
     vao ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0",
     vao && moTroLy && "opacity-0 sm:opacity-100",
+    !mo && !moTroLy && "lui-khi-cuon",
   );
 
   return (
@@ -115,7 +120,7 @@ export function CtaNoi() {
         ref={goc}
         aria-label="Liên hệ nhanh"
         className={cn(
-          "pointer-events-none fixed z-40 grid justify-items-end gap-3 sm:right-6 sm:bottom-6",
+          "pointer-events-none fixed z-40 grid justify-items-end gap-2.5 sm:right-6 sm:bottom-6 sm:gap-3",
           // Mobile: chừa vùng an toàn (tai thỏ, thanh home) khi máy có.
           "right-[max(0.75rem,env(safe-area-inset-right))] bottom-[max(1rem,calc(env(safe-area-inset-bottom)_+_0.5rem))]",
         )}
@@ -139,7 +144,7 @@ export function CtaNoi() {
               onFocus={() => void taiNoiDungTroLy()}
               className={cn(
                 lopTron,
-                "group pointer-events-auto bg-ink text-white transition duration-320 hover:scale-105",
+                "group pointer-events-auto bg-ink text-white transition duration-320 hover:scale-105 active:scale-90",
                 EASE_LO_XO,
                 moTroLy ? "shadow-ink/30" : "shadow-brand-dam/40",
               )}
@@ -254,7 +259,7 @@ export function CtaNoi() {
               setMo((v) => !v);
             }}
             className={cn(
-              "pointer-events-auto relative grid size-12 place-items-center rounded-full text-white shadow-lg ring-2 ring-white transition duration-500 hover:scale-105 sm:size-13",
+              "pointer-events-auto relative grid size-11 place-items-center rounded-full text-white shadow-lg ring-2 ring-white transition duration-500 hover:scale-105 active:scale-90 sm:size-13",
               mo ? "bg-ink shadow-ink/30" : "bg-linear-to-br from-brand to-messenger shadow-brand/40",
             )}
           >
@@ -299,19 +304,20 @@ export function CtaNoi() {
             tabIndex={daCuon ? 0 : -1}
             aria-hidden={!daCuon}
             className={cn(
-              "relative grid place-items-center overflow-hidden rounded-full bg-white text-brand shadow-lg ring-2 ring-white transition-all duration-500 hover:-translate-y-0.5",
-              daCuon ? "pointer-events-auto size-12 opacity-100 sm:size-13" : "size-0 opacity-0",
+              "relative grid place-items-center overflow-hidden rounded-full bg-white text-brand shadow-lg ring-2 ring-white transition-all duration-500 hover:-translate-y-0.5 active:scale-90",
+              daCuon ? "pointer-events-auto size-11 opacity-100 sm:size-13" : "size-0 opacity-0",
             )}
           >
             <svg viewBox="0 0 48 48" aria-hidden="true" className="absolute inset-0 size-full -rotate-90">
               <circle cx="24" cy="24" r="22" className="fill-none stroke-line stroke-2" />
               <circle
+                ref={vongTienDo}
                 cx="24"
                 cy="24"
                 r="22"
                 className="fill-none stroke-brand stroke-2 [stroke-linecap:round]"
                 strokeDasharray={CHU_VI}
-                strokeDashoffset={CHU_VI * (1 - tienDo)}
+                strokeDashoffset={CHU_VI}
               />
             </svg>
             <svg

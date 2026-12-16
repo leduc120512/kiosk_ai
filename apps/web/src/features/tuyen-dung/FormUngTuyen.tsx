@@ -8,7 +8,7 @@ import { LOP_O_NHAP } from "@/components/ui/lop-o-nhap";
 import { NutBam } from "@/components/ui/NutBam";
 import { OChon } from "@/components/ui/OChon";
 import { cn } from "@/lib/cn";
-import { duLieu } from "@/lib/du-lieu";
+import { guiDuLieu } from "@/lib/gui-du-lieu";
 
 const LOP_NHAN = "grid min-w-0 gap-1.5 text-sm font-medium text-txt";
 
@@ -48,7 +48,7 @@ export function FormUngTuyen({ ds, viTriDau, idTieuDe, dong }: FormUngTuyenProps
     setLoi("");
     setDangGui(true);
     try {
-      setKetQua(await duLieu.guiHoSoUngTuyen(kt.duLieu));
+      setKetQua(await guiDuLieu.guiHoSoUngTuyen(kt.duLieu));
     } catch {
       setLoi("Chưa gửi được, bạn thử lại sau ít phút.");
     } finally {

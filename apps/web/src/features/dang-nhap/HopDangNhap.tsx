@@ -80,9 +80,12 @@ export function HopDangNhap() {
             type="button"
             onClick={tat}
             aria-label="Đóng"
-            className="absolute top-3 right-3 grid size-10 place-items-center rounded-full text-mute hover:bg-soft"
+            className="absolute top-3 right-3 grid size-10 place-items-center rounded-full text-mute transition hover:bg-soft hover:text-ink"
           >
-            ✕
+            {/* Cùng biểu tượng với các hộp thoại khác (ký tự ✕ đổi hình theo font từng máy). */}
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4.5 fill-none stroke-current stroke-2 [stroke-linecap:round]">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
           </button>
           <div>
             <h2 id="tieu-de-dang-nhap" className="text-xl">
