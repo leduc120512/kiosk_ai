@@ -15,6 +15,8 @@ const thamSo = Object.fromEntries(
 );
 const chatLuong = Number(thamSo["chat-luong"] ?? 80);
 const rongToiDa = Number(thamSo["rong-toi-da"] ?? 1920);
+const GIOI_HAN = 1024 * 1024;
+const quaCo = [];
 
 async function duyet(thuMuc) {
   const ketQua = [];
@@ -40,4 +42,10 @@ for (const vao of dsAnh) {
     .webp({ quality: chatLuong })
     .toFile(ra);
   console.log(`${path.relative(THU_MUC_VAO, vao)} -> images/${tuongDoi.replaceAll("\\", "/")} (${Math.round(info.size / 1024)} KB)`);
+  // Quy định ảnh web: mỗi file dưới 1 MB (CLAUDE.md luật 5).
+  if (info.size >= GIOI_HAN) quaCo.push(tuongDoi);
+}
+if (quaCo.length) {
+  console.warn(`\nVượt 1 MB (quy định ảnh web): ${quaCo.join(", ")}. Chạy lại với --chat-luong=70 hoặc thu nhỏ ảnh gốc.`);
+  process.exitCode = 1;
 }

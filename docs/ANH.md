@@ -6,8 +6,8 @@ Tổng cộng 60 file. Banner và khối kêu gọi làm 2 bản (web, mobile), 
 
 ## Quy định chung
 
-- **Định dạng gửi:** JPG chất lượng cao (hoặc PNG), hệ màu sRGB. Web tự chuyển sang WebP.
-- **Bề rộng tối đa:** 1920px. Ảnh rộng hơn sẽ bị thu về 1920px khi chuyển.
+- **Định dạng gửi:** WebP, mỗi file dưới 1 MB, hệ màu sRGB. Quá 1 MB thì giảm chất lượng nén (khoảng 75 đến 85 là vừa), giữ đúng kích thước.
+- **Bề rộng tối đa:** 1920px, kể cả banner web.
 - **Banner, khối kêu gọi:** Làm 2 bản: bản web và bản mobile (tên thêm đuôi -mobile). Các ảnh khác làm 1 bản dùng chung.
 - **Không chèn chữ:** Chữ, nút, logo do web tự vẽ lên ảnh. Trừ ảnh chia sẻ mạng xã hội.
 - **Lớp phủ:** Banner và khối kêu gọi bị phủ lớp tối để chữ trắng dễ đọc: chọn ảnh sáng, rõ hình khối.
@@ -76,7 +76,7 @@ Tổng cộng 60 file. Banner và khối kêu gọi làm 2 bản (web, mobile), 
 
 ## Gắn ảnh vào code
 
-1. Đặt ảnh gốc (jpg, png) vào `apps/web/assets-goc/`, đúng tên file trong bảng, rồi chạy `pnpm webp` (ra `public/images/*.webp`, rộng tối đa 1920px).
+1. Ảnh nhận về là WebP dưới 1 MB: đặt thẳng vào `apps/web/public/images/`, đúng tên file trong bảng. Nếu nhận JPG, PNG thì đặt vào `apps/web/assets-goc/` rồi chạy `pnpm webp` (ra WebP rộng tối đa 1920px, báo file nào vượt 1 MB).
 2. Banner đầu trang: `NoiDungBanner` nhận `anh` (web) và `anhMobile` (mobile). Trang chi tiết giải pháp lấy từ `anhNen`, `anhNenMobile` trong `packages/shared/src/data/giai-phap.ts`.
 3. Khối kêu gọi: `KhoiKeuGoi` nhận `anh` và `anhMobile`.
 4. Có `anhMobile` thì `AnhTheoMan` dùng `<picture>`: dưới 640px chỉ tải ảnh mobile, từ 640px chỉ tải ảnh web.
