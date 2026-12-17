@@ -1,5 +1,6 @@
 import type {
   BaiViet,
+  ChinhSach,
   DuLieuTrangChu,
   GiaiPhap,
   HoSoUngTuyen,
@@ -19,6 +20,9 @@ export interface NguonDuLieu {
   layGiaiPhap(slug: string): Promise<GiaiPhap | null>;
   layDanhSachBaiViet(): Promise<BaiViet[]>;
   layBaiViet(slug: string): Promise<BaiViet | null>;
+  /** Các trang chính sách, điều khoản ở footer. */
+  layDanhSachChinhSach(): Promise<ChinhSach[]>;
+  layChinhSach(slug: string): Promise<ChinhSach | null>;
   /** Chỉ trả vị trí còn hạn nộp. */
   layViTriTuyenDung(): Promise<ViTriTuyenDung[]>;
   guiYeuCauTuVan(yeuCau: YeuCauTuVan): Promise<KetQuaGuiTuVan>;

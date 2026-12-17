@@ -4,7 +4,6 @@ import { CAU_HINH_SITE } from "@kiosk-web/shared/data";
 import type { MangXaHoi, MucMenu } from "@kiosk-web/shared/types";
 import { NutLienKet } from "@/components/ui/NutBam";
 import { LienKetFooter } from "./LienKetFooter";
-import { NhomGap } from "./NhomGap";
 
 const CONG_TY: MucMenu[] = [
   ...CAU_HINH_SITE.menuChinh,
@@ -45,11 +44,21 @@ function BieuTuongDong({ children }: { children: ReactNode }) {
   );
 }
 
-const lopLink = "inline-block py-1 text-white/65 transition hover:translate-x-0.5 hover:text-white";
+/** Một nhóm ở chân trang, luôn hiện đủ. Tên nhóm dùng <p> thay heading để không làm rối cây heading của trang. */
+function Nhom({ tieuDe, children }: { tieuDe: string; children: ReactNode }) {
+  return (
+    <>
+      <p className="mb-2.5 text-sm font-semibold text-white sm:mb-4 sm:tracking-[0.12em] sm:uppercase">{tieuDe}</p>
+      {children}
+    </>
+  );
+}
+
+const lopLink = "inline-block py-1.5 text-sm text-white/65 sm:py-1 sm:text-[0.9375rem] transition hover:translate-x-0.5 hover:text-white";
 
 /**
  * Footer nền tối: dải kêu gọi tư vấn, 4 cột (thương hiệu, công ty, chính sách, liên hệ), dòng bản quyền.
- * Mobile: ba nhóm liên kết gập lại, bấm mới mở (NhomGap).
+ * Mobile: hai nhóm liên kết đứng cạnh nhau, liên hệ nằm dưới; mọi mục hiện sẵn, không gập (chốt 17/12/2026).
  * Mọi thông tin lấy từ CAU_HINH_SITE (packages/shared/src/data/site.ts): đổi ở đó, không sửa ở đây.
  */
 export function Footer() {
@@ -77,8 +86,8 @@ export function Footer() {
           </NutLienKet>
         </div>
 
-        <div className="grid pt-8 pb-2 sm:grid-cols-2 sm:gap-10 sm:py-12 lg:grid-cols-[1.35fr_0.8fr_1.05fr_1.3fr] lg:gap-12">
-          <div className="grid content-start gap-3 pb-5 sm:gap-4 sm:pb-0">
+        <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-x-5 gap-y-8 py-8 sm:grid-cols-2 sm:gap-10 sm:py-12 lg:grid-cols-[1.35fr_0.8fr_1.05fr_1.3fr] lg:gap-12">
+          <div className="col-span-2 grid content-start gap-3 sm:col-span-1 sm:gap-4">
             <Image
               src="/images/logo-nen-toi.webp"
               alt={CAU_HINH_SITE.tenDayDu}
@@ -111,7 +120,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Công ty">
-            <NhomGap tieuDe="Kiosk AI">
+            <Nhom tieuDe="Kiosk AI">
               <ul className="grid gap-1">
                 {CONG_TY.map((m) => (
                   <li key={m.duongDan}>
@@ -119,11 +128,11 @@ export function Footer() {
                   </li>
                 ))}
               </ul>
-            </NhomGap>
+            </Nhom>
           </nav>
 
           <nav aria-label="Chính sách và điều khoản">
-            <NhomGap tieuDe="Chính sách và điều khoản">
+            <Nhom tieuDe="Chính sách và điều khoản">
               <ul className="grid gap-1">
                 {chinhSach.map((m) => (
                   <li key={m.duongDan}>
@@ -131,65 +140,67 @@ export function Footer() {
                   </li>
                 ))}
               </ul>
-            </NhomGap>
+            </Nhom>
           </nav>
 
-          <NhomGap tieuDe="Thông tin liên hệ">
-            <address className="grid gap-4 not-italic">
-              <p className="flex gap-3">
-                <BieuTuongDong>
-                  <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
-                  <circle cx="12" cy="9.5" r="2.5" />
-                </BieuTuongDong>
-                <span>
-                  {lienHe.diaChi}
-                  <a
-                    href={banDo}
-                    target="_blank"
-                    rel="noopener"
-                    className="ml-1.5 font-medium whitespace-nowrap text-brand-vien hover:text-white"
-                  >
-                    (Chỉ đường)
-                  </a>
-                </span>
-              </p>
-              <p className="flex gap-3">
-                <BieuTuongDong>
-                  <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
-                </BieuTuongDong>
-                <span>
-                  Hotline tư vấn: <b className="font-semibold text-white">{lienHe.hotline}</b>
-                </span>
-              </p>
-              <p className="flex gap-3">
-                <BieuTuongDong>
-                  <rect x="3" y="5" width="18" height="14" rx="2" />
-                  <path d="m3 7 9 6 9-6" />
-                </BieuTuongDong>
-                <span>
-                  Email: <b className="font-semibold text-white">{lienHe.email}</b>
-                </span>
-              </p>
-              <div className="flex gap-3">
-                <BieuTuongDong>
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 7v5l3 2" />
-                </BieuTuongDong>
-                <div>
-                  <p className="font-medium text-white">Giờ làm việc</p>
-                  {lienHe.gioLamViec.map((g) => (
-                    <p key={g} className="mt-0.5">
-                      {g}
-                    </p>
-                  ))}
-                  <p className="mt-2 text-sm text-white/50">Ngoài giờ, bạn để lại thông tin, chúng tôi gọi lại sớm nhất.</p>
+          <div className="col-span-2 sm:col-span-1">
+            <Nhom tieuDe="Thông tin liên hệ">
+              <address className="grid gap-4 not-italic">
+                <p className="flex gap-3">
+                  <BieuTuongDong>
+                    <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+                    <circle cx="12" cy="9.5" r="2.5" />
+                  </BieuTuongDong>
+                  <span>
+                    {lienHe.diaChi}
+                    <a
+                      href={banDo}
+                      target="_blank"
+                      rel="noopener"
+                      className="ml-1.5 font-medium whitespace-nowrap text-brand-vien hover:text-white"
+                    >
+                      (Chỉ đường)
+                    </a>
+                  </span>
+                </p>
+                <p className="flex gap-3">
+                  <BieuTuongDong>
+                    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+                  </BieuTuongDong>
+                  <span>
+                    Hotline tư vấn: <b className="font-semibold text-white">{lienHe.hotline}</b>
+                  </span>
+                </p>
+                <p className="flex gap-3">
+                  <BieuTuongDong>
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 7 9 6 9-6" />
+                  </BieuTuongDong>
+                  <span>
+                    Email: <b className="font-semibold text-white">{lienHe.email}</b>
+                  </span>
+                </p>
+                <div className="flex gap-3">
+                  <BieuTuongDong>
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </BieuTuongDong>
+                  <div>
+                    <p className="font-medium text-white">Giờ làm việc</p>
+                    {lienHe.gioLamViec.map((g) => (
+                      <p key={g} className="mt-0.5">
+                        {g}
+                      </p>
+                    ))}
+                    <p className="mt-2 text-sm text-white/50">Ngoài giờ, bạn để lại thông tin, chúng tôi gọi lại sớm nhất.</p>
+                  </div>
                 </div>
-              </div>
-            </address>
-          </NhomGap>
+              </address>
+            </Nhom>
+          </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-2 pt-5 pb-24 text-xs text-white/45 sm:border-t sm:border-white/10 sm:py-6 sm:text-sm sm:flex-row">
+        <div className="flex flex-col justify-between gap-2 border-t border-white/10 pt-5 pb-24 text-xs text-white/45 sm:py-6 sm:text-sm sm:flex-row">
           <span>
             © {new Date().getFullYear()} {CAU_HINH_SITE.ten}. Bảo lưu mọi quyền.
           </span>

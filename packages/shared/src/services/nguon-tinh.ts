@@ -2,6 +2,11 @@ import { DS_BAI_VIET, DS_GIAI_PHAP, DS_VI_TRI_TUYEN_DUNG, DU_LIEU_TRANG_CHU } fr
 import type { NguonDuLieu } from "./nguon-du-lieu";
 import { guiTinh } from "./nguon-gui";
 
+/**
+ * Nội dung chính sách dài (khoảng 40 KB) nên tải động: khung trợ lý chạy nguồn này ở trình duyệt, không kéo theo phần nó không dùng.
+ */
+const taiChinhSach = async () => (await import("../data/chinh-sach")).DS_CHINH_SACH;
+
 /** Nguồn dữ liệu tĩnh: dùng trong lúc chưa có backend. */
 export const nguonTinh: NguonDuLieu = {
   async layTrangChu() {
@@ -18,6 +23,12 @@ export const nguonTinh: NguonDuLieu = {
   },
   async layBaiViet(slug) {
     return DS_BAI_VIET.find((b) => b.slug === slug) ?? null;
+  },
+  async layDanhSachChinhSach() {
+    return taiChinhSach();
+  },
+  async layChinhSach(slug) {
+    return (await taiChinhSach()).find((c) => c.slug === slug) ?? null;
   },
   async layViTriTuyenDung() {
     const homNay = new Date().toISOString().slice(0, 10);

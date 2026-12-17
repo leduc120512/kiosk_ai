@@ -1,8 +1,10 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { CAU_HINH_SITE } from "@kiosk-web/shared/data";
 import { KhiHien } from "@/components/motion/KhiHien";
 import { ChuDoLen } from "@/components/motion/TheDoChu";
 import { BongChat } from "@/components/ui/BongChat";
+import { NutVideo } from "@/features/video/NutVideo";
 import { cn } from "@/lib/cn";
 
 const O_CHU = "relative isolate grid content-between gap-4 overflow-hidden rounded-3xl p-5 text-white sm:p-7";
@@ -68,6 +70,7 @@ export function KhoiMoDau() {
               className="object-cover object-[50%_25%]"
             />
             <figcaption className="absolute bottom-3.5 left-3.5 rounded-full bg-white/90 px-2.5 py-0.75 text-xs text-txt">Ảnh minh hoạ</figcaption>
+            {CAU_HINH_SITE.videoGioiThieu ? <NutVideo video={CAU_HINH_SITE.videoGioiThieu} kieu="phu" /> : null}
           </figure>
           <OAnhNen anh="/images/demo/huan-luyen.webp" lopNen="bg-ink" lopPhu="from-ink from-25% via-ink/80 to-ink/60" noiDung={SU_MENH} />
           <KhiHien

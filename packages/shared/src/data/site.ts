@@ -1,4 +1,5 @@
 import type { CauHinhSite } from "../types";
+import { VIDEO_GIOI_THIEU } from "./video";
 
 /** Cấu hình site tĩnh. Khi có backend có thể chuyển sang API cấu hình. */
 export const CAU_HINH_SITE: CauHinhSite = {
@@ -29,12 +30,13 @@ export const CAU_HINH_SITE: CauHinhSite = {
     mangXaHoi: { facebook: "", youtube: "", tiktok: "", linkedin: "" },
   },
   chinhSach: [
-    { nhan: "Điều khoản dịch vụ", duongDan: "/dieu-khoan-dich-vu", dangPhatTrien: true },
-    { nhan: "Chính sách bảo mật thông tin", duongDan: "/chinh-sach-bao-mat", dangPhatTrien: true },
-    { nhan: "Bảo vệ dữ liệu cá nhân", duongDan: "/bao-ve-du-lieu-ca-nhan", dangPhatTrien: true },
-    { nhan: "Chính sách thanh toán", duongDan: "/chinh-sach-thanh-toan", dangPhatTrien: true },
-    { nhan: "Chính sách dùng thử", duongDan: "/chinh-sach-dung-thu", dangPhatTrien: true },
-    { nhan: "Hỗ trợ và bảo hành", duongDan: "/ho-tro-bao-hanh", dangPhatTrien: true },
-    { nhan: "Huỷ dịch vụ và hoàn tiền", duongDan: "/huy-dich-vu-hoan-tien", dangPhatTrien: true },
+    { nhan: "Điều khoản dịch vụ", duongDan: "/dieu-khoan-dich-vu" },
+    { nhan: "Chính sách bảo mật thông tin", duongDan: "/chinh-sach-bao-mat" },
+    { nhan: "Bảo vệ dữ liệu cá nhân", duongDan: "/bao-ve-du-lieu-ca-nhan" },
+    { nhan: "Chính sách thanh toán", duongDan: "/chinh-sach-thanh-toan" },
+    { nhan: "Chính sách dùng thử", duongDan: "/chinh-sach-dung-thu" },
+    { nhan: "Hỗ trợ và bảo hành", duongDan: "/ho-tro-bao-hanh" },
+    { nhan: "Huỷ dịch vụ và hoàn tiền", duongDan: "/huy-dich-vu-hoan-tien" },
   ],
+  videoGioiThieu: VIDEO_GIOI_THIEU,
 };

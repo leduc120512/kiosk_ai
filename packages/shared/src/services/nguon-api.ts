@@ -1,5 +1,6 @@
 import type {
   BaiViet,
+  ChinhSach,
   DuLieuTrangChu,
   GiaiPhap,
   KetQuaGui,
@@ -70,7 +71,9 @@ export function taoNguonApi({ urlGoc, tuyChonMacDinh }: CauHinhNguonApi): NguonD
     layGiaiPhap: (slug) => goiHoacNull<GiaiPhap>(`/giai-phap/${encodeURIComponent(slug)}`),
     layDanhSachBaiViet: () => goi<BaiViet[]>("/tin-tuc"),
     layBaiViet: (slug) => goiHoacNull<BaiViet>(`/tin-tuc/${encodeURIComponent(slug)}`),
-    layViTriTuyenDung: () => goi<ViTriTuyenDung[]>("/tuyen-dung", { cache: "no-store" }),
+    layDanhSachChinhSach: () => goi<ChinhSach[]>("/chinh-sach"),
+    layChinhSach: (slug) => goiHoacNull<ChinhSach>(`/chinh-sach/${encodeURIComponent(slug)}`),
+    layViTriTuyenDung: () => goi<ViTriTuyenDung[]>("/tuyen-dung"),
     guiYeuCauTuVan: (yeuCau) =>
       goi<KetQuaGuiTuVan>("/lien-he", { method: "POST", body: JSON.stringify(yeuCau), cache: "no-store" }),
     dangKyNhanTin: (email) =>

@@ -3,6 +3,7 @@ import { Fragment, type ReactNode } from "react";
 import type { GiaiPhap } from "@kiosk-web/shared/types";
 import { DaiSlide } from "@/components/slider/DaiSlide";
 import { BieuTuong, NetBieuTuong } from "@/components/ui/BieuTuong";
+import { NutVideo } from "@/features/video/NutVideo";
 import { cn } from "@/lib/cn";
 import { HinhGon } from "./hoat-canh/HinhGon";
 import { HoatCanhChungTu } from "./hoat-canh/HoatCanhChungTu";
@@ -10,9 +11,9 @@ import { HoatCanhKiosk } from "./hoat-canh/HoatCanhKiosk";
 import { HoatCanhTroLy } from "./hoat-canh/HoatCanhTroLy";
 
 const LOP_THE =
-  "bong-the grid w-full content-start overflow-hidden rounded-3xl border border-line bg-white transition duration-300 sm:w-auto sm:gap-5 sm:p-7 sm:shadow-xs sm:hover:-translate-y-0.75 sm:hover:border-brand-vien sm:hover:shadow-2xl sm:hover:shadow-brand/20";
+  "group bong-the relative isolate grid w-full content-start overflow-hidden rounded-3xl border border-line bg-white transition duration-300 sm:w-auto sm:gap-5 sm:p-7 sm:shadow-xs sm:hover:-translate-y-0.75 sm:hover:border-brand-vien sm:hover:shadow-2xl sm:hover:shadow-brand/20";
 
-/** Phần chữ của một thẻ: nhãn, h3, mô tả, link chi tiết (chỉ mobile). Render ở server, hai giao diện dùng chung. */
+/** Phần chữ của một thẻ: nhãn, h3, mô tả, dòng "Xem chi tiết" (chỉ mobile), nút xem video. Link ở h3 phủ ra cả thẻ. Render ở server, hai giao diện dùng chung. */
 function PhanChu({ g }: { g: GiaiPhap }) {
   return (
     <div className="grid content-start gap-2 px-4.5 pt-4 pb-5 sm:gap-3 sm:p-0">
@@ -20,14 +21,21 @@ function PhanChu({ g }: { g: GiaiPhap }) {
         <BieuTuong khoa={g.bieuTuong} co="nho" />
         {g.nhan}
       </span>
-      <h3 className="text-[1.0625rem] sm:text-xl">{g.tieuDe}</h3>
+      <h3 className="text-[1.0625rem] sm:text-xl">
+        <Link href={`/giai-phap/${g.slug}`} className="transition-colors group-hover:text-brand after:absolute after:inset-0 after:z-1">
+          {g.tieuDe}
+        </Link>
+      </h3>
       <p className="text-sm text-txt sm:text-base">{g.moTaNgan}</p>
-      <Link href={`/giai-phap/${g.slug}`} prefetch={false} className="-my-1.5 inline-flex items-center gap-1 justify-self-start py-1.5 text-sm font-semibold text-brand sm:hidden">
-        Xem chi tiết
-        <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]">
-          <path d="M9 6l6 6-6 6" />
-        </svg>
-      </Link>
+      <div className="flex items-center justify-between gap-3">
+        <span aria-hidden="true" className="-my-1.5 inline-flex items-center gap-1 py-1.5 text-sm font-semibold text-brand sm:hidden">
+          Xem chi tiết
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]">
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </span>
+        {g.video ? <NutVideo video={g.video} kieu="nho" /> : null}
+      </div>
     </div>
   );
 }

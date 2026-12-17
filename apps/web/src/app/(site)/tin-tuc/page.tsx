@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Khoi } from "@/components/ui/Khoi";
 import { KhoiKeuGoi } from "@/components/ui/KhoiKeuGoi";
-import { NoiDungBanner } from "@/components/ui/NoiDungBanner";
+import { LOP_BANNER, NoiDungBanner } from "@/components/ui/NoiDungBanner";
 import { FormNhanTin } from "@/features/tin-tuc/FormNhanTin";
 import { TimBai } from "@/features/tin-tuc/TimBai";
 import { duLieu } from "@/lib/du-lieu";
@@ -20,8 +20,7 @@ export default async function DanhSachTinTuc() {
   const ds = await duLieu.layDanhSachBaiViet();
   return (
     <>
-      {/* Bỏ nội dung bài trước khi gửi xuống client: thẻ chỉ cần phần tóm tắt. */}
-      <TimBai ds={ds.map(({ noiDung: _noiDung, ...b }) => b)}>
+      <section className={`${LOP_BANNER} min-h-72 sm:min-h-128`}>
         <NoiDungBanner
           anh="/images/banner-tin-tuc.webp"
           moTaAnh="Bàn làm việc có máy tính xách tay, giấy ghi chú và tài liệu"
@@ -35,7 +34,9 @@ export default async function DanhSachTinTuc() {
           lopTieuDe="text-[2rem] sm:text-5xl"
           moTa="Tin từ Kiosk AI, kinh nghiệm đưa AI vào phần mềm và ghi chép từ các dự án triển khai thật."
         />
-      </TimBai>
+      </section>
+      {/* Bỏ nội dung bài trước khi gửi xuống client: thẻ chỉ cần phần tóm tắt. */}
+      <TimBai ds={ds.map(({ noiDung: _noiDung, ...b }) => b)} />
       <Khoi className="pt-0">
         <KhoiKeuGoi
           anh="/images/demo/ghi-tai-lieu.webp"

@@ -34,7 +34,7 @@ export function CotTinTuc({ ds, tatCa, chuDe }: CotTinTucProps) {
         <section className={LOP_O}>
           <h2 className="mb-4 text-lg">Bài viết liên quan</h2>
           <DanhSachDongBai ds={ds} />
-          <Link href="/tin-tuc" prefetch={false} className="mt-4 inline-flex min-h-10 items-center text-sm font-medium text-brand hover:underline">
+          <Link href="/tin-tuc" className="mt-4 inline-flex min-h-10 items-center text-sm font-medium text-brand hover:underline">
             Xem tất cả tin tức
           </Link>
         </section>
@@ -46,7 +46,6 @@ export function CotTinTuc({ ds, tatCa, chuDe }: CotTinTucProps) {
             <li key={ten}>
               <Link
                 href={`/tin-tuc?chuDe=${encodeURIComponent(ten)}`}
-                prefetch={false}
                 className={cn(
                   "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm transition-colors hover:border-ink",
                   ten === chuDe ? "border-brand-vien bg-brand-nhat font-medium text-brand" : "border-line text-txt",

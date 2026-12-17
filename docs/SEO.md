@@ -22,6 +22,7 @@
 | JSON-LD Organization | `src/app/(site)/layout.tsx` |
 | JSON-LD FAQPage, Article | `KhoiCauHoi.tsx`, `tin-tuc/[slug]/page.tsx` |
 | Trang 404 `noindex` | `src/app/not-found.tsx` |
+| Trang chính sách còn số liệu tạm `[[...]]`: `noindex`, không vào sitemap; bỏ hết ngoặc là tự vào lại | `src/app/(site)/[chinhSach]/page.tsx`, `src/app/sitemap.ts` |
 | Link "Bỏ qua menu" | `src/app/(site)/layout.tsx` |
 
 ## Biến môi trường

@@ -6,6 +6,9 @@ export const dinhDangNgay = (iso: string): string => {
   return ngay && thang && nam ? `${ngay}/${thang}/${nam}` : iso;
 };
 
+/** Thời lượng video: 75 thành "1:15". */
+export const dinhDangThoiLuong = (giay: number): string => `${Math.floor(giay / 60)}:${String(Math.round(giay) % 60).padStart(2, "0")}`;
+
 /** Điền giá trị vào mẫu câu có chỗ trống `{ten}`: dienMau("Có {so} gói", { so: 3 }) ra "Có 3 gói". */
 export const dienMau = (mau: string, giaTri: Record<string, string | number>): string =>
   mau.replace(/\{(\w+)\}/g, (_, khoa: string) => String(giaTri[khoa] ?? ""));

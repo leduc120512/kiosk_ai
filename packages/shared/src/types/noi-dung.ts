@@ -34,6 +34,21 @@ export type KhoaBieuTuong =
   | "danhsach"
   | "qua";
 
+/** Video bật trong hộp phát (NutVideo). Phải có `tep` hoặc `youtube`. */
+export interface Video {
+  ten: string;
+  /** File mp4 (H.264) trong public/video, vd "/video/kiosk.mp4". Thay video thì đổi luôn tên file vì trình duyệt giữ bản cũ rất lâu. */
+  tep?: string;
+  /** Mã video YouTube (phần sau "v="). Có mã này thì phát từ YouTube, không dùng `tep`. */
+  youtube?: string;
+  /** Ảnh hiện trong lúc chờ video, webp 1280x720 trong public/images/video. */
+  anhBia: string;
+  /** Giây. */
+  thoiLuong: number;
+  /** Dòng nhỏ dưới video, vd "Hoạt cảnh minh hoạ, dữ liệu mẫu." */
+  ghiChu?: string;
+}
+
 export interface NganhNghe {
   id: string;
   bieuTuong: KhoaBieuTuong;
@@ -86,6 +101,8 @@ export interface GiaiPhap {
    * Để tuỳ chọn vì nguồn API có thể chưa trả trường này; thiếu thì trang chi tiết ẩn khối ví dụ.
    */
   viDu?: ViDuGiaiPhap[];
+  /** Có video thì hiện nút "Xem video" ở trang chủ và trang chi tiết. */
+  video?: Video;
 }
 
 /** Một tình huống minh hoạ cách dùng giải pháp. */
@@ -136,6 +153,8 @@ export interface BaiViet {
   anh?: string;
   /** Mô tả ảnh (alt). Có `anh` thì phải có. */
   moTaAnh?: string;
+  /** Có video thì ảnh bìa trong bài có nút bật, ảnh ở danh sách có dấu video. */
+  video?: Video;
   /** Ảnh bìa vẽ sẵn khi chưa có `anh`. */
   bieuTuong: KhoaBieuTuong;
   mauBia: MauBia;

@@ -53,7 +53,7 @@ Tổng cộng 60 file. Banner và khối kêu gọi làm 2 bản (web, mobile), 
 
 | Chỗ dùng | Số ảnh | Web (px) | Mobile (px) | Tên file | Đang hiện (px) | Lưu ý |
 | --- | --- | --- | --- | --- | --- | --- |
-| Banner trang danh sách | 1 | 1920 × 1080 | 1080 × 2100 | `banner-tuyen-dung` + `-mobile` | web 1280–1920 × 738–1004, mobile 360–430 × 691–826 | Banner gần cao cả màn hình. Web: chữ bên trái, chủ thể nửa phải. Mobile: phủ tối 70%, chủ thể 1/3 trên. |
+| Banner trang danh sách | 1 | 1920 × 1080 | 1080 × 2100 | `banner-tuyen-dung` + `-mobile` | web 1280–1920 × 738–1004, mobile 360–430 × 721–861 | Banner gần cao cả màn hình. Web: chữ bên trái, chủ thể nửa phải. Mobile: phủ tối 70%, chủ thể 1/3 trên. |
 | Banner trang chi tiết vị trí | 1 | 1920 × 400 | 1080 × 720 | `banner-tuyen-dung-chi-tiet` + `-mobile` | web 1280–1920 × 286–352, mobile 360–430 × 236–282 | Không bắt buộc: chưa có thì dùng chung ảnh trang danh sách (bị cắt còn dải mỏng). |
 | Ảnh đội ngũ (khối Vì sao chọn Kiosk AI) | 1 | 1600 × 1200 | dùng chung bản web | `nhom` | web 449 × 354, mobile 358 × 208 | Dùng chung ảnh đội ngũ ở Trang chủ. |
 | Khối kêu gọi Quy trình tuyển dụng | 1 | 1920 × 360 | 1080 × 720 | `keu-goi-tuyen-dung` + `-mobile` | web 1320 × 178, mobile 358 × 201 | Phủ tối mạnh: ảnh sáng, chủ thể nửa phải. |
@@ -67,6 +67,14 @@ Tổng cộng 60 file. Banner và khối kêu gọi làm 2 bản (web, mobile), 
 | Khối Câu chuyện (đổi theo tab) | 3 | 1200 × 720 | dùng chung bản web | `cau-chuyen-1, cau-chuyen-2, cau-chuyen-3` | web 600 × 360, mobile 376 × 235 | Ba chặng: câu hỏi quen của người dùng, nhóm bắt tay làm Kiosk AI, mở rộng giải pháp. |
 | Thẻ đội ngũ theo vai trò | 4 | 800 × 400 | dùng chung bản web | `doi-ky-su-ai, doi-ky-su-phan-mem, doi-tu-van, doi-ho-tro` | web 317 × 147, mobile 284 × 160 | Ảnh người thật đúng vai trò, chủ thể ở giữa. |
 | Khối kêu gọi cuối trang | 1 | 1920 × 360 | 1080 × 720 | `keu-goi-gioi-thieu` + `-mobile` | web 1320 × 228, mobile 358 × 231 | Phủ tối mạnh: ảnh sáng, chủ thể nửa phải. |
+
+## Chính sách (7 trang ở footer)
+
+Không bắt buộc, chưa tính vào tổng số file ở đầu tài liệu. Đang mượn ảnh trong `images/demo`.
+
+| Chỗ dùng | Số ảnh | Web (px) | Mobile (px) | Tên file | Đang hiện (px) | Lưu ý |
+| --- | --- | --- | --- | --- | --- | --- |
+| Banner đầu trang | 7 | 1920 × 800 | dùng chung bản web | theo đường dẫn, vd `cs-dieu-khoan-dich-vu` | web 1440 × 364, mobile 390 × 290 | Phủ xanh từ bên trái: chủ thể nửa phải. Đổi ảnh ở `anh` trong `packages/shared/src/data/chinh-sach.ts`. |
 
 ## Dùng chung (`mọi trang`)
 

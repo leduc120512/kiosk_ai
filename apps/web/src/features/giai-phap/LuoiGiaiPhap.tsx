@@ -1,6 +1,5 @@
-import Link from "next/link";
 import type { GiaiPhap } from "@kiosk-web/shared/types";
-import { BieuTuong } from "@/components/ui/BieuTuong";
+import { TheGon } from "@/components/ui/TheGon";
 import { cn } from "@/lib/cn";
 
 interface LuoiGiaiPhapProps {
@@ -16,20 +15,13 @@ export function LuoiGiaiPhap({ ds, toi, className }: LuoiGiaiPhapProps) {
     <ul className={cn("grid w-full gap-2.5 text-left sm:grid-cols-3 sm:gap-3.5", className)}>
       {ds.map((g) => (
         <li key={g.slug}>
-          <Link
+          <TheGon
             href={toi === "khoi" ? `#${g.slug}` : `/giai-phap/${g.slug}`}
-            prefetch={false}
-            className="bong-the flex h-full items-center gap-3.5 rounded-2xl border border-line bg-white p-3.5 transition duration-300 active:scale-[0.98] hover:-translate-y-0.5 hover:border-brand-vien hover:shadow-xl hover:shadow-brand/10 sm:items-start sm:p-5"
-          >
-            <BieuTuong khoa={g.bieuTuong} />
-            <span className="min-w-0 flex-1">
-              <b className="block leading-snug font-semibold">{g.ten}</b>
-              <small className="mt-0.5 line-clamp-2 block text-[0.8125rem] leading-normal text-pretty text-txt sm:mt-1 sm:line-clamp-none sm:text-sm">{g.tomTat}</small>
-            </span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4.5 flex-none fill-none stroke-mute stroke-2 [stroke-linecap:round] [stroke-linejoin:round] sm:hidden">
-              <path d="M9 6l6 6-6 6" />
-            </svg>
-          </Link>
+            prefetch={toi === "khoi" ? false : undefined}
+            bieuTuong={g.bieuTuong}
+            ten={g.ten}
+            moTa={g.tomTat}
+          />
         </li>
       ))}
     </ul>

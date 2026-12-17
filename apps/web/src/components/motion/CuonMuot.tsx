@@ -68,7 +68,8 @@ export function CuonMuot() {
     const bam = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
-      if (!(a instanceof HTMLAnchorElement) || a.target === "_blank") return;
+      // data-tu-cuon: nơi đặt link tự tính chỗ dừng và tự cuộn (mục lục trang chính sách).
+      if (!(a instanceof HTMLAnchorElement) || a.target === "_blank" || a.hasAttribute("data-tu-cuon")) return;
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin || !url.hash) return;
       if (url.hash === `#${ID_FORM_LIEN_HE}`) {

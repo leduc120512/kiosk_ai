@@ -4,3 +4,4 @@ export * from "./giai-phap";
 export * from "./tin-tuc";
 export * from "./tuyen-dung";
 export * from "./tro-ly";
+// Không xuất "./chinh-sach" ở đây: nội dung dài, nguonTinh tải động khi cần.

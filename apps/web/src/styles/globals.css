@@ -292,15 +292,12 @@ html[data-phong] {
 }
 
 /*
- * Chiều cao header cố định (Header.tsx). Dưới 1024px header có hai hàng: hàng logo (h-14, từ 640px h-19) và hàng menu NavMobile (h-10).
- * Từ 1024px menu nằm cùng hàng logo nên chỉ còn h-19. Dùng cho: pt của main, ô tìm kiếm, khối ghim, banner cao full màn, scroll-padding.
+ * Chiều cao header cố định (Header.tsx): mobile h-16, từ 640px h-19.
+ * Dùng cho: pt của main, ô tìm kiếm, menu mobile, khối ghim, banner cao full màn, scroll-padding.
  */
 :root {
-  --cao-header: 6rem;
+  --cao-header: 4rem;
   @variant sm {
-    --cao-header: 7.25rem;
-  }
-  @variant lg {
     --cao-header: 4.75rem;
   }
 }
@@ -547,6 +544,19 @@ dialog.hop-hien[open]::backdrop {
     opacity: 1;
     transform: none;
   }
+  /* Thanh màu chạy ra từ trái khi cuộn tới (mốc thời gian, biểu đồ thời hạn ở trang chính sách), cùng thứ tự --tt. */
+  .lon-dan {
+    transition: clip-path 0.8s var(--ease-muot);
+    transition-delay: calc(var(--tt, 0) * 0.15s);
+  }
+  @media (scripting: enabled) {
+    :where(html:not([data-giam-chuyen-dong]) [data-chay]:not([data-xem="true"])) .lon-dan {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+  [data-xem="true"] .lon-dan {
+    clip-path: inset(0);
+  }
   /* Khối ra khỏi màn thì dừng mọi hoạt cảnh lặp, đỡ tốn máy. */
   [data-chay="false"] *,
   [data-chay="false"] *::before,
@@ -612,3 +622,71 @@ dialog.hop-hien[open]::backdrop {
   }
 }
 
+/*
+ * BẢN IN của trang chính sách (nút "In hoặc lưu PDF"): chỉ còn tiêu đề, ba ý chính và nội dung, nền trắng chữ đen.
+ * Viết ngoài @layer để thắng class tiện ích. Chỉ áp cho trang có `.trang-chinh-sach`, trang khác in như cũ.
+ */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  html:has(.trang-chinh-sach) {
+    --cao-header: 0rem;
+    font-size: 10.5pt;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  body:has(.trang-chinh-sach) {
+    background: var(--color-white);
+
+    > header,
+    > footer,
+    > nav {
+      display: none;
+    }
+  }
+  .trang-chinh-sach {
+    .khung {
+      max-width: none;
+      padding: 0;
+    }
+    /* Banner: bỏ ảnh, lớp phủ, đường dẫn; chữ trắng thành chữ đen. */
+    .dau-chinh-sach {
+      min-height: 0;
+      padding: 0 0 1.25rem;
+      background: none;
+      color: var(--color-ink);
+
+      > :not(.khung),
+      nav {
+        display: none;
+      }
+      p,
+      .vao-lan-luot > div {
+        color: var(--color-txt);
+      }
+      .vao-lan-luot {
+        padding: 0;
+      }
+    }
+    .vao-lan-luot > * {
+      animation: none;
+    }
+    /* Phần chưa cuộn tới vẫn phải in ra. */
+    .lon-dan {
+      clip-path: none;
+    }
+    .hien-lan {
+      opacity: 1;
+      transform: none;
+    }
+    h2,
+    h3 {
+      break-after: avoid;
+    }
+    tr,
+    li {
+      break-inside: avoid;
+    }
+  }
+}

@@ -12,7 +12,7 @@ export function DanhSachDongBai({ ds }: { ds: TomTatBai[] }) {
           <BiaBai b={b} nho sizes="6rem" className="aspect-4/3 rounded-xl" />
           <div className="grid gap-1">
             <h3 className="line-clamp-2 text-[0.9375rem] leading-snug font-medium">
-              <Link href={`/tin-tuc/${b.slug}`} prefetch={false} className="transition-colors group-hover:text-brand after:absolute after:inset-0">
+              <Link href={`/tin-tuc/${b.slug}`} className="transition-colors group-hover:text-brand after:absolute after:inset-0">
                 {b.tieuDe}
               </Link>
             </h3>

@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import type { Video } from "../types";
 
 /** Trạng thái giao diện dùng chung (không phải dữ liệu server). */
 interface TrangThaiGiaoDien {
@@ -8,6 +9,8 @@ interface TrangThaiGiaoDien {
   moMenuMobile: boolean;
   /** Hộp ứng tuyển: null là đóng, "" là gửi hồ sơ chung, còn lại là id vị trí. */
   ungTuyen: string | null;
+  /** Video đang mở trong hộp phát, null là đóng. */
+  video: Video | null;
   thongBao: string | null;
   batDangNhap: () => void;
   tatDangNhap: () => void;
@@ -15,6 +18,8 @@ interface TrangThaiGiaoDien {
   tatLienHe: () => void;
   batUngTuyen: (idViTri: string) => void;
   tatUngTuyen: () => void;
+  batVideo: (video: Video) => void;
+  tatVideo: () => void;
   datMenuMobile: (mo: boolean) => void;
   hienThongBao: (noiDung: string) => void;
   tatThongBao: () => void;
@@ -25,6 +30,7 @@ export const useGiaoDienStore = create<TrangThaiGiaoDien>()((set) => ({
   moLienHe: false,
   moMenuMobile: false,
   ungTuyen: null,
+  video: null,
   thongBao: null,
   batDangNhap: () => set({ moDangNhap: true, moMenuMobile: false }),
   tatDangNhap: () => set({ moDangNhap: false }),
@@ -32,6 +38,8 @@ export const useGiaoDienStore = create<TrangThaiGiaoDien>()((set) => ({
   tatLienHe: () => set({ moLienHe: false }),
   batUngTuyen: (idViTri) => set({ ungTuyen: idViTri }),
   tatUngTuyen: () => set({ ungTuyen: null }),
+  batVideo: (video) => set({ video }),
+  tatVideo: () => set({ video: null }),
   datMenuMobile: (mo) => set({ moMenuMobile: mo }),
   hienThongBao: (noiDung) => set({ thongBao: noiDung }),
   tatThongBao: () => set({ thongBao: null }),

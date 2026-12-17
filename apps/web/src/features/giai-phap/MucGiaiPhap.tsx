@@ -1,6 +1,7 @@
 import type { GiaiPhap } from "@kiosk-web/shared/types";
 import { NutLienKet } from "@/components/ui/NutBam";
 import { Nhan } from "@/components/ui/Nhan";
+import { NutVideo } from "@/features/video/NutVideo";
 import { cn } from "@/lib/cn";
 import { HaiDanhSach } from "./HaiDanhSach";
 import { HinhGiaiPhap } from "./HinhGiaiPhap";
@@ -22,6 +23,7 @@ export function MucGiaiPhap({ g, daoBen = false }: { g: GiaiPhap; daoBen?: boole
           <NutLienKet href={`/giai-phap/${g.slug}`} kieu="vien">
             Xem chi tiết
           </NutLienKet>
+          {g.video ? <NutVideo video={g.video} kieu="nho" className="min-h-11 pr-4 pl-2 font-tieu-de" /> : null}
         </div>
       </div>
       <HinhGiaiPhap g={g} />

@@ -1,4 +1,5 @@
 import type { BaiViet } from "../types";
+import { VIDEO_GIAI_PHAP } from "./video";
 
 /** Phần chung của bài mẫu. Viết xong bài thật thì bỏ `...MAU`, điền noiDung, bài sẽ tự vào sitemap. */
 const MAU = { banMau: true, tacGia: "Kiosk AI", noiDung: ["Nội dung mẫu, chờ biên tập."] } satisfies Partial<BaiViet>;
@@ -22,6 +23,7 @@ export const DS_BAI_VIET: BaiViet[] = [
   {
     ...MAU,
     slug: "ra-mat-tro-ly-chi-duong-trong-phan-mem",
+    video: VIDEO_GIAI_PHAP.troLy,
     chuDe: "Tin công ty",
     tieuDe: "Kiosk AI ra mắt trợ lý chỉ đường trong phần mềm",
     tomTat: "Trợ lý mới không chỉ trả lời bằng chữ mà còn khoanh đúng nút cần bấm trên màn hình người dùng.",
@@ -74,6 +76,7 @@ export const DS_BAI_VIET: BaiViet[] = [
   {
     ...MAU,
     slug: "doc-hoa-don-bang-ai-do-chinh-xac",
+    video: VIDEO_GIAI_PHAP.chungTu,
     chuDe: "Kiến thức AI",
     tieuDe: "Đọc hoá đơn bằng AI: độ chính xác phụ thuộc vào những gì",
     tomTat: "Chất lượng ảnh chụp, mẫu hoá đơn và cách đánh dấu ô chưa chắc là ba yếu tố quyết định AI đọc đúng đến đâu.",
@@ -139,6 +142,7 @@ export const DS_BAI_VIET: BaiViet[] = [
   {
     ...MAU,
     slug: "tuan-dau-chay-kiosk-tai-sanh",
+    video: VIDEO_GIAI_PHAP.kiosk,
     chuDe: "Câu chuyện triển khai",
     tieuDe: "Tuần đầu chạy kiosk tại sảnh: những điều phải sửa ngay",
     tomTat: "Chữ quá nhỏ, nút quá gần nhau, giọng đọc quá nhanh. Những điều chỉ lộ ra khi người dùng thật đứng trước máy.",

@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { useGiaoDienStore } from "@kiosk-web/shared/stores";
+import { GOI_Y_TIM, linkTim } from "@/features/tim-kiem/goi-y";
 import { cn } from "@/lib/cn";
-
-const GOI_Y = ["Trợ lý AI", "Kiosk tự phục vụ", "AI đọc chứng từ", "Chatbot Zalo", "Tuyển dụng"];
 
 const NET_KINH_LUP = (
   <>
@@ -18,19 +18,28 @@ const NET_KINH_LUP = (
  * Nút kính lúp ở header. Bấm vào thì bảng tìm kiếm THẢ XUỐNG ngay dưới header (rộng hết màn),
  * phần trang phía dưới tối mờ. Trong bảng: ô tìm lớn, gợi ý "Tìm nhiều".
  * Đóng: phím Esc, bấm vào vùng tối, hoặc bấm lại nút (lúc mở nút thành dấu X).
- * Chưa có trang kết quả: gửi thì báo "đang phát triển".
+ * Gửi hoặc bấm một gợi ý: sang trang /tim-kiem, trang mới hiện ra thì bảng mới đóng.
  * Bảng và vùng tối render qua portal ra <body> để xếp lớp độc lập với header.
- * Top bằng chiều cao header (h-16, sm:h-19).
+ * Top bằng chiều cao header (--cao-header).
  */
 export function ThanhTimKiem() {
   const [mo, setMo] = useState(false);
   const [tuKhoa, setTuKhoa] = useState("");
   const o = useRef<HTMLInputElement>(null);
   const nutMo = useRef<HTMLButtonElement>(null);
-  const hienThongBao = useGiaoDienStore((s) => s.hienThongBao);
+  const router = useRouter();
+  const [dangTim, chuyenTrang] = useTransition();
+  const choDong = useRef(false);
+  const moMenu = useGiaoDienStore((s) => s.moMenuMobile);
+  const datMenu = useGiaoDienStore((s) => s.datMenuMobile);
   // Portal chỉ gắn sau khi chạy trên trình duyệt (server không có document.body).
   const [daGan, setDaGan] = useState(false);
   useEffect(() => setDaGan(true), []);
+
+  // Menu mobile và bảng tìm kiếm nằm cùng chỗ: mở cái này thì đóng cái kia.
+  useEffect(() => {
+    if (moMenu) setMo(false);
+  }, [moMenu]);
 
   useEffect(() => {
     if (!mo) return;
@@ -49,11 +58,22 @@ export function ThanhTimKiem() {
     };
   }, [mo]);
 
+  useEffect(() => {
+    if (dangTim || !choDong.current) return;
+    choDong.current = false;
+    setMo(false);
+  }, [dangTim]);
+
+  function sangTrangTim(q: string) {
+    choDong.current = true;
+    chuyenTrang(() => router.push(linkTim(q)));
+  }
+
   function tim(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const q = tuKhoa.trim();
     if (!q) return o.current?.focus();
-    hienThongBao(`Tìm kiếm "${q}" đang được phát triển, mời bạn quay lại sau.`);
+    sangTrangTim(q);
   }
 
   return (
@@ -64,7 +84,10 @@ export function ThanhTimKiem() {
         aria-label={mo ? "Đóng tìm kiếm" : "Tìm kiếm"}
         aria-expanded={mo}
         aria-controls="thanh-tim-kiem"
-        onClick={() => setMo((v) => !v)}
+        onClick={() => {
+          datMenu(false);
+          setMo((v) => !v);
+        }}
         className={cn(
           "grid size-10 flex-none place-items-center rounded-full border transition",
           mo ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:bg-soft",
@@ -123,9 +146,10 @@ export function ThanhTimKiem() {
                   </label>
                   <button
                     type="submit"
+                    aria-busy={dangTim}
                     className="h-12 flex-none rounded-full bg-brand px-5 text-sm font-medium text-white transition hover:bg-brand/90 sm:h-14 sm:px-8 sm:text-base"
                   >
-                    Tìm
+                    {dangTim ? "Đang tìm" : "Tìm"}
                   </button>
                 </form>
 
@@ -137,13 +161,13 @@ export function ThanhTimKiem() {
                 >
                   <p className="text-xs font-semibold tracking-[0.12em] text-mute uppercase">Tìm nhiều</p>
                   <div className="flex flex-wrap gap-2">
-                    {GOI_Y.map((g) => (
+                    {GOI_Y_TIM.map((g) => (
                       <button
                         key={g}
                         type="button"
                         onClick={() => {
                           setTuKhoa(g);
-                          o.current?.focus();
+                          sangTrangTim(g);
                         }}
                         className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm text-txt transition hover:border-brand hover:bg-brand-nhat hover:text-brand"
                       >

@@ -1,9 +1,11 @@
 import type { GiaiPhap } from "../types";
+import { VIDEO_GIAI_PHAP } from "./video";
 
 /** Sáu giải pháp, nội dung lấy theo bản preview giai-phap-dich-vu.html. Thứ tự ở đây là thứ tự hiện trên trang. */
 export const DS_GIAI_PHAP: GiaiPhap[] = [
   {
     slug: "tro-ly-ai-trong-phan-mem",
+    video: VIDEO_GIAI_PHAP.troLy,
     bieuTuong: "chat",
     nhan: "Trong phần mềm",
     tieuDe: "Trợ lý trong website, phần mềm",
@@ -39,6 +41,7 @@ export const DS_GIAI_PHAP: GiaiPhap[] = [
   },
   {
     slug: "chatbot-da-kenh",
+    video: VIDEO_GIAI_PHAP.chatbot,
     bieuTuong: "kenh",
     nhan: "Trên mọi kênh",
     tieuDe: "Chatbot đa kênh cho website, Zalo, Messenger",
@@ -72,6 +75,7 @@ export const DS_GIAI_PHAP: GiaiPhap[] = [
   },
   {
     slug: "kiosk-ai-tu-phuc-vu",
+    video: VIDEO_GIAI_PHAP.kiosk,
     bieuTuong: "kiosk",
     nhan: "Tại sảnh chờ",
     tieuDe: "Kiosk AI tự phục vụ",
@@ -103,6 +107,7 @@ export const DS_GIAI_PHAP: GiaiPhap[] = [
   },
   {
     slug: "ai-doc-chung-tu",
+    video: VIDEO_GIAI_PHAP.chungTu,
     bieuTuong: "chungtu",
     nhan: "Phòng kế toán, kho",
     tieuDe: "AI đọc chứng từ, điền sẵn vào phần mềm",
@@ -137,6 +142,7 @@ export const DS_GIAI_PHAP: GiaiPhap[] = [
   },
   {
     slug: "tu-dong-hoa-quy-trinh",
+    video: VIDEO_GIAI_PHAP.quyTrinh,
     bieuTuong: "vong",
     nhan: "Phòng vận hành",
     tieuDe: "Tự động hoá quy trình bằng AI",
@@ -170,6 +176,7 @@ export const DS_GIAI_PHAP: GiaiPhap[] = [
   },
   {
     slug: "ai-rieng-tren-du-lieu-rieng",
+    video: VIDEO_GIAI_PHAP.aiRieng,
     bieuTuong: "dulieu",
     nhan: "Máy chủ riêng",
     tieuDe: "AI riêng trên dữ liệu riêng",

@@ -10,7 +10,7 @@ import { coChuot, giamChuyenDong, ID_KHUNG_TRO_LY, ID_NUT_TRO_LY, ID_O_NHAP, ID_
 
 const { giaoDien: CHU, chuyenVien: CV } = CHU_TRO_LY;
 
-/** Phần nặng (bộ trả lời, tin nhắn, form) tải riêng. Nút nổi gọi trước khi rê chuột / focus để lần mở đầu không phải chờ. */
+/** Phần nặng (bộ trả lời, tin nhắn, form) tải riêng. CtaNoi gọi trước lúc trình duyệt rảnh, hoặc khi rê chuột / focus vào nút nổi, để lần mở đầu không phải chờ. */
 export const taiNoiDungTroLy = () => import("./NoiDungTroLy");
 const NoiDungTroLy = dynamic(() => taiNoiDungTroLy().then((m) => m.NoiDungTroLy), { ssr: false, loading: () => <KhungCho /> });
 

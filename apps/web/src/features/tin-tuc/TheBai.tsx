@@ -15,7 +15,7 @@ export function TheBai({ b }: { b: TomTatBai }) {
         <DongMeta b={b} gon className="text-xs sm:text-[0.8125rem]" />
         <h3 className="line-clamp-3 text-[0.9375rem] leading-snug sm:line-clamp-none sm:text-lg">
           {/* Phủ link ra cả thẻ. */}
-          <Link href={`/tin-tuc/${b.slug}`} prefetch={false} className="transition-colors group-hover:text-brand after:absolute after:inset-0">
+          <Link href={`/tin-tuc/${b.slug}`} className="transition-colors group-hover:text-brand after:absolute after:inset-0">
             {b.tieuDe}
           </Link>
         </h3>

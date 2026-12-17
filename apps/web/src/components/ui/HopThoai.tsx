@@ -10,10 +10,12 @@ interface HopThoaiProps {
   idTieuDe: string;
   children: ReactNode;
   className?: string;
+  /** Lớp cho phần bọc nội dung, vd bỏ lề để video chạm mép hộp. */
+  lopNoiDung?: string;
 }
 
 /** Hộp thoại dùng <dialog> có sẵn: khoá focus, Esc hoặc bấm nền để đóng. Đóng thì gỡ nội dung bên trong. */
-export function HopThoai({ mo, tat, idTieuDe, children, className }: HopThoaiProps) {
+export function HopThoai({ mo, tat, idTieuDe, children, className, lopNoiDung }: HopThoaiProps) {
   const hop = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -35,7 +37,7 @@ export function HopThoai({ mo, tat, idTieuDe, children, className }: HopThoaiPro
       )}
     >
       {mo ? (
-        <div className="relative px-5 pt-8 pb-6 sm:px-8 sm:pt-9 sm:pb-8">
+        <div className={cn("relative px-5 pt-8 pb-6 sm:px-8 sm:pt-9 sm:pb-8", lopNoiDung)}>
           <button
             type="button"
             onClick={tat}

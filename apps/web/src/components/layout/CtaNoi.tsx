@@ -7,6 +7,7 @@ import { cuonLenDau } from "@/components/motion/CuonMuot";
 import { ID_KHUNG_TRO_LY, ID_NUT_TRO_LY } from "@/features/tro-ly/hang-so";
 import { KhungTroLy, taiNoiDungTroLy } from "@/features/tro-ly/KhungTroLy";
 import { cn } from "@/lib/cn";
+import { khiRanh } from "@/lib/khi-ranh";
 import { DS_KENH, IconAI, IconDienThoai, IconLich, IconMessenger, IconZalo } from "./kenh-lien-he";
 
 /** Vòng tiến độ quanh nút lên đầu trang (viewBox 0 0 48 48, bán kính 22). */
@@ -34,6 +35,8 @@ export function CtaNoi() {
   const daMoTroLy = useTroLyStore((s) => s.daMo);
   const doiTroLy = useTroLyStore((s) => s.doi);
   const tatTroLy = useTroLyStore((s) => s.tat);
+  // Menu mobile mở toàn màn và đã có nút liên hệ ở đáy: ẩn cụm nổi cho khỏi đè.
+  const moMenu = useGiaoDienStore((s) => s.moMenuMobile);
   const [vao, setVao] = useState(false);
   const [mo, setMo] = useState(false);
   const [thuTuIcon, setThuTuIcon] = useState(0);
@@ -70,6 +73,9 @@ export function CtaNoi() {
     };
   }, []);
 
+  // Tải trước phần trò chuyện lúc rảnh, để bấm nút trợ lý là có ngay.
+  useEffect(() => khiRanh(() => void taiNoiDungTroLy()), []);
+
   // Đổi biểu tượng mỗi 2,2 giây khi đang thu gọn.
   useEffect(() => {
     if (mo) return;
@@ -97,7 +103,7 @@ export function CtaNoi() {
   // Hiện dần lúc vào trang. Mobile: khung chat là tấm phủ đáy màn, các nút mờ đi bên dưới.
   const lopVao = cn(
     "transition duration-700 ease-[cubic-bezier(.2,.8,.2,1)]",
-    vao ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0",
+    vao && !moMenu ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0",
     vao && moTroLy && "opacity-0 sm:opacity-100",
     !mo && !moTroLy && "lui-khi-cuon",
   );
@@ -119,6 +125,7 @@ export function CtaNoi() {
       <nav
         ref={goc}
         aria-label="Liên hệ nhanh"
+        inert={moMenu}
         className={cn(
           "pointer-events-none fixed z-40 grid justify-items-end gap-2.5 sm:right-6 sm:bottom-6 sm:gap-3",
           // Mobile: chừa vùng an toàn (tai thỏ, thanh home) khi máy có.

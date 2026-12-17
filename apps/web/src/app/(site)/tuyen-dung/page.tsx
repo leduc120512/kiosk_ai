@@ -2,21 +2,20 @@ import { DaiBuoc } from "@/components/ui/DaiBuoc";
 import { Khoi } from "@/components/ui/Khoi";
 import { KhoiKeuGoi } from "@/components/ui/KhoiKeuGoi";
 import { NutLienKet } from "@/components/ui/NutBam";
-import { NoiDungBanner } from "@/components/ui/NoiDungBanner";
+import { LOP_BANNER, NoiDungBanner } from "@/components/ui/NoiDungBanner";
 import { TieuDeKhoi } from "@/components/ui/TieuDeKhoi";
 import { HopUngTuyen } from "@/features/tuyen-dung/HopUngTuyen";
 import { KhoiViSao } from "@/features/tuyen-dung/KhoiViSao";
 import { NutUngTuyen } from "@/features/tuyen-dung/NutUngTuyen";
 import { TimViec } from "@/features/tuyen-dung/TimViec";
 import { duLieu } from "@/lib/du-lieu";
-import { docTrang } from "@/lib/ghi-link";
 import { taoMetadata } from "@/lib/seo";
 
 /**
- * SSR: dựng mới mỗi lần có người vào, vì vị trí quá hạn nộp phải tự ẩn đúng ngày
- * và link chia sẻ mở thẳng kết quả tìm (?q=, ?nganh=, ?kinhNghiem=, ?luong=, ?trang=).
+ * ISR 10 phút (LAM_MOI.TUYEN_DUNG): trang dựng sẵn nên bấm menu là sang ngay, vị trí quá hạn nộp tự ẩn trong vòng 10 phút.
+ * Ô lọc trên link (?q=, ?nganh=, ?kinhNghiem=, ?luong=, ?trang=) đọc ở trình duyệt, trong TimViec.
  */
-export const dynamic = "force-dynamic";
+export const revalidate = 600;
 
 export const metadata = taoMetadata({
   tieuDe: "Tuyển dụng kỹ sư AI, lập trình, tư vấn giải pháp",
@@ -31,22 +30,11 @@ const BUOC = [
   { tieuDe: "Gặp đội và nhận thư mời", moTa: "Gặp những người sẽ làm cùng, trao đổi thu nhập và ngày bắt đầu." },
 ];
 
-interface ThamSoTrang {
-  searchParams: Promise<Partial<Record<"q" | "nganh" | "kinhNghiem" | "luong" | "trang", string | string[]>>>;
-}
-
-/** ?q=a&q=b cho ra mảng, chỉ lấy khi là một giá trị. */
-const motGiaTri = (v: string | string[] | undefined) => (typeof v === "string" ? v : "");
-
-export default async function TuyenDung({ searchParams }: ThamSoTrang) {
-  const [tham, ds] = await Promise.all([searchParams, duLieu.layViTriTuyenDung()]);
+export default async function TuyenDung() {
+  const ds = await duLieu.layViTriTuyenDung();
   return (
     <>
-      <TimViec
-        ds={ds}
-        locDau={{ tuKhoa: motGiaTri(tham.q), nganh: motGiaTri(tham.nganh), kinhNghiem: motGiaTri(tham.kinhNghiem), luong: motGiaTri(tham.luong) }}
-        trangDau={docTrang(motGiaTri(tham.trang))}
-      >
+      <section className={`${LOP_BANNER} min-h-[calc(100svh-var(--cao-header))]`}>
         <NoiDungBanner
           anh="/images/banner-tuyen-dung.webp"
           moTaAnh="Văn phòng mở với cửa kính lớn, vài người đang làm việc tại bàn"
@@ -60,7 +48,8 @@ export default async function TuyenDung({ searchParams }: ThamSoTrang) {
           lopTieuDe="max-w-[16ch] text-[2.25rem] sm:text-[3.5rem]"
           moTa="Sản phẩm bạn làm ở Kiosk AI sẽ chạy trên phần mềm của bệnh viện, ngân hàng, cửa hàng và cơ quan nhà nước. Hồ sơ gửi về được phản hồi trong 5 ngày làm việc."
         />
-      </TimViec>
+      </section>
+      <TimViec ds={ds} />
 
       <KhoiViSao />
 

@@ -1,3 +1,5 @@
+import type { Video } from "./noi-dung";
+
 export interface MucMenu {
   nhan: string;
   duongDan: string;
@@ -41,4 +43,6 @@ export interface CauHinhSite {
   lienHe: ThongTinLienHe;
   /** Chính sách, điều khoản ở footer. Trang chưa làm thì đặt dangPhatTrien. */
   chinhSach: MucMenu[];
+  /** Video giới thiệu chung: ảnh đầu trang Giới thiệu và banner trang Giải pháp. Bỏ trống thì hai chỗ đó không có nút xem video. */
+  videoGioiThieu?: Video;
 }

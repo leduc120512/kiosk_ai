@@ -2,14 +2,18 @@
 
 import Image from "next/image";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useVuotNgang } from "@/hooks/useVuotNgang";
 import { cn } from "@/lib/cn";
 import { CHU_CAU_CHUYEN, type ChangCauChuyen } from "./cau-chuyen";
 
 const so = (i: number) => String(i + 1).padStart(2, "0");
 
-/** Lớp hiện/ẩn khi đổi tab: mờ dần + trượt nhẹ, visibility đi theo để phần ẩn không đọc được, không Tab vào được. */
-const HIEN = "visible opacity-100 translate-y-0";
-const AN = "invisible opacity-0 translate-y-3";
+/**
+ * Lớp hiện/ẩn khi đổi tab: mờ dần + trượt ngang nhẹ (chặng trước nằm bên trái, chặng sau bên phải, khớp hướng vuốt),
+ * visibility đi theo để phần ẩn không đọc được, không Tab vào được.
+ */
+const HIEN = "visible opacity-100 translate-x-0";
+const AN = "invisible opacity-0";
 
 /**
  * Thẻ tab "Câu chuyện": trái là thẻ xanh có 3 tab, tiêu đề, đoạn văn, chân thẻ (thương hiệu, vạch tiến độ, 01/03);
@@ -17,7 +21,8 @@ const AN = "invisible opacity-0 translate-y-3";
  *
  * Tự chuyển tab: vạch của tab đang mở chạy 7 giây (CSS animation), chạy hết thì sang tab kế.
  * Tạm dừng khi rê chuột hoặc Tab bàn phím vào thẻ, khi khối ra khỏi màn, khi tab trình duyệt bị ẩn.
- * Khách bấm chọn tab thì thôi tự chuyển. Máy bật giảm chuyển động: không tự chuyển (animate-none nên không có animationend).
+ * Vuốt ngang (điện thoại) hoặc giữ chuột kéo (web) trên thẻ hay ảnh cũng đổi tab, hết chặng cuối thì về chặng đầu.
+ * Khách bấm chọn tab hoặc vuốt thì thôi tự chuyển. Máy bật giảm chuyển động: không tự chuyển (animate-none nên không có animationend).
  */
 export function TabCauChuyen({ ds }: { ds: ChangCauChuyen[] }) {
   const goc = useId();
@@ -42,13 +47,16 @@ export function TabCauChuyen({ ds }: { ds: ChangCauChuyen[] }) {
     };
   }, []);
 
-  const chay = tuDong && dangXem && !tamDung && !tabAn;
-
   const chon = (i: number, focus = false) => {
     datHien(i);
     datTuDong(false);
     if (focus) nutTab.current[i]?.focus();
   };
+
+  const { dangKeo, xuLy } = useVuotNgang((huong) => chon((hien + huong + ds.length) % ds.length));
+  const chay = tuDong && dangXem && !tamDung && !tabAn && !dangKeo;
+  // Đang kéo thì bám sát tay, thả ra mới trượt êm về chỗ.
+  const lopTheoTay = cn("ease-muot", dangKeo ? "transition-none" : "transition-[translate] duration-500 motion-reduce:transition-none");
 
   const phim = (e: KeyboardEvent<HTMLDivElement>) => {
     const n = ds.length;
@@ -59,7 +67,15 @@ export function TabCauChuyen({ ds }: { ds: ChangCauChuyen[] }) {
   };
 
   return (
-    <div ref={vo} data-aos="fade-up" className="grid gap-3 sm:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] sm:gap-5">
+    <div
+      ref={vo}
+      data-aos="fade-up"
+      {...xuLy}
+      className={cn(
+        "grid touch-pan-y touch-pinch-zoom gap-3 select-none sm:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] sm:gap-5",
+        dangKeo ? "cursor-grabbing" : "cursor-grab",
+      )}
+    >
       <div
         onPointerEnter={(e) => e.pointerType === "mouse" && datTamDung(true)}
         onPointerLeave={() => datTamDung(false)}
@@ -103,7 +119,7 @@ export function TabCauChuyen({ ds }: { ds: ChangCauChuyen[] }) {
           })}
         </div>
 
-        <div className="grid">
+        <div className={cn("grid translate-x-[calc(var(--keo,0px)*0.5)]", lopTheoTay)}>
           {ds.map((c, i) => (
             <div
               key={c.nhan}
@@ -113,7 +129,7 @@ export function TabCauChuyen({ ds }: { ds: ChangCauChuyen[] }) {
               tabIndex={i === hien ? 0 : -1}
               className={cn(
                 "grid content-start gap-4 rounded-xl transition-[opacity,translate,visibility] duration-500 ease-muot [grid-area:1/1] motion-reduce:transition-none sm:gap-5",
-                i === hien ? cn(HIEN, "delay-100") : AN,
+                i === hien ? cn(HIEN, "delay-100") : cn(AN, i < hien ? "-translate-x-8" : "translate-x-8"),
               )}
             >
               <h3 className="text-2xl leading-tight text-white sm:text-[2rem]">{c.tieuDe}</h3>
@@ -154,20 +170,24 @@ export function TabCauChuyen({ ds }: { ds: ChangCauChuyen[] }) {
       </div>
 
       <figure className="relative h-56 overflow-hidden rounded-3xl bg-line sm:h-auto">
-        {ds.map((c, i) => (
-          <Image
-            key={c.anh}
-            src={c.anh}
-            alt={c.altAnh}
-            fill
-            sizes="(min-width: 40rem) 40vw, 100vw"
-            aria-hidden={i !== hien}
-            className={cn(
-              "object-cover transition-[opacity,scale,visibility] duration-700 ease-muot motion-reduce:transition-none",
-              i === hien ? "visible scale-100 opacity-100" : "invisible scale-105 opacity-0",
-            )}
-          />
-        ))}
+        {/* Rộng hơn khung một chút mỗi bên để dịch theo tay không hở mép. */}
+        <div className={cn("absolute inset-y-0 -inset-x-6 translate-x-[calc(var(--keo,0px)*0.15)]", lopTheoTay)}>
+          {ds.map((c, i) => (
+            <Image
+              key={c.anh}
+              src={c.anh}
+              alt={c.altAnh}
+              fill
+              draggable={false}
+              sizes="(min-width: 40rem) 40vw, 100vw"
+              aria-hidden={i !== hien}
+              className={cn(
+                "object-cover transition-[opacity,scale,visibility] duration-700 ease-muot motion-reduce:transition-none",
+                i === hien ? "visible scale-100 opacity-100" : "invisible scale-105 opacity-0",
+              )}
+            />
+          ))}
+        </div>
         <figcaption className="absolute bottom-3.5 left-3.5 rounded-full bg-white/90 px-2.5 py-0.75 text-xs text-txt">{CHU_CAU_CHUYEN.anhMinhHoa}</figcaption>
       </figure>
     </div>

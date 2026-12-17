@@ -10,6 +10,7 @@ import { BiaBai } from "@/features/tin-tuc/BiaBai";
 import { CotTinTuc } from "@/features/tin-tuc/CotTinTuc";
 import { DongMeta } from "@/features/tin-tuc/DongMeta";
 import { TheViTri } from "@/features/tuyen-dung/TheViTri";
+import { NutVideo } from "@/features/video/NutVideo";
 import { duLieu } from "@/lib/du-lieu";
 import { taoMetadata, URL_GOC } from "@/lib/seo";
 
@@ -55,7 +56,10 @@ export default async function ChiTietBaiViet({ params }: ThamSoTrang) {
               <DongMeta b={b} />
               <TieuDeTrang className="text-2xl sm:text-3xl">{b.tieuDe}</TieuDeTrang>
               <p className="text-[1.0625rem] leading-relaxed text-txt">{b.tomTat}</p>
-              <BiaBai b={b} preload sizes="(min-width: 40rem) 56rem, 100vw" className="my-2 aspect-video rounded-3xl" />
+              <div className="relative my-2 overflow-hidden rounded-3xl">
+                <BiaBai b={b} anDauVideo preload sizes="(min-width: 40rem) 56rem, 100vw" className="aspect-video" />
+                {b.video ? <NutVideo video={b.video} kieu="phu" /> : null}
+              </div>
               <div className="grid gap-4 leading-relaxed text-txt sm:text-[1.0625rem]">
                 {b.noiDung.map((doan) => (
                   <p key={doan}>{doan}</p>

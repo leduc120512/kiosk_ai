@@ -293,7 +293,7 @@ function TinNhan({
         <div className="flex flex-wrap gap-1.5">
           {t.hanhDong.map((h) =>
             h.kieu === "link" ? (
-              <Link key={h.nhan} href={h.duongDan} prefetch={false} onClick={() => onHanhDong(h, t)} className={LOP_NUT_HANH_DONG}>
+              <Link key={h.nhan} href={h.duongDan} onClick={() => onHanhDong(h, t)} className={LOP_NUT_HANH_DONG}>
                 {h.nhan}
                 <svg viewBox="0 0 24 24" aria-hidden="true" className="size-3.5 fill-none stroke-current stroke-[2.4] [stroke-linecap:round] [stroke-linejoin:round]">
                   <path d="M9 6l6 6-6 6" />

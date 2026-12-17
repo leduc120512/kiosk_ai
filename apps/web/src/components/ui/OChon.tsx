@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { cn } from "@/lib/cn";
 import { LOP_O_NHAP } from "./lop-o-nhap";
 
@@ -16,14 +16,16 @@ interface OChonProps {
   ds: LuaChon[];
   giaTri: string;
   onDoi: (giaTri: string) => void;
-  /** "form": nhãn nằm trên, ô giống các ô nhập. "thanh-tim": nhãn nhỏ nằm trong ô nền xám, có biểu tượng. */
+  /** "form": nhãn nằm trên, ô giống các ô nhập. "thanh-tim": nhãn nằm trong ô, vd "Mức lương: Tất cả". */
   kieu?: "form" | "thanh-tim";
-  bieuTuong?: ReactNode;
 }
 
 /** Ô trong thanh tìm, dùng chung cho ô chọn và ô gõ chữ. */
 export const LOP_O_THANH_TIM =
-  "flex w-full min-w-0 items-center gap-3 rounded-xl bg-soft px-3.5 py-2.5 text-left transition hover:bg-brand-nhat focus-within:bg-white focus-within:ring-[0.125rem] focus-within:ring-brand sm:px-4 sm:py-3";
+  "flex min-h-14 w-full min-w-0 items-center gap-3 rounded-xl border border-line bg-white px-3.5 py-2 text-left transition hover:border-brand-vien focus-within:border-brand focus-within:ring-[0.1875rem] focus-within:ring-brand/15 sm:px-4";
+/** Nhãn và giá trị trong ô: mobile nhãn nằm trên cho đủ chỗ, desktop nằm cùng dòng. */
+export const LOP_CHU_THANH_TIM = "min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-2";
+export const LOP_NHAN_THANH_TIM = "block flex-none text-xs text-mute sm:text-base";
 
 const KHOANG_TRONG = 8;
 
@@ -31,7 +33,7 @@ const KHOANG_TRONG = 8;
  * Ô chọn tự vẽ thay cho <select> của trình duyệt. Bàn phím như select thật: mũi tên, Home, End, Enter, Esc, gõ chữ đầu.
  * Danh sách tự mở lên trên hoặc xuống dưới, canh trái hoặc phải theo chỗ trống trên màn.
  */
-export function OChon({ ten, nhan, ds, giaTri, onDoi, kieu = "form", bieuTuong }: OChonProps) {
+export function OChon({ ten, nhan, ds, giaTri, onDoi, kieu = "form" }: OChonProps) {
   const id = useId();
   const khung = useRef<HTMLDivElement>(null);
   const bang = useRef<HTMLUListElement>(null);
@@ -113,8 +115,8 @@ export function OChon({ ten, nhan, ds, giaTri, onDoi, kieu = "form", bieuTuong }
   }
 
   const chuNhan = (
-    <span id={`${id}-nhan`} className={trongThanh ? "block text-xs text-mute" : "text-sm font-medium text-txt"}>
-      {nhan}
+    <span id={`${id}-nhan`} className={trongThanh ? LOP_NHAN_THANH_TIM : "text-sm font-medium text-txt"}>
+      {trongThanh ? `${nhan}:` : nhan}
     </span>
   );
   return (
@@ -135,14 +137,12 @@ export function OChon({ ten, nhan, ds, giaTri, onDoi, kieu = "form", bieuTuong }
           className={cn(
             "cursor-pointer outline-none",
             trongThanh ? LOP_O_THANH_TIM : `${LOP_O_NHAP} flex items-center gap-3 text-left`,
-            trongThanh && "focus-visible:bg-white focus-visible:ring-[0.125rem] focus-visible:ring-brand",
-            mo && (trongThanh ? "bg-white ring-[0.125rem] ring-brand hover:bg-white" : "border-brand ring-[0.1875rem] ring-brand/15"),
+            mo && "border-brand ring-[0.1875rem] ring-brand/15 hover:border-brand",
           )}
         >
-          {bieuTuong}
-          <span className="min-w-0 flex-1">
+          <span className={trongThanh ? LOP_CHU_THANH_TIM : "min-w-0 flex-1"}>
             {trongThanh ? chuNhan : null}
-            <span id={`${id}-chon`} className={cn("block truncate text-base", trongThanh ? "font-medium text-ink" : "font-normal text-ink")}>
+            <span id={`${id}-chon`} className={cn("block truncate text-base text-ink", trongThanh ? "font-semibold" : "font-normal")}>
               {ds[viTri]?.nhan}
             </span>
           </span>

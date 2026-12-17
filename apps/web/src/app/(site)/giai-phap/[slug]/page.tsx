@@ -10,6 +10,7 @@ import { HaiDanhSach } from "@/features/giai-phap/HaiDanhSach";
 import { HinhGiaiPhap } from "@/features/giai-phap/HinhGiaiPhap";
 import { KhoiViDu } from "@/features/giai-phap/KhoiViDu";
 import { LuoiGiaiPhap } from "@/features/giai-phap/LuoiGiaiPhap";
+import { NutVideo } from "@/features/video/NutVideo";
 import { duLieu } from "@/lib/du-lieu";
 import { taoMetadata } from "@/lib/seo";
 
@@ -60,6 +61,7 @@ export default async function ChiTietGiaiPhap({ params }: ThamSoTrang) {
               <NutLienKet href="/#lien-he" kieu="trang" className="px-4 sm:px-5">
                 Nhận tư vấn
               </NutLienKet>
+              {g.video ? <NutVideo video={g.video} kieu="toi" /> : null}
               {/* Demo chạy được ở hero trang chủ là demo của trợ lý trong phần mềm. */}
               {g.slug === "tro-ly-ai-trong-phan-mem" ? (
                 <NutLienKet href="/#demo-nganh" kieu="vien-toi" className="px-4 sm:px-5">

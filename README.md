@@ -20,6 +20,7 @@ Biến môi trường: chép `apps/web/.env.example` thành `apps/web/.env.local
 - [Chọn SSG, ISR, SSR, CSR](docs/RENDERING.md)
 - [Luật SEO, một h1 mỗi trang, ảnh webp](docs/SEO.md)
 - [Chỉ 2 màn: dưới 640px mobile, từ 640px desktop; Swiper và flex](docs/MOBILE.md)
+- [Video: đang đặt ở đâu, cách thay video thật](docs/VIDEO.md)
 - [Giao diện mobile mới: gom khối dài thành slide tự chuyển 5 giây](docs/MOBILE-GIAO-DIEN-MOI.md)
 
 ## Deploy lên Vercel

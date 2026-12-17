@@ -28,7 +28,7 @@ export function KhoiTinTuc({ ds }: { ds: TomTatBai[] }) {
           <div className="grid gap-2 p-5 sm:gap-3 sm:p-7">
             <DongMeta b={moi} />
             <h3 className="text-lg leading-snug sm:text-2xl">
-              <Link href={`/tin-tuc/${moi.slug}`} prefetch={false} className="transition-colors group-hover:text-brand after:absolute after:inset-0">
+              <Link href={`/tin-tuc/${moi.slug}`} className="transition-colors group-hover:text-brand after:absolute after:inset-0">
                 {moi.tieuDe}
               </Link>
             </h3>

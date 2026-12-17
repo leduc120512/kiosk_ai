@@ -35,8 +35,8 @@ Trang chủ mobile hiện dài 12.842px, khoảng 15 màn hình điện thoại.
 | Bảng giá (3 gói) | 3 gói xếp dọc | Tab Dùng thử, Doanh nghiệp, Xây riêng và slide; mở sẵn gói Doanh nghiệp | Có, bắt đầu từ gói Doanh nghiệp |
 | Ước tính giờ tiết kiệm (chuyển sang trang Giới thiệu, 15/12/2026) | Thẻ thanh kéo và thẻ kết quả tách rời | Gộp một thẻ: thanh kéo ở trên, dải kết quả màu đậm ở đáy, kéo là số đổi ngay | Không |
 | Câu hỏi thường gặp | Đoạn dẫn dài và danh sách xổ | Bỏ đoạn dẫn, giữ danh sách xổ, câu đầu mở sẵn | Không |
-| Liên hệ | Danh sách hotline, email, địa chỉ | 3 nút Gọi hotline, Gửi email, Chỉ đường; số điện thoại và công ty chung một hàng; "Bạn quan tâm" thành dải chip vuốt | Không |
-| Chân trang | Liệt kê hết liên kết | Giữ khối kêu gọi tư vấn; 3 nhóm liên kết (Kiosk AI, Chính sách và điều khoản, Thông tin liên hệ) gập lại, bấm mới mở | Không |
+| Liên hệ | Danh sách hotline, email, địa chỉ | 3 nút Gọi hotline, Gửi email, Chỉ đường; số điện thoại và công ty chung một hàng; "Bạn quan tâm" xếp 2 dòng kín bề ngang, chữ cả form nhỏ hơn 20% (chốt 17/12/2026, áp dụng cả hộp bật lên) | Không |
+| Chân trang | Liệt kê hết liên kết | Giữ khối kêu gọi tư vấn; nhóm Kiosk AI và Chính sách và điều khoản đứng cạnh nhau, Thông tin liên hệ ở dưới; mọi mục hiện sẵn, không gập (chốt 17/12/2026) | Không |
 
 ## Khối 3 bước: ghim khi cuộn dọc
 
@@ -60,17 +60,20 @@ Chốt ngày 15/12/2026. Khối này KHÔNG vuốt ngang và KHÔNG tự chuyể
 - **Hiện khi cuộn tới** (`data-aos`): mobile trồi lên 1,75rem, phóng từ 97%, 0,8 giây, lắng dần. Web giữ quãng 6,25rem như cũ.
 - **Thẻ trắng** trên nền xám có bóng nhẹ (`bong-the`, chỉ mobile); web giữ thẻ phẳng, đổ bóng khi rê chuột.
 - **Chạm**: nút, tab, chấm, thẻ bấm được lún nhẹ khi chạm (`active:scale`); đã tắt ô xám nháy mặc định của trình duyệt.
-- **Menu ngang dưới header**: một vạch gạch chân chung, đổi trang thì trượt sang mục mới; mép phải mờ dần báo còn mục.
 - **Khối 3 bước**: đổi bước như lật chồng thẻ (thẻ cũ lùi nhỏ và mờ, ảnh thẻ mới phóng nhẹ về cỡ thật).
 
 ## Các trang khác
 
-- **Menu:** mở toàn màn dưới đầu trang; liên kết lớn dễ bấm; nút "Nhận tư vấn miễn phí" và hai nút Gọi, Email đặt ở đáy cho gần ngón cái.
+- **Menu:** nằm sau nút ba gạch, bấm mới đổ ra, không dùng hàng menu vuốt ngang dưới header (chốt 17/12/2026). Mở toàn màn dưới đầu trang; liên kết lớn dễ bấm; nút "Nhận tư vấn miễn phí" và hai nút Gọi, Email đặt ở đáy cho gần ngón cái.
+  Mục có trang con (Giải pháp dịch vụ, Tin tức, Tuyển dụng, Chính sách): bấm chữ thì vào trang, bấm mũi tên thì đổ danh sách ngay dưới, mỗi lần mở một mục. Trên web thì rê chuột vào là đổ bảng xuống.
+- **Tìm kiếm** (`/tim-kiem`): kết quả chia tab kèm số lượng; hàng tab lướt ngang, vuốt ngang trên phần kết quả cũng đổi tab (web: giữ chuột kéo).
 - **Giải pháp dịch vụ:** mỗi giải pháp một dòng gọn (biểu tượng, tên, mô tả 2 dòng, mũi tên) thay cho thẻ cao.
 - **Tin tức:** mỗi bài một dòng, ảnh nhỏ bên trái, ngày đăng, tiêu đề, tóm tắt 2 dòng.
-- **Tuyển dụng:** (đổi 15/12/2026) banner toàn màn hình có thanh tìm theo tên, ngành nghề, kinh nghiệm, mức lương; mỗi vị trí một thẻ trắng: nhãn Đang tuyển, tên, địa điểm, mức lương, kinh nghiệm, "Xem chi tiết". Bấm thẻ sang trang chi tiết riêng, nút Ứng tuyển nằm ở đó.
+- **Tuyển dụng:** (đổi 17/12/2026) banner toàn màn hình; hàng ô lọc theo tên, ngành nghề, kinh nghiệm, mức lương nằm dưới banner, ngay trên danh sách; mỗi vị trí một thẻ trắng: nhãn Đang tuyển, tên, địa điểm, mức lương, kinh nghiệm, "Xem chi tiết". Bấm thẻ sang trang chi tiết riêng, nút Ứng tuyển nằm ở đó.
 - **Mọi trang con** (15/12/2026): nền trang xám nhạt, thẻ trắng; khối nhiều thẻ (`LuoiThe`) và khối các bước (`DaiBuoc`) là dải slide tự chuyển như trang chủ.
-- **Giải pháp, Tin tức, Tuyển dụng:** đầu trang là banner ảnh (`NoiDungBanner`). Danh sách giải pháp nằm ngay trên banner.
+- **Giải pháp, Tin tức, Tuyển dụng:** đầu trang là banner ảnh (`NoiDungBanner`). Danh sách giải pháp nằm ngay trên banner. Ô lọc của Tin tức và Tuyển dụng (`ThanhTim`) KHÔNG đặt trên banner mà đặt ngay trên danh sách.
+- **Giới thiệu, khối Câu chuyện:** vuốt ngang trên thẻ hoặc ảnh để đổi chặng, không chỉ bấm tab; web giữ chuột kéo (17/12/2026, `hooks/useVuotNgang.ts`).
+- **Chính sách** (17/12/2026): bảng, các bước, lưới thẻ là dải vuốt có chấm, KHÔNG tự chuyển vì khách cần đọc kỹ. "Tóm tắt nội dung" là thanh dính dưới header, bấm thì đổ danh sách mục.
 
 ## Còn mở
 

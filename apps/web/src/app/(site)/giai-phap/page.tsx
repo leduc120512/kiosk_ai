@@ -1,3 +1,4 @@
+import { CAU_HINH_SITE } from "@kiosk-web/shared/data";
 import { DaiBuoc } from "@/components/ui/DaiBuoc";
 import { Khoi } from "@/components/ui/Khoi";
 import { KhoiKeuGoi } from "@/components/ui/KhoiKeuGoi";
@@ -8,6 +9,7 @@ import { TieuDeKhoi } from "@/components/ui/TieuDeKhoi";
 import { LuoiGiaiPhap } from "@/features/giai-phap/LuoiGiaiPhap";
 import { MucGiaiPhap } from "@/features/giai-phap/MucGiaiPhap";
 import { OGiaiPhap } from "@/features/giai-phap/OGiaiPhap";
+import { NutVideo } from "@/features/video/NutVideo";
 import { duLieu } from "@/lib/du-lieu";
 import { taoMetadata } from "@/lib/seo";
 
@@ -59,6 +61,7 @@ export default async function DanhSachGiaiPhap() {
               <NutLienKet href="/#goi" kieu="vien-toi" className="px-4 sm:px-5">
                 Xem gói giải pháp
               </NutLienKet>
+              {CAU_HINH_SITE.videoGioiThieu ? <NutVideo video={CAU_HINH_SITE.videoGioiThieu} kieu="toi" /> : null}
             </>
           }
         >
