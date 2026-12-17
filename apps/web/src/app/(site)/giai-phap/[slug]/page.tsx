@@ -61,7 +61,7 @@ export default async function ChiTietGiaiPhap({ params }: ThamSoTrang) {
               <NutLienKet href="/#lien-he" kieu="trang" className="px-4 sm:px-5">
                 Nhận tư vấn
               </NutLienKet>
-              {g.video ? <NutVideo video={g.video} kieu="toi" /> : null}
+              {g.video ? <NutVideo video={g.video} tai={g.slug} kieu="toi" /> : null}
               {/* Demo chạy được ở hero trang chủ là demo của trợ lý trong phần mềm. */}
               {g.slug === "tro-ly-ai-trong-phan-mem" ? (
                 <NutLienKet href="/#demo-nganh" kieu="vien-toi" className="px-4 sm:px-5">

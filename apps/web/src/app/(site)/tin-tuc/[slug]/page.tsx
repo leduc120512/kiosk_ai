@@ -11,6 +11,7 @@ import { CotTinTuc } from "@/features/tin-tuc/CotTinTuc";
 import { DongMeta } from "@/features/tin-tuc/DongMeta";
 import { TheViTri } from "@/features/tuyen-dung/TheViTri";
 import { NutVideo } from "@/features/video/NutVideo";
+import { OPhat } from "@/features/video/OPhat";
 import { duLieu } from "@/lib/du-lieu";
 import { taoMetadata, URL_GOC } from "@/lib/seo";
 
@@ -58,7 +59,12 @@ export default async function ChiTietBaiViet({ params }: ThamSoTrang) {
               <p className="text-[1.0625rem] leading-relaxed text-txt">{b.tomTat}</p>
               <div className="relative my-2 overflow-hidden rounded-3xl">
                 <BiaBai b={b} anDauVideo preload sizes="(min-width: 40rem) 56rem, 100vw" className="aspect-video" />
-                {b.video ? <NutVideo video={b.video} kieu="phu" /> : null}
+                {b.video ? (
+                  <>
+                    <NutVideo video={b.video} tai={b.slug} kieu="phu" />
+                    <OPhat ten={b.slug} />
+                  </>
+                ) : null}
               </div>
               <div className="grid gap-4 leading-relaxed text-txt sm:text-[1.0625rem]">
                 {b.noiDung.map((doan) => (

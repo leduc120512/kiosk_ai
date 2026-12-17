@@ -25,7 +25,7 @@ const LOP_CHIP_BAY =
  * Thẻ "AI đọc chứng từ": ảnh chụp hoá đơn được căn thẳng, quét, từng trường bay sang phiếu ERP rồi người dùng duyệt.
  * Nhận phần chữ của thẻ (render ở server) qua `phanChu`, vì danh sách bước nằm cạnh chữ nhưng chạy theo hoạt cảnh.
  */
-export function HoatCanhChungTu({ phanChu }: { phanChu: ReactNode }) {
+export function HoatCanhChungTu({ phanChu, oPhat }: { phanChu: ReactNode; /** Chỗ phát video, phủ lên khung hoạt cảnh. */ oPhat: ReactNode }) {
   const khung = useRef<HTMLDivElement>(null);
   const dsSang = useRef<(HTMLElement | null)[]>([]);
   const dsO = useRef<(HTMLElement | null)[]>([]);
@@ -168,7 +168,7 @@ export function HoatCanhChungTu({ phanChu }: { phanChu: ReactNode }) {
         </ol>
       </div>
 
-      <div className="relative isolate hidden min-h-80 place-items-center overflow-hidden rounded-[0.39375rem] bg-soft p-6 sm:grid">
+      <div className="relative isolate hidden min-h-80 place-items-center overflow-hidden rounded-[0.39375rem] bg-soft p-6 has-data-dang-phat:z-2 sm:grid">
         <div
           ref={khung}
           role="img"
@@ -288,6 +288,7 @@ export function HoatCanhChungTu({ phanChu }: { phanChu: ReactNode }) {
             </div>
           </div>
         </div>
+        {oPhat}
       </div>
     </>
   );

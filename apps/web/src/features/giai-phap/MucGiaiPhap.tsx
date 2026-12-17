@@ -23,7 +23,7 @@ export function MucGiaiPhap({ g, daoBen = false }: { g: GiaiPhap; daoBen?: boole
           <NutLienKet href={`/giai-phap/${g.slug}`} kieu="vien">
             Xem chi tiết
           </NutLienKet>
-          {g.video ? <NutVideo video={g.video} kieu="nho" className="min-h-11 pr-4 pl-2 font-tieu-de" /> : null}
+          {g.video ? <NutVideo video={g.video} tai={g.slug} kieu="nho" className="min-h-11 pr-4 pl-2 font-tieu-de" /> : null}
         </div>
       </div>
       <HinhGiaiPhap g={g} />

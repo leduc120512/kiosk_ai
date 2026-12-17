@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { VideoTimThay } from "@kiosk-web/shared/utils";
 import { NutVideo } from "@/features/video/NutVideo";
+import { OPhat } from "@/features/video/OPhat";
 
 /** Thẻ một video: bấm ảnh thì phát tại chỗ, bấm tên thì sang trang nói kỹ hơn. */
 export function TheVideo({ v }: { v: VideoTimThay }) {
@@ -9,7 +10,8 @@ export function TheVideo({ v }: { v: VideoTimThay }) {
     <article className="grid content-start gap-3">
       <div className="relative aspect-video overflow-hidden rounded-2xl border border-line bg-soft">
         <Image src={v.video.anhBia} alt="" fill sizes="(min-width: 40rem) 30vw, 100vw" className="object-cover" />
-        <NutVideo video={v.video} kieu="phu" />
+        <NutVideo video={v.video} tai={v.video.anhBia} kieu="phu" />
+        <OPhat ten={v.video.anhBia} />
       </div>
       <div className="grid gap-1">
         <h3 className="text-base leading-snug sm:text-lg">

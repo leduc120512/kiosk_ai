@@ -1,24 +1,26 @@
 # Video trên web
 
-Bấm nút xem video thì mở hộp phát ngay tại trang (`features/video/HopVideo.tsx`), đóng hộp là video dừng hẳn. File video chỉ tải khi đã bấm, nên không làm trang nặng thêm.
+Bấm nút là video phát **ngay tại chỗ**, phủ lên khung hình đang có (`features/video/OPhat.tsx`). Chỗ nào không có khung hình, như banner trang Giải pháp, thì mở hộp phát (`HopVideo.tsx`). File video chỉ tải khi đã bấm, nên không làm trang nặng thêm.
+
+Mỗi lúc chỉ một video phát. Hết video, bấm nút đóng hoặc Esc thì hiện lại hình cũ. Cuộn khuất, vuốt sang slide hay tab khác thì video dừng, không tự phát lại.
 
 ## Video nằm ở đâu
 
-| Chỗ | Lấy từ |
-|---|---|
-| Trang Giới thiệu: nút giữa ảnh đầu trang | `CAU_HINH_SITE.videoGioiThieu` |
-| Trang Giải pháp: nút trên banner | `CAU_HINH_SITE.videoGioiThieu` |
-| Trang chủ, khối "Xem AI làm việc ra sao" | `video` của giải pháp |
-| Trang Giải pháp: nút ở khối từng giải pháp (web) | `video` của giải pháp |
-| Trang chi tiết giải pháp: nút trên banner | `video` của giải pháp |
-| Bài viết: nút giữa ảnh bìa (ở danh sách có dấu nhỏ trên ảnh) | `video` của bài |
-| Trang Tìm kiếm, tab Video | gom từ các chỗ trên, mỗi video một lần |
+| Chỗ | Phát ở | Lấy từ |
+|---|---|---|
+| Trang Giới thiệu: nút giữa ảnh đầu trang | Web: cả khối ảnh đầu trang. Mobile: khung ảnh | `CAU_HINH_SITE.videoGioiThieu` |
+| Trang Giải pháp: nút trên banner | Hộp phát | `CAU_HINH_SITE.videoGioiThieu` |
+| Trang Giải pháp: nút ở khối từng giải pháp (web) | Khung hình minh hoạ | `video` của giải pháp |
+| Trang chi tiết giải pháp: nút trên banner | Khung hình minh hoạ | `video` của giải pháp |
+| Trang chủ, khối "Xem AI làm việc ra sao" | Khung hoạt cảnh của thẻ | `video` của giải pháp |
+| Bài viết: nút giữa ảnh bìa (ở danh sách có dấu nhỏ trên ảnh) | Ảnh bìa | `video` của bài |
+| Trang Tìm kiếm, tab Video | Ảnh của thẻ | gom từ các chỗ trên, mỗi video một lần |
 
 Không có `video` thì chỗ đó không hiện nút.
 
 ## Đang dùng video mẫu
 
-7 file trong `apps/web/public/video` quay từ hoạt cảnh của chính web, không có tiếng, dòng dưới video ghi "Hoạt cảnh minh hoạ, dữ liệu mẫu.".
+7 file trong `apps/web/public/video` quay từ hoạt cảnh của chính web, không có tiếng. Dòng "Hoạt cảnh minh hoạ, dữ liệu mẫu." (`ghiChu`) hiện ở hộp phát và ở thanh tên phía trên video.
 
 ## Thay video thật
 
@@ -31,4 +33,6 @@ Cả hai cách đều cần `anhBia` (webp 1280x720 trong `public/images/video`)
 
 ## Thêm nút ở chỗ khác
 
-`<NutVideo video={...} kieu="phu" | "toi" | "nho" />`: phủ lên ảnh, nút trên nền tối, nút nhỏ trong thẻ.
+`<NutVideo video={...} kieu="phu" | "toi" | "nho" />`: phủ lên ảnh, nút trên nền tối, nút nhỏ trong thẻ. Như vậy là mở hộp phát.
+
+Muốn phát tại chỗ: đặt `<OPhat ten="ten-cho" />` trong khung có `relative`, rồi thêm `tai="ten-cho"` cho nút. Khung không phải 16:9, hoặc video che mất nội dung cần xem lại, thì thêm `coThanh` để có thanh tên và nút đóng. Hai khung cùng tên (một cho web, một cho mobile) thì video phát ở khung đang hiện.

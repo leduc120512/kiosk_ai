@@ -5,11 +5,14 @@ import { KhiHien } from "@/components/motion/KhiHien";
 import { ChuDoLen } from "@/components/motion/TheDoChu";
 import { BongChat } from "@/components/ui/BongChat";
 import { NutVideo } from "@/features/video/NutVideo";
+import { OPhat } from "@/features/video/OPhat";
 import { cn } from "@/lib/cn";
 
 const O_CHU = "relative isolate grid content-between gap-4 overflow-hidden rounded-3xl p-5 text-white sm:p-7";
 const NHAN_O = "justify-self-start rounded-full bg-white/15 px-2.5 py-0.5 font-tieu-de text-[0.8125rem] font-semibold text-white backdrop-blur-sm";
 const CHU_O = "text-lg leading-snug font-medium tracking-tight sm:text-xl";
+
+const CHO_PHAT = "gioi-thieu";
 
 /** Chữ hai hộp. `them` là câu đổ lên khi rê chuột (mobile hiện sẵn); giữ ngắn, tối đa hai dòng, để hộp không phải giãn. */
 const SU_MENH = {
@@ -55,12 +58,13 @@ function OAnhNen({ anh, lopNen, lopPhu, noiDung }: OAnhNenProps) {
   );
 }
 
-/** Nối liền phần đầu trang (cùng nền xám), nên không tính vào lượt xen kẽ. Lưới ảnh, sứ mệnh, tầm nhìn, ví dụ chat. Desktop: 3 cột, ảnh và khung chat cao hai hàng; mobile: xếp dọc. */
+/** Nối liền phần đầu trang (cùng nền xám), nên không tính vào lượt xen kẽ. Lưới ảnh, sứ mệnh, tầm nhìn, ví dụ chat. Desktop: 3 cột, ảnh và khung chat cao hai hàng; mobile: xếp dọc.
+ * Video giới thiệu: web phủ cả khối này (cột ảnh hẹp quá), mobile phát ngay trong khung ảnh. */
 export function KhoiMoDau() {
   return (
     <section className="sm:bg-soft sm:pb-20">
       <div className="khung">
-        <div className="grid gap-3 sm:min-h-128 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.1fr)] sm:grid-rows-2 sm:gap-4.5">
+        <div className="relative grid gap-3 rounded-3xl sm:min-h-128 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.1fr)] sm:grid-rows-2 sm:gap-4.5">
           <figure className="relative h-56 overflow-hidden rounded-3xl bg-line sm:row-span-2 sm:h-auto">
             <Image
               src="/images/nhom.webp"
@@ -70,7 +74,12 @@ export function KhoiMoDau() {
               className="object-cover object-[50%_25%]"
             />
             <figcaption className="absolute bottom-3.5 left-3.5 rounded-full bg-white/90 px-2.5 py-0.75 text-xs text-txt">Ảnh minh hoạ</figcaption>
-            {CAU_HINH_SITE.videoGioiThieu ? <NutVideo video={CAU_HINH_SITE.videoGioiThieu} kieu="phu" /> : null}
+            {CAU_HINH_SITE.videoGioiThieu ? (
+              <>
+                <NutVideo video={CAU_HINH_SITE.videoGioiThieu} tai={CHO_PHAT} kieu="phu" />
+                <OPhat ten={CHO_PHAT} className="sm:hidden" />
+              </>
+            ) : null}
           </figure>
           <OAnhNen anh="/images/demo/huan-luyen.webp" lopNen="bg-ink" lopPhu="from-ink from-25% via-ink/80 to-ink/60" noiDung={SU_MENH} />
           <KhiHien
@@ -92,6 +101,7 @@ export function KhoiMoDau() {
             <p className="mt-2 text-center text-[0.8125rem] text-mute">Những câu hỏi nhỏ như thế này là lý do Kiosk AI ra đời.</p>
           </KhiHien>
           <OAnhNen anh="/images/vanphong.webp" lopNen="bg-brand" lopPhu="from-brand from-25% via-brand/80 to-brand/65" noiDung={TAM_NHIN} />
+          <OPhat ten={CHO_PHAT} coThanh className="max-sm:hidden" />
         </div>
       </div>
     </section>

@@ -4,6 +4,7 @@ import type { GiaiPhap } from "@kiosk-web/shared/types";
 import { DaiSlide } from "@/components/slider/DaiSlide";
 import { BieuTuong, NetBieuTuong } from "@/components/ui/BieuTuong";
 import { NutVideo } from "@/features/video/NutVideo";
+import { OPhat } from "@/features/video/OPhat";
 import { cn } from "@/lib/cn";
 import { HinhGon } from "./hoat-canh/HinhGon";
 import { HoatCanhChungTu } from "./hoat-canh/HoatCanhChungTu";
@@ -34,17 +35,31 @@ function PhanChu({ g }: { g: GiaiPhap }) {
             <path d="M9 6l6 6-6 6" />
           </svg>
         </span>
-        {g.video ? <NutVideo video={g.video} kieu="nho" /> : null}
+        {g.video ? <NutVideo video={g.video} tai={g.slug} kieu="nho" /> : null}
       </div>
     </div>
   );
 }
 
-/** Khung nền xám nhạt chứa hoạt cảnh, chỉ ở web (mobile dùng HinhGon). Ẩn bằng CSS thì hoạt cảnh cũng không chạy. */
-function VungMinhHoa({ children, className }: { children: ReactNode; className?: string }) {
+/** Đang phát video thì khung hình nổi trên link phủ cả thẻ, để bấm được nút của video. */
+const LOP_KHI_PHAT = "has-data-dang-phat:z-2";
+
+/** Hình gọn của mobile, kèm chỗ phát video. */
+function HinhMobile({ g }: { g: GiaiPhap }) {
   return (
-    <div className={cn("relative isolate hidden min-h-80 place-items-center overflow-hidden rounded-[0.39375rem] bg-soft p-6 sm:grid", className)}>
+    <div className={cn("relative sm:hidden", LOP_KHI_PHAT)}>
+      <HinhGon slug={g.slug} />
+      {g.video ? <OPhat ten={g.slug} /> : null}
+    </div>
+  );
+}
+
+/** Khung nền xám nhạt chứa hoạt cảnh, chỉ ở web (mobile dùng HinhGon). Ẩn bằng CSS thì hoạt cảnh cũng không chạy. */
+function VungMinhHoa({ g, children, className }: { g: GiaiPhap; children: ReactNode; className?: string }) {
+  return (
+    <div className={cn("relative isolate hidden min-h-80 place-items-center overflow-hidden rounded-[0.39375rem] bg-soft p-6 has-data-dang-phat:aspect-16/10 sm:grid", LOP_KHI_PHAT, className)}>
       {children}
+      {g.video ? <OPhat ten={g.slug} coThanh /> : null}
     </div>
   );
 }
@@ -71,21 +86,21 @@ export function KhoiGiaiPhap({ ds }: { ds: GiaiPhap[] }) {
         if (g.slug === "ai-doc-chung-tu") {
           return (
             <article key={g.slug} data-aos="fade-up" className={cn(LOP_THE, "items-center sm:col-span-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]")}>
-              <HinhGon slug={g.slug} className="sm:hidden" />
-              <HoatCanhChungTu phanChu={<PhanChu g={g} />} />
+              <HinhMobile g={g} />
+              <HoatCanhChungTu phanChu={<PhanChu g={g} />} oPhat={g.video ? <OPhat ten={g.slug} coThanh /> : null} />
             </article>
           );
         }
         return (
           <article key={g.slug} data-aos="fade-up" data-aos-delay={g.slug === "kiosk-ai-tu-phuc-vu" ? 100 : 0} className={cn(LOP_THE, "sm:col-span-3")}>
-            <HinhGon slug={g.slug} className="sm:hidden" />
+            <HinhMobile g={g} />
             <PhanChu g={g} />
             {g.slug === "tro-ly-ai-trong-phan-mem" ? (
-              <VungMinhHoa className="place-items-stretch bg-nen-demo p-0">
+              <VungMinhHoa g={g} className="place-items-stretch bg-nen-demo p-0">
                 <HoatCanhTroLy />
               </VungMinhHoa>
             ) : g.slug === "kiosk-ai-tu-phuc-vu" ? (
-              <VungMinhHoa>
+              <VungMinhHoa g={g}>
                 <HoatCanhKiosk />
               </VungMinhHoa>
             ) : null}

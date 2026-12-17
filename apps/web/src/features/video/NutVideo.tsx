@@ -7,6 +7,7 @@ import { taiHopVideo } from "@/components/layout/CacHopTaiSau";
 import { NutBam } from "@/components/ui/NutBam";
 import { cn } from "@/lib/cn";
 import { NetPhat } from "./NetPhat";
+import { timOPhat } from "./OPhat";
 
 interface NutVideoProps {
   video: Video;
@@ -16,20 +17,25 @@ interface NutVideoProps {
    * "nho": nút nhỏ trong thẻ, nổi trên link phủ cả thẻ.
    */
   kieu: "phu" | "toi" | "nho";
+  /** Tên chỗ phát (OPhat) trong trang: video phát ngay tại đó. Không có thì mở hộp phát. */
+  tai?: string;
   nhan?: string;
   className?: string;
 }
 
-/** Nút bật video trong hộp phát (HopVideo). Code hộp và file video chỉ tải khi sắp bấm hoặc đã bấm. */
-export function NutVideo({ video, kieu, nhan = "Xem video", className }: NutVideoProps) {
-  const bat = useGiaoDienStore((s) => s.batVideo);
+/** Nút xem video: phát ngay trong trang (`tai`) hoặc trong hộp phát. Code hộp và file video chỉ tải khi sắp bấm hoặc đã bấm. */
+export function NutVideo({ video, kieu, tai, nhan = "Xem video", className }: NutVideoProps) {
+  const moHop = useGiaoDienStore((s) => s.batVideo);
+  const phatTai = useGiaoDienStore((s) => s.batPhatTai);
   const dai = dinhDangThoiLuong(video.thoiLuong);
   const chung = {
     "aria-label": `${nhan}: ${video.ten}, dài ${dai}`,
-    "aria-haspopup": "dialog" as const,
-    onPointerEnter: () => void taiHopVideo(),
-    onFocus: () => void taiHopVideo(),
-    onClick: () => bat(video),
+    ...(tai ? {} : { "aria-haspopup": "dialog" as const, onPointerEnter: () => void taiHopVideo(), onFocus: () => void taiHopVideo() }),
+    onClick: () => {
+      const o = tai ? timOPhat(tai) : null;
+      if (o) phatTai(o, video);
+      else moHop(video);
+    },
   };
 
   if (kieu === "toi") {

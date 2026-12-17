@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { useGiaoDienStore } from "@kiosk-web/shared/stores";
 import { CO_CHUYEN_DONG } from "@/lib/chuyen-dong";
 import { laGiaoDienWeb, ngheDoiGiaoDien } from "@/lib/man-hinh";
 
@@ -38,7 +39,7 @@ const slideDangXem = (r: HTMLElement) => {
 /**
  * Dải slide ở GIAO DIỆN MOBILE: biết đang xem slide nào, nhảy tới slide, và tự chuyển (docs/MOBILE-GIAO-DIEN-MOI.md).
  * - Đứng yên đủ `khoang` thì sang slide kế, hết thì về slide đầu. Mọi lần vuốt, chạm, bấm tab đều đếm lại từ đầu.
- * - Không chuyển khi: tay còn đặt trên dải, dải ngoài màn, tab trình duyệt bị ẩn, đang dùng bàn phím trong dải,
+ * - Không chuyển khi: đang phát video trong dải (OPhat), tay còn đặt trên dải, dải ngoài màn, tab trình duyệt bị ẩn, đang dùng bàn phím trong dải,
  *   máy bật giảm chuyển động, hoặc đang ở giao diện web (dải thành lưới).
  * Vẫn là cuộn ngang gốc của trình duyệt, không chặn vuốt dọc, không tải Swiper.
  */
@@ -72,9 +73,14 @@ export function useTuChuyenSlide({ ray, batDau = 0, khoang = 5000, hangCham }: T
       vach = el?.animate([{ scale: "0 1" }, { scale: "1 1" }], { duration: khoang, easing: "linear" });
     };
 
+    const dangPhat = () => {
+      const o = useGiaoDienStore.getState().phatTai?.o;
+      return o !== undefined && r.contains(document.getElementById(o));
+    };
+
     const datHen = () => {
       clearTimeout(dongHo);
-      if (!khoang || !nhinThay || dangCham || document.hidden || laGiaoDienWeb() || !coChuyenDong.matches) {
+      if (!khoang || !nhinThay || dangCham || dangPhat() || document.hidden || laGiaoDienWeb() || !coChuyenDong.matches) {
         vach?.cancel();
         return;
       }
@@ -123,6 +129,9 @@ export function useTuChuyenSlide({ ray, batDau = 0, khoang = 5000, hangCham }: T
     r.addEventListener("touchcancel", nha, { passive: true });
     document.addEventListener("visibilitychange", datHen);
     const huyNghe = ngheDoiGiaoDien(doiMan);
+    const huyNgheVideo = useGiaoDienStore.subscribe((s, truoc) => {
+      if (s.phatTai !== truoc.phatTai) datHen();
+    });
     return () => {
       clearTimeout(dongHo);
       vach?.cancel();
@@ -134,6 +143,7 @@ export function useTuChuyenSlide({ ray, batDau = 0, khoang = 5000, hangCham }: T
       r.removeEventListener("touchcancel", nha);
       document.removeEventListener("visibilitychange", datHen);
       huyNghe();
+      huyNgheVideo();
     };
   }, [ray, batDau, khoang, toi, hangCham]);
 

@@ -11,6 +11,8 @@ interface TrangThaiGiaoDien {
   ungTuyen: string | null;
   /** Video đang mở trong hộp phát, null là đóng. */
   video: Video | null;
+  /** Video đang phát ngay trong trang: `o` là id của chỗ phát (OPhat). Mỗi lúc chỉ một chỗ. */
+  phatTai: { o: string; video: Video } | null;
   thongBao: string | null;
   batDangNhap: () => void;
   tatDangNhap: () => void;
@@ -20,6 +22,8 @@ interface TrangThaiGiaoDien {
   tatUngTuyen: () => void;
   batVideo: (video: Video) => void;
   tatVideo: () => void;
+  batPhatTai: (o: string, video: Video) => void;
+  tatPhatTai: () => void;
   datMenuMobile: (mo: boolean) => void;
   hienThongBao: (noiDung: string) => void;
   tatThongBao: () => void;
@@ -31,6 +35,7 @@ export const useGiaoDienStore = create<TrangThaiGiaoDien>()((set) => ({
   moMenuMobile: false,
   ungTuyen: null,
   video: null,
+  phatTai: null,
   thongBao: null,
   batDangNhap: () => set({ moDangNhap: true, moMenuMobile: false }),
   tatDangNhap: () => set({ moDangNhap: false }),
@@ -38,8 +43,10 @@ export const useGiaoDienStore = create<TrangThaiGiaoDien>()((set) => ({
   tatLienHe: () => set({ moLienHe: false }),
   batUngTuyen: (idViTri) => set({ ungTuyen: idViTri }),
   tatUngTuyen: () => set({ ungTuyen: null }),
-  batVideo: (video) => set({ video }),
+  batVideo: (video) => set({ video, phatTai: null }),
   tatVideo: () => set({ video: null }),
+  batPhatTai: (o, video) => set({ phatTai: { o, video } }),
+  tatPhatTai: () => set({ phatTai: null }),
   datMenuMobile: (mo) => set({ moMenuMobile: mo }),
   hienThongBao: (noiDung) => set({ thongBao: noiDung }),
   tatThongBao: () => set({ thongBao: null }),
