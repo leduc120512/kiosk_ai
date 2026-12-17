@@ -69,7 +69,7 @@ Chốt ngày 15/12/2026. Khối này KHÔNG vuốt ngang và KHÔNG tự chuyể
 - **Tìm kiếm** (`/tim-kiem`): kết quả chia tab kèm số lượng; hàng tab lướt ngang, vuốt ngang trên phần kết quả cũng đổi tab (web: giữ chuột kéo).
 - **Giải pháp dịch vụ:** mỗi giải pháp một dòng gọn (biểu tượng, tên, mô tả 2 dòng, mũi tên) thay cho thẻ cao.
 - **Tin tức:** mỗi bài một dòng, ảnh nhỏ bên trái, ngày đăng, tiêu đề, tóm tắt 2 dòng.
-- **Tuyển dụng:** (đổi 17/12/2026) banner toàn màn hình; hàng ô lọc theo tên, ngành nghề, kinh nghiệm, mức lương nằm dưới banner, ngay trên danh sách; mỗi vị trí một thẻ trắng: nhãn Đang tuyển, tên, địa điểm, mức lương, kinh nghiệm, "Xem chi tiết". Bấm thẻ sang trang chi tiết riêng, nút Ứng tuyển nằm ở đó.
+- **Tuyển dụng:** (đổi 17/12/2026) banner thấp, cao bằng trang Tin tức để thấy danh sách sớm; hàng ô lọc theo tên, ngành nghề, kinh nghiệm, mức lương nằm dưới banner, ngay trên danh sách; mỗi vị trí một thẻ trắng: nhãn Đang tuyển, tên, địa điểm, mức lương, kinh nghiệm, "Xem chi tiết". Bấm thẻ sang trang chi tiết riêng, nút Ứng tuyển nằm ở đó.
 - **Mọi trang con** (15/12/2026): nền trang xám nhạt, thẻ trắng; khối nhiều thẻ (`LuoiThe`) và khối các bước (`DaiBuoc`) là dải slide tự chuyển như trang chủ.
 - **Giải pháp, Tin tức, Tuyển dụng:** đầu trang là banner ảnh (`NoiDungBanner`). Danh sách giải pháp nằm ngay trên banner. Ô lọc của Tin tức và Tuyển dụng (`ThanhTim`) KHÔNG đặt trên banner mà đặt ngay trên danh sách.
 - **Giới thiệu, khối Câu chuyện:** vuốt ngang trên thẻ hoặc ảnh để đổi chặng, không chỉ bấm tab; web giữ chuột kéo (17/12/2026, `hooks/useVuotNgang.ts`).

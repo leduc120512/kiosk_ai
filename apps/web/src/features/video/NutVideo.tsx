@@ -13,10 +13,11 @@ interface NutVideoProps {
   video: Video;
   /**
    * "phu": phủ kín khung ảnh (khung cha phải `relative`), nút tròn ở giữa.
+   * "bia": như "phu" cho ảnh bìa trong danh sách: không nhấp nháy, nút tự nhỏ theo bề rộng ảnh, nổi trên link phủ cả thẻ.
    * "toi": nút viền trên nền tối, đứng cạnh các nút khác.
    * "nho": nút nhỏ trong thẻ, nổi trên link phủ cả thẻ.
    */
-  kieu: "phu" | "toi" | "nho";
+  kieu: "phu" | "bia" | "toi" | "nho";
   /** Tên chỗ phát (OPhat) trong trang: video phát ngay tại đó. Không có thì mở hộp phát. */
   tai?: string;
   nhan?: string;
@@ -65,6 +66,21 @@ export function NutVideo({ video, kieu, tai, nhan = "Xem video", className }: Nu
         </span>
         {nhan}
         <span className="text-mute tabular-nums">{dai}</span>
+      </button>
+    );
+  }
+
+  if (kieu === "bia") {
+    return (
+      <button
+        type="button"
+        {...chung}
+        className={cn("group/phat @container absolute inset-0 z-2 grid size-full place-items-center rounded-[inherit] transition-colors hover:bg-ink/20 focus-visible:-outline-offset-4", className)}
+      >
+        <span className="grid size-9 place-items-center rounded-full bg-white/95 text-brand shadow-lg shadow-ink/25 transition-transform duration-300 group-hover/phat:scale-110 group-active/phat:scale-95 @min-[12rem]:size-13">
+          <NetPhat className="size-4.5 @min-[12rem]:size-6.5" />
+        </span>
+        <span className="absolute right-3 bottom-3 hidden rounded-full bg-ink/75 px-2.5 py-0.75 text-xs font-medium text-white tabular-nums @min-[12rem]:block">{dai}</span>
       </button>
     );
   }

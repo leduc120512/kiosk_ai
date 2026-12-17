@@ -9,8 +9,9 @@ import { NutBam } from "@/components/ui/NutBam";
 import { OChon } from "@/components/ui/OChon";
 import { PhanTrang } from "@/components/ui/PhanTrang";
 import { ThanhTim } from "@/components/ui/ThanhTim";
+import { cn } from "@/lib/cn";
 import { docTrang, ghiLink, ngheLinkLoc } from "@/lib/ghi-link";
-import { BiaBai } from "./BiaBai";
+import { BiaBai, LOP_THE_CO_BIA } from "./BiaBai";
 import { DongMeta } from "./DongMeta";
 import { LOP_LUOI_BAI, TheBai, type TomTatBai } from "./TheBai";
 
@@ -100,7 +101,10 @@ export function TimBai({ ds }: { ds: TomTatBai[] }) {
       {noiBat ? (
         <article
           hidden={trangXem > 1}
-          className="group relative mb-2.5 grid overflow-hidden rounded-2xl border border-line bg-white transition duration-300 hover:border-brand-vien hover:shadow-2xl hover:shadow-ink/10 sm:mb-14 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] sm:rounded-3xl"
+          className={cn(
+            "group relative mb-2.5 grid overflow-hidden rounded-2xl border border-line bg-white transition duration-300 hover:border-brand-vien hover:shadow-2xl hover:shadow-ink/10 sm:mb-14 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] sm:rounded-3xl",
+            LOP_THE_CO_BIA,
+          )}
         >
           <BiaBai b={noiBat} sizes="(min-width: 40rem) 46vw, 100vw" className="h-44 sm:h-auto sm:min-h-96" />
           <div className="grid content-center justify-items-start gap-2 p-4 sm:gap-4 sm:p-12">

@@ -153,7 +153,7 @@ export interface BaiViet {
   anh?: string;
   /** Mô tả ảnh (alt). Có `anh` thì phải có. */
   moTaAnh?: string;
-  /** Có video thì ảnh bìa trong bài có nút bật, ảnh ở danh sách có dấu video. */
+  /** Có video thì ảnh bìa có nút phát ngay tại ảnh, cả trong bài lẫn ở thẻ bài trong danh sách. */
   video?: Video;
   /** Ảnh bìa vẽ sẵn khi chưa có `anh`. */
   bieuTuong: KhoaBieuTuong;

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { DaiVuot } from "@/components/slider/DaiVuot";
 import { LOP_RAY } from "@/components/slider/lop-ray";
 import { NutLienKet } from "@/components/ui/NutBam";
-import { BiaBai } from "@/features/tin-tuc/BiaBai";
+import { BiaBai, LOP_THE_CO_BIA } from "@/features/tin-tuc/BiaBai";
 import { DongMeta } from "@/features/tin-tuc/DongMeta";
 import type { TomTatBai } from "@/features/tin-tuc/TheBai";
 import { cn } from "@/lib/cn";
@@ -25,7 +25,12 @@ export function KhoiBaiLienQuan({ ds }: { ds: TomTatBai[] }) {
           <ul data-ray className={cn(LOP_RAY, "dai-truot sm:grid sm:grid-cols-3 sm:gap-6")}>
             {ds.map((b) => (
               <li key={b.slug} className="w-[76%] sm:w-auto">
-                <article className="group bong-the relative grid h-full content-start overflow-hidden rounded-2xl border border-line bg-white transition-transform active:scale-[0.98] sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent">
+                <article
+                  className={cn(
+                    "group bong-the relative grid h-full content-start overflow-hidden rounded-2xl border border-line bg-white transition-transform active:scale-[0.98] sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent",
+                    LOP_THE_CO_BIA,
+                  )}
+                >
                   <BiaBai b={b} sizes="(min-width: 40rem) 28vw, 76vw" className="aspect-16/10 sm:rounded-2xl" />
                   <div className="grid gap-1.5 p-4 sm:gap-2.5 sm:px-0 sm:pt-3.5 sm:pb-0">
                     <DongMeta b={b} gon className="text-xs sm:text-[0.8125rem]" />

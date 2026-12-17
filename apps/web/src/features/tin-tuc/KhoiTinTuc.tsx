@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Khoi } from "@/components/ui/Khoi";
 import { NutLienKet } from "@/components/ui/NutBam";
-import { BiaBai } from "./BiaBai";
+import { cn } from "@/lib/cn";
+import { BiaBai, LOP_THE_CO_BIA } from "./BiaBai";
 import { DanhSachDongBai } from "./DongBai";
 import { DongMeta } from "./DongMeta";
 import type { TomTatBai } from "./TheBai";
@@ -22,8 +23,9 @@ export function KhoiTinTuc({ ds }: { ds: TomTatBai[] }) {
           Xem tất cả
         </NutLienKet>
       </div>
-      <div className="grid gap-3 sm:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] sm:gap-6">
-        <article className="group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-lg shadow-ink/5">
+      {/* Đang phát video ở danh sách bên phải thì thẻ lớn giữ chiều cao của nó, không kéo dài theo. */}
+      <div className="grid gap-3 has-data-dang-phat:items-start sm:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] sm:gap-6">
+        <article className={cn("group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-lg shadow-ink/5", LOP_THE_CO_BIA)}>
           <BiaBai b={moi} sizes="(min-width: 40rem) 48vw, 100vw" className="h-44 sm:h-auto sm:min-h-72 sm:flex-1" />
           <div className="grid gap-2 p-5 sm:gap-3 sm:p-7">
             <DongMeta b={moi} />

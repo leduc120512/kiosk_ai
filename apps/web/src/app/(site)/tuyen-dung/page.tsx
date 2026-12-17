@@ -34,7 +34,7 @@ export default async function TuyenDung() {
   const ds = await duLieu.layViTriTuyenDung();
   return (
     <>
-      <section className={`${LOP_BANNER} min-h-[calc(100svh-var(--cao-header))]`}>
+      <section className={`${LOP_BANNER} min-h-72 sm:min-h-128`}>
         <NoiDungBanner
           anh="/images/banner-tuyen-dung.webp"
           moTaAnh="Văn phòng mở với cửa kính lớn, vài người đang làm việc tại bàn"
@@ -45,7 +45,7 @@ export default async function TuyenDung() {
               Cùng xây AI cho <span className="whitespace-nowrap text-brand-vien">công việc thật</span>
             </>
           }
-          lopTieuDe="max-w-[16ch] text-[2.25rem] sm:text-[3.5rem]"
+          lopTieuDe="text-[2rem] sm:text-5xl"
           moTa="Sản phẩm bạn làm ở Kiosk AI sẽ chạy trên phần mềm của bệnh viện, ngân hàng, cửa hàng và cơ quan nhà nước. Hồ sơ gửi về được phản hồi trong 5 ngày làm việc."
         />
       </section>

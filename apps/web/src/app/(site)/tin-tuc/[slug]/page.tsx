@@ -58,7 +58,7 @@ export default async function ChiTietBaiViet({ params }: ThamSoTrang) {
               <TieuDeTrang className="text-2xl sm:text-3xl">{b.tieuDe}</TieuDeTrang>
               <p className="text-[1.0625rem] leading-relaxed text-txt">{b.tomTat}</p>
               <div className="relative my-2 overflow-hidden rounded-3xl">
-                <BiaBai b={b} anDauVideo preload sizes="(min-width: 40rem) 56rem, 100vw" className="aspect-video" />
+                <BiaBai b={b} anNutVideo preload sizes="(min-width: 40rem) 56rem, 100vw" className="aspect-video" />
                 {b.video ? (
                   <>
                     <NutVideo video={b.video} tai={b.slug} kieu="phu" />

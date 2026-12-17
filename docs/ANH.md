@@ -53,7 +53,7 @@ Tổng cộng 60 file. Banner và khối kêu gọi làm 2 bản (web, mobile), 
 
 | Chỗ dùng | Số ảnh | Web (px) | Mobile (px) | Tên file | Đang hiện (px) | Lưu ý |
 | --- | --- | --- | --- | --- | --- | --- |
-| Banner trang danh sách | 1 | 1920 × 1080 | 1080 × 2100 | `banner-tuyen-dung` + `-mobile` | web 1280–1920 × 738–1004, mobile 360–430 × 721–861 | Banner gần cao cả màn hình. Web: chữ bên trái, chủ thể nửa phải. Mobile: phủ tối 70%, chủ thể 1/3 trên. |
+| Banner trang danh sách | 1 | 1920 × 640 | 1080 × 1200 | `banner-tuyen-dung` + `-mobile` | web 1280–1920 × 416–512, mobile 360–430 × 266–318 | Cao bằng banner Tin tức. Web: chữ bên trái trên lớp tối, chủ thể nửa phải. Mobile: phủ tối 70%. |
 | Banner trang chi tiết vị trí | 1 | 1920 × 400 | 1080 × 720 | `banner-tuyen-dung-chi-tiet` + `-mobile` | web 1280–1920 × 286–352, mobile 360–430 × 236–282 | Không bắt buộc: chưa có thì dùng chung ảnh trang danh sách (bị cắt còn dải mỏng). |
 | Ảnh đội ngũ (khối Vì sao chọn Kiosk AI) | 1 | 1600 × 1200 | dùng chung bản web | `nhom` | web 449 × 354, mobile 358 × 208 | Dùng chung ảnh đội ngũ ở Trang chủ. |
 | Khối kêu gọi Quy trình tuyển dụng | 1 | 1920 × 360 | 1080 × 720 | `keu-goi-tuyen-dung` + `-mobile` | web 1320 × 178, mobile 358 × 201 | Phủ tối mạnh: ảnh sáng, chủ thể nửa phải. |

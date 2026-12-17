@@ -13,7 +13,8 @@ Mỗi lúc chỉ một video phát. Hết video, bấm nút đóng hoặc Esc th
 | Trang Giải pháp: nút ở khối từng giải pháp (web) | Khung hình minh hoạ | `video` của giải pháp |
 | Trang chi tiết giải pháp: nút trên banner | Khung hình minh hoạ | `video` của giải pháp |
 | Trang chủ, khối "Xem AI làm việc ra sao" | Khung hoạt cảnh của thẻ | `video` của giải pháp |
-| Bài viết: nút giữa ảnh bìa (ở danh sách có dấu nhỏ trên ảnh) | Ảnh bìa | `video` của bài |
+| Bài viết: nút giữa ảnh bìa | Ảnh bìa | `video` của bài |
+| Thẻ bài ở mọi danh sách (Tin tức, Giới thiệu, cuối trang chính sách, bài liên quan, tìm kiếm): bấm ảnh thì phát, bấm tiêu đề mới sang bài | Ảnh bìa của thẻ. Ảnh nhỏ thì mở rộng hết thẻ trong lúc phát | `video` của bài |
 | Trang Tìm kiếm, tab Video | Ảnh của thẻ | gom từ các chỗ trên, mỗi video một lần |
 
 Không có `video` thì chỗ đó không hiện nút.
@@ -33,6 +34,6 @@ Cả hai cách đều cần `anhBia` (webp 1280x720 trong `public/images/video`)
 
 ## Thêm nút ở chỗ khác
 
-`<NutVideo video={...} kieu="phu" | "toi" | "nho" />`: phủ lên ảnh, nút trên nền tối, nút nhỏ trong thẻ. Như vậy là mở hộp phát.
+`<NutVideo video={...} kieu="phu" | "bia" | "toi" | "nho" />`: phủ lên ảnh, phủ lên ảnh bìa trong danh sách, nút trên nền tối, nút nhỏ trong thẻ. Như vậy là mở hộp phát.
 
 Muốn phát tại chỗ: đặt `<OPhat ten="ten-cho" />` trong khung có `relative`, rồi thêm `tai="ten-cho"` cho nút. Khung không phải 16:9, hoặc video che mất nội dung cần xem lại, thì thêm `coThanh` để có thanh tên và nút đóng. Hai khung cùng tên (một cho web, một cho mobile) thì video phát ở khung đang hiện.
