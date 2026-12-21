@@ -4,6 +4,8 @@ import type { Video } from "@kiosk-ai/shared/types";
 /** Trạng thái giao diện dùng chung (không phải dữ liệu server). */
 interface TrangThaiGiaoDien {
   moDangNhap: boolean;
+  /** Trang quản trị cần quay lại sau khi đăng nhập (đang mở dở thì hết phiên), null là Bảng tin. */
+  veDangNhap: string | null;
   /** Popup "Nhận tư vấn": mở khi bấm nút liên hệ mà form ở xa (hoặc ở trang khác). */
   moLienHe: boolean;
   moMenuMobile: boolean;
@@ -15,6 +17,8 @@ interface TrangThaiGiaoDien {
   phatTai: { o: string; video: Video } | null;
   thongBao: string | null;
   batDangNhap: () => void;
+  /** Mở hộp đăng nhập, đăng nhập xong vào trang quản trị `ve` (null là Bảng tin). */
+  batDangNhapVe: (ve: string | null) => void;
   tatDangNhap: () => void;
   batLienHe: () => void;
   tatLienHe: () => void;
@@ -31,13 +35,15 @@ interface TrangThaiGiaoDien {
 
 export const useGiaoDienStore = create<TrangThaiGiaoDien>()((set) => ({
   moDangNhap: false,
+  veDangNhap: null,
   moLienHe: false,
   moMenuMobile: false,
   ungTuyen: null,
   video: null,
   phatTai: null,
   thongBao: null,
-  batDangNhap: () => set({ moDangNhap: true, moMenuMobile: false }),
+  batDangNhap: () => set({ moDangNhap: true, veDangNhap: null, moMenuMobile: false }),
+  batDangNhapVe: (ve) => set({ moDangNhap: true, veDangNhap: ve, moMenuMobile: false }),
   tatDangNhap: () => set({ moDangNhap: false }),
   batLienHe: () => set({ moLienHe: true, moMenuMobile: false }),
   tatLienHe: () => set({ moLienHe: false }),

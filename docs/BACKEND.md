@@ -37,6 +37,7 @@ Tên trên thanh bên lấy theo WordPress, nên có chỗ khác tên đường 
 Cổng công khai cho web khách: `website-cong-doc` (đọc bản đã xuất bản), `website-cong-gui` (form gửi về). Đăng nhập, tài khoản quản trị,
 đổi mật khẩu (`/doi-mat-khau`): `website-auth`, bảng `web_nguoi_dung`, `web_phien` (bỏ khi gộp vào ERP, dùng đăng nhập ERP).
 Luôn phải đăng nhập bằng tài khoản thật, kể cả máy dev; luật ở `apps/api/README.md` mục "Tài khoản, đăng nhập".
+Cửa đăng nhập duy nhất là hộp "Đăng nhập" trên header web khách (chốt 21/12/2026), quản trị không có màn đăng nhập riêng: `apps/admin/README.md`.
 
 ## 2. Nội dung đi từ đâu tới đâu
 
@@ -87,7 +88,6 @@ web khách (lib/du-lieu.ts) ◀── backend gọi /api/lam-moi sau mỗi lần
 
 ## 5. Câu hỏi còn mở
 
-1. Nút "Đăng nhập" trên header web khách dành cho ai (khách hàng dùng sản phẩm, hay bỏ)? Hiện hộp đăng nhập chỉ là giao diện.
-2. Nội dung bài viết: giữ đoạn văn thường hay làm trình soạn có định dạng?
-3. Hạn lưu CV, yêu cầu tư vấn bao lâu (đang là `[[...]]` trong trang chính sách)?
-4. LONGDO xác thực bằng gì để backend Kiosk kiểm khi gộp?
+1. Nội dung bài viết: giữ đoạn văn thường hay làm trình soạn có định dạng?
+2. Hạn lưu CV, yêu cầu tư vấn bao lâu (đang là `[[...]]` trong trang chính sách)?
+3. LONGDO xác thực bằng gì để backend Kiosk kiểm khi gộp?

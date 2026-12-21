@@ -4,21 +4,25 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useGiaoDienStore } from "@/stores";
-import { laEmail, laSoDienThoai, laySite } from "@kiosk-ai/shared/utils";
+import { laySite } from "@kiosk-ai/shared/utils";
 import { NutBam } from "@/components/ui/NutBam";
 import { chu, chuNoi } from "@/lib/chu";
 
 /**
- * Hộp đăng nhập (CSR). Hiện chỉ là giao diện: chưa nối máy chủ, không gửi thông tin đi đâu.
+ * Hộp đăng nhập trang quản trị (CSR), cửa đăng nhập duy nhất: quản trị không có màn đăng nhập riêng.
+ * Gửi tới POST /quan-tri/phien (app quản trị, cùng địa chỉ với web): đúng thì cookie phiên httpOnly được đặt cho /quan-tri
+ * rồi chuyển vào Bảng tin (hoặc trang đang mở dở lúc hết phiên, hoặc trang đổi mật khẩu nếu đang dùng mật khẩu tạm).
  * Tiêu đề trong hộp dùng h2 để trang vẫn chỉ có một h1.
  */
 export function HopDangNhap() {
   const mo = useGiaoDienStore((s) => s.moDangNhap);
   const tat = useGiaoDienStore((s) => s.tatDangNhap);
+  const ve = useGiaoDienStore((s) => s.veDangNhap);
   const hop = useRef<HTMLDialogElement>(null);
   const [loi, setLoi] = useState("");
   const [tin, setTin] = useState("");
   const [hienMatKhau, setHienMatKhau] = useState(false);
+  const [dangGui, setDangGui] = useState(false);
 
   useEffect(() => {
     const d = hop.current;
@@ -27,17 +31,36 @@ export function HopDangNhap() {
     if (!mo && d.open) d.close();
   }, [mo]);
 
-  function gui(e: FormEvent<HTMLFormElement>) {
+  async function gui(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (dangGui) return;
     const f = new FormData(e.currentTarget);
-    const tk = String(f.get("taiKhoan") ?? "").trim();
-    const mk = String(f.get("matKhau") ?? "");
+    const taiKhoan = String(f.get("taiKhoan") ?? "").trim();
+    const matKhau = String(f.get("matKhau") ?? "");
     setTin("");
-    if (!tk) return setLoi(chu("Bạn nhập email hoặc số điện thoại."));
-    if (!laEmail(tk) && !laSoDienThoai(tk)) return setLoi(chu("Email hoặc số điện thoại chưa đúng."));
-    if (!mk) return setLoi(chu("Bạn nhập mật khẩu."));
+    if (!taiKhoan) return setLoi(chu("Bạn nhập tên đăng nhập."));
+    if (!matKhau) return setLoi(chu("Bạn nhập mật khẩu."));
     setLoi("");
-    setTin(chu("Bản giao diện chưa nối máy chủ đăng nhập, thông tin không gửi đi đâu."));
+    setDangGui(true);
+    try {
+      const res = await fetch("/quan-tri/phien", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ taiKhoan, matKhau, ghiNho: f.get("ghiNho") === "on" }),
+      });
+      // Câu lỗi (sai mật khẩu, bị khoá, nhập sai quá số lần) do máy chủ viết sẵn.
+      const kq = (await res.json().catch(() => ({}))) as { doiMatKhau?: boolean; loi?: string };
+      if (!res.ok) {
+        setLoi(kq.loi || chu("Chưa đăng nhập được, thử lại sau."));
+        setDangGui(false);
+        return;
+      }
+      // Giữ nút ở trạng thái đang vào tới khi trang quản trị mở.
+      window.location.assign(kq.doiMatKhau ? "/quan-tri/doi-mat-khau" : (ve ?? "/quan-tri"));
+    } catch {
+      setLoi(chu("Chưa đăng nhập được, kiểm tra mạng rồi thử lại."));
+      setDangGui(false);
+    }
   }
 
   return (
@@ -94,11 +117,14 @@ export function HopDangNhap() {
             <p className="mt-1 text-sm text-mute">{chu("Dùng tài khoản Kiosk AI cấp cho đơn vị bạn.")}</p>
           </div>
           <label className="grid gap-1.5 text-sm font-medium text-txt">
-            {chu("Email hoặc số điện thoại")}
+            {chu("Tên đăng nhập")}
             <input
               name="taiKhoan"
               autoComplete="username"
-              placeholder={chu("ban@congty.vn")}
+              autoCapitalize="none"
+              spellCheck={false}
+              maxLength={100}
+              placeholder={chu("Nhập tên đăng nhập")}
               className="min-h-11 rounded-xl border border-line px-3 text-base placeholder:text-cham"
             />
           </label>
@@ -109,6 +135,7 @@ export function HopDangNhap() {
                 name="matKhau"
                 type={hienMatKhau ? "text" : "password"}
                 autoComplete="current-password"
+                maxLength={200}
                 placeholder={chu("Nhập mật khẩu")}
                 className="min-h-11 w-full rounded-xl border border-line px-3 pr-18 text-base"
               />
@@ -132,7 +159,7 @@ export function HopDangNhap() {
               className="font-medium text-brand hover:underline"
               onClick={() => {
                 setLoi("");
-                setTin(chu("Bản thật sẽ gửi liên kết đặt lại mật khẩu về email của bạn."));
+                setTin(chu("Liên hệ quản trị viên của đơn vị bạn để được đặt lại mật khẩu."));
               }}
             >
               {chu("Quên mật khẩu?")}
@@ -148,8 +175,8 @@ export function HopDangNhap() {
               {tin}
             </p>
           ) : null}
-          <NutBam type="submit" className="min-h-12 w-full text-base">
-            {chu("Đăng nhập")}
+          <NutBam type="submit" disabled={dangGui} className="min-h-12 w-full text-base">
+            {dangGui ? chu("Đang vào...") : chu("Đăng nhập")}
           </NutBam>
           <p className="text-center text-sm text-mute">
             {chuNoi("Chưa có tài khoản? {link}", {

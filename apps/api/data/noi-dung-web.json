@@ -571,140 +571,146 @@
      "truong": [
       {
        "nhan": "Chữ trên trang",
-       "chu": "Bạn nhập email hoặc số điện thoại.",
-       "dong": 36,
-       "tep": "features/auth/HopDangNhap.tsx"
-      },
-      {
-       "nhan": "Chữ trên trang",
-       "chu": "Email hoặc số điện thoại chưa đúng.",
-       "dong": 37,
+       "chu": "Bạn nhập tên đăng nhập.",
+       "dong": 41,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Chữ trên trang",
        "chu": "Bạn nhập mật khẩu.",
-       "dong": 38,
+       "dong": 42,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Chữ trên trang",
-       "chu": "Bản giao diện chưa nối máy chủ đăng nhập, thông tin không gửi đi đâu.",
-       "dong": 40,
+       "chu": "Chưa đăng nhập được, thử lại sau.",
+       "dong": 54,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chưa đăng nhập được, kiểm tra mạng rồi thử lại.",
+       "dong": 61,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Trang quản trị Kiosk AI",
-       "dong": 67,
+       "dong": 90,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Theo dõi câu hỏi người dùng, cập nhật kho kiến thức và quản lý kiosk ở một nơi.",
-       "dong": 69,
+       "dong": 92,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Dòng danh sách",
        "chu": "Xem câu AI chưa trả lời được",
-       "dong": 73,
+       "dong": 96,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Dòng danh sách",
        "chu": "Nạp thêm tài liệu hướng dẫn",
-       "dong": 74,
+       "dong": 97,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Dòng danh sách",
        "chu": "Theo dõi kiosk đang chạy",
-       "dong": 75,
+       "dong": 98,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Đọc cho người khiếm thị",
        "chu": "Đóng",
-       "dong": 82,
+       "dong": 105,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Tiêu đề section (H2)",
        "chu": "Đăng nhập",
-       "dong": 92,
+       "dong": 115,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Dùng tài khoản Kiosk AI cấp cho đơn vị bạn.",
-       "dong": 94,
+       "dong": 117,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Nhãn ô nhập",
-       "chu": "Email hoặc số điện thoại",
-       "dong": 97,
+       "chu": "Tên đăng nhập",
+       "dong": 120,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
-       "chu": "ban@congty.vn",
-       "dong": 101,
+       "chu": "Nhập tên đăng nhập",
+       "dong": 127,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Nhãn ô nhập",
        "chu": "Mật khẩu",
-       "dong": 106,
+       "dong": 132,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "Nhập mật khẩu",
-       "dong": 112,
+       "dong": 139,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Chữ trên trang",
        "chu": "Ẩn",
-       "dong": 121,
+       "dong": 148,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Chữ trên trang",
        "chu": "Hiện",
-       "dong": 121,
+       "dong": 148,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Chữ trên trang",
        "chu": "Ghi nhớ đăng nhập",
-       "dong": 128,
+       "dong": 155,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Chữ trên nút",
-       "chu": "Bản thật sẽ gửi liên kết đặt lại mật khẩu về email của bạn.",
-       "dong": 135,
+       "chu": "Liên hệ quản trị viên của đơn vị bạn để được đặt lại mật khẩu.",
+       "dong": 162,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
-       "nhan": "Chữ trên nút",
+       "nhan": "Chữ trên trang",
        "chu": "Quên mật khẩu?",
-       "dong": 138,
+       "dong": 165,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Đang vào...",
+       "dong": 179,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Chưa có tài khoản? {…}",
-       "dong": 155,
+       "dong": 182,
        "tep": "features/auth/HopDangNhap.tsx"
       },
       {
        "nhan": "Chữ trên link",
        "chu": "Đăng ký dùng thử",
-       "dong": 158,
+       "dong": 185,
        "tep": "features/auth/HopDangNhap.tsx"
       }
      ]

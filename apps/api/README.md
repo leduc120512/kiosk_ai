@@ -49,7 +49,7 @@ Không có đường vào quản trị nào không cần mật khẩu, kể cả
 
 | Đường dẫn | Việc |
 |---|---|
-| `GET /website/auth/trang-thai` | `{ coTaiKhoan }`: chưa có tài khoản nào thì màn đăng nhập chỉ cách tạo |
+| `GET /website/auth/trang-thai` | `{ coTaiKhoan }`: chưa có tài khoản nào thì hộp đăng nhập báo cách tạo |
 | `POST /website/auth/dang-nhap` | `{ taiKhoan, matKhau }` → `{ token, hetHan, nguoiDung: { ten, phaiDoiMatKhau } }` |
 | `POST /website/auth/dang-xuat` | Xoá phiên hiện tại |
 | `GET /website/auth/toi` | `{ id, taiKhoan, ten, role, phaiDoiMatKhau }` |

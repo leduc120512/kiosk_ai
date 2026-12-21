@@ -101,7 +101,7 @@ Dựng lần đầu (code phải đã đẩy lên GitHub):
    `NEXT_PUBLIC_API_URL` = `<địa chỉ Render>/website/cong`, `LAM_MOI_KHOA` (trùng Render), `QUAN_TRI_URL` = địa chỉ quản trị ở bước 3,
    `ENABLE_EXPERIMENTAL_COREPACK=1`.
 5. **cron-job.org**: tạo lịch GET `<địa chỉ Render>/health` mỗi 10 phút.
-6. Vào `<địa chỉ web>/quan-tri`, đăng nhập bằng tài khoản quản trị trong MongoDB.
+6. Vào `<địa chỉ web>`, bấm **Đăng nhập** ở đầu trang (hoặc mở `/quan-tri`), đăng nhập bằng tài khoản quản trị trong MongoDB.
 
 Đổi tên miền thật sau này: sửa `WEB_URL`, `CORS_ALLOWLIST` ở Render; `WEB_HOST` ở quản trị; `NEXT_PUBLIC_URL_GOC` ở web.
 Thêm chữ, ảnh giao diện mới trong code: chạy `pnpm --filter @kiosk-ai/api db:seed` trên máy (máy có `apps/api/.env.local` trỏ Atlas).

@@ -8,16 +8,21 @@ Mô hình (học WordPress ở giao diện, cấu trúc theo ERP Long Đỗ), b�
 
 1. Backend đang chạy: ở thư mục gốc repo `pnpm dev:api` (cần MongoDB).
 2. Tuỳ chọn: chép `.env.example` thành `.env.local`, điền `BACKEND_URL` (bỏ trống là `http://localhost:3070`).
-3. Ở thư mục gốc repo: `pnpm dev:admin`, mở http://localhost:3050/quan-tri, đăng nhập bằng tài khoản thật (luôn hỏi mật khẩu, kể cả máy dev).
-   Chưa có tài khoản nào thì màn đăng nhập chỉ cách tạo: `pnpm --filter @kiosk-ai/api tai-khoan -- --tai-khoan admin --ho-ten "Họ tên"`.
+3. Ở thư mục gốc repo: `pnpm dev:admin`, mở http://localhost:3050, bấm **Đăng nhập** ở đầu trang (hoặc mở thẳng /quan-tri, trang tự về
+   hộp đăng nhập), đăng nhập bằng tài khoản thật (luôn hỏi mật khẩu, kể cả máy dev).
+   Chưa có tài khoản nào thì hộp đăng nhập báo cách tạo: `pnpm --filter @kiosk-ai/api tai-khoan -- --tai-khoan admin --ho-ten "Họ tên"`.
 4. Lần đầu (cơ sở dữ liệu trống): Bảng tin hiện nút **Nạp dữ liệu ban đầu** (hoặc chạy `pnpm --filter @kiosk-ai/api db:seed`). Đã có dữ liệu thì không nạp lại: nội dung đã sửa không bao giờ bị code ghi đè.
 
 ## Đăng nhập và gọi API
 
-- `/dang-nhap` gửi tên đăng nhập, mật khẩu tới `POST /website/auth/dang-nhap`, nhận JWT, giữ trong cookie `kiosk_qt_phien`
-  (httpOnly, sameSite lax, secure ở bản thật, hết hạn cùng phiên ở backend). Đăng xuất gọi backend xoá phiên rồi xoá cookie.
-- `src/proxy.ts`: không có cookie thì về `/dang-nhap`. Backend trả 401 (hết hạn, đã đăng xuất, tài khoản bị khoá) thì `api.ts` chuyển về `/dang-nhap`;
-  403 `PHAI_DOI_MAT_KHAU` (mật khẩu tạm do người khác đặt) thì chuyển về `/doi-mat-khau`.
+- Quản trị **không có màn đăng nhập riêng**: đăng nhập ở hộp "Đăng nhập" trên header web khách (`apps/web/src/features/auth/HopDangNhap.tsx`).
+  Hộp gửi JSON `{ taiKhoan, matKhau, ghiNho }` tới route `POST /quan-tri/phien` (`src/app/phien/route.ts`, chỉ nhận từ chính host web),
+  route này gọi `POST /website/auth/dang-nhap`, nhận JWT, giữ trong cookie `kiosk_qt_phien` (httpOnly, sameSite lax, secure ở bản thật, path
+  `/quan-tri`; có "Ghi nhớ đăng nhập" thì hết hạn cùng phiên ở backend, không thì mất khi đóng trình duyệt), trả `{ doiMatKhau }` để hộp chuyển
+  vào Bảng tin hay `/doi-mat-khau`. Đăng xuất gọi backend xoá phiên, xoá cookie rồi về trang chủ web.
+- `src/proxy.ts`: không có cookie thì về `/dang-nhap?ve=<trang đang mở>`. Backend trả 401 (hết hạn, đã đăng xuất, tài khoản bị khoá) thì `api.ts`
+  chuyển về `/dang-nhap`; 403 `PHAI_DOI_MAT_KHAU` (mật khẩu tạm do người khác đặt) thì chuyển về `/doi-mat-khau`.
+  `/dang-nhap` chỉ chuyển trình duyệt sang `/?dang-nhap=<ve>` của web: trang chủ mở sẵn hộp đăng nhập, xong quay lại đúng trang `ve`.
 - `/doi-mat-khau` nằm ngoài khung `(panel)` vì tài khoản phải đổi mật khẩu chưa gọi được API nào khác (khung có thanh bên không dựng được).
   Luật tài khoản, phiên, khoá do nhập sai: `apps/api/README.md` mục "Tài khoản, đăng nhập".
 - Mỗi khu một thư mục `src/features/<khu>/`: đọc ở `queries.ts` (gọi `api()`, `apiTrang()`), ghi bằng server action ở `actions.ts`

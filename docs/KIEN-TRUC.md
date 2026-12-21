@@ -56,17 +56,17 @@ kiosk-ai/
    │     └─ styles/globals.css  # Tailwind v4 + token + mốc sm (640px)
    ├─ admin/                    # @kiosk-ai/admin: Next.js, cổng 3060, basePath /quan-tri, chỉ gọi API (apps/admin/README.md)
    │  └─ src/
-   │     ├─ app/                # route = URL sau /quan-tri: (panel)/ là nhóm trang có thanh bên; dang-nhap/, anh-web/ (ảnh tải lên, chuyển tiếp từ backend)
+   │     ├─ app/                # route = URL sau /quan-tri: (panel)/ là nhóm trang có thanh bên; phien/ (hộp đăng nhập của web gửi tới), dang-nhap/ (chuyển về hộp đó), anh-web/ (ảnh tải lên, chuyển tiếp từ backend)
    │     ├─ features/<khu>/     # mỗi khu một thư mục, cùng khuôn features của web ERP Long Đỗ:
    │     │                      #   queries.ts (đọc qua API, chạy ở máy chủ Next), actions.ts (server action ghi), components/
    │     │                      #   dashboard (Bảng tin, Nhật ký), posts (Bài viết), media (Media), content (Trang: chữ trên web),
    │     │                      #   records (giải pháp, chính sách, menu, thông tin: bản ghi có nháp, xuất bản), contacts (Liên hệ),
    │     │                      #   recruitment (Tuyển dụng), settings (Cài đặt: phòng ban, SMTP), accounts (Cài đặt: tài khoản),
-   │     │                      #   auth (đăng nhập, đổi mật khẩu)
+   │     │                      #   auth (đăng xuất, đổi mật khẩu; đăng nhập ở hộp của web khách)
    │     ├─ components/layout/  # khung trang quản trị: thanh bên, đầu trang, bảng, biểu tượng
    │     ├─ components/common/  # mảnh dùng chung nhiều khu: nhãn trạng thái, thông báo, lỗi kết nối, số điện thoại, ui.ts (lớp CSS)
    │     ├─ lib/                # api (gọi backend), trang-thai (nhãn trạng thái), so-dien-thoai, phan-trang, dinh-dang, duong-goc...
-   │     └─ proxy.ts            # chưa đăng nhập thì về /dang-nhap
+   │     └─ proxy.ts            # chưa đăng nhập thì về /dang-nhap (rồi sang hộp đăng nhập ở trang chủ web)
    └─ api/                      # @kiosk-ai/api: Fastify + MongoDB, cổng 3070, khuôn ERP Long Đỗ (apps/api/README.md)
       ├─ src/                   # config, db, lib/http (y như ERP), plugins, modules/website-<khu>/ (route, service, schema)
       │                         # modules/website-chung/: bảng web_, chỉ mục, nhật ký, chống spam, kho CV, kho ảnh, du-lieu-goc/

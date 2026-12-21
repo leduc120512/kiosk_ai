@@ -5,29 +5,9 @@ import { redirect, unstable_rethrow } from "next/navigation";
 import { api, COOKIE_PHIEN, LoiApi } from "@/lib/api";
 import { DUONG_GOC } from "@/lib/duong-goc";
 
-/** Đăng nhập: hỏi backend, giữ token trong cookie httpOnly (JavaScript trên trang không đọc được), hết hạn cùng phiên. */
-export async function dangNhap(_truoc: string | null, form: FormData): Promise<string | null> {
-  const taiKhoan = String(form.get("taiKhoan") ?? "").slice(0, 100);
-  const matKhau = String(form.get("matKhau") ?? "").slice(0, 200);
-  if (!taiKhoan.trim() || !matKhau) return "Nhập tên đăng nhập và mật khẩu.";
-  let kq: { token: string; hetHan: string; nguoiDung: { phaiDoiMatKhau: boolean } };
-  try {
-    kq = await api("/website/auth/dang-nhap", { body: { taiKhoan, matKhau }, khongChuyen: true });
-  } catch (e) {
-    return e instanceof LoiApi ? e.message : "Chưa đăng nhập được, thử lại sau.";
-  }
-  (await cookies()).set(COOKIE_PHIEN, kq.token, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    // Cookie phiên chỉ gửi cho trang quản trị, không gửi kèm khi khách xem web.
-    path: DUONG_GOC,
-    expires: new Date(kq.hetHan),
-  });
-  redirect(kq.nguoiDung.phaiDoiMatKhau ? "/doi-mat-khau" : "/");
-}
+// Đăng nhập không phải server action: hộp "Đăng nhập" ở web khách gửi tới route POST /quan-tri/phien (app/phien/route.ts).
 
-/** Đăng xuất: backend xoá phiên (token cũ hết dùng được ngay), rồi xoá cookie. Backend lỗi vẫn xoá cookie. */
+/** Đăng xuất: backend xoá phiên (token cũ hết dùng được ngay), rồi xoá cookie, về trang chủ web. Backend lỗi vẫn xoá cookie. */
 export async function dangXuat(): Promise<void> {
   try {
     await api("/website/auth/dang-xuat", { method: "POST", khongChuyen: true });
@@ -35,7 +15,7 @@ export async function dangXuat(): Promise<void> {
     // Phiên đã hết hay backend không trả lời: vẫn xoá cookie ở dưới.
   }
   (await cookies()).delete({ name: COOKIE_PHIEN, path: DUONG_GOC });
-  redirect("/dang-nhap");
+  redirect("/dang-nhap?thoat=1");
 }
 
 /** Tự đổi mật khẩu. Xong thì về Bảng tin; các máy khác đang đăng nhập tài khoản này bị đăng xuất. */
