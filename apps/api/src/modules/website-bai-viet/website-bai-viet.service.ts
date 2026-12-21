@@ -2,6 +2,7 @@ import type { Filter } from "mongodb";
 import type { BaiVietLuu, TrangThaiBai } from "@kiosk-ai/shared/types";
 import { CHU_DE_BAI, KHOA_BIEU_TUONG, MAU_BIA, taoSlug } from "@kiosk-ai/shared/utils";
 import { bang } from "../website-chung/bang.js";
+import { DUONG_ANH_HOP_LE } from "../website-chung/kho-anh.js";
 import { badRequest, conflict, notFound } from "../../lib/http.js";
 import { ghiNhatKy } from "../website-chung/nhat-ky.js";
 import type { BaiGui, LocBai, ViecBai } from "./website-bai-viet.schema.js";
@@ -56,7 +57,7 @@ export async function luuBai(idBai: string | null, g: BaiGui, dang: boolean, ai:
   if (g.tomTat.length > 250) throw badRequest("Mô tả ngắn tối đa 250 ký tự.");
   if (!CHU_DE_BAI.includes(g.chuDe)) throw badRequest("Chọn chuyên mục.");
   if (!(KHOA_BIEU_TUONG as readonly string[]).includes(g.bieuTuong) || !Object.hasOwn(MAU_BIA, g.mauBia)) throw badRequest("Ảnh bìa vẽ sẵn không đúng.");
-  if (g.anh && !/^\/images\/[\w/-]+\.webp$/.test(g.anh)) throw badRequest("Ảnh phải là ảnh .webp trong thư viện.");
+  if (g.anh && !DUONG_ANH_HOP_LE.test(g.anh)) throw badRequest("Ảnh phải là ảnh .webp trong thư viện.");
   if (g.anh && !g.moTaAnh.trim()) throw badRequest("Có ảnh thì cần mô tả ảnh (alt) cho người khiếm thị và Google.");
   if (dang && !doan.length) throw badRequest("Bài chưa có nội dung.");
   if (dang && !g.tomTat.trim()) throw badRequest("Cần mô tả ngắn trước khi đăng (hiện ở danh sách tin và trên Google).");

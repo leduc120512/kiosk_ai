@@ -37,8 +37,8 @@ const envSchema = z
     TRUST_PROXY_HOPS: z.coerce.number().int().nonnegative().default(0),
 
     WEB_URL: z.string().default(""),
-    WEB_PUBLIC_DIR: z.string().default(""),
-    WEB_SRC_DIR: z.string().default(""),
+    // Kho ảnh tải lên ở quản trị (backend phát công khai ở /website/cong/anh/...). Bỏ trống: storage/anh trong thư mục backend.
+    ANH_DIR: z.string().default(""),
     SMTP_KHOA: z.string().default(""),
     // Thư mục lưu CV ứng viên (kho riêng, KHÔNG nằm trong thư mục public của web). Bỏ trống: storage/cv trong thư mục backend.
     CV_DIR: z.string().default(""),

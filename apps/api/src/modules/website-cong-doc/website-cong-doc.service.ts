@@ -1,4 +1,4 @@
-import { DU_LIEU_TRANG_CHU } from "@kiosk-ai/shared/data";
+import { DU_LIEU_TRANG_CHU } from "../website-chung/du-lieu-goc/index.js";
 import type { BaiViet, BaiVietLuu, ChinhSach, DanhSachWeb, DuLieuChung, DuLieuTrangChu, GiaiPhap, ViTriTuyenDung } from "@kiosk-ai/shared/types";
 import { khoaChu } from "@kiosk-ai/shared/utils";
 import { bang } from "../website-chung/bang.js";

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
+import { useGiaoDienStore } from "@/stores";
 import { laEmail, laySite } from "@kiosk-ai/shared/utils";
 import { NutBam } from "@/components/ui/NutBam";
 import { chu } from "@/lib/chu";

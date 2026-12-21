@@ -17,7 +17,7 @@ export default fp(
   async function securityPlugin(app: FastifyInstance) {
     await app.register(helmet, {
       contentSecurityPolicy: { directives: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] } },
-      // Ảnh web (/website/anh-tep) được trang khác (trang quản trị) hiện.
+      // Ảnh tải lên (/website/cong/anh) được trang khác (web khách, quản trị) hiện.
       crossOriginResourcePolicy: { policy: "cross-origin" },
       referrerPolicy: { policy: "strict-origin-when-cross-origin" },
     });

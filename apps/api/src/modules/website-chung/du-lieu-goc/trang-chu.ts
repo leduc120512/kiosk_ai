@@ -1,4 +1,4 @@
-import type { DuLieuTrangChu } from "../types";
+import type { DuLieuTrangChu } from "@kiosk-ai/shared/types";
 import { DS_GIAI_PHAP } from "./giai-phap";
 
 /** Ba giải pháp có hoạt cảnh ở khối "Xem AI làm việc ra sao". */

@@ -1,4 +1,4 @@
-import type { ViTriTuyenDung } from "../types";
+import type { ViTriTuyenDung } from "@kiosk-ai/shared/types";
 
 /**
  * Phần chung của các vị trí nạp lần đầu (ẩn khỏi Google tới khi nhân sự chốt). diaDiem tạm theo trụ sở, hanNop và `luong` từng vị trí là số tạm, chờ nhân sự chốt.

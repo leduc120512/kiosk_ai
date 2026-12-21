@@ -13,7 +13,7 @@ await build({
   target: "node22",
   format: "esm",
   sourcemap: true,
-  external: [...ngoai, "zustand"],
+  external: ngoai,
   logLevel: "warning",
   // Bản đóng gói luôn là bản chạy thật (kiểm tài khoản, khoá JWT, CORS ở config/env.ts), kể cả khi quên khai NODE_ENV.
   banner: { js: 'process.env.NODE_ENV ||= "production";' },

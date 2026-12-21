@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DUONG_ANH_HOP_LE } from "../website-chung/kho-anh.js";
 import { MOI_TRANG } from "../website-chung/truy-van.js";
 
 /** Id bài: chính là đường dẫn lúc tạo (chữ thường, số, gạch ngang). */
@@ -22,7 +23,7 @@ export const videoBaiSchema = z
     ten: z.string().trim().min(1, "Video cần tên.").max(150),
     tep: z.string().trim().max(200).regex(/^(\/video\/[a-z0-9-]+\.mp4)?$/, "Tệp video viết dạng /video/ten-tep.mp4.").default(""),
     youtube: z.string().trim().max(20).regex(/^([A-Za-z0-9_-]{11})?$/, "Mã YouTube gồm 11 ký tự (phần sau v=).").default(""),
-    anhBia: z.string().trim().max(300).regex(/^\/images\/[^\s?#]+\.webp$/, "Video cần ảnh chờ (ảnh .webp trong thư viện)."),
+    anhBia: z.string().trim().max(300).regex(DUONG_ANH_HOP_LE, "Video cần ảnh chờ (ảnh .webp trong thư viện)."),
     thoiLuong: z.number().int("Thời lượng là số giây.").min(1, "Thời lượng là số giây.").max(36_000),
     ghiChu: z.string().trim().max(200).default(""),
   })

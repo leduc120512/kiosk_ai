@@ -1,6 +1,6 @@
 "use client";
 
-import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
+import { useGiaoDienStore } from "@/stores";
 import { chu } from "@/lib/chu";
 
 /** Nút chép số tài khoản. */

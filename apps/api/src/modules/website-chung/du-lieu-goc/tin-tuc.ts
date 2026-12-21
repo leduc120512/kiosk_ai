@@ -1,5 +1,5 @@
-import type { BaiViet } from "../types";
-import { VIDEO_GIAI_PHAP } from "./video";
+import type { BaiViet } from "@kiosk-ai/shared/types";
+import { VIDEO_GIAI_PHAP } from "@kiosk-ai/shared/data";
 
 /** Phần chung của các bài nạp lần đầu, chưa biên tập: ẩn khỏi Google cho tới khi viết xong ở trang quản trị. */
 const MAU = { khongIndex: true, tacGia: "Kiosk AI", noiDung: ["Nội dung mẫu, chờ biên tập."] } satisfies Partial<BaiViet>;

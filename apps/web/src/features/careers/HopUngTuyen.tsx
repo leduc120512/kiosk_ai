@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
+import { useGiaoDienStore } from "@/stores";
 import type { ViTriTuyenDung } from "@kiosk-ai/shared/types";
 import { HopThoai } from "@/components/ui/HopThoai";
 import { khiRanh } from "@/lib/khi-ranh";

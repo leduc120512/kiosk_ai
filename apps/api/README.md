@@ -1,7 +1,7 @@
 # Backend web Kiosk AI (`apps/api`, BE)
 
-Fastify 5 + TypeScript + MongoDB (driver gốc) + Zod. **Cùng khuôn backend ERP Long Đỗ** (`longdo_erp/apps/backend`) để sau gộp:
-chép thư mục `src/modules/website-*` sang ERP, thêm `COLLECTIONS` vào `db/collections.ts` của ERP, bỏ module `website-auth` (dùng đăng nhập ERP).
+Fastify 5 + TypeScript + MongoDB (driver gốc) + Zod. **Cùng khuôn backend ERP Long Đỗ** (`longdo_erp/apps/backend`) để sau gộp
+(cách gộp: mục "Gộp vào ERP" cuối tệp).
 
 | Phần | Ở đâu | Làm gì |
 |---|---|---|
@@ -34,12 +34,19 @@ src/
   app.ts               dựng app: logger che dữ liệu nhạy cảm, Zod, bộ xử lý lỗi, plugin, module
   config/env.ts        đọc, kiểm biến môi trường một lần (Zod); nơi khác dùng `env`, không đọc process.env
   db/client.ts         MongoClient dùng chung
-  db/collections.ts    tên bảng (tiền tố web_) và `bang()` có kiểu
-  db/indexes.ts        chỉ mục (tạo lúc khởi động, lệnh db:indexes)
-  lib/http.ts          AppError, notFound/badRequest/..., paginated, bộ xử lý lỗi chung
-  lib/nhat-ky.ts       ghiNhatKy(ai, viec)
-  lib/chong-spam.ts    đếm lượt theo cổng (MongoDB), ghi lần chặn
+  db/nap-du-lieu.ts    lệnh db:seed; db/ensure-indexes.ts: lệnh db:indexes
+  lib/http.ts          AppError, notFound/badRequest/..., paginated, bộ xử lý lỗi chung (y như ERP)
   plugins/             db, jwt, auth (requireAuth, requireRoles), security (helmet, CORS, rate-limit)
+  modules/website-chung/   phần riêng của website mà nhiều module dùng (không có route, autoload của ERP bỏ qua):
+    bang.ts            tên bảng (tiền tố web_, BANG_WEB) và `bang()` có kiểu
+    chi-muc.ts         chỉ mục (tạo lúc khởi động, lệnh db:indexes)
+    nhat-ky.ts         ghiNhatKy(ai, viec)            nguoi-thao-tac.ts  tenNguoi(req)
+    truy-van.ts        MOI_TRANG, trangQuery, thoatRegex
+    chong-spam.ts      đếm lượt theo cổng (MongoDB), ghi lần chặn
+    kho-cv.ts          kho CV (CV_DIR)                kho-anh.ts  kho ảnh tải lên (ANH_DIR), danh sách ảnh giao diện
+    webp.ts            đọc cỡ ảnh WebP                ma-hoa.ts   mã hoá mật khẩu SMTP
+    lam-moi-web.ts     gọi web dựng lại trang          bo-dem-ma.ts, du-lieu-ca-nhan.ts
+    du-lieu-goc/       dữ liệu gốc chỉ backend dùng: giải pháp, bài viết, vị trí, chính sách, danh sách lặp trang chủ
   modules/website-<khu>/
     website-<khu>.route.ts    đường dẫn, schema Zod của thân, query, params; gọi service; không chạm MongoDB
     website-<khu>.service.ts  nghiệp vụ, đọc ghi MongoDB qua bang(), ném AppError
@@ -54,7 +61,7 @@ src/
 - Lỗi: `{ error: { code, message } }`, `message` tiếng Việt hiện được cho người dùng. Mã: `VALIDATION_ERROR` (400),
   `BAD_REQUEST`, `UNAUTHORIZED` (401), `FORBIDDEN`, `NOT_FOUND`, `CONFLICT` (409), `RATE_LIMITED` (429, có Retry-After), `DB_UNAVAILABLE` (503), `INTERNAL`.
 - Kiểm mọi dữ liệu vào bằng Zod ở route (body, query, params), kiểm nghiệp vụ ở service. Không tin dữ liệu từ trình duyệt.
-- Người thao tác: `tenNguoi(req)` (plugins/auth.plugin.ts); mọi thao tác sửa ghi `ghiNhatKy(ai, viec)`.
+- Người thao tác: `tenNguoi(req)` (modules/website-chung/nguoi-thao-tac.ts); mọi thao tác sửa ghi `ghiNhatKy(ai, viec)`.
 - Ngày giờ trả về dạng chuỗi ISO; trang quản trị tự đổi lại thành Date.
 - Luật Long Đỗ: xoá là xoá mềm (`xoaLuc` hoặc trạng thái `da-xoa`), không xoá cứng dữ liệu nghiệp vụ, không đổi `_id` bằng xoá rồi thêm;
   danh sách luôn phân trang; không `any`; không em dash; không đọc giá trị trong `.env*`; dữ liệu thật, không dựng dữ liệu hay chức năng giả.
@@ -82,6 +89,10 @@ và gửi form về đây. Chỉ trả bản **đã xuất bản**, không bao g
 | `GET /website/cong/tin-tuc`, `/tin-tuc/:slug` | Bài `da-dang`, chưa xoá, mới nhất trước |
 | `GET /website/cong/chinh-sach`, `/chinh-sach/:slug` | `ChinhSach[]`, `ChinhSach` |
 | `GET /website/cong/tuyen-dung` | Vị trí `dang-tuyen`, còn hạn nộp (giờ Việt Nam), tuyển gấp lên đầu |
+| `GET /website/cong/anh/<thư mục>/<tên>.webp` | Tệp ảnh tải lên ở quản trị (đường dẫn trong dữ liệu là `/kho-anh/...`), giữ một năm (tên tệp không bao giờ bị ghi đè), giới hạn 1200 lần mỗi phút |
+
+Đường dẫn ảnh tải lên trong dữ liệu luôn là `/kho-anh/...` (không ghi tên miền vào MongoDB). Web (`taoNguonApi`) đổi thành
+`<NEXT_PUBLIC_API_URL>/anh/...` ngay lúc đọc JSON; quản trị xem qua `/quan-tri/anh-web/kho-anh/...`. Ảnh giao diện `/images/...` do web tự phát.
 
 **Gửi** (trình duyệt gọi thẳng; CORS chỉ cho `CORS_ALLOWLIST`, máy dev mở cho localhost):
 
@@ -115,7 +126,7 @@ Web làm mới mọi trang ngay, không chờ hết nhịp ISR. Máy dev bỏ tr
 | `web_ho_so` | `HS-...` | Ứng viên, CV (tên, KB, đuôi; tệp ở kho riêng `CV_DIR`), `trangThai`, `phongVan` (`ngay` YYYY-MM-DD, `gio`), `ketQua`, `dongY`, `lichSu` |
 | `web_yeu_cau` | `KA-YYMMDD-NNNN` | Khách, nhu cầu, nguồn, trang, `trangThai`, `phuTrach`, `ghiChu`, `dongY`, `lichSu`, `timKiem` |
 | `web_nhan_tin` | email | `trangThai` (cho-xac-nhan, dang-nhan, da-huy), nguồn, lúc |
-| `web_anh` | đường dẫn web | Tên, thư mục, kích thước, KB, `alt`, `xoaLuc` (xoá mềm) |
+| `web_anh` | đường dẫn (`/images/...` ảnh giao diện, `/kho-anh/...` ảnh tải lên) | Tên, thư mục, kích thước, KB, `alt`, `xoaLuc` (xoá mềm) |
 | `web_phong_ban` | id | Tên, email nhận thư báo, `thanhVien` (người nhận việc), `smtp` (không có mật khẩu), `smtpMatKhau` (AES-256-GCM, không bao giờ trả ra API) |
 | `web_luot_gui`, `web_chan_spam`, `web_bo_dem` | | Đếm lượt gửi (tự xoá 24 giờ), lần bị chặn (tự xoá 30 ngày), bộ đếm mã theo ngày |
 | `web_nhat_ky` | | `ai`, `viec`, `luc` |
@@ -125,12 +136,13 @@ Người phụ trách yêu cầu, người phỏng vấn chọn từ thành viê
 
 ## Seed dữ liệu, chữ mới trong code web
 
-- **MongoDB là bản thật**, code (`packages/shared/src/data`, chữ bọc `chu()`) chỉ là bản nạp lần đầu.
+- **MongoDB là bản thật**, code (`modules/website-chung/du-lieu-goc`, `packages/shared/src/data`, chữ bọc `chu()`) chỉ là bản nạp lần đầu.
 - `pnpm --filter @kiosk-ai/api db:seed`: cơ sở dữ liệu trống thì nạp đủ nội dung từ code (trang, ô chữ, danh sách lặp, giải pháp,
   chính sách, bài viết, vị trí tuyển dụng, thông tin chung, thư viện ảnh, phòng ban) và tạo chỉ mục. Đã có dữ liệu (chạy mỗi lần đưa code lên)
   thì kê lại ô chữ, **giữ chữ đã sửa**, thêm giải pháp, trang chính sách mới có trong code; không ghi đè gì. Không tạo dữ liệu khách.
 - Chữ trên web viết trong code bọc `chu("...")`/`chuNoi("...")` (luật: `docs/CHU-WEB.md`). Thêm, đổi chữ thì chạy
-  `pnpm --filter @kiosk-ai/api ke-chu` (Python 3, quét các lời gọi `chu()` ra `data/noi-dung-web.json`), rồi `db:seed`.
+  `pnpm --filter @kiosk-ai/api ke-web` (`scripts/ke-web.ts`: quét các lời gọi `chu()` ra `data/noi-dung-web.json`, ảnh trong
+  `apps/web/public/images` và chỗ code dùng ảnh ra `data/anh-web.json`), rồi `db:seed`. Backend không đọc thư mục web lúc chạy.
   Ô mới khớp ô cũ theo chữ gốc nên chữ đã sửa ở quản trị được giữ; chữ gốc bị đổi trong code thì ô đó là ô mới.
 - `POST /website/nap-du-lieu` (nút "Nạp dữ liệu ban đầu" ở Bảng tin) chỉ chạy khi cơ sở dữ liệu trống, đã có thì 409. Quản trị không có
   đường nào nạp lại từ code đè lên nội dung đã sửa.
@@ -144,3 +156,16 @@ Người phụ trách yêu cầu, người phỏng vấn chọn từ thành viê
   và nạp lại dữ liệu, để mọi tài khoản ERP không tự động đọc được dữ liệu khách.
 - Giới hạn đăng nhập sai theo IP thật của người dùng (Next chuyển IP khách sang backend), thay cho IP máy Next.
 - Hạn lưu, tự xoá dữ liệu khách tới hạn; tìm, xuất, xoá theo yêu cầu của khách (docs/BACKEND.md mục 6.2).
+
+## Gộp vào ERP
+
+Mọi thứ riêng của website nằm trong `src/modules/website-*` (kể cả `website-chung`). Ngoài thư mục đó, module chỉ dùng
+`lib/http.ts` và `db/client.ts` (y như ERP), `config/env.ts`, plugin `requireAuth`. Gộp:
+
+1. Chép `src/modules/website-*` sang `apps/backend/src/modules` của ERP (autoload của ERP tự nhận các tệp `*.route.ts`,
+   bỏ qua `website-chung` vì không có route). Bỏ `website-auth`, dùng đăng nhập ERP.
+2. Chép `data/` (noi-dung-web.json, anh-web.json) sang thư mục backend ERP; giữ lệnh `ke-web` ở repo có code web.
+3. Đưa `packages/shared` vào workspace ERP (tên `@kiosk-ai/shared` hoặc đổi tên rồi sửa import), module dùng kiểu, luật kiểm form chung với web.
+4. Thêm vào `config/env.ts` của ERP: `WEB_URL`, `LAM_MOI_KHOA`, `CV_DIR`, `ANH_DIR`, `SMTP_KHOA`.
+5. Đổi thân `tenNguoi()` (`website-chung/nguoi-thao-tac.ts`) và `ghiNhatKy()` (`website-chung/nhat-ky.ts`) theo khuôn người dùng, nhật ký của ERP.
+6. Gọi `ensureIndexes()` của `website-chung/chi-muc.ts` trong `db/ensure-indexes.ts` của ERP. Gắn `requireRoles` (mục Chưa làm).

@@ -1,6 +1,6 @@
 import { create } from "zustand";
-import { chuTroLy } from "../data/tro-ly";
-import type { LienHeTroLy, TinNhanTroLy } from "../types/tro-ly";
+import { chuTroLy } from "@kiosk-ai/shared/data";
+import type { LienHeTroLy, TinNhanTroLy } from "@kiosk-ai/shared/types";
 
 let dem = 0;
 const taoId = () => `tn-${++dem}`;

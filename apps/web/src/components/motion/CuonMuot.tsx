@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import type Lenis from "lenis";
 import "lenis/dist/lenis.css";
-import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
+import { useGiaoDienStore } from "@/stores";
 import { taiHopLienHe } from "@/components/layout/CacHopTaiSau";
 
 /** id khối form liên hệ ở trang chủ (KhoiLienHe). */

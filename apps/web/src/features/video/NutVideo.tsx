@@ -1,7 +1,7 @@
 "use client";
 
 import type { Video } from "@kiosk-ai/shared/types";
-import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
+import { useGiaoDienStore } from "@/stores";
 import { dinhDangThoiLuong } from "@kiosk-ai/shared/utils";
 import { taiHopVideo } from "@/components/layout/CacHopTaiSau";
 import { NutBam } from "@/components/ui/NutBam";

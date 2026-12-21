@@ -10,6 +10,7 @@ import type {
   ViTriTuyenDung,
 } from "../types";
 import { O_BAY, O_MO_FORM } from "../utils/chong-spam";
+import { TIEN_TO_KHO_ANH } from "../utils/website";
 import type { NguonDuLieu } from "./nguon-du-lieu";
 
 /** Envelope của backend, cùng quy ước với ERP: { data } hoặc { error }. */
@@ -54,8 +55,20 @@ function truongKem(kem: KemForm | undefined): Record<string, string | number | b
   return ra;
 }
 
+/**
+ * Địa chỉ thật của ảnh tải lên: `/kho-anh/x.webp` thành `<urlGoc>/anh/x.webp` (backend phát ảnh ở cổng công khai).
+ * Chuỗi khác giữ nguyên.
+ */
+export function diaChiAnh(urlGoc: string, duong: string): string {
+  return duong.startsWith(TIEN_TO_KHO_ANH) ? `${urlGoc}/anh/${duong.slice(TIEN_TO_KHO_ANH.length)}` : duong;
+}
+
 /** Nguồn dữ liệu của web: đọc, gửi qua cổng công khai /website/cong của apps/api. */
 export function taoNguonApi({ urlGoc, tuyChonMacDinh }: CauHinhNguonApi): NguonDuLieu {
+  // Mọi chuỗi là đường dẫn ảnh tải lên (ở bất kỳ ô nào: ảnh bài viết, ảnh giải pháp, chữ...) đổi sang địa chỉ thật ngay lúc đọc JSON,
+  // nên component không phải biết ảnh nằm ở đâu.
+  const hoiSinh = (_k: string, v: unknown): unknown => (typeof v === "string" ? diaChiAnh(urlGoc, v) : v);
+
   async function goi<T>(duongDan: string, tuyChon?: TuyChonFetch): Promise<T> {
     const res = await fetch(`${urlGoc}${duongDan}`, {
       ...tuyChonMacDinh,
@@ -63,7 +76,10 @@ export function taoNguonApi({ urlGoc, tuyChonMacDinh }: CauHinhNguonApi): NguonD
       // FormData (kèm tệp): để trình duyệt tự đặt Content-Type có boundary.
       headers: { ...(tuyChon?.body instanceof FormData ? {} : { "Content-Type": "application/json" }), ...tuyChon?.headers },
     });
-    const body: unknown = await res.json().catch(() => null);
+    const body: unknown = await res
+      .text()
+      .then((chu) => JSON.parse(chu, hoiSinh) as unknown)
+      .catch(() => null);
     if (!res.ok) {
       const loi = (body as PhanHoiLoi | null)?.error;
       throw new LoiApi(loi?.code ?? "LOI_KHONG_XAC_DINH", loi?.message ?? res.statusText, res.status);

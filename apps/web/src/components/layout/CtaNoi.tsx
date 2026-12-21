@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CHU_TRO_LY } from "@kiosk-ai/shared/data";
-import { useGiaoDienStore, useTroLyStore } from "@kiosk-ai/shared/stores";
+import { useGiaoDienStore, useTroLyStore } from "@/stores";
 import { dichSau } from "@kiosk-ai/shared/utils";
 import { cuonLenDau } from "@/components/motion/CuonMuot";
 import { ID_KHUNG_TRO_LY, ID_NUT_TRO_LY } from "@/features/assistant/hang-so";

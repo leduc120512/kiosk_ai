@@ -24,7 +24,7 @@ export function TheAnh({ duong, ten, rong, cao, kb, alt, dung }: { duong: string
               {ten}
             </p>
             <p className="text-ink-3 tabular-nums">
-              {rong}×{cao} · {kb} KB
+              {rong}×{cao} · {kb} KB · {duong.startsWith("/images/") ? "Trong code web" : "Tải lên"}
             </p>
           </div>
           <button

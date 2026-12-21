@@ -27,6 +27,12 @@ export const taoSlug = (v: string) =>
     .replace(/^-+|-+$/g, "")
     .slice(0, 80);
 
+/**
+ * Tiền tố đường dẫn của ảnh tải lên ở quản trị (lưu trong MongoDB, vd `/kho-anh/tai-len/anh.webp`). Tệp nằm ở kho riêng của backend,
+ * phát công khai ở `<cổng công khai>/anh/...` (vd http://localhost:3070/website/cong/anh/tai-len/anh.webp). Web và quản trị đổi
+ * tiền tố này sang địa chỉ đó. Ảnh giao diện `/images/...` vẫn nằm trong code web.
+ */
+export const TIEN_TO_KHO_ANH = "/kho-anh/";
 
 /**
  * Khoá gọi route làm mới trang của web (apps/web /api/lam-moi), CHỈ dùng trên máy dev khi chưa khai LAM_MOI_KHOA.

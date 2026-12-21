@@ -2,9 +2,10 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Filter } from "mongodb";
 import type { AnhLuu } from "@kiosk-ai/shared/types";
-import { taoSlug } from "@kiosk-ai/shared/utils";
+import { taoSlug, TIEN_TO_KHO_ANH } from "@kiosk-ai/shared/utils";
 import { bang } from "../website-chung/bang.js";
-import { chuTrongCode, kichThuocWebp, laWebp, tepCua } from "../website-chung/kho-anh.js";
+import { ANH_TRONG_CODE, tepTrongKho } from "../website-chung/kho-anh.js";
+import { kichThuocWebp, laWebp } from "../website-chung/webp.js";
 import { AppError, badRequest, conflict, notFound } from "../../lib/http.js";
 import { ghiNhatKy } from "../website-chung/nhat-ky.js";
 import type { LocAnh } from "./website-anh.schema.js";
@@ -13,17 +14,18 @@ import type { LocAnh } from "./website-anh.schema.js";
 export const ANH_TOI_DA = 1024 * 1024;
 
 const thoatRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const RE_ANH = /\/images\/[\w/-]+\.webp/g;
+/** Đường dẫn ảnh trong dữ liệu: ảnh giao diện /images/... hoặc ảnh tải lên /kho-anh/... */
+const RE_ANH = /\/(?:images|kho-anh)\/[\w/-]+\.webp/g;
 
 /** Mỗi ảnh đang được dùng ở đâu: dữ liệu web (chữ, danh sách, giải pháp, chính sách, bài viết) và code web. */
 export async function noiDungAnh(): Promise<Map<string, string[]>> {
   const b = bang();
   const [chu, ds, gp, cs, bv, trang] = await Promise.all([
-    b.chuWeb.find({ $or: [{ giaTri: { $regex: "/images/" } }, { banNhap: { $regex: "/images/" } }] }, { projection: { trang: 1, giaTri: 1, banNhap: 1 } }).toArray(),
+    b.chuWeb.find({ $or: [{ giaTri: { $regex: "/(images|kho-anh)/" } }, { banNhap: { $regex: "/(images|kho-anh)/" } }] }, { projection: { trang: 1, giaTri: 1, banNhap: 1 } }).toArray(),
     b.danhSachWeb.find({}, { projection: { trang: 1, giaTri: 1, banNhap: 1 } }).toArray(),
     b.giaiPhap.find({}, { projection: { giaTri: 1, banNhap: 1 } }).toArray(),
     b.chinhSach.find({}, { projection: { giaTri: 1, banNhap: 1 } }).toArray(),
-    b.baiViet.find({ trangThai: { $ne: "da-xoa" }, anh: { $ne: "" } }, { projection: { anh: 1, tieuDe: 1 } }).toArray(),
+    b.baiViet.find({ trangThai: { $ne: "da-xoa" } }, { projection: { anh: 1, tieuDe: 1, "video.anhBia": 1 } }).toArray(),
     b.trangWeb.find({}, { projection: { ten: 1 } }).toArray(),
   ]);
   const tenTrang = new Map(trang.map((t) => [t._id, t.ten]));
@@ -38,9 +40,10 @@ export async function noiDungAnh(): Promise<Map<string, string[]>> {
   for (const d of ds) ghi(JSON.stringify([d.giaTri, d.banNhap]), `Trang web › ${tenTrang.get(d.trang) ?? d.trang}`);
   for (const g of gp) ghi(JSON.stringify([g.giaTri, g.banNhap]), `Giải pháp › ${g.giaTri.ten}`);
   for (const c of cs) ghi(JSON.stringify([c.giaTri, c.banNhap]), `Chính sách › ${c.giaTri.ten}`);
-  for (const x of bv) ghi(x.anh, `Bài viết › ${x.tieuDe}`);
-  const code = await chuTrongCode();
-  for (const x of new Set(code.match(RE_ANH) ?? [])) {
+  // Ảnh bìa và ảnh chờ video của bài.
+  for (const x of bv) ghi(`${x.anh} ${x.video?.anhBia ?? ""}`, `Bài viết › ${x.tieuDe}`);
+  // Ảnh code web dùng thẳng: kê sẵn trong data/anh-web.json (ke-web), backend không đọc thư mục code web.
+  for (const x of ANH_TRONG_CODE) {
     if (!m.has(x)) m.set(x, new Set());
     m.get(x)?.add("Code web (sửa trong code)");
   }
@@ -96,7 +99,10 @@ export interface AnhTaiLen {
   alt: string;
 }
 
-/** Tải ảnh lên thư mục ảnh của web. Không bao giờ ghi đè tệp đã có: trùng tên thì thêm -2, -3... */
+/**
+ * Tải ảnh lên kho ảnh của backend (ANH_DIR), đường dẫn `/kho-anh/<thư mục>/<tên>.webp`. Không bao giờ ghi đè tệp đã có:
+ * trùng tên thì thêm -2, -3... Nhờ vậy địa chỉ một ảnh không đổi nội dung, web và trình duyệt giữ ảnh lâu được.
+ */
 export async function taiAnh(t: AnhTaiLen, ai: string): Promise<{ duong: string }> {
   const alt = t.alt.trim();
   const thuMuc = taoSlug(t.thuMuc) || "tai-len";
@@ -107,14 +113,14 @@ export async function taiAnh(t: AnhTaiLen, ai: string): Promise<{ duong: string 
   if (!laWebp(t.du)) throw badRequest("Tệp không phải ảnh WebP thật (chỉ đổi đuôi).");
 
   const goc = taoSlug(t.tenTep.replace(/\.webp$/i, "")) || "anh";
-  const tienTo = `/images/${thuMuc === "chung" ? "" : `${thuMuc}/`}`;
+  const tienTo = `${TIEN_TO_KHO_ANH}${thuMuc === "chung" ? "" : `${thuMuc}/`}`;
   let ten = "";
   let duong = "";
   for (let i = 1; ; i++) {
     if (i > 500) throw conflict("Đã có quá nhiều ảnh trùng tên này, đặt tên khác rồi tải lại.");
     ten = i === 1 ? `${goc}.webp` : `${goc}-${i}.webp`;
     duong = tienTo + ten;
-    const dich = tepCua(duong);
+    const dich = tepTrongKho(duong);
     if (!dich) throw badRequest("Đường dẫn ảnh không hợp lệ.");
     await mkdir(path.dirname(dich), { recursive: true });
     try {
@@ -143,10 +149,9 @@ export async function xoaAnh(duong: string, ai: string): Promise<void> {
   await ghiNhatKy(ai, `xoá ảnh ${duong} khỏi thư viện (xoá mềm, tệp vẫn giữ)`);
 }
 
-/** Đọc tệp ảnh .webp của web theo đường dẫn web. Null nếu đường dẫn sai, ra ngoài thư mục public hoặc không có tệp. */
-export async function docTepAnh(duongWeb: string): Promise<Buffer | null> {
-  if (!/^\/[\w/.-]+\.webp$/.test(duongWeb) || duongWeb.includes("..")) return null;
-  const tep = tepCua(duongWeb);
+/** Đọc tệp ảnh tải lên theo đường dẫn `/kho-anh/...webp`. Null nếu đường dẫn sai, ra ngoài kho hoặc không có tệp. */
+export async function docTepAnh(duong: string): Promise<Buffer | null> {
+  const tep = tepTrongKho(duong);
   if (!tep) return null;
   try {
     const b = await readFile(tep);

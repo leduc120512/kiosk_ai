@@ -1,7 +1,7 @@
+/*
+ * Dữ liệu gốc dùng ở cả web và backend: thông tin chung (giá trị dự phòng của SEO, chữ gốc), chữ trợ lý, video.
+ * Dữ liệu chỉ backend dùng để nạp lần đầu (giải pháp, bài viết, chính sách...) ở apps/api/src/modules/website-chung/du-lieu-goc.
+ */
 export * from "./site";
-export * from "./trang-chu";
-export * from "./giai-phap";
-export * from "./tin-tuc";
-export * from "./tuyen-dung";
 export * from "./tro-ly";
-// Không xuất "./chinh-sach" ở đây: nội dung dài, chỉ backend dùng (nạp dữ liệu), import riêng "@kiosk-ai/shared/data/chinh-sach".
+export * from "./video";

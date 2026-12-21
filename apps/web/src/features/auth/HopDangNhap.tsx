@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
+import { useGiaoDienStore } from "@/stores";
 import { laEmail, laSoDienThoai, laySite } from "@kiosk-ai/shared/utils";
 import { NutBam } from "@/components/ui/NutBam";
 import { chu, chuNoi } from "@/lib/chu";

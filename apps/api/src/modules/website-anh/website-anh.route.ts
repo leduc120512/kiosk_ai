@@ -1,6 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
+import { TIEN_TO_KHO_ANH } from "@kiosk-ai/shared/utils";
 import { AppError, badRequest, paginated } from "../../lib/http.js";
 import { tenNguoi } from "../website-chung/nguoi-thao-tac.js";
 import { locAnhSchema, suaAltSchema, trangChonSchema, xoaAnhSchema } from "./website-anh.schema.js";
@@ -10,8 +11,9 @@ import { demThuMuc, docTepAnh, dsAnhChon, dsAnhTrang, suaAlt, taiAnh, xoaAnh, ty
 const LOI_QUA_LON = new Set(["FST_REQ_FILE_TOO_LARGE", "FST_FILES_LIMIT", "FST_PARTS_LIMIT", "FST_FIELDS_LIMIT"]);
 
 /**
- * Thư viện ảnh của web (ảnh .webp trong apps/web/public/images): danh sách kèm chỗ đang dùng, sửa mô tả (alt),
- * tải ảnh lên (không ghi đè), xoá mềm. Cộng đường trả tệp ảnh công khai để trang quản trị hiện ảnh xem trước.
+ * Thư viện ảnh của web: ảnh giao diện trong code web (/images/...) và ảnh tải lên kho của backend (/kho-anh/...).
+ * Danh sách kèm chỗ đang dùng, sửa mô tả (alt), tải ảnh lên kho (không ghi đè), xoá mềm.
+ * Cộng đường công khai phát ảnh tải lên (/website/cong/anh/...) cho web khách và trang quản trị.
  */
 export default async function websiteAnhRoutes(app: FastifyInstance) {
   const r = app.withTypeProvider<ZodTypeProvider>();
@@ -66,16 +68,17 @@ export default async function websiteAnhRoutes(app: FastifyInstance) {
   });
 
   /**
-   * Tệp ảnh của web, công khai (ảnh vốn công khai trên web). Chỉ .webp trong thư mục public, chặn đi ra ngoài thư mục.
-   * Giới hạn lượt riêng, rộng hơn mức chung: một trang thư viện hiện vài chục ảnh cùng lúc.
+   * Ảnh tải lên, công khai (ảnh vốn hiện trên web): GET /website/cong/anh/<thư mục>/<tên>.webp đọc `/kho-anh/...` trong kho.
+   * Tên tệp không bao giờ bị ghi đè (tải trùng tên thì thêm -2), nên cho trình duyệt, máy tối ưu ảnh của web giữ một năm.
+   * Giới hạn lượt riêng, rộng hơn mức chung: một trang thư viện, một trang web hiện vài chục ảnh cùng lúc.
    */
   r.get(
-    "/website/anh-tep/*",
+    "/website/cong/anh/*",
     { schema: { params: z.object({ "*": z.string().max(300) }) }, config: { rateLimit: { max: 1200, timeWindow: 60_000 } } },
     async (req, reply) => {
-      const b = await docTepAnh("/" + req.params["*"]);
+      const b = await docTepAnh(TIEN_TO_KHO_ANH + req.params["*"]);
       if (!b) return reply.code(404).send({ error: { code: "NOT_FOUND", message: "Không có ảnh này." } });
-      return reply.header("Content-Type", "image/webp").header("Cache-Control", "public, max-age=3600").send(b);
+      return reply.header("Content-Type", "image/webp").header("Cache-Control", "public, max-age=31536000, immutable").send(b);
     },
   );
 }

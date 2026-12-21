@@ -1,0 +1,361 @@
+{
+ "anh": [
+  {
+   "duong": "/images/banner-giai-phap.webp",
+   "ten": "banner-giai-phap.webp",
+   "thuMuc": "chung",
+   "rong": 1400,
+   "cao": 1000,
+   "kb": 68
+  },
+  {
+   "duong": "/images/banner-tin-tuc.webp",
+   "ten": "banner-tin-tuc.webp",
+   "thuMuc": "chung",
+   "rong": 1400,
+   "cao": 970,
+   "kb": 101
+  },
+  {
+   "duong": "/images/banner-tuyen-dung.webp",
+   "ten": "banner-tuyen-dung.webp",
+   "thuMuc": "chung",
+   "rong": 1400,
+   "cao": 1050,
+   "kb": 98
+  },
+  {
+   "duong": "/images/cuahang.webp",
+   "ten": "cuahang.webp",
+   "thuMuc": "chung",
+   "rong": 1400,
+   "cao": 788,
+   "kb": 39
+  },
+  {
+   "duong": "/images/demo/ban-lam-viec.webp",
+   "ten": "ban-lam-viec.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 638,
+   "kb": 47
+  },
+  {
+   "duong": "/images/demo/bieu-do-giay.webp",
+   "ten": "bieu-do-giay.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 638,
+   "kb": 53
+  },
+  {
+   "duong": "/images/demo/chatbot.webp",
+   "ten": "chatbot.webp",
+   "thuMuc": "demo",
+   "rong": 420,
+   "cao": 280,
+   "kb": 6
+  },
+  {
+   "duong": "/images/demo/dien-thoai.webp",
+   "ten": "dien-thoai.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 638,
+   "kb": 29
+  },
+  {
+   "duong": "/images/demo/gap-mat.webp",
+   "ten": "gap-mat.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 643,
+   "kb": 33
+  },
+  {
+   "duong": "/images/demo/ghi-tai-lieu.webp",
+   "ten": "ghi-tai-lieu.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 640,
+   "kb": 33
+  },
+  {
+   "duong": "/images/demo/go-may.webp",
+   "ten": "go-may.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 640,
+   "kb": 109
+  },
+  {
+   "duong": "/images/demo/ho-tro.webp",
+   "ten": "ho-tro.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 686,
+   "kb": 41
+  },
+  {
+   "duong": "/images/demo/huan-luyen.webp",
+   "ten": "huan-luyen.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 639,
+   "kb": 26
+  },
+  {
+   "duong": "/images/demo/khao-sat.webp",
+   "ten": "khao-sat.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 636,
+   "kb": 21
+  },
+  {
+   "duong": "/images/demo/ky-su-ai.webp",
+   "ten": "ky-su-ai.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 640,
+   "kb": 27
+  },
+  {
+   "duong": "/images/demo/ky-su-phan-mem.webp",
+   "ten": "ky-su-phan-mem.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 657,
+   "kb": 49
+  },
+  {
+   "duong": "/images/demo/ma-nguon.webp",
+   "ten": "ma-nguon.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 640,
+   "kb": 28
+  },
+  {
+   "duong": "/images/demo/man-cham.webp",
+   "ten": "man-cham.webp",
+   "thuMuc": "demo",
+   "rong": 420,
+   "cao": 280,
+   "kb": 6
+  },
+  {
+   "duong": "/images/demo/phong-hop.webp",
+   "ten": "phong-hop.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 640,
+   "kb": 41
+  },
+  {
+   "duong": "/images/demo/phong-kinh.webp",
+   "ten": "phong-kinh.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 640,
+   "kb": 43
+  },
+  {
+   "duong": "/images/demo/so-do-bang.webp",
+   "ten": "so-do-bang.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 641,
+   "kb": 27
+  },
+  {
+   "duong": "/images/demo/so-tay.webp",
+   "ten": "so-tay.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 640,
+   "kb": 82
+  },
+  {
+   "duong": "/images/demo/trao-doi.webp",
+   "ten": "trao-doi.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 641,
+   "kb": 39
+  },
+  {
+   "duong": "/images/demo/tu-van.webp",
+   "ten": "tu-van.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 640,
+   "kb": 17
+  },
+  {
+   "duong": "/images/demo/van-hanh.webp",
+   "ten": "van-hanh.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 640,
+   "kb": 31
+  },
+  {
+   "duong": "/images/demo/van-phong-sang.webp",
+   "ten": "van-phong-sang.webp",
+   "thuMuc": "demo",
+   "rong": 960,
+   "cao": 640,
+   "kb": 51
+  },
+  {
+   "duong": "/images/demo/vi-mach.webp",
+   "ten": "vi-mach.webp",
+   "thuMuc": "demo",
+   "rong": 420,
+   "cao": 280,
+   "kb": 28
+  },
+  {
+   "duong": "/images/logo-k.webp",
+   "ten": "logo-k.webp",
+   "thuMuc": "chung",
+   "rong": 438,
+   "cao": 418,
+   "kb": 4
+  },
+  {
+   "duong": "/images/logo-nen-toi.webp",
+   "ten": "logo-nen-toi.webp",
+   "thuMuc": "chung",
+   "rong": 1436,
+   "cao": 380,
+   "kb": 47
+  },
+  {
+   "duong": "/images/logo.webp",
+   "ten": "logo.webp",
+   "thuMuc": "chung",
+   "rong": 1625,
+   "cao": 497,
+   "kb": 22
+  },
+  {
+   "duong": "/images/nhom.webp",
+   "ten": "nhom.webp",
+   "thuMuc": "chung",
+   "rong": 1400,
+   "cao": 2100,
+   "kb": 192
+  },
+  {
+   "duong": "/images/og-mac-dinh.webp",
+   "ten": "og-mac-dinh.webp",
+   "thuMuc": "chung",
+   "rong": 1200,
+   "cao": 630,
+   "kb": 8
+  },
+  {
+   "duong": "/images/vanphong.webp",
+   "ten": "vanphong.webp",
+   "thuMuc": "chung",
+   "rong": 1400,
+   "cao": 2100,
+   "kb": 160
+  },
+  {
+   "duong": "/images/video/ai-doc-chung-tu.webp",
+   "ten": "ai-doc-chung-tu.webp",
+   "thuMuc": "video",
+   "rong": 1280,
+   "cao": 720,
+   "kb": 38
+  },
+  {
+   "duong": "/images/video/ai-rieng-tren-du-lieu-rieng.webp",
+   "ten": "ai-rieng-tren-du-lieu-rieng.webp",
+   "thuMuc": "video",
+   "rong": 1280,
+   "cao": 720,
+   "kb": 24
+  },
+  {
+   "duong": "/images/video/chatbot-da-kenh.webp",
+   "ten": "chatbot-da-kenh.webp",
+   "thuMuc": "video",
+   "rong": 1280,
+   "cao": 720,
+   "kb": 25
+  },
+  {
+   "duong": "/images/video/kiosk-ai-mot-phut.webp",
+   "ten": "kiosk-ai-mot-phut.webp",
+   "thuMuc": "video",
+   "rong": 1280,
+   "cao": 720,
+   "kb": 21
+  },
+  {
+   "duong": "/images/video/kiosk-ai-tu-phuc-vu.webp",
+   "ten": "kiosk-ai-tu-phuc-vu.webp",
+   "thuMuc": "video",
+   "rong": 1280,
+   "cao": 720,
+   "kb": 23
+  },
+  {
+   "duong": "/images/video/tro-ly-ai-trong-phan-mem.webp",
+   "ten": "tro-ly-ai-trong-phan-mem.webp",
+   "thuMuc": "video",
+   "rong": 1280,
+   "cao": 720,
+   "kb": 29
+  },
+  {
+   "duong": "/images/video/tu-dong-hoa-quy-trinh.webp",
+   "ten": "tu-dong-hoa-quy-trinh.webp",
+   "thuMuc": "video",
+   "rong": 1280,
+   "cao": 720,
+   "kb": 27
+  }
+ ],
+ "dungTrongCode": [
+  "/images/banner-giai-phap.webp",
+  "/images/banner-tin-tuc-mobile.webp",
+  "/images/banner-tin-tuc.webp",
+  "/images/banner-tuyen-dung.webp",
+  "/images/cuahang.webp",
+  "/images/demo/ban-lam-viec.webp",
+  "/images/demo/bieu-do-giay.webp",
+  "/images/demo/chatbot.webp",
+  "/images/demo/dien-thoai.webp",
+  "/images/demo/gap-mat.webp",
+  "/images/demo/ghi-tai-lieu.webp",
+  "/images/demo/go-may.webp",
+  "/images/demo/ho-tro.webp",
+  "/images/demo/huan-luyen.webp",
+  "/images/demo/khao-sat.webp",
+  "/images/demo/ky-su-ai.webp",
+  "/images/demo/ky-su-phan-mem.webp",
+  "/images/demo/ma-nguon.webp",
+  "/images/demo/man-cham.webp",
+  "/images/demo/phong-hop.webp",
+  "/images/demo/phong-kinh.webp",
+  "/images/demo/so-do-bang.webp",
+  "/images/demo/so-tay.webp",
+  "/images/demo/trao-doi.webp",
+  "/images/demo/tu-van.webp",
+  "/images/demo/van-hanh.webp",
+  "/images/demo/van-phong-sang.webp",
+  "/images/demo/vi-mach.webp",
+  "/images/giai-phap/tro-ly.webp",
+  "/images/logo-k.webp",
+  "/images/logo-nen-toi.webp",
+  "/images/logo.webp",
+  "/images/nhom.webp",
+  "/images/og-mac-dinh.webp",
+  "/images/vanphong.webp"
+ ]
+}

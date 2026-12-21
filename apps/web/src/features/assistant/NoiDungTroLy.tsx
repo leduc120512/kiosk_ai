@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { chuTroLy } from "@kiosk-ai/shared/data";
-import { useGiaoDienStore, useTroLyStore } from "@kiosk-ai/shared/stores";
+import { useGiaoDienStore, useTroLyStore } from "@/stores";
 import type { HanhDongTroLy, TinNhanTroLy } from "@kiosk-ai/shared/types";
 import { dienMau } from "@kiosk-ai/shared/utils";
 import { layDsKenh } from "@/components/layout/kenh-lien-he";

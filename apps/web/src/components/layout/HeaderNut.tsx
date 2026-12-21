@@ -1,6 +1,6 @@
 "use client";
 
-import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
+import { useGiaoDienStore } from "@/stores";
 import { NutBam, NutLienKet } from "@/components/ui/NutBam";
 import { chu } from "@/lib/chu";
 import { taiHopDangNhap } from "./CacHopTaiSau";

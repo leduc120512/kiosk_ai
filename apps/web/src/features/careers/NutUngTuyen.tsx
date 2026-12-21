@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentProps } from "react";
-import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
+import { useGiaoDienStore } from "@/stores";
 import { NutBam } from "@/components/ui/NutBam";
 import { taiFormUngTuyen } from "./HopUngTuyen";
 

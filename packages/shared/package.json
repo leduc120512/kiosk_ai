@@ -4,24 +4,18 @@
   "private": true,
   "type": "module",
   "sideEffects": false,
-  "description": "Phần dùng chung cho web, trang quản trị, backend (và mobile sau này): kiểu dữ liệu, dữ liệu gốc để nạp lần đầu, nguồn dữ liệu, store, tiện ích. KHÔNG import React DOM hay Next ở đây.",
+  "description": "Phần dùng chung cho web, trang quản trị, backend (và mobile sau này): kiểu dữ liệu, kiểm form, tiện ích thuần, nguồn dữ liệu đọc qua backend, dữ liệu gốc web và backend cùng dùng. KHÔNG import React, Next ở đây.",
   "exports": {
     ".": "./src/index.ts",
     "./types": "./src/types/index.ts",
     "./data": "./src/data/index.ts",
     "./services": "./src/services/index.ts",
-    "./stores": "./src/stores/index.ts",
-    "./utils": "./src/utils/index.ts",
-    "./data/chinh-sach": "./src/data/chinh-sach.ts"
+    "./utils": "./src/utils/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
-  "peerDependencies": {
-    "zustand": "^5.0.0"
-  },
   "devDependencies": {
-    "typescript": "^5.9.0",
-    "zustand": "^5.0.0"
+    "typescript": "^5.9.0"
   }
 }

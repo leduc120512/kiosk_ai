@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { MucMenu } from "@kiosk-ai/shared/types";
-import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
+import { useGiaoDienStore } from "@/stores";
 import { chu } from "@/lib/chu";
 
 /**

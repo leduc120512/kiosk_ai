@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import { createPortal } from "react-dom";
-import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
+import { useGiaoDienStore } from "@/stores";
 import { layGoiYTim, linkTim } from "@/features/search/goi-y";
 import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";

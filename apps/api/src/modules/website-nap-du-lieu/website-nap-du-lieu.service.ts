@@ -1,16 +1,16 @@
 import type { AnyBulkWriteOperation, Collection, Filter, OptionalUnlessRequiredId, WithoutId } from "mongodb";
-import { CAU_HINH_SITE, CHU_TRO_LY, DS_BAI_VIET, DS_GIAI_PHAP, DS_VI_TRI_TUYEN_DUNG, DU_LIEU_TRANG_CHU } from "@kiosk-ai/shared/data";
-import { DS_CHINH_SACH } from "@kiosk-ai/shared/data/chinh-sach";
+import { CAU_HINH_SITE, CHU_TRO_LY } from "@kiosk-ai/shared/data";
+import { DS_BAI_VIET, DS_CHINH_SACH, DS_GIAI_PHAP, DS_VI_TRI_TUYEN_DUNG, DU_LIEU_TRANG_CHU } from "../website-chung/du-lieu-goc/index.js";
 import type { BanGhiNoiDung, ChuWeb, CotDanhSach, DanhSachWeb, DongDanhSach, MucMenu, SectionWeb, TrangWeb } from "@kiosk-ai/shared/types";
 import { boDau, khoaChu } from "@kiosk-ai/shared/utils";
 import keChu from "../../../data/noi-dung-web.json" with { type: "json" };
 import { bang } from "../website-chung/bang.js";
-import { keAnhWeb } from "../website-chung/kho-anh.js";
+import { ANH_GIAO_DIEN } from "../website-chung/kho-anh.js";
 import { conflict } from "../../lib/http.js";
 
 /**
  * Nạp dữ liệu gốc từ code vào MongoDB (lần đầu, hoặc làm lại từ đầu).
- * - Chữ viết thẳng trong code: data/noi-dung-web.json (sinh bằng `pnpm --filter @kiosk-ai/api ke-chu`).
+ * - Chữ viết thẳng trong code: data/noi-dung-web.json (sinh bằng `pnpm --filter @kiosk-ai/api ke-web`).
  * - Danh sách lặp của trang chủ, câu trả lời trợ lý, giải pháp, chính sách: lấy thẳng từ packages/shared.
  * Nạp lại chỉ làm lại trang, ô chữ, danh sách lặp, giải pháp, chính sách. Bài viết, vị trí tuyển dụng, thông tin chung
  * chỉ nạp khi bảng trống; dữ liệu khách, alt ảnh đã sửa, phòng ban giữ nguyên.
@@ -225,21 +225,7 @@ export async function napDuLieuGoc(): Promise<KetQuaNap> {
   else if (chHienCo.giaTri.menuChinh.some((m) => m.dangPhatTrien === undefined))
     await b.cauHinh.updateOne({ _id: "site" }, { $set: { "giaTri.menuChinh": chuanMenu(chHienCo.giaTri.menuChinh), "giaTri.chinhSach": chuanMenu(chHienCo.giaTri.chinhSach) } });
 
-  // Thư viện ảnh: kê lại thư mục ảnh của web, giữ alt đã sửa, thêm ảnh mới; ảnh không còn tệp thì đánh dấu xoá mềm.
-  const tep = await keAnhWeb();
-  const alt = altCoSan();
-  const daCo = new Map((await b.anh.find({}, { projection: { alt: 1 } }).toArray()).map((a) => [a._id, a.alt]));
-  await b.anh.updateMany({ _id: { $nin: tep.map((t) => t.duong) }, xoaLuc: { $exists: false } }, { $set: { xoaLuc: new Date() } });
-  if (tep.length)
-    await b.anh.bulkWrite(
-      tep.map((t) => ({
-        updateOne: {
-          filter: { _id: t.duong },
-          update: { $set: { ten: t.ten, duong: t.duong, thuMuc: t.thuMuc, rong: t.rong, cao: t.cao, kb: t.kb }, $setOnInsert: { alt: daCo.get(t.duong) ?? alt.get(t.duong) ?? "", luc: new Date() } },
-          upsert: true,
-        },
-      })),
-    );
+  const anh = await keAnhGiaoDien();
 
   if ((await b.phongBan.countDocuments()) === 0)
     await b.phongBan.insertMany([
@@ -247,5 +233,34 @@ export async function napDuLieuGoc(): Promise<KetQuaNap> {
       { _id: "tuyen-dung", ten: "Tuyển dụng", email: "", thuTu: 1 },
     ]);
 
-  return { trang: kqChu.trang, chu: kqChu.chu, giaiPhap: DS_GIAI_PHAP.length, chinhSach: DS_CHINH_SACH.length, baiViet: DS_BAI_VIET.length, viTri: DS_VI_TRI_TUYEN_DUNG.length, anh: tep.length };
+  return { trang: kqChu.trang, chu: kqChu.chu, giaiPhap: DS_GIAI_PHAP.length, chinhSach: DS_CHINH_SACH.length, baiViet: DS_BAI_VIET.length, viTri: DS_VI_TRI_TUYEN_DUNG.length, anh };
+}
+
+/**
+ * Thư viện ảnh: kê lại ảnh giao diện theo data/anh-web.json (ke-web), giữ alt đã sửa, thêm ảnh mới.
+ * Ảnh giao diện không còn trong code thì đánh dấu xoá mềm. Ảnh tải lên (/kho-anh/...) không bao giờ bị đụng tới.
+ * Chạy khi nạp lần đầu và mỗi lần db:seed. Trả số ảnh giao diện.
+ */
+export async function keAnhGiaoDien(): Promise<number> {
+  const b = bang();
+  const alt = altCoSan();
+  const daCo = new Map((await b.anh.find({}, { projection: { alt: 1 } }).toArray()).map((a) => [a._id, a.alt]));
+  await b.anh.updateMany(
+    { _id: { $regex: "^/images/", $nin: ANH_GIAO_DIEN.map((t) => t.duong) }, xoaLuc: { $exists: false } },
+    { $set: { xoaLuc: new Date() } },
+  );
+  if (ANH_GIAO_DIEN.length)
+    await b.anh.bulkWrite(
+      ANH_GIAO_DIEN.map((t) => ({
+        updateOne: {
+          filter: { _id: t.duong },
+          update: {
+            $set: { ten: t.ten, duong: t.duong, thuMuc: t.thuMuc, rong: t.rong, cao: t.cao, kb: t.kb },
+            $setOnInsert: { alt: daCo.get(t.duong) ?? alt.get(t.duong) ?? "", luc: new Date() },
+          },
+          upsert: true,
+        },
+      })),
+    );
+  return ANH_GIAO_DIEN.length;
 }

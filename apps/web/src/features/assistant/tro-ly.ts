@@ -1,6 +1,6 @@
 import { CHU_TRO_LY, chuTroLy } from "@kiosk-ai/shared/data";
 import { taoTroLyTinh } from "@kiosk-ai/shared/services";
-import { useTroLyStore, type TinNhanMoi } from "@kiosk-ai/shared/stores";
+import { useTroLyStore, type TinNhanMoi } from "@/stores";
 import type { NhuCauTuVan, TraLoiTroLy } from "@kiosk-ai/shared/types";
 import { anSoDienThoai, dienMau, kiemTraYeuCauTuVan, laSoDienThoai, laySite, timSoDienThoai } from "@kiosk-ai/shared/utils";
 import type { KemForm } from "@kiosk-ai/shared/types";

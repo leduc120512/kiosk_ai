@@ -1,7 +1,17 @@
 import type { NextConfig } from "next";
 
 // App quản trị (apps/admin) chạy sau lưng, khách chỉ thấy một địa chỉ: <web>/quan-tri, như /wp-admin của WordPress.
+// Máy thật có nginx thì nginx chuyển thẳng /quan-tri sang app quản trị (deploy/nginx.conf.example), không đi qua web.
 const QUAN_TRI_URL = (process.env.QUAN_TRI_URL || "http://localhost:3060").replace(/\/$/, "");
+
+// Ảnh tải lên ở quản trị do backend phát ở <NEXT_PUBLIC_API_URL>/anh/... (TIEN_TO_KHO_ANH trong @kiosk-ai/shared/utils).
+const API = process.env.NEXT_PUBLIC_API_URL ? new URL(process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, "")) : null;
+const ANH_BACKEND = API
+  ? [{ protocol: API.protocol === "https:" ? ("https" as const) : ("http" as const), hostname: API.hostname, port: API.port, pathname: `${API.pathname}/anh/**` }]
+  : [];
+// Next 16 mặc định không tối ưu ảnh từ địa chỉ trong máy (chống SSRF). Chỉ mở khi chính địa chỉ backend đã khai là máy này
+// (máy dev); remotePatterns ở trên vẫn chỉ cho đúng đường ảnh của backend.
+const BACKEND_TRONG_MAY = API ? ["localhost", "127.0.0.1", "[::1]"].includes(API.hostname) : false;
 
 const nextConfig: NextConfig = {
   // Gói dùng chung viết bằng TS thuần, Next tự biên dịch.
@@ -11,8 +21,9 @@ const nextConfig: NextConfig = {
     // Dự án chỉ dùng webp: ảnh gốc đã là .webp, next/image cũng trả webp.
     formats: ["image/webp"],
     deviceSizes: [480, 640, 768, 1024, 1280, 1536, 1920],
-    // Ảnh từ máy chủ lưu file (khi có backend): thêm hostname vào đây.
-    remotePatterns: [],
+    // Ảnh giao diện nằm trong public/images; ảnh tải lên ở quản trị lấy từ backend.
+    remotePatterns: ANH_BACKEND,
+    dangerouslyAllowLocalIP: BACKEND_TRONG_MAY,
   },
   async rewrites() {
     return [

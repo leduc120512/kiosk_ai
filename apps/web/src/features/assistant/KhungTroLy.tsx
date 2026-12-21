@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { chuTroLy } from "@kiosk-ai/shared/data";
-import { useTroLyStore } from "@kiosk-ai/shared/stores";
+import { useTroLyStore } from "@/stores";
 import { cn } from "@/lib/cn";
 import { coChuot, giamChuyenDong, ID_KHUNG_TRO_LY, ID_NUT_TRO_LY, ID_O_NHAP, ID_TEN } from "./hang-so";
 

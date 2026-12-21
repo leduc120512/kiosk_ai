@@ -1,5 +1,5 @@
-import type { GiaiPhap } from "../types";
-import { VIDEO_GIAI_PHAP } from "./video";
+import type { GiaiPhap } from "@kiosk-ai/shared/types";
+import { VIDEO_GIAI_PHAP } from "@kiosk-ai/shared/data";
 
 /** Sáu giải pháp: bản nạp lần đầu vào MongoDB (sau đó sửa ở quản trị, Trang > Giải pháp). Thứ tự ở đây là thứ tự lúc nạp. */
 export const DS_GIAI_PHAP: GiaiPhap[] = [

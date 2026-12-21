@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
+import { useGiaoDienStore } from "@/stores";
 import { laySite } from "@kiosk-ai/shared/utils";
 import { chu, chuNoi } from "@/lib/chu";
 import { FormLienHe } from "./FormLienHe";

@@ -6,7 +6,7 @@ import type { KetQua } from "@/lib/kieu";
 
 /*
  * Thao tác thư viện ảnh: gọi backend (apps/api, /website/anh). Backend kiểm ảnh (chỉ .webp thật, dưới 1 MB),
- * ghi tệp vào thư mục ảnh của web (không ghi đè), ghi MongoDB và nhật ký. Xoá là xoá mềm, tệp vẫn giữ.
+ * ghi tệp vào kho ảnh của backend (không ghi đè), ghi MongoDB và nhật ký. Xoá là xoá mềm, tệp vẫn giữ.
  */
 
 export async function suaAlt(duong: string, alt: string): Promise<KetQua> {
@@ -17,7 +17,7 @@ export async function suaAlt(duong: string, alt: string): Promise<KetQua> {
   });
 }
 
-/** Tải ảnh lên thư mục ảnh của web. Không ghi đè tệp đã có (trùng tên thì thêm số). */
+/** Tải ảnh lên kho ảnh của backend. Không ghi đè tệp đã có (trùng tên thì thêm số). */
 export async function taiAnh(fd: FormData): Promise<KetQua> {
   const tep = fd.get("tep");
   if (!(tep instanceof File) || !tep.size) return { ok: false, loi: "Chọn một tệp ảnh." };

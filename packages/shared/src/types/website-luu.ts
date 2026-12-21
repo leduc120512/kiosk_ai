@@ -215,7 +215,7 @@ export interface AnhLuu {
   kb: number;
   alt: string;
   luc: Date;
-  /** Xoá mềm: tệp không còn trong thư mục ảnh của web. */
+  /** Xoá mềm: ảnh giao diện không còn trong code web, hoặc ảnh tải lên đã bị xoá khỏi thư viện (tệp trong kho vẫn giữ). */
   xoaLuc?: Date;
 }
 

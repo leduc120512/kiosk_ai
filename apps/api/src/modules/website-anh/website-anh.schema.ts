@@ -1,15 +1,16 @@
 import { z } from "zod";
+import { DUONG_ANH_HOP_LE } from "../website-chung/kho-anh.js";
 import { MOI_TRANG } from "../website-chung/truy-van.js";
 
-/** Đường dẫn web của một ảnh trong thư viện: /images/....webp (không có "..", ký tự lạ). */
+/** Đường dẫn một ảnh trong thư viện: ảnh giao diện /images/....webp hoặc ảnh tải lên /kho-anh/....webp (không có "..", ký tự lạ). */
 export const duongAnh = z
   .string()
   .trim()
   .max(300)
-  .regex(/^\/images\/[\w/-]+\.webp$/, "Đường dẫn ảnh không hợp lệ.");
+  .regex(DUONG_ANH_HOP_LE, "Đường dẫn ảnh không hợp lệ.");
 
 export const locAnhSchema = z.object({
-  /** Thư mục con trong public/images ("chung" là ảnh nằm thẳng trong images). Bỏ trống là mọi thư mục. */
+  /** Thư mục của ảnh ("chung" là ảnh không nằm trong thư mục con). Bỏ trống là mọi thư mục. */
   thuMuc: z.string().max(60).default(""),
   q: z.string().max(80).default(""),
   limit: z.coerce.number().int().min(1).max(200).default(MOI_TRANG),

@@ -1,5 +1,5 @@
-import type { ChinhSach } from "../types";
-import { CAU_HINH_SITE } from "./site";
+import type { ChinhSach } from "@kiosk-ai/shared/types";
+import { CAU_HINH_SITE } from "@kiosk-ai/shared/data";
 
 const { lienHe } = CAU_HINH_SITE;
 

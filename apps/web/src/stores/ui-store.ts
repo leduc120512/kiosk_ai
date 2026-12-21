@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Video } from "../types";
+import type { Video } from "@kiosk-ai/shared/types";
 
 /** Trạng thái giao diện dùng chung (không phải dữ liệu server). */
 interface TrangThaiGiaoDien {
