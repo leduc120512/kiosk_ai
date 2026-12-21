@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { conChoChot } from "@kiosk-web/shared/utils";
+import { conChoChot } from "@kiosk-ai/shared/utils";
 import { duLieu } from "@/lib/du-lieu";
 import { URL_GOC } from "@/lib/seo";
 
-/** sitemap.xml tự sinh: trang tĩnh + mọi giải pháp, bài viết, vị trí tuyển dụng (trừ bài và tin mẫu), trang chính sách đã chốt. Làm mới cùng nhịp tin tức. */
+/** sitemap.xml tự sinh: trang tĩnh + mọi giải pháp, bài viết, vị trí tuyển dụng (trừ bài, tin đặt Ẩn khỏi Google), trang chính sách đã chốt. Làm mới cùng nhịp tin tức. */
 export const revalidate = 600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -24,9 +24,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...tinh,
     ...giaiPhap.map((g) => ({ url: `${URL_GOC}/giai-phap/${g.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
     ...baiViet
-      .filter((b) => !b.banMau)
+      .filter((b) => !b.khongIndex)
       .map((b) => ({ url: `${URL_GOC}/tin-tuc/${b.slug}`, lastModified: b.ngayDang, priority: 0.6 })),
-    ...viTri.filter((v) => !v.banMau).map((v) => ({ url: `${URL_GOC}/tuyen-dung/${v.id}`, changeFrequency: "weekly" as const, priority: 0.5 })),
+    ...viTri.filter((v) => !v.khongIndex).map((v) => ({ url: `${URL_GOC}/tuyen-dung/${v.id}`, changeFrequency: "weekly" as const, priority: 0.5 })),
     ...chinhSach
       .filter((c) => !conChoChot(c))
       .map((c) => ({ url: `${URL_GOC}/${c.slug}`, lastModified: c.capNhat, changeFrequency: "yearly" as const, priority: 0.3 })),

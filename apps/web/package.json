@@ -1,5 +1,5 @@
 {
-  "name": "@kiosk-web/web",
+  "name": "@kiosk-ai/web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
-    "@kiosk-web/shared": "workspace:*",
+    "@kiosk-ai/shared": "workspace:*",
     "gsap": "^3.15.1",
     "lenis": "^1.3.30",
     "next": "^16.5.1",

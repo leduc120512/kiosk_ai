@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Google_Sans, Nunito_Sans } from "next/font/google";
-import { CAU_HINH_SITE } from "@kiosk-web/shared/data";
+import { laySite } from "@kiosk-ai/shared/utils";
 import { URL_GOC } from "@/lib/seo";
+import { maNapChung, napChung } from "@/lib/du-lieu-chung";
 import { MA_GIAM_CHUYEN_DONG } from "@/lib/chuyen-dong";
 import { MA_THU_PHONG } from "@/lib/thu-phong";
 import "@/styles/globals.css";
@@ -23,14 +24,18 @@ const fontDoc = Nunito_Sans({
   variable: "--font-nunito-sans",
 });
 
-/** Metadata mặc định. Mỗi page ghi đè bằng taoMetadata() (src/lib/seo.ts). */
-export const metadata: Metadata = {
-  metadataBase: new URL(URL_GOC),
-  title: { default: CAU_HINH_SITE.tenDayDu, template: `%s | ${CAU_HINH_SITE.ten}` },
-  description: CAU_HINH_SITE.moTa,
-  applicationName: CAU_HINH_SITE.ten,
-  formatDetection: { telephone: false },
-};
+/** Metadata mặc định (tên, mô tả sửa ở quản trị > Thông tin chung). Mỗi page ghi đè bằng taoMetadata() (src/lib/seo.ts). */
+export async function generateMetadata(): Promise<Metadata> {
+  await napChung();
+  const site = laySite();
+  return {
+    metadataBase: new URL(URL_GOC),
+    title: { default: site.tenDayDu, template: `%s | ${site.ten}` },
+    description: site.moTa,
+    applicationName: site.ten,
+    formatDetection: { telephone: false },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -38,10 +43,13 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Chữ đã sửa và thông tin chung từ backend: máy chủ đặt ngay, trình duyệt nhận qua thẻ script đầu <head>.
+  const chung = await napChung();
   return (
-    <html lang={CAU_HINH_SITE.ngonNgu} className={`${fontTieuDe.variable} ${fontDoc.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={laySite().ngonNgu} className={`${fontTieuDe.variable} ${fontDoc.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: maNapChung(chung) }} />
         {/* Ghi data-phong, --phong, data-giam-chuyen-dong lên <html> trước khi vẽ, nên thẻ html cần suppressHydrationWarning. */}
         <script dangerouslySetInnerHTML={{ __html: MA_THU_PHONG }} />
         <script dangerouslySetInnerHTML={{ __html: MA_GIAM_CHUYEN_DONG }} />

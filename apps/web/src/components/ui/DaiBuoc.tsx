@@ -1,4 +1,5 @@
 import { DaiSlide } from "@/components/slider/DaiSlide";
+import { chu } from "@/lib/chu";
 
 interface Buoc {
   tieuDe: string;
@@ -9,7 +10,7 @@ interface Buoc {
 export function DaiBuoc({ ds, nhan }: { ds: Buoc[]; nhan: string }) {
   return (
     <div data-aos="fade-up">
-      <DaiSlide nhan={nhan} ten={ds.map((b, i) => `Bước ${i + 1}: ${b.tieuDe}`)} className="sm:auto-cols-fr sm:grid-flow-col sm:gap-6">
+      <DaiSlide nhan={nhan} ten={ds.map((b, i) => chu("Bước {so}: {ten}", { so: i + 1, ten: b.tieuDe }))} className="sm:auto-cols-fr sm:grid-flow-col sm:gap-6">
         {ds.map((b, i) => (
           <div
             key={b.tieuDe}

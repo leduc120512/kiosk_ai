@@ -1,8 +1,9 @@
 "use client";
 
-import { useGiaoDienStore } from "@kiosk-web/shared/stores";
+import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
 import { HopThoai } from "@/components/ui/HopThoai";
 import { NutLienKet } from "@/components/ui/NutBam";
+import { chu } from "@/lib/chu";
 import { KhungPhat } from "./KhungPhat";
 
 const ID_TIEU_DE = "ten-video";
@@ -30,7 +31,7 @@ export function HopVideo() {
             <p className="min-w-0 text-sm text-pretty text-mute">{v.ghiChu}</p>
             {/* Đóng hộp trước rồi CuonMuot mới cuộn tới form hoặc mở popup tư vấn. */}
             <span onClickCapture={tat} className="flex-none">
-              <NutLienKet href="/#lien-he">Nhận tư vấn</NutLienKet>
+              <NutLienKet href="/#lien-he">{chu("Nhận tư vấn")}</NutLienKet>
             </span>
           </div>
         </>

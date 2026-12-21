@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";
 import { URL_GOC } from "@/lib/seo";
 
@@ -10,9 +11,9 @@ export interface MucDuongDan {
 
 /** Đường dẫn trang (breadcrumb), kèm dữ liệu BreadcrumbList cho Google. "Trang chủ" tự thêm ở đầu, mục cuối là trang hiện tại. `toi`: đặt trên nền tối. */
 export function DuongDan({ ds, toi = false }: { ds: MucDuongDan[]; toi?: boolean }) {
-  const tatCa = [{ nhan: "Trang chủ", duongDan: "/" }, ...ds];
+  const tatCa = [{ nhan: chu("Trang chủ"), duongDan: "/" }, ...ds];
   return (
-    <nav aria-label="Đường dẫn" className={cn("text-sm", toi ? "text-white/75" : "text-mute")}>
+    <nav aria-label={chu("Đường dẫn")} className={cn("text-sm", toi ? "text-white/75" : "text-mute")}>
       <ol className="flex flex-wrap gap-x-2">
         {tatCa.map((m, i) => (
           <li key={m.duongDan} className="flex gap-x-2">

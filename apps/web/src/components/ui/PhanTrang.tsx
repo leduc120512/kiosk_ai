@@ -1,3 +1,4 @@
+import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";
 
 interface PhanTrangProps {
@@ -33,7 +34,7 @@ export function PhanTrang({ nhan, trang, tongSo, soMotTrang, donVi, onDoi }: Pha
     <nav aria-label={nhan} className="mt-6 grid justify-items-center gap-3 sm:mt-12">
       <ul className="flex items-center gap-1.5 sm:gap-2">
         <li>
-          <button type="button" aria-label="Trang trước" disabled={trang === 1} onClick={() => onDoi(trang - 1)} className={LOP_NUT}>
+          <button type="button" aria-label={chu("Trang trước")} disabled={trang === 1} onClick={() => onDoi(trang - 1)} className={LOP_NUT}>
             <MuiTen d="M15 6l-6 6 6 6" />
           </button>
         </li>
@@ -46,7 +47,7 @@ export function PhanTrang({ nhan, trang, tongSo, soMotTrang, donVi, onDoi }: Pha
             ) : null}
             <button
               type="button"
-              aria-label={`Trang ${i}`}
+              aria-label={chu("Trang {so}", { so: i })}
               aria-current={i === trang ? "page" : undefined}
               onClick={() => onDoi(i)}
               className={cn(LOP_NUT, i === trang && "border-ink bg-ink text-white")}
@@ -56,13 +57,13 @@ export function PhanTrang({ nhan, trang, tongSo, soMotTrang, donVi, onDoi }: Pha
           </li>
         ))}
         <li>
-          <button type="button" aria-label="Trang sau" disabled={trang === tong} onClick={() => onDoi(trang + 1)} className={LOP_NUT}>
+          <button type="button" aria-label={chu("Trang sau")} disabled={trang === tong} onClick={() => onDoi(trang + 1)} className={LOP_NUT}>
             <MuiTen d="M9 6l6 6-6 6" />
           </button>
         </li>
       </ul>
       <p aria-live="polite" className="text-[0.8125rem] text-mute">
-        {dau} đến {Math.min(trang * soMotTrang, tongSo)} trong {tongSo} {donVi}
+        {chu("{dau} đến {cuoi} trong {tong} {donVi}", { dau, cuoi: Math.min(trang * soMotTrang, tongSo), tong: tongSo, donVi })}
       </p>
     </nav>
   );

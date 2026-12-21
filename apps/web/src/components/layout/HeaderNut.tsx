@@ -1,7 +1,8 @@
 "use client";
 
-import { useGiaoDienStore } from "@kiosk-web/shared/stores";
+import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
 import { NutBam, NutLienKet } from "@/components/ui/NutBam";
+import { chu } from "@/lib/chu";
 import { taiHopDangNhap } from "./CacHopTaiSau";
 
 /** Rê chuột, focus (cả chạm, vì pointerenter chạy trước click): tải trước code của hộp sắp mở. */
@@ -18,12 +19,12 @@ export function HeaderNut() {
     <>
       <span className="hidden min-[73rem]:contents">
         <NutBam kieu="vien" className="min-h-9.5 whitespace-nowrap" onClick={batDangNhap} aria-haspopup="dialog" {...taiTruoc(taiHopDangNhap)}>
-          Đăng nhập
+          {chu("Đăng nhập")}
         </NutBam>
       </span>
       <span className="hidden sm:contents">
         <NutLienKet href="/#lien-he" className="min-h-9.5 whitespace-nowrap">
-          Liên hệ tư vấn
+          {chu("Liên hệ tư vấn")}
         </NutLienKet>
       </span>
     </>

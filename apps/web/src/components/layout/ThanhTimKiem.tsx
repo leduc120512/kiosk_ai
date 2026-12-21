@@ -3,8 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import { createPortal } from "react-dom";
-import { useGiaoDienStore } from "@kiosk-web/shared/stores";
-import { GOI_Y_TIM, linkTim } from "@/features/tim-kiem/goi-y";
+import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
+import { layGoiYTim, linkTim } from "@/features/search/goi-y";
+import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";
 
 const NET_KINH_LUP = (
@@ -81,7 +82,7 @@ export function ThanhTimKiem() {
       <button
         ref={nutMo}
         type="button"
-        aria-label={mo ? "Đóng tìm kiếm" : "Tìm kiếm"}
+        aria-label={mo ? chu("Đóng tìm kiếm") : chu("Tìm kiếm")}
         aria-expanded={mo}
         aria-controls="thanh-tim-kiem"
         onClick={() => {
@@ -127,7 +128,7 @@ export function ThanhTimKiem() {
               <div className="khung grid gap-5 py-5 sm:gap-6 sm:py-7">
                 <form onSubmit={tim} className="flex items-center gap-2">
                   <label className="relative flex-1">
-                    <span className="sr-only">Từ khoá tìm kiếm</span>
+                    <span className="sr-only">{chu("Từ khoá tìm kiếm")}</span>
                     <svg
                       viewBox="0 0 24 24"
                       aria-hidden="true"
@@ -140,7 +141,7 @@ export function ThanhTimKiem() {
                       type="search"
                       value={tuKhoa}
                       onChange={(e) => setTuKhoa(e.target.value)}
-                      placeholder="Bạn muốn tìm gì? Giải pháp, tin tức, vị trí tuyển dụng..."
+                      placeholder={chu("Bạn muốn tìm gì? Giải pháp, tin tức, vị trí tuyển dụng...")}
                       className="h-12 w-full rounded-full border border-line bg-soft pr-4 pl-11 text-base text-ink placeholder:text-mute focus:border-brand focus:bg-white focus:ring-[0.1875rem] focus:ring-brand/15 focus:outline-none sm:h-14 sm:pl-13 sm:text-lg"
                     />
                   </label>
@@ -149,7 +150,7 @@ export function ThanhTimKiem() {
                     aria-busy={dangTim}
                     className="h-12 flex-none rounded-full bg-brand px-5 text-sm font-medium text-white transition hover:bg-brand/90 sm:h-14 sm:px-8 sm:text-base"
                   >
-                    {dangTim ? "Đang tìm" : "Tìm"}
+                    {dangTim ? chu("Đang tìm") : chu("Tìm")}
                   </button>
                 </form>
 
@@ -159,9 +160,9 @@ export function ThanhTimKiem() {
                     mo ? "translate-y-0 opacity-100 delay-150" : "-translate-y-1 opacity-0",
                   )}
                 >
-                  <p className="text-xs font-semibold tracking-[0.12em] text-mute uppercase">Tìm nhiều</p>
+                  <p className="text-xs font-semibold tracking-[0.12em] text-mute uppercase">{chu("Tìm nhiều")}</p>
                   <div className="flex flex-wrap gap-2">
-                    {GOI_Y_TIM.map((g) => (
+                    {layGoiYTim().map((g) => (
                       <button
                         key={g}
                         type="button"

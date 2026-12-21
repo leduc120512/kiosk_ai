@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { KhoaBieuTuong } from "@kiosk-web/shared/types";
+import type { KhoaBieuTuong } from "@kiosk-ai/shared/types";
 import { TheDoChu } from "@/components/motion/TheDoChu";
 import { DaiSlide } from "@/components/slider/DaiSlide";
 import { cn } from "@/lib/cn";

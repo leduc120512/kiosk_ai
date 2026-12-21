@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CAU_HINH_SITE } from "@kiosk-web/shared/data";
+import { CAU_HINH_SITE } from "@kiosk-ai/shared/data";
+import { laySite } from "@kiosk-ai/shared/utils";
 
 export const URL_GOC = (process.env.NEXT_PUBLIC_URL_GOC ?? CAU_HINH_SITE.urlGoc).replace(/\/$/, "");
 
@@ -33,7 +34,7 @@ export function taoMetadata({
     openGraph: {
       type: kieu,
       locale: "vi_VN",
-      siteName: CAU_HINH_SITE.ten,
+      siteName: laySite().ten,
       title: tieuDe,
       description: moTa,
       url: duongDan,

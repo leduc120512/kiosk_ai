@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
-import { useGiaoDienStore } from "@kiosk-web/shared/stores";
+import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
 import { CO_CHUYEN_DONG } from "@/lib/chuyen-dong";
 import { laGiaoDienWeb, ngheDoiGiaoDien } from "@/lib/man-hinh";
 

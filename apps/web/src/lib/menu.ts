@@ -1,6 +1,6 @@
-import { CAU_HINH_SITE } from "@kiosk-web/shared/data";
-import type { KhoaBieuTuong, MucMenu } from "@kiosk-web/shared/types";
-import { demChuDe, dinhDangLuong, dinhDangNgay } from "@kiosk-web/shared/utils";
+import type { KhoaBieuTuong, MucMenu } from "@kiosk-ai/shared/types";
+import { demChuDe, dinhDangLuong, dinhDangNgay, laySite } from "@kiosk-ai/shared/utils";
+import { chu } from "./chu";
 import { duLieu } from "./du-lieu";
 
 /** Một dòng trong bảng đổ xuống. */
@@ -56,25 +56,25 @@ async function layMucCon(): Promise<Record<string, Pick<MucHeader, "nhom" | "tat
   return {
     "/giai-phap": {
       nhom: [{ ds: giaiPhap.map((g) => ({ nhan: g.ten, duongDan: `/giai-phap/${g.slug}`, moTa: g.tomTat, bieuTuong: g.bieuTuong })) }],
-      tatCa: { nhan: "Xem tất cả giải pháp", duongDan: "/giai-phap" },
+      tatCa: { nhan: chu("Xem tất cả giải pháp"), duongDan: "/giai-phap" },
     },
     "/tin-tuc": {
       nhom: [
         {
-          ten: "Chủ đề",
+          ten: chu("Chủ đề"),
           ds: demChuDe(baiViet).map(({ ten, so }) => ({
             nhan: ten,
             duongDan: `/tin-tuc?${new URLSearchParams({ chuDe: ten })}`,
-            moTa: `${so} bài viết`,
+            moTa: chu("{so} bài viết", { so }),
             bieuTuong: BIEU_TUONG_CHU_DE[ten] ?? "sach",
           })),
         },
         {
-          ten: "Bài mới nhất",
+          ten: chu("Bài mới nhất"),
           ds: baiViet.slice(0, SO_BAI_MOI).map((b) => ({ nhan: b.tieuDe, duongDan: `/tin-tuc/${b.slug}`, moTa: dinhDangNgay(b.ngayDang) })),
         },
       ],
-      tatCa: { nhan: "Xem tất cả bài viết", duongDan: "/tin-tuc" },
+      tatCa: { nhan: chu("Xem tất cả bài viết"), duongDan: "/tin-tuc" },
     },
     "/tuyen-dung": {
       nhom: [
@@ -84,7 +84,7 @@ async function layMucCon(): Promise<Record<string, Pick<MucHeader, "nhom" | "tat
             .map((v) => ({ nhan: v.ten, duongDan: `/tuyen-dung/${v.id}`, moTa: `${v.phongBan}, ${dinhDangLuong(v.luong)}`, bieuTuong: v.bieuTuong })),
         },
       ],
-      tatCa: { nhan: `Xem cả ${viTri.length} vị trí đang tuyển`, duongDan: "/tuyen-dung" },
+      tatCa: { nhan: chu("Xem cả {so} vị trí đang tuyển", { so: viTri.length }), duongDan: "/tuyen-dung" },
     },
   };
 }
@@ -92,14 +92,15 @@ async function layMucCon(): Promise<Record<string, Pick<MucHeader, "nhom" | "tat
 /** Menu header: `menuChinh` kèm bảng đổ xuống, thêm mục Chính sách ở cuối. Chỉ gọi ở server. Bảng không có dòng nào thì bỏ. */
 export async function layMenuHeader(): Promise<MucHeader[]> {
   const con = await layMucCon();
+  const site = laySite();
   return [
-    ...CAU_HINH_SITE.menuChinh.map(({ nhan, duongDan }): MucHeader => {
+    ...site.menuChinh.map(({ nhan, duongDan }): MucHeader => {
       const c = con[duongDan];
       return c?.nhom?.some((n) => n.ds.length > 0) ? { nhan, duongDan, ...c } : { nhan, duongDan };
     }),
     {
-      nhan: "Chính sách",
-      nhom: [{ ds: CAU_HINH_SITE.chinhSach.map(({ nhan, duongDan }) => ({ nhan, duongDan, bieuTuong: bieuTuongChinhSach(duongDan) })) }],
+      nhan: chu("Chính sách"),
+      nhom: [{ ds: site.chinhSach.map(({ nhan, duongDan }) => ({ nhan, duongDan, bieuTuong: bieuTuongChinhSach(duongDan) })) }],
     },
   ];
 }

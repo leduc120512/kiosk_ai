@@ -1,16 +1,19 @@
 import type { MetadataRoute } from "next";
-import { CAU_HINH_SITE } from "@kiosk-web/shared/data";
+import { laySite } from "@kiosk-ai/shared/utils";
+import { napChung } from "@/lib/du-lieu-chung";
 
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  await napChung();
+  const site = laySite();
   return {
-    name: CAU_HINH_SITE.tenDayDu,
-    short_name: CAU_HINH_SITE.ten,
-    description: CAU_HINH_SITE.moTa,
+    name: site.tenDayDu,
+    short_name: site.ten,
+    description: site.moTa,
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
     theme_color: "#ffffff",
-    lang: CAU_HINH_SITE.ngonNgu,
+    lang: site.ngonNgu,
     // Ảnh nằm ở src/app (icon.png, apple-icon.png): Next tự phục vụ và tự gắn <link rel="icon">.
     icons: [
       { src: "/icon.png", sizes: "512x512", type: "image/png" },

@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useRef } from "react";
-import { useGiaoDienStore } from "@kiosk-web/shared/stores";
+import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
 import { cuonToiViTri } from "@/components/motion/CuonMuot";
+import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";
 import { KhungPhat, tamDung } from "./KhungPhat";
 
@@ -90,7 +91,7 @@ export function OPhat({ ten, coThanh = false, className }: OPhatProps) {
                 {video.ten}
                 {video.ghiChu ? <span className="ml-2 font-normal text-white/65">{video.ghiChu}</span> : null}
               </p>
-              <button type="button" onClick={tat} aria-label="Đóng video" className="grid size-9 flex-none place-items-center rounded-full transition hover:bg-white/15">
+              <button type="button" onClick={tat} aria-label={chu("Đóng video")} className="grid size-9 flex-none place-items-center rounded-full transition hover:bg-white/15">
                 <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4.5 fill-none stroke-current stroke-2 [stroke-linecap:round]">
                   <path d="M6 6l12 12M18 6L6 18" />
                 </svg>

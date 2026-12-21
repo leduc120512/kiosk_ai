@@ -3,35 +3,36 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { CAU_HINH_SITE } from "@kiosk-web/shared/data";
-import { useGiaoDienStore } from "@kiosk-web/shared/stores";
-import { laEmail } from "@kiosk-web/shared/utils";
+import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
+import { laEmail, laySite } from "@kiosk-ai/shared/utils";
 import { NutBam } from "@/components/ui/NutBam";
+import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";
 import { khiBamLinkLoc } from "@/lib/ghi-link";
 import type { MucHeader } from "@/lib/menu";
 import { taiHopDangNhap, taiHopLienHe } from "./CacHopTaiSau";
 import { taiTruoc } from "./HeaderNut";
 
-const { hotline, email } = CAU_HINH_SITE.lienHe;
-const SO_HOTLINE = hotline.replace(/\D/g, "");
+/** Menu ngang trên desktop không có mục này, ở mobile thêm cho dễ tới. Hàm, gọi lúc dựng. */
+const layBangGia = (): MucHeader => ({ nhan: chu("Bảng giá"), duongDan: "/#goi" });
 
-/** Menu ngang trên desktop không có mục này, ở mobile thêm cho dễ tới. */
-const BANG_GIA: MucHeader = { nhan: "Bảng giá", duongDan: "/#goi" };
-
-/** Kênh gọi nhanh ở đáy menu. Chưa có số, email thật (CAU_HINH_SITE.lienHe) thì mở popup liên hệ, giống CtaNoi. */
-const KENH = [
-  {
-    nhan: "Gọi",
-    href: SO_HOTLINE ? `tel:${SO_HOTLINE}` : undefined,
-    net: "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2",
-  },
-  {
-    nhan: "Email",
-    href: laEmail(email) ? `mailto:${email}` : undefined,
-    net: "M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3.5 7l8.5 6 8.5-6",
-  },
-];
+/** Kênh gọi nhanh ở đáy menu. Chưa có số, email thật (laySite().lienHe) thì mở popup liên hệ, giống CtaNoi. Hàm, gọi lúc dựng. */
+function layKenh() {
+  const { hotline, email } = laySite().lienHe;
+  const SO_HOTLINE = hotline.replace(/\D/g, "");
+  return [
+    {
+      nhan: chu("Gọi"),
+      href: SO_HOTLINE ? `tel:${SO_HOTLINE}` : undefined,
+      net: "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2",
+    },
+    {
+      nhan: chu("Email"),
+      href: laEmail(email) ? `mailto:${email}` : undefined,
+      net: "M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3.5 7l8.5 6 8.5-6",
+    },
+  ];
+}
 
 const LOP_CHU_MUC = "flex min-h-15 flex-1 items-center text-left text-xl font-medium tracking-tight";
 
@@ -90,7 +91,7 @@ export function MenuMobile({ menu }: { menu: MucHeader[] }) {
       <button
         type="button"
         className="grid size-10 place-items-center rounded-full border border-line bg-white"
-        aria-label={mo ? "Đóng menu" : "Mở menu"}
+        aria-label={mo ? chu("Đóng menu") : chu("Mở menu")}
         aria-expanded={mo}
         aria-controls="menu-mobile"
         onClick={() => datMo(!mo)}
@@ -102,7 +103,7 @@ export function MenuMobile({ menu }: { menu: MucHeader[] }) {
 
       <nav
         id="menu-mobile"
-        aria-label="Menu chính"
+        aria-label={chu("Menu chính")}
         inert={!mo}
         data-lenis-prevent
         className={cn(
@@ -111,7 +112,7 @@ export function MenuMobile({ menu }: { menu: MucHeader[] }) {
         )}
       >
         <div className="khung grid pt-2">
-          {[...menu, BANG_GIA].map((m) => {
+          {[...menu, layBangGia()].map((m) => {
             const ds = m.nhom?.[0]?.ds;
             const goc = m.duongDan;
             const dangXem = goc
@@ -144,7 +145,7 @@ export function MenuMobile({ menu }: { menu: MucHeader[] }) {
                     </button>
                   )}
                   {goc && ds ? (
-                    <button {...thuocTinhNut} aria-label={`${dangMo ? "Thu gọn" : "Mở"} danh mục ${m.nhan}`} className="-mr-3 grid w-14 flex-none place-items-center pr-0 pl-2">
+                    <button {...thuocTinhNut} aria-label={dangMo ? chu("Thu gọn danh mục {ten}", { ten: m.nhan }) : chu("Mở danh mục {ten}", { ten: m.nhan })} className="-mr-3 grid w-14 flex-none place-items-center pr-0 pl-2">
                       <MuiTen xuong mo={dangMo} />
                     </button>
                   ) : null}
@@ -179,15 +180,15 @@ export function MenuMobile({ menu }: { menu: MucHeader[] }) {
             );
           })}
           <button type="button" className="min-h-14 text-left font-medium text-txt" onClick={batDangNhap} aria-haspopup="dialog" {...taiTruoc(taiHopDangNhap)}>
-            Đăng nhập
+            {chu("Đăng nhập")}
           </button>
         </div>
         <div className="khung mt-auto grid gap-2.5 pt-6 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           <NutBam className="min-h-13 w-full text-base" onClick={batLienHe} aria-haspopup="dialog" {...taiTruoc(taiHopLienHe)}>
-            Nhận tư vấn miễn phí
+            {chu("Nhận tư vấn miễn phí")}
           </NutBam>
           <div className="grid grid-cols-2 gap-2.5">
-            {KENH.map((k) => {
+            {layKenh().map((k) => {
               const noiDung = (
                 <>
                   <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4.5 fill-none stroke-current stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round]">

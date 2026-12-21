@@ -6,20 +6,22 @@ import { NutLienKet } from "@/components/ui/NutBam";
 import { Nhan } from "@/components/ui/Nhan";
 import { LOP_BANNER, NoiDungBanner } from "@/components/ui/NoiDungBanner";
 import { TieuDeKhoi } from "@/components/ui/TieuDeKhoi";
-import { HaiDanhSach } from "@/features/giai-phap/HaiDanhSach";
-import { HinhGiaiPhap } from "@/features/giai-phap/HinhGiaiPhap";
-import { KhoiViDu } from "@/features/giai-phap/KhoiViDu";
-import { LuoiGiaiPhap } from "@/features/giai-phap/LuoiGiaiPhap";
+import { HaiDanhSach } from "@/features/solutions/HaiDanhSach";
+import { HinhGiaiPhap } from "@/features/solutions/HinhGiaiPhap";
+import { KhoiViDu } from "@/features/solutions/KhoiViDu";
+import { LuoiGiaiPhap } from "@/features/solutions/LuoiGiaiPhap";
 import { NutVideo } from "@/features/video/NutVideo";
+import { chu } from "@/lib/chu";
 import { duLieu } from "@/lib/du-lieu";
+import { napChung } from "@/lib/du-lieu-chung";
 import { taoMetadata } from "@/lib/seo";
 
 /** ISR theo slug: build sẵn các slug đã biết; slug mới (sau này có backend) dựng lần đầu khi có người vào. */
 export const revalidate = 86400;
 export const dynamicParams = true;
 
-/** Ảnh nền khi giải pháp chưa có `anhNen` (vd giải pháp mới từ API). */
-const ANH_NEN_MAC_DINH = { anh: "/images/banner-giai-phap.webp", moTa: "Văn phòng tầng cao với dãy cửa kính lớn" };
+/** Ảnh nền khi giải pháp chưa có `anhNen` (vd giải pháp mới từ API). Chữ mô tả ảnh gọi chu() lúc dựng. */
+const ANH_NEN_MAC_DINH = "/images/banner-giai-phap.webp";
 
 interface ThamSoTrang {
   params: Promise<{ slug: string }>;
@@ -31,12 +33,14 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: ThamSoTrang): Promise<Metadata> {
+  await napChung();
   const g = await duLieu.layGiaiPhap((await params).slug);
-  if (!g) return taoMetadata({ tieuDe: "Không tìm thấy giải pháp", moTa: "", duongDan: "/giai-phap", khongIndex: true });
+  if (!g) return taoMetadata({ tieuDe: chu("Không tìm thấy giải pháp"), moTa: "", duongDan: "/giai-phap", khongIndex: true });
   return taoMetadata({ tieuDe: g.tieuDe, moTa: g.moTaNgan, duongDan: `/giai-phap/${g.slug}`, anh: g.anh });
 }
 
 export default async function ChiTietGiaiPhap({ params }: ThamSoTrang) {
+  await napChung();
   const { slug } = await params;
   const [g, ds] = await Promise.all([duLieu.layGiaiPhap(slug), duLieu.layDanhSachGiaiPhap()]);
   if (!g) notFound();
@@ -45,11 +49,11 @@ export default async function ChiTietGiaiPhap({ params }: ThamSoTrang) {
       {/* Banner ảnh nền riêng của từng giải pháp (anhNen), cùng kiểu banner tối của trang Giải pháp. Hình minh hoạ là thẻ trắng bên phải. */}
       <section className={LOP_BANNER}>
         <NoiDungBanner
-          anh={g.anhNen ?? ANH_NEN_MAC_DINH.anh}
+          anh={g.anhNen ?? ANH_NEN_MAC_DINH}
           anhMobile={g.anhNen ? g.anhNenMobile : undefined}
-          moTaAnh={g.anhNen ? (g.moTaAnhNen ?? "") : ANH_NEN_MAC_DINH.moTa}
+          moTaAnh={g.anhNen ? (g.moTaAnhNen ?? "") : chu("Văn phòng tầng cao với dãy cửa kính lớn")}
           duongDan={[
-            { nhan: "Giải pháp dịch vụ", duongDan: "/giai-phap" },
+            { nhan: chu("Giải pháp dịch vụ"), duongDan: "/giai-phap" },
             { nhan: g.ten, duongDan: `/giai-phap/${g.slug}` },
           ]}
           nhan={<Nhan>{g.nhan}</Nhan>}
@@ -59,13 +63,13 @@ export default async function ChiTietGiaiPhap({ params }: ThamSoTrang) {
           nut={
             <>
               <NutLienKet href="/#lien-he" kieu="trang" className="px-4 sm:px-5">
-                Nhận tư vấn
+                {chu("Nhận tư vấn")}
               </NutLienKet>
               {g.video ? <NutVideo video={g.video} tai={g.slug} kieu="toi" /> : null}
               {/* Demo chạy được ở hero trang chủ là demo của trợ lý trong phần mềm. */}
               {g.slug === "tro-ly-ai-trong-phan-mem" ? (
                 <NutLienKet href="/#demo-nganh" kieu="vien-toi" className="px-4 sm:px-5">
-                  Xem bản demo
+                  {chu("Xem bản demo")}
                 </NutLienKet>
               ) : null}
             </>
@@ -91,20 +95,20 @@ export default async function ChiTietGiaiPhap({ params }: ThamSoTrang) {
       <KhoiViDu ds={g.viDu} />
 
       <Khoi>
-        <TieuDeKhoi tieuDe="Giải pháp khác" moTa="Các giải pháp dùng chung được một nguồn dữ liệu, kết hợp với nhau khi cần." />
+        <TieuDeKhoi tieuDe={chu("Giải pháp khác")} moTa={chu("Các giải pháp dùng chung được một nguồn dữ liệu, kết hợp với nhau khi cần.")} />
         <LuoiGiaiPhap ds={ds.filter((k) => k.slug !== g.slug)} toi="trang" className="sm:grid-cols-[repeat(auto-fit,minmax(15rem,1fr))]" />
       </Khoi>
 
       <Khoi>
         <KhoiKeuGoi
-          tieuDe="Muốn chạy thử trên dữ liệu của bạn?"
-          moTa="Để lại thông tin, chuyên viên sẽ gọi lại trong ngày làm việc, tư vấn miễn phí và đề xuất cách bắt đầu."
+          tieuDe={chu("Muốn chạy thử trên dữ liệu của bạn?")}
+          moTa={chu("Để lại thông tin, chuyên viên sẽ gọi lại trong ngày làm việc, tư vấn miễn phí và đề xuất cách bắt đầu.")}
         >
           <NutLienKet href="/#lien-he" kieu="trang">
-            Liên hệ tư vấn
+            {chu("Liên hệ tư vấn")}
           </NutLienKet>
           <NutLienKet href="/#goi" kieu="vien-toi">
-            Xem gói giải pháp
+            {chu("Xem gói giải pháp")}
           </NutLienKet>
         </KhoiKeuGoi>
       </Khoi>

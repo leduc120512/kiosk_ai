@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useGiaoDienStore } from "@kiosk-web/shared/stores";
+import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
 import { khiRanh } from "@/lib/khi-ranh";
 import { taiSau } from "@/lib/tai-sau";
 
@@ -10,8 +10,8 @@ import { taiSau } from "@/lib/tai-sau";
  * Vào trang xong, lúc trình duyệt rảnh thì tải trước code (khiRanh) để bấm là mở ngay; hộp chỉ dựng từ lần mở đầu (store bật cờ).
  * Bấm sớm hơn lúc đó: nút mở cũng gọi `taiHopDangNhap`, `taiHopLienHe` khi rê chuột, focus.
  */
-const { tai: taiHopDangNhap, TaiSau: HopDangNhap } = taiSau(() => import("@/features/dang-nhap/HopDangNhap").then((m) => m.HopDangNhap));
-const { tai: taiHopLienHe, TaiSau: HopLienHe } = taiSau(() => import("@/features/lien-he/HopLienHe").then((m) => m.HopLienHe));
+const { tai: taiHopDangNhap, TaiSau: HopDangNhap } = taiSau(() => import("@/features/auth/HopDangNhap").then((m) => m.HopDangNhap));
+const { tai: taiHopLienHe, TaiSau: HopLienHe } = taiSau(() => import("@/features/contact/HopLienHe").then((m) => m.HopLienHe));
 /** Hộp phát video: chỉ vài trang có nút xem video nên không tải trước lúc rảnh, NutVideo gọi khi rê chuột hoặc focus. */
 const { tai: taiHopVideo, TaiSau: HopVideo } = taiSau(() => import("@/features/video/HopVideo").then((m) => m.HopVideo));
 export { taiHopDangNhap, taiHopLienHe, taiHopVideo };

@@ -1,19 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CHU_TRO_LY } from "@kiosk-web/shared/data";
-import { useGiaoDienStore, useTroLyStore } from "@kiosk-web/shared/stores";
+import { CHU_TRO_LY } from "@kiosk-ai/shared/data";
+import { useGiaoDienStore, useTroLyStore } from "@kiosk-ai/shared/stores";
+import { dichSau } from "@kiosk-ai/shared/utils";
 import { cuonLenDau } from "@/components/motion/CuonMuot";
-import { ID_KHUNG_TRO_LY, ID_NUT_TRO_LY } from "@/features/tro-ly/hang-so";
-import { KhungTroLy, taiNoiDungTroLy } from "@/features/tro-ly/KhungTroLy";
+import { ID_KHUNG_TRO_LY, ID_NUT_TRO_LY } from "@/features/assistant/hang-so";
+import { KhungTroLy, taiNoiDungTroLy } from "@/features/assistant/KhungTroLy";
+import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";
 import { khiRanh } from "@/lib/khi-ranh";
-import { DS_KENH, IconAI, IconDienThoai, IconLich, IconMessenger, IconZalo } from "./kenh-lien-he";
+import { layDsKenh, IconAI, IconDienThoai, IconLich, IconMessenger, IconZalo } from "./kenh-lien-he";
 
 /** Vòng tiến độ quanh nút lên đầu trang (viewBox 0 0 48 48, bán kính 22). */
 const CHU_VI = 2 * Math.PI * 22;
-
-const { giaoDien: CHU_AI } = CHU_TRO_LY;
 
 /** Lò xo mềm dùng chung cho nút trợ lý và khung chat. */
 const EASE_LO_XO = "ease-[cubic-bezier(.22,1,.36,1)]";
@@ -30,6 +30,8 @@ const EASE_LO_XO = "ease-[cubic-bezier(.22,1,.36,1)]";
  * Khung nav không dùng transform: khung chat trên mobile là `fixed` theo màn hình, transform ở tổ tiên sẽ làm lệch.
  */
 export function CtaNoi() {
+  const CHU_AI = dichSau(CHU_TRO_LY.giaoDien);
+  const dsKenh = layDsKenh();
   const batLienHe = useGiaoDienStore((s) => s.batLienHe);
   const moTroLy = useTroLyStore((s) => s.mo);
   const daMoTroLy = useTroLyStore((s) => s.daMo);
@@ -124,7 +126,7 @@ export function CtaNoi() {
       />
       <nav
         ref={goc}
-        aria-label="Liên hệ nhanh"
+        aria-label={chu("Liên hệ nhanh")}
         inert={moMenu}
         className={cn(
           "pointer-events-none fixed z-40 grid justify-items-end gap-2.5 sm:right-6 sm:bottom-6 sm:gap-3",
@@ -214,8 +216,8 @@ export function CtaNoi() {
         {/* 2. Liên hệ: các kênh bung lên phía trên nút, lần lượt từ dưới lên. */}
         <div className={cn("relative grid justify-items-end", lopVao)}>
           <ul id="cta-kenh" className="absolute right-0 bottom-[calc(100%+0.75rem)] grid justify-items-end gap-3" inert={!mo}>
-            {DS_KENH.map((k, i) => {
-              const tre = (DS_KENH.length - 1 - i) * 60;
+            {dsKenh.map((k, i) => {
+              const tre = (dsKenh.length - 1 - i) * 60;
               const noiDung = (
                 <>
                   <span className="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium whitespace-nowrap text-ink shadow-lg ring-1 ring-line">
@@ -258,7 +260,7 @@ export function CtaNoi() {
           {/* Nút liên hệ: thu gọn thì biểu tượng tự đổi, mở thì thành dấu X. */}
           <button
             type="button"
-            aria-label={mo ? "Đóng liên hệ nhanh" : "Mở liên hệ nhanh"}
+            aria-label={mo ? chu("Đóng liên hệ nhanh") : chu("Mở liên hệ nhanh")}
             aria-expanded={mo}
             aria-controls="cta-kenh"
             onClick={() => {
@@ -307,7 +309,7 @@ export function CtaNoi() {
           <button
             type="button"
             onClick={cuonLenDau}
-            aria-label="Lên đầu trang"
+            aria-label={chu("Lên đầu trang")}
             tabIndex={daCuon ? 0 : -1}
             aria-hidden={!daCuon}
             className={cn(

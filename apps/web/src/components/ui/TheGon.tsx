@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { KhoaBieuTuong } from "@kiosk-web/shared/types";
+import type { KhoaBieuTuong } from "@kiosk-ai/shared/types";
 import { BieuTuong } from "./BieuTuong";
 
 interface TheGonProps {

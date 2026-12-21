@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useGiaoDienStore } from "@kiosk-web/shared/stores";
+import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
 
 /** Thông báo nổi (toast) dùng chung, gọi qua useGiaoDienStore().hienThongBao(...). */
 export function ThongBao() {

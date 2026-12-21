@@ -1,26 +1,32 @@
+import type { Metadata } from "next";
 import { Khoi } from "@/components/ui/Khoi";
 import { TieuDeKhoi } from "@/components/ui/TieuDeKhoi";
-import { KhoiLienHe } from "@/features/lien-he/KhoiLienHe";
-import { KhoiBangGia } from "@/features/trang-chu/KhoiBangGia";
-import { KhoiCacBuoc } from "@/features/trang-chu/KhoiCacBuoc";
-import { KhoiCauHoi } from "@/features/trang-chu/KhoiCauHoi";
-import { KhoiGiaiPhap } from "@/features/trang-chu/KhoiGiaiPhap";
-import { KhoiHero } from "@/features/trang-chu/KhoiHero";
-import { KhoiTinhNang } from "@/features/trang-chu/KhoiTinhNang";
+import { KhoiLienHe } from "@/features/contact/KhoiLienHe";
+import { KhoiBangGia } from "@/features/home/KhoiBangGia";
+import { KhoiCacBuoc } from "@/features/home/KhoiCacBuoc";
+import { KhoiCauHoi } from "@/features/home/KhoiCauHoi";
+import { KhoiGiaiPhap } from "@/features/home/KhoiGiaiPhap";
+import { KhoiHero } from "@/features/home/KhoiHero";
+import { KhoiTinhNang } from "@/features/home/KhoiTinhNang";
+import { chu, chuNoi } from "@/lib/chu";
 import { duLieu } from "@/lib/du-lieu";
+import { napChung } from "@/lib/du-lieu-chung";
 import { taoMetadata } from "@/lib/seo";
 
 /** ISR: dựng sẵn HTML, làm mới mỗi 1 giờ (LAM_MOI.TRANG_CHU). */
 export const revalidate = 3600;
 
-export const metadata = taoMetadata({
-  tieuDe: "Trợ lý AI gắn vào phần mềm có sẵn",
-  moTa: "Kiosk AI đưa trợ lý AI vào website, phần mềm và quầy tự phục vụ: chỉ đúng nút cần bấm, đọc chứng từ, in phiếu số. Tư vấn miễn phí.",
-  duongDan: "/",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  await napChung();
+  return taoMetadata({
+    tieuDe: chu("Trợ lý AI gắn vào phần mềm có sẵn"),
+    moTa: chu("Kiosk AI đưa trợ lý AI vào website, phần mềm và quầy tự phục vụ: chỉ đúng nút cần bấm, đọc chứng từ, in phiếu số. Tư vấn miễn phí."),
+    duongDan: "/",
+  });
+}
 
 export default async function TrangChu() {
-  const d = await duLieu.layTrangChu();
+  const [d] = await Promise.all([duLieu.layTrangChu(), napChung()]);
   return (
     <>
       {/* Ngành nghề nằm trong hero: dải chọn ngành của demo. */}
@@ -29,11 +35,11 @@ export default async function TrangChu() {
       {/* Mobile cùng nền với khối ngay trên: bỏ đệm trên để không cộng dồn thành khoảng trống gấp đôi. */}
       <Khoi id="demo" className="pt-0">
         <TieuDeKhoi
-          tieuDe={<>Xem AI <span className="text-brand">làm việc</span> ra sao</>}
+          tieuDe={chuNoi("Xem AI **làm việc** ra sao")}
           moTa={
             <>
-              Ba ví dụ từ những bài toán khách hàng hay mang đến.
-              <small className="mt-2 hidden text-sm text-mute sm:block">Hoạt cảnh minh hoạ, dữ liệu mẫu.</small>
+              {chu("Ba ví dụ từ những bài toán khách hàng hay mang đến.")}
+              <small className="mt-2 hidden text-sm text-mute sm:block">{chu("Hoạt cảnh minh hoạ, dữ liệu mẫu.")}</small>
             </>
           }
         />

@@ -1,4 +1,4 @@
-// Chuyển ảnh gốc (png, jpg, jpeg) trong assets-goc/ sang .webp vào public/images/, giữ nguyên cây thư mục.
+// Chuyển ảnh gốc (png, jpg, jpeg) trong assets-src/ sang .webp vào public/images/, giữ nguyên cây thư mục.
 // Chạy: pnpm webp   (tuỳ chọn: --chat-luong=80 --rong-toi-da=1920)
 import { mkdir, readdir, stat } from "node:fs/promises";
 import path from "node:path";
@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const goc = path.dirname(fileURLToPath(import.meta.url));
-const THU_MUC_VAO = path.resolve(goc, "../assets-goc");
+const THU_MUC_VAO = path.resolve(goc, "../assets-src");
 const THU_MUC_RA = path.resolve(goc, "../public/images");
 const DUOI_NHAN = new Set([".png", ".jpg", ".jpeg"]);
 
@@ -30,7 +30,7 @@ async function duyet(thuMuc) {
 
 const dsAnh = await duyet(THU_MUC_VAO);
 if (dsAnh.length === 0) {
-  console.log("Không có ảnh png/jpg nào trong assets-goc/.");
+  console.log("Không có ảnh png/jpg nào trong assets-src/.");
   process.exit(0);
 }
 for (const vao of dsAnh) {

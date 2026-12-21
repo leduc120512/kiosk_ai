@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";
 import { khiBamLinkLoc } from "@/lib/ghi-link";
 import { LOP_LINK_MENU, LinkMenu } from "./LinkMenu";
@@ -69,7 +70,7 @@ export function MenuNgang({ ds, className }: { ds: MucNgang[]; className?: strin
   };
 
   return (
-    <nav ref={vo} aria-label="Menu chính" className={className}>
+    <nav ref={vo} aria-label={chu("Menu chính")} className={className}>
       <ul className="flex h-full gap-[inherit]">
         {ds.map((m, i) => {
           const dangMo = mo === i;
@@ -112,7 +113,7 @@ export function MenuNgang({ ds, className }: { ds: MucNgang[]; className?: strin
               {m.duongDan ? (
                 <>
                   <LinkMenu nhan={m.nhan} duongDan={m.duongDan} khiBam={dong} dangMo={dangMo} />
-                  <button {...thuocTinhNut} aria-label={`Mở danh mục ${m.nhan}`} className={cn("-mr-1.5 px-1 py-2 text-mute transition-colors hover:text-ink", dangMo && "text-ink")}>
+                  <button {...thuocTinhNut} aria-label={chu("Mở danh mục {ten}", { ten: m.nhan })} className={cn("-mr-1.5 px-1 py-2 text-mute transition-colors hover:text-ink", dangMo && "text-ink")}>
                     {muiTen}
                   </button>
                 </>

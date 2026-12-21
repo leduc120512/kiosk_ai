@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { conChoChot } from "@kiosk-web/shared/utils";
-import { DauChinhSach } from "@/features/chinh-sach/DauChinhSach";
-import { idMuc } from "@/features/chinh-sach/id-muc";
-import { KhoiBaiLienQuan } from "@/features/chinh-sach/KhoiBaiLienQuan";
-import { KhoiNoiDung } from "@/features/chinh-sach/khoi/KhoiNoiDung";
-import { KhungMucLuc } from "@/features/chinh-sach/KhungMucLuc";
-import { KhoiLienHe } from "@/features/lien-he/KhoiLienHe";
+import { conChoChot } from "@kiosk-ai/shared/utils";
+import { DauChinhSach } from "@/features/policies/DauChinhSach";
+import { idMuc } from "@/features/policies/id-muc";
+import { KhoiBaiLienQuan } from "@/features/policies/KhoiBaiLienQuan";
+import { KhoiNoiDung } from "@/features/policies/blocks/KhoiNoiDung";
+import { KhungMucLuc } from "@/features/policies/KhungMucLuc";
+import { KhoiLienHe } from "@/features/contact/KhoiLienHe";
+import { chu } from "@/lib/chu";
 import { duLieu } from "@/lib/du-lieu";
+import { napChung } from "@/lib/du-lieu-chung";
 import { taoMetadata } from "@/lib/seo";
 
 /**
@@ -28,12 +30,14 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: ThamSoTrang): Promise<Metadata> {
+  await napChung();
   const t = await duLieu.layChinhSach((await params).chinhSach);
-  if (!t) return taoMetadata({ tieuDe: "Không tìm thấy trang", moTa: "", duongDan: "/", khongIndex: true });
+  if (!t) return taoMetadata({ tieuDe: chu("Không tìm thấy trang"), moTa: "", duongDan: "/", khongIndex: true });
   return taoMetadata({ ...t.seo, duongDan: `/${t.slug}`, khongIndex: conChoChot(t) });
 }
 
 export default async function TrangChinhSach({ params }: ThamSoTrang) {
+  await napChung();
   const { chinhSach } = await params;
   const [t, dsBai] = await Promise.all([duLieu.layChinhSach(chinhSach), duLieu.layDanhSachBaiViet()]);
   if (!t) notFound();

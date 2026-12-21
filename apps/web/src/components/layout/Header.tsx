@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CAU_HINH_SITE } from "@kiosk-web/shared/data";
+import { laySite } from "@kiosk-ai/shared/utils";
+import { chu } from "@/lib/chu";
 import { layMenuHeader } from "@/lib/menu";
 import { BangMenu } from "./BangMenu";
 import { HeaderNut } from "./HeaderNut";
@@ -19,12 +20,13 @@ import { VoHeader } from "./VoHeader";
  */
 export async function Header() {
   const menu = await layMenuHeader();
+  const site = laySite();
   return (
     <VoHeader className="fixed inset-x-0 top-0 z-30 border-b border-line/70 bg-white font-tieu-de">
       <div className="khung relative flex h-16 items-center gap-6 sm:h-19 sm:gap-9">
-        <Link href="/" className="flex-none" aria-label={`${CAU_HINH_SITE.tenDayDu}, về trang chủ`}>
+        <Link href="/" className="flex-none" aria-label={chu("{ten}, về trang chủ", { ten: site.tenDayDu })}>
           {/* width, height là cỡ HIỂN THỊ, để next/image trả bản nhỏ; ghi cỡ ảnh gốc thì trình duyệt tải bản rộng 1920px. */}
-          <Image src="/images/logo.webp" alt={CAU_HINH_SITE.tenDayDu} width={164} height={50} preload className="h-10 w-auto sm:h-12.5" />
+          <Image src="/images/logo.webp" alt={site.tenDayDu} width={164} height={50} preload className="h-10 w-auto sm:h-12.5" />
         </Link>
 
         {/* Từ 73rem (1168px): menu ngang cùng hàng logo, dưới mức đó 6 mục không đủ chỗ nên ẩn, dùng MenuMobile. Khoảng cách co theo màn. */}

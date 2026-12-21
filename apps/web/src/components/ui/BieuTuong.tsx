@@ -1,4 +1,4 @@
-import type { KhoaBieuTuong } from "@kiosk-web/shared/types";
+import type { KhoaBieuTuong } from "@kiosk-ai/shared/types";
 import { cn } from "@/lib/cn";
 
 /** Nét SVG của từng biểu tượng, lấy từ bản khung. */

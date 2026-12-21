@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import type { Video } from "@kiosk-web/shared/types";
+import type { Video } from "@kiosk-ai/shared/types";
+import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";
 
 interface KhungPhatProps {
@@ -28,7 +29,7 @@ export function KhungPhat({ v, className, khiHet }: KhungPhatProps) {
   if (loi || !v.tep) {
     return (
       <p className={cn("grid place-items-center px-6 text-center text-sm text-white sm:text-base", className)}>
-        Chưa phát được video này. Bạn tải lại trang rồi thử lại nhé.
+        {chu("Chưa phát được video này. Bạn tải lại trang rồi thử lại nhé.")}
       </p>
     );
   }

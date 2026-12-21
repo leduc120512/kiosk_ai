@@ -1,4 +1,4 @@
-import { MEDIA_GIAO_DIEN_WEB } from "@kiosk-web/shared/utils";
+import { MEDIA_GIAO_DIEN_WEB } from "@kiosk-ai/shared/utils";
 
 /** Đang là giao diện web hay mobile, kể cả lúc Ctrl + zoom (thu-phong.ts). Cùng điều kiện với tiền tố `sm:` trong globals.css. */
 export const laGiaoDienWeb = () => window.matchMedia(MEDIA_GIAO_DIEN_WEB).matches || document.documentElement.hasAttribute("data-phong");

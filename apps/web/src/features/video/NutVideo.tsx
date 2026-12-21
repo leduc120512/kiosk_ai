@@ -1,10 +1,11 @@
 "use client";
 
-import type { Video } from "@kiosk-web/shared/types";
-import { useGiaoDienStore } from "@kiosk-web/shared/stores";
-import { dinhDangThoiLuong } from "@kiosk-web/shared/utils";
+import type { Video } from "@kiosk-ai/shared/types";
+import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
+import { dinhDangThoiLuong } from "@kiosk-ai/shared/utils";
 import { taiHopVideo } from "@/components/layout/CacHopTaiSau";
 import { NutBam } from "@/components/ui/NutBam";
+import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";
 import { NetPhat } from "./NetPhat";
 import { timOPhat } from "./OPhat";
@@ -25,12 +26,12 @@ interface NutVideoProps {
 }
 
 /** Nút xem video: phát ngay trong trang (`tai`) hoặc trong hộp phát. Code hộp và file video chỉ tải khi sắp bấm hoặc đã bấm. */
-export function NutVideo({ video, kieu, tai, nhan = "Xem video", className }: NutVideoProps) {
+export function NutVideo({ video, kieu, tai, nhan = chu("Xem video"), className }: NutVideoProps) {
   const moHop = useGiaoDienStore((s) => s.batVideo);
   const phatTai = useGiaoDienStore((s) => s.batPhatTai);
   const dai = dinhDangThoiLuong(video.thoiLuong);
   const chung = {
-    "aria-label": `${nhan}: ${video.ten}, dài ${dai}`,
+    "aria-label": chu("{nhan}: {ten}, dài {dai}", { nhan, ten: video.ten, dai }),
     ...(tai ? {} : { "aria-haspopup": "dialog" as const, onPointerEnter: () => void taiHopVideo(), onFocus: () => void taiHopVideo() }),
     onClick: () => {
       const o = tai ? timOPhat(tai) : null;

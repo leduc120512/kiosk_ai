@@ -1,10 +1,7 @@
 import type { ReactNode } from "react";
-import { CAU_HINH_SITE } from "@kiosk-web/shared/data";
+import { laySite } from "@kiosk-ai/shared/utils";
+import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";
-
-const { hotline, zalo, messenger } = CAU_HINH_SITE.lienHe;
-const SO_HOTLINE = hotline.replace(/\D/g, "");
-const SO_ZALO = zalo.replace(/\D/g, "");
 
 export const IconDienThoai = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true" className={cn("size-6 fill-current", className)}>
@@ -54,29 +51,37 @@ export interface KenhLienHe {
   lopIconNho: string;
 }
 
-/** Các kênh liên hệ nhanh (nút nổi, khung trợ lý). Kênh chưa có số / trang (CAU_HINH_SITE.lienHe) thì mở popup liên hệ. */
-export const DS_KENH: KenhLienHe[] = [
-  { nhan: "Đặt lịch tư vấn", mauNen: "bg-highlight-dam text-ink shadow-highlight-dam/40", icon: (c) => <IconLich className={c} />, lopIconNho: "size-4" },
-  {
-    nhan: SO_HOTLINE ? `Gọi ${hotline}` : "Gọi tư vấn",
-    href: SO_HOTLINE ? `tel:${SO_HOTLINE}` : undefined,
-    mauNen: "bg-thanh-cong-dam text-white shadow-thanh-cong-dam/40",
-    icon: (c) => <IconDienThoai className={c} />,
-    lopIcon: "animate-lac",
-    lopIconNho: "size-4",
-  },
-  {
-    nhan: "Chat Zalo",
-    href: SO_ZALO ? `https://zalo.me/${SO_ZALO}` : undefined,
-    mauNen: "bg-zalo text-white shadow-zalo/40",
-    icon: (c) => <IconZalo className={c} />,
-    lopIconNho: "text-[0.5625rem]",
-  },
-  {
-    nhan: "Chat Messenger",
-    href: messenger ? `https://m.me/${messenger}` : undefined,
-    mauNen: "bg-linear-to-br from-messenger to-brand text-white shadow-messenger/40",
-    icon: (c) => <IconMessenger className={c} />,
-    lopIconNho: "size-4",
-  },
-];
+/**
+ * Các kênh liên hệ nhanh (nút nổi, khung trợ lý). Kênh chưa có số / trang (laySite().lienHe) thì mở popup liên hệ.
+ * Là hàm, gọi lúc dựng: chữ và thông tin liên hệ sửa được ở quản trị.
+ */
+export function layDsKenh(): KenhLienHe[] {
+  const { hotline, zalo, messenger } = laySite().lienHe;
+  const SO_HOTLINE = hotline.replace(/\D/g, "");
+  const SO_ZALO = zalo.replace(/\D/g, "");
+  return [
+    { nhan: chu("Đặt lịch tư vấn"), mauNen: "bg-highlight-dam text-ink shadow-highlight-dam/40", icon: (c) => <IconLich className={c} />, lopIconNho: "size-4" },
+    {
+      nhan: SO_HOTLINE ? chu("Gọi {hotline}", { hotline }) : chu("Gọi tư vấn"),
+      href: SO_HOTLINE ? `tel:${SO_HOTLINE}` : undefined,
+      mauNen: "bg-thanh-cong-dam text-white shadow-thanh-cong-dam/40",
+      icon: (c) => <IconDienThoai className={c} />,
+      lopIcon: "animate-lac",
+      lopIconNho: "size-4",
+    },
+    {
+      nhan: chu("Chat Zalo"),
+      href: SO_ZALO ? `https://zalo.me/${SO_ZALO}` : undefined,
+      mauNen: "bg-zalo text-white shadow-zalo/40",
+      icon: (c) => <IconZalo className={c} />,
+      lopIconNho: "text-[0.5625rem]",
+    },
+    {
+      nhan: chu("Chat Messenger"),
+      href: messenger ? `https://m.me/${messenger}` : undefined,
+      mauNen: "bg-linear-to-br from-messenger to-brand text-white shadow-messenger/40",
+      icon: (c) => <IconMessenger className={c} />,
+      lopIconNho: "size-4",
+    },
+  ];
+}

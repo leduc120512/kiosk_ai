@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import type { MucMenu } from "@kiosk-web/shared/types";
-import { useGiaoDienStore } from "@kiosk-web/shared/stores";
+import type { MucMenu } from "@kiosk-ai/shared/types";
+import { useGiaoDienStore } from "@kiosk-ai/shared/stores";
+import { chu } from "@/lib/chu";
 
 /**
  * Link ở footer. Mục `dangPhatTrien` (trang chưa làm): không chuyển trang, hiện thông báo.
@@ -19,7 +20,7 @@ export function LienKetFooter({ muc, className }: { muc: MucMenu; className?: st
       onClick={(e) => {
         if (!muc.dangPhatTrien) return;
         e.preventDefault();
-        hienThongBao(`Trang "${muc.nhan}" đang được hoàn thiện, mời bạn quay lại sau.`);
+        hienThongBao(chu('Trang "{ten}" đang được hoàn thiện, mời bạn quay lại sau.', { ten: muc.nhan }));
       }}
     >
       {muc.nhan}

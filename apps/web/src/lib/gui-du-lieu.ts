@@ -1,12 +1,8 @@
-import { taoNguonGui, type KieuNguonDuLieu } from "@kiosk-web/shared/services";
-
-const kieu: KieuNguonDuLieu = process.env.NEXT_PUBLIC_NGUON_DU_LIEU === "api" ? "api" : "tinh";
+import { taoNguonGui } from "@kiosk-ai/shared/services";
 
 /**
  * Điểm DUY NHẤT form ở trình duyệt (component "use client") gửi dữ liệu đi: `guiDuLieu.guiXxx()`.
- * Không import `duLieu` (lib/du-lieu.ts) trong component client: nó kéo cả data tĩnh xuống trình duyệt.
- * Cùng cấu hình env với lib/du-lieu.ts.
+ * Gửi thẳng tới cổng công khai của backend; backend kiểm lại mọi ô, chống spam, ghi MongoDB.
+ * Cùng biến NEXT_PUBLIC_API_URL với lib/du-lieu.ts (thiếu thì build đã dừng ở đó).
  */
-export const guiDuLieu = taoNguonGui(kieu, {
-  urlGoc: process.env.NEXT_PUBLIC_API_URL ?? "",
-});
+export const guiDuLieu = taoNguonGui({ urlGoc: (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/$/, "") });

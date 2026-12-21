@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";
 
 interface HopThoaiProps {
@@ -41,7 +42,7 @@ export function HopThoai({ mo, tat, idTieuDe, children, className, lopNoiDung }:
           <button
             type="button"
             onClick={tat}
-            aria-label="Đóng"
+            aria-label={chu("Đóng")}
             className="absolute top-3.5 right-3.5 z-1 grid size-10 place-items-center rounded-full text-mute transition hover:bg-soft hover:text-ink"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4.5 fill-none stroke-current stroke-2 [stroke-linecap:round]">
