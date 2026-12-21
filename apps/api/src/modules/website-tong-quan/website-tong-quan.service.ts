@@ -1,0 +1,181 @@
+import { CAU_HINH_SITE } from "@kiosk-ai/shared/data";
+import type { NhatKy } from "@kiosk-ai/shared/types";
+import { demChoChot } from "@kiosk-ai/shared/utils";
+import { env } from "../../config/env.js";
+import { bang } from "../../db/collections.js";
+
+/** Số đếm cho cột trái, đầu trang và Tổng quan. */
+export interface SoDem {
+  /** Đã nạp dữ liệu gốc chưa (có ít nhất một trang). */
+  daNap: boolean;
+  nhapNoiDung: number;
+  giaiPhap: number;
+  nhapGiaiPhap: number;
+  chinhSachChoChot: number;
+  nhapChinhSach: number;
+  baiNhap: number;
+  hoSoMoi: number;
+  yeuCauMoi: number;
+  soAnh: number;
+}
+
+export async function soDem(): Promise<SoDem> {
+  const b = bang();
+  const [trang, chu, ds, gp, gpNhap, csNhap, cs, baiNhap, hoSoMoi, yeuCauMoi, soAnh] = await Promise.all([
+    b.trangWeb.countDocuments(),
+    b.chuWeb.countDocuments({ banNhap: { $ne: null } }),
+    b.danhSachWeb.countDocuments({ banNhap: { $ne: null } }),
+    b.giaiPhap.countDocuments(),
+    b.giaiPhap.countDocuments({ banNhap: { $ne: null } }),
+    b.chinhSach.countDocuments({ banNhap: { $ne: null } }),
+    b.chinhSach.find({}, { projection: { giaTri: 1, banNhap: 1 } }).toArray(),
+    b.baiViet.countDocuments({ trangThai: "nhap" }),
+    b.hoSo.countDocuments({ trangThai: "moi" }),
+    b.yeuCau.countDocuments({ trangThai: "moi" }),
+    b.anh.countDocuments({ xoaLuc: { $exists: false } }),
+  ]);
+  return {
+    daNap: trang > 0,
+    nhapNoiDung: chu + ds,
+    giaiPhap: gp,
+    nhapGiaiPhap: gpNhap,
+    nhapChinhSach: csNhap,
+    chinhSachChoChot: cs.filter((c) => demChoChot(c.banNhap ?? c.giaTri) > 0).length,
+    baiNhap,
+    hoSoMoi,
+    yeuCauMoi,
+    soAnh,
+  };
+}
+
+/** Thẻ trạng thái website ở cột trái: tên miền, địa chỉ web, lần xuất bản gần nhất (theo nhật ký). */
+export async function khung(): Promise<{ tenMien: string; urlWeb: string; xuatBanCuoi: Date | null }> {
+  const b = bang();
+  const [ch, cuoi] = await Promise.all([
+    b.cauHinh.findOne({ _id: "site" }, { projection: { "giaTri.urlGoc": 1 } }),
+    b.nhatKy.findOne({ viec: { $regex: "^xuất bản" } }, { sort: { luc: -1 }, projection: { luc: 1 } }),
+  ]);
+  const url = env.WEB_URL || ch?.giaTri.urlGoc || CAU_HINH_SITE.urlGoc;
+  return { tenMien: url.replace(/^https?:\/\//, ""), urlWeb: url, xuatBanCuoi: cuoi?.luc ?? null };
+}
+
+/** Nhật ký, mới nhất trước, có phân trang. */
+export async function dsNhatKy(trang: { limit: number; offset: number }): Promise<{ ds: NhatKy[]; tong: number }> {
+  const b = bang();
+  const [ds, tong] = await Promise.all([
+    b.nhatKy.find({}, { projection: { _id: 0 } }).sort({ luc: -1 }).skip(trang.offset).limit(trang.limit).toArray(),
+    b.nhatKy.estimatedDocumentCount(),
+  ]);
+  return { ds, tong };
+}
+
+/** Một chỗ đang có nháp chưa xuất bản (gom theo section, giải pháp, chính sách). */
+export interface DongNhap {
+  ten: string;
+  /** Nằm ở mục nào của quản trị, vd "Nội dung web › Trang chủ". */
+  noi: string;
+  href: string;
+  ai?: string;
+  luc?: Date;
+}
+
+/** Mọi chỗ đang có nháp, mới sửa trước. */
+async function dsNhap(): Promise<DongNhap[]> {
+  const b = bang();
+  const [chu, ds, gp, cs, trang] = await Promise.all([
+    b.chuWeb
+      .aggregate<{ _id: { trang: string; section: string }; n: number; ai?: string; luc?: Date }>([
+        { $match: { banNhap: { $ne: null } } },
+        { $sort: { suaLuc: -1 } },
+        { $group: { _id: { trang: "$trang", section: "$section" }, n: { $sum: 1 }, ai: { $first: "$suaBoi" }, luc: { $first: "$suaLuc" } } },
+      ])
+      .toArray(),
+    b.danhSachWeb.find({ banNhap: { $ne: null } }, { projection: { trang: 1, section: 1, suaBoi: 1, suaLuc: 1 } }).toArray(),
+    b.giaiPhap.find({ banNhap: { $ne: null } }, { projection: { "giaTri.ten": 1, suaBoi: 1, suaLuc: 1 } }).toArray(),
+    b.chinhSach.find({ banNhap: { $ne: null } }, { projection: { "giaTri.ten": 1, suaBoi: 1, suaLuc: 1 } }).toArray(),
+    b.trangWeb.find({}, { projection: { ten: 1, "section.id": 1, "section.ten": 1 } }).toArray(),
+  ]);
+  const tenSec = (t: string, s: string) => {
+    const tr = trang.find((x) => x._id === t);
+    return { trang: tr?.ten ?? t, section: tr?.section.find((x) => x.id === s)?.ten ?? s };
+  };
+  const ra: DongNhap[] = [];
+  for (const c of chu) {
+    const n = tenSec(c._id.trang, c._id.section);
+    ra.push({ ten: `${n.section} (${c.n} ô chữ)`, noi: `Trang web › ${n.trang}`, href: `/noi-dung/${c._id.trang}#sec-${c._id.section}`, ai: c.ai, luc: c.luc });
+  }
+  for (const d of ds) {
+    const n = tenSec(d.trang, d.section);
+    ra.push({ ten: `${n.section} (danh sách)`, noi: `Trang web › ${n.trang}`, href: `/noi-dung/${d.trang}#sec-${d.section}`, ai: d.suaBoi, luc: d.suaLuc });
+  }
+  for (const g of gp) ra.push({ ten: g.giaTri.ten, noi: "Giải pháp", href: `/giai-phap/${g._id}`, ai: g.suaBoi, luc: g.suaLuc });
+  for (const c of cs) ra.push({ ten: c.giaTri.ten, noi: "Chính sách", href: `/chinh-sach/${c._id}`, ai: c.suaBoi, luc: c.suaLuc });
+  return ra.sort((a, c) => (c.luc?.getTime() ?? 0) - (a.luc?.getTime() ?? 0));
+}
+
+type Dem = Record<string, number>;
+const gom = (ds: { _id: string | null; n: number }[]): Dem => Object.fromEntries(ds.map((x) => [x._id ?? "", x.n]));
+const VN = "Asia/Ho_Chi_Minh";
+
+/** Số liệu biểu đồ: yêu cầu khách theo ngày (giờ Việt Nam), theo trạng thái, theo nguồn; hồ sơ theo vị trí, theo trạng thái. */
+async function bieuDo(soNgay: number) {
+  const b = bang();
+  // Đầu ngày (giờ Việt Nam, UTC+7) của ngày đầu khoảng.
+  const homNay = new Date().toLocaleDateString("en-CA", { timeZone: VN });
+  const tuNgay = new Date(Date.parse(`${homNay}T00:00:00+07:00`) - (soNgay - 1) * 86_400_000);
+  const [theoNgay, theoTT, theoNguon, hoSoViTri, hoSoTT, viTri] = await Promise.all([
+    b.yeuCau
+      .aggregate<{ _id: string; n: number }>([
+        { $match: { luc: { $gte: tuNgay }, trangThai: { $ne: "rac" } } },
+        { $group: { _id: { $dateToString: { format: "%Y-%m-%d", date: "$luc", timezone: VN } }, n: { $sum: 1 } } },
+      ])
+      .toArray(),
+    b.yeuCau.aggregate<{ _id: string; n: number }>([{ $group: { _id: "$trangThai", n: { $sum: 1 } } }]).toArray(),
+    b.yeuCau.aggregate<{ _id: string; n: number }>([{ $match: { trangThai: { $ne: "rac" } } }, { $group: { _id: "$nguon", n: { $sum: 1 } } }]).toArray(),
+    b.hoSo.aggregate<{ _id: string; n: number }>([{ $group: { _id: "$viTri", n: { $sum: 1 } } }]).toArray(),
+    b.hoSo.aggregate<{ _id: string; n: number }>([{ $group: { _id: "$trangThai", n: { $sum: 1 } } }]).toArray(),
+    b.viTri.find({}, { projection: { "giaTri.ten": 1 } }).toArray(),
+  ]);
+  // Đủ từng ngày, ngày không có yêu cầu là 0.
+  const mNgay = gom(theoNgay);
+  const ngay = Array.from({ length: soNgay }, (_, i) => {
+    const khoa = new Date(tuNgay.getTime() + i * 86_400_000).toLocaleDateString("en-CA", { timeZone: VN });
+    const [, thang, ngayTrongThang] = khoa.split("-");
+    return { khoa, nhan: `${Number(ngayTrongThang)}/${Number(thang)}`, n: mNgay[khoa] ?? 0 };
+  });
+  const tenViTri = new Map(viTri.map((v) => [v._id, v.giaTri.ten] as const));
+  return {
+    ngay,
+    theoTrangThai: gom(theoTT),
+    theoNguon: gom(theoNguon),
+    hoSoTheoViTri: hoSoViTri.map((x) => ({ ten: tenViTri.get(x._id) ?? (x._id ? x._id : "Hồ sơ chung"), n: x.n })).sort((x, y) => y.n - x.n),
+    hoSoTheoTrangThai: gom(hoSoTT),
+  };
+}
+
+/** Mọi số liệu của trang Tổng quan trong một lần gọi. Danh sách ngắn (tối đa 6 dòng mỗi khối). */
+export async function tongQuan(soNgay: number) {
+  const b = bang();
+  const [so, nhap, dangHien, conLai, baiNhap, yeuCauMoi, bd, log] = await Promise.all([
+    soDem(),
+    dsNhap(),
+    b.baiViet.countDocuments({ trangThai: "da-dang" }),
+    b.baiViet.countDocuments({ trangThai: { $ne: "da-xoa" } }),
+    b.baiViet.find({ trangThai: "nhap" }, { projection: { tieuDe: 1, chuDe: 1, tacGia: 1, anh: 1 } }).sort({ suaLuc: -1 }).limit(6).toArray(),
+    b.yeuCau.find({ trangThai: "moi" }, { projection: { hoTen: 1, nhuCau: 1, luc: 1, nguon: 1 } }).sort({ luc: -1 }).limit(6).toArray(),
+    bieuDo(soNgay),
+    b.nhatKy.find({}, { projection: { _id: 0 } }).sort({ luc: -1 }).limit(6).toArray(),
+  ]);
+  return {
+    soDem: so,
+    /** Tổng số chỗ đang có nháp; `nhap` chỉ gồm 6 chỗ mới sửa nhất. */
+    soNhap: nhap.length,
+    nhap: nhap.slice(0, 6),
+    dangHien,
+    conLai,
+    baiNhap,
+    yeuCauMoi,
+    bieuDo: bd,
+    nhatKy: log,
+  };
+}

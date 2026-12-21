@@ -1,0 +1,6940 @@
+{
+ "trang": [
+  {
+   "id": "chung",
+   "ten": "Toàn web (menu, chân trang, popup...)",
+   "url": "",
+   "section": [
+    {
+     "id": "header",
+     "ten": "Thanh menu trên cùng",
+     "mo": "Logo, menu, ô tìm kiếm, nút Liên hệ; menu trên điện thoại",
+     "tep": [
+      "components/layout/Header.tsx",
+      "components/layout/HeaderNut.tsx",
+      "components/layout/MenuNgang.tsx",
+      "components/layout/BangMenu.tsx",
+      "components/layout/MenuMobile.tsx",
+      "components/layout/ThanhTimKiem.tsx",
+      "components/layout/LinkMenu.tsx",
+      "lib/menu.ts",
+      "features/search/goi-y.ts"
+     ],
+     "truong": [
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "{…}, về trang chủ",
+       "dong": 27,
+       "tep": "components/layout/Header.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Đăng nhập",
+       "dong": 22,
+       "tep": "components/layout/HeaderNut.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Liên hệ tư vấn",
+       "dong": 27,
+       "tep": "components/layout/HeaderNut.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Menu chính",
+       "dong": 73,
+       "tep": "components/layout/MenuNgang.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Mở danh mục {…}",
+       "dong": 116,
+       "tep": "components/layout/MenuNgang.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Bảng giá",
+       "dong": 17,
+       "tep": "components/layout/MenuMobile.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Gọi",
+       "dong": 25,
+       "tep": "components/layout/MenuMobile.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Email",
+       "dong": 30,
+       "tep": "components/layout/MenuMobile.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Đóng menu",
+       "dong": 94,
+       "tep": "components/layout/MenuMobile.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Mở menu",
+       "dong": 94,
+       "tep": "components/layout/MenuMobile.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Menu chính",
+       "dong": 106,
+       "tep": "components/layout/MenuMobile.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Thu gọn danh mục {…}",
+       "dong": 148,
+       "tep": "components/layout/MenuMobile.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Mở danh mục {…}",
+       "dong": 148,
+       "tep": "components/layout/MenuMobile.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Đăng nhập",
+       "dong": 183,
+       "tep": "components/layout/MenuMobile.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Nhận tư vấn miễn phí",
+       "dong": 188,
+       "tep": "components/layout/MenuMobile.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Đóng tìm kiếm",
+       "dong": 85,
+       "tep": "components/layout/ThanhTimKiem.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Tìm kiếm",
+       "dong": 85,
+       "tep": "components/layout/ThanhTimKiem.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Từ khoá tìm kiếm",
+       "dong": 131,
+       "tep": "components/layout/ThanhTimKiem.tsx"
+      },
+      {
+       "nhan": "Chữ gợi ý trong ô nhập",
+       "chu": "Bạn muốn tìm gì? Giải pháp, tin tức, vị trí tuyển dụng...",
+       "dong": 144,
+       "tep": "components/layout/ThanhTimKiem.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Đang tìm",
+       "dong": 153,
+       "tep": "components/layout/ThanhTimKiem.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tìm",
+       "dong": 153,
+       "tep": "components/layout/ThanhTimKiem.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Tìm nhiều",
+       "dong": 163,
+       "tep": "components/layout/ThanhTimKiem.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Xem tất cả giải pháp",
+       "dong": 59,
+       "tep": "lib/menu.ts"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Chủ đề",
+       "dong": 64,
+       "tep": "lib/menu.ts"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "{…} bài viết",
+       "dong": 68,
+       "tep": "lib/menu.ts"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Bài mới nhất",
+       "dong": 73,
+       "tep": "lib/menu.ts"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Xem tất cả bài viết",
+       "dong": 77,
+       "tep": "lib/menu.ts"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Xem cả {…} vị trí đang tuyển",
+       "dong": 87,
+       "tep": "lib/menu.ts"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Chính sách",
+       "dong": 102,
+       "tep": "lib/menu.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Trợ lý AI",
+       "dong": 4,
+       "tep": "features/search/goi-y.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Kiosk tự phục vụ",
+       "dong": 4,
+       "tep": "features/search/goi-y.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "AI đọc chứng từ",
+       "dong": 4,
+       "tep": "features/search/goi-y.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chatbot Zalo",
+       "dong": 4,
+       "tep": "features/search/goi-y.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tuyển dụng",
+       "dong": 4,
+       "tep": "features/search/goi-y.ts"
+      }
+     ]
+    },
+    {
+     "id": "footer",
+     "ten": "Chân trang",
+     "mo": "Giới thiệu ngắn, liên hệ, chính sách, mạng xã hội",
+     "tep": [
+      "components/layout/Footer.tsx",
+      "components/layout/LienKetFooter.tsx",
+      "components/layout/kenh-lien-he.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Nhãn",
+       "chu": "Bảng giá",
+       "dong": 12,
+       "tep": "components/layout/Footer.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Liên hệ tư vấn",
+       "dong": 13,
+       "tep": "components/layout/Footer.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Sẵn sàng đưa AI vào công việc của bạn?",
+       "dong": 84,
+       "tep": "components/layout/Footer.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Chuyên viên gọi lại trong ngày làm việc, tư vấn miễn phí.",
+       "dong": 85,
+       "tep": "components/layout/Footer.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Nhận tư vấn miễn phí",
+       "dong": 88,
+       "tep": "components/layout/Footer.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Công ty",
+       "dong": 125,
+       "tep": "components/layout/Footer.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Kiosk AI",
+       "dong": 126,
+       "tep": "components/layout/Footer.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Chính sách và điều khoản",
+       "dong": 137,
+       "tep": "components/layout/Footer.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Thông tin liên hệ",
+       "dong": 150,
+       "tep": "components/layout/Footer.tsx"
+      },
+      {
+       "nhan": "Chữ trên link",
+       "chu": "(Chỉ đường)",
+       "dong": 165,
+       "tep": "components/layout/Footer.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Hotline tư vấn: {…}",
+       "dong": 174,
+       "tep": "components/layout/Footer.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Email: {…}",
+       "dong": 183,
+       "tep": "components/layout/Footer.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Giờ làm việc",
+       "dong": 192,
+       "tep": "components/layout/Footer.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Ngoài giờ, bạn để lại thông tin, chúng tôi gọi lại sớm nhất.",
+       "dong": 198,
+       "tep": "components/layout/Footer.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "© {…} {…}. Bảo lưu mọi quyền.",
+       "dong": 207,
+       "tep": "components/layout/Footer.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Dữ liệu khách hàng lưu trữ tại Việt Nam.",
+       "dong": 208,
+       "tep": "components/layout/Footer.tsx"
+      },
+      {
+       "nhan": "Chữ trên link",
+       "chu": "Trang \"{…}\" đang được hoàn thiện, mời bạn quay lại sau.",
+       "dong": 23,
+       "tep": "components/layout/LienKetFooter.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Đặt lịch tư vấn",
+       "dong": 63,
+       "tep": "components/layout/kenh-lien-he.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Gọi {…}",
+       "dong": 65,
+       "tep": "components/layout/kenh-lien-he.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Gọi tư vấn",
+       "dong": 65,
+       "tep": "components/layout/kenh-lien-he.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Chat Zalo",
+       "dong": 73,
+       "tep": "components/layout/kenh-lien-he.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Chat Messenger",
+       "dong": 80,
+       "tep": "components/layout/kenh-lien-he.tsx"
+      }
+     ]
+    },
+    {
+     "id": "nut-noi",
+     "ten": "Nút nổi góc màn hình",
+     "mo": "Zalo, Messenger, gọi điện, mở trợ lý",
+     "tep": [
+      "components/layout/CtaNoi.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Liên hệ nhanh",
+       "dong": 129,
+       "tep": "components/layout/CtaNoi.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Đóng liên hệ nhanh",
+       "dong": 263,
+       "tep": "components/layout/CtaNoi.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Mở liên hệ nhanh",
+       "dong": 263,
+       "tep": "components/layout/CtaNoi.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Lên đầu trang",
+       "dong": 312,
+       "tep": "components/layout/CtaNoi.tsx"
+      }
+     ]
+    },
+    {
+     "id": "popup-lien-he",
+     "ten": "Popup liên hệ",
+     "mo": "Hộp để lại thông tin khi bấm Liên hệ",
+     "tep": [
+      "features/contact/HopLienHe.tsx",
+      "features/contact/FormLienHe.tsx",
+      "features/contact/ChonNhuCau.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Nhận tư vấn miễn phí",
+       "dong": 32,
+       "tep": "features/contact/HopLienHe.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Đóng",
+       "dong": 41,
+       "tep": "features/contact/HopLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Cần gấp? Gọi {…}",
+       "dong": 51,
+       "tep": "features/contact/HopLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bạn cần đồng ý để chúng tôi liên hệ lại.",
+       "dong": 44,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chưa gửi được, bạn thử lại sau ít phút.",
+       "dong": 50,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Đã nhận yêu cầu tư vấn",
+       "dong": 59,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Chuyên viên sẽ gọi lại cho bạn trong ngày làm việc.",
+       "dong": 60,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Mã yêu cầu: {…}",
+       "dong": 61,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Gửi yêu cầu khác",
+       "dong": 63,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Tiêu đề thẻ (H3)",
+       "chu": "Nhận tư vấn miễn phí",
+       "dong": 78,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Nhãn ô nhập",
+       "chu": "Họ và tên",
+       "dong": 84,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ gợi ý trong ô nhập",
+       "chu": "Nguyễn Văn A",
+       "dong": 85,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Nhãn ô nhập",
+       "chu": "Số điện thoại",
+       "dong": 88,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ gợi ý trong ô nhập",
+       "chu": "09xx xxx xxx",
+       "dong": 89,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Nhãn ô nhập",
+       "chu": "Công ty, cơ quan",
+       "dong": 92,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ gợi ý trong ô nhập",
+       "chu": "Tên đơn vị",
+       "dong": 93,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Nhãn ô nhập",
+       "chu": "Nhu cầu của bạn",
+       "dong": 98,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ gợi ý trong ô nhập",
+       "chu": "Ví dụ: muốn có trợ lý AI trả lời khách trên website công ty",
+       "dong": 102,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Tôi đồng ý để Kiosk AI dùng thông tin này để liên hệ tư vấn.",
+       "dong": 114,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ trên link",
+       "chu": "Xem chính sách",
+       "dong": 116,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Đang gửi...",
+       "dong": 122,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Gửi yêu cầu tư vấn",
+       "dong": 122,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Thông tin chỉ dùng để liên hệ tư vấn.",
+       "dong": 124,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Nhãn nhóm",
+       "chu": "Bạn quan tâm",
+       "dong": 43,
+       "tep": "features/contact/ChonNhuCau.tsx"
+      }
+     ]
+    },
+    {
+     "id": "dang-nhap",
+     "ten": "Hộp đăng nhập",
+     "mo": "",
+     "tep": [
+      "features/auth/HopDangNhap.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bạn nhập email hoặc số điện thoại.",
+       "dong": 36,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Email hoặc số điện thoại chưa đúng.",
+       "dong": 37,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bạn nhập mật khẩu.",
+       "dong": 38,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bản giao diện chưa nối máy chủ đăng nhập, thông tin không gửi đi đâu.",
+       "dong": 40,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Trang quản trị Kiosk AI",
+       "dong": 67,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Theo dõi câu hỏi người dùng, cập nhật kho kiến thức và quản lý kiosk ở một nơi.",
+       "dong": 69,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Dòng danh sách",
+       "chu": "Xem câu AI chưa trả lời được",
+       "dong": 73,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Dòng danh sách",
+       "chu": "Nạp thêm tài liệu hướng dẫn",
+       "dong": 74,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Dòng danh sách",
+       "chu": "Theo dõi kiosk đang chạy",
+       "dong": 75,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Đóng",
+       "dong": 82,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "Đăng nhập",
+       "dong": 92,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Dùng tài khoản Kiosk AI cấp cho đơn vị bạn.",
+       "dong": 94,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Nhãn ô nhập",
+       "chu": "Email hoặc số điện thoại",
+       "dong": 97,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Chữ gợi ý trong ô nhập",
+       "chu": "ban@congty.vn",
+       "dong": 101,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Nhãn ô nhập",
+       "chu": "Mật khẩu",
+       "dong": 106,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Chữ gợi ý trong ô nhập",
+       "chu": "Nhập mật khẩu",
+       "dong": 112,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Ẩn",
+       "dong": 121,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Hiện",
+       "dong": 121,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Ghi nhớ đăng nhập",
+       "dong": 128,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Bản thật sẽ gửi liên kết đặt lại mật khẩu về email của bạn.",
+       "dong": 135,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Quên mật khẩu?",
+       "dong": 138,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Chưa có tài khoản? {…}",
+       "dong": 155,
+       "tep": "features/auth/HopDangNhap.tsx"
+      },
+      {
+       "nhan": "Chữ trên link",
+       "chu": "Đăng ký dùng thử",
+       "dong": 158,
+       "tep": "features/auth/HopDangNhap.tsx"
+      }
+     ]
+    },
+    {
+     "id": "tro-ly",
+     "ten": "Khung trợ lý AI",
+     "mo": "Lời chào, câu gợi ý, form để lại số trong khung chat (chữ trả lời ở mục riêng bên dưới)",
+     "tep": [
+      "features/assistant/KhungTroLy.tsx",
+      "features/assistant/NoiDungTroLy.tsx",
+      "features/assistant/FormSoDienThoai.tsx",
+      "features/assistant/hang-so.ts"
+     ],
+     "truong": [
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bạn cần đồng ý để chuyên viên gọi lại.",
+       "dong": 52,
+       "tep": "features/assistant/FormSoDienThoai.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tôi đồng ý để Kiosk AI dùng số này để gọi lại tư vấn.",
+       "dong": 131,
+       "tep": "features/assistant/FormSoDienThoai.tsx"
+      }
+     ]
+    },
+    {
+     "id": "video",
+     "ten": "Hộp phát video",
+     "mo": "",
+     "tep": [
+      "features/video/HopVideo.tsx",
+      "features/video/KhungPhat.tsx",
+      "features/video/NutVideo.tsx",
+      "features/video/OPhat.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Nhận tư vấn",
+       "dong": 34,
+       "tep": "features/video/HopVideo.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Chưa phát được video này. Bạn tải lại trang rồi thử lại nhé.",
+       "dong": 32,
+       "tep": "features/video/KhungPhat.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Xem video",
+       "dong": 29,
+       "tep": "features/video/NutVideo.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "{…}: {…}, dài {…}",
+       "dong": 34,
+       "tep": "features/video/NutVideo.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Đóng video",
+       "dong": 94,
+       "tep": "features/video/OPhat.tsx"
+      }
+     ]
+    },
+    {
+     "id": "chu-chung",
+     "ten": "Chữ dùng chung",
+     "mo": "Đường dẫn, phân trang, hộp thoại, thông báo",
+     "tep": [
+      "components/ui/DuongDan.tsx",
+      "components/ui/PhanTrang.tsx",
+      "components/ui/HopThoai.tsx",
+      "components/ui/DaiBuoc.tsx",
+      "components/ui/ThongBao.tsx",
+      "app/(site)/layout.tsx",
+      "features/policies/NutChep.tsx",
+      "features/policies/NutIn.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Nhãn",
+       "chu": "Trang chủ",
+       "dong": 14,
+       "tep": "components/ui/DuongDan.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Đường dẫn",
+       "dong": 16,
+       "tep": "components/ui/DuongDan.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Trang trước",
+       "dong": 37,
+       "tep": "components/ui/PhanTrang.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Trang {…}",
+       "dong": 50,
+       "tep": "components/ui/PhanTrang.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Trang sau",
+       "dong": 60,
+       "tep": "components/ui/PhanTrang.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "{…} đến {…} trong {…} {…}",
+       "dong": 66,
+       "tep": "components/ui/PhanTrang.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Đóng",
+       "dong": 45,
+       "tep": "components/ui/HopThoai.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bước {…}: {…}",
+       "dong": 13,
+       "tep": "components/ui/DaiBuoc.tsx"
+      },
+      {
+       "nhan": "Chữ trên link",
+       "chu": "Bỏ qua menu",
+       "dong": 23,
+       "tep": "app/(site)/layout.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đã chép số tài khoản.",
+       "dong": 13,
+       "tep": "features/policies/NutChep.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Trình duyệt không cho chép, bạn chọn số rồi chép tay giúp.",
+       "dong": 15,
+       "tep": "features/policies/NutChep.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Chép",
+       "dong": 26,
+       "tep": "features/policies/NutChep.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "In hoặc lưu PDF",
+       "dong": 16,
+       "tep": "features/policies/NutIn.tsx"
+      }
+     ]
+    },
+    {
+     "id": "loi",
+     "ten": "Trang lỗi",
+     "mo": "Trang không tìm thấy (404) và trang lỗi",
+     "tep": [
+      "app/not-found.tsx",
+      "app/error.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Chữ hiện khi rê chuột",
+       "chu": "Không tìm thấy trang",
+       "dong": 9,
+       "tep": "app/not-found.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Trang bạn tìm không có hoặc đã được chuyển đi.",
+       "dong": 20,
+       "tep": "app/not-found.tsx"
+      },
+      {
+       "nhan": "Chữ trên link",
+       "chu": "Về trang chủ",
+       "dong": 21,
+       "tep": "app/not-found.tsx"
+      },
+      {
+       "nhan": "Tiêu đề trang (H1)",
+       "chu": "Có lỗi xảy ra",
+       "dong": 9,
+       "tep": "app/error.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Trang chưa tải được, bạn thử lại nhé.",
+       "dong": 10,
+       "tep": "app/error.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Thử lại",
+       "dong": 12,
+       "tep": "app/error.tsx"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trang-chu",
+   "ten": "Trang chủ",
+   "url": "/",
+   "section": [
+    {
+     "id": "seo",
+     "ten": "SEO của trang",
+     "mo": "Không hiện trên trang: tiêu đề và mô tả khi trang hiện trên Google, khi chia sẻ link",
+     "tep": [
+      "app/(site)/page.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề trên Google",
+       "chu": "Trợ lý AI gắn vào phần mềm có sẵn",
+       "dong": 0,
+       "tep": "app/(site)/page.tsx"
+      },
+      {
+       "nhan": "Mô tả trên Google",
+       "chu": "Kiosk AI đưa trợ lý AI vào website, phần mềm và quầy tự phục vụ: chỉ đúng nút cần bấm, đọc chứng từ, in phiếu số. Tư vấn miễn phí.",
+       "dong": 0,
+       "tep": "app/(site)/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "KhoiHero",
+     "ten": "Banner đầu trang",
+     "mo": "Phần đầu tiên khách thấy: tiêu đề lớn, nút, dải chọn ngành của demo",
+     "tep": [
+      "features/home/KhoiHero.tsx",
+      "features/home/demo/DemoNganh.tsx",
+      "features/home/demo/DemoTroLy.tsx",
+      "features/home/demo/kich-ban-demo.ts",
+      "features/home/demo/DemoTroLyGon.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Không thay hệ thống đang dùng",
+       "dong": 10,
+       "tep": "features/home/KhoiHero.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Dữ liệu đặt tại Việt Nam",
+       "dong": 10,
+       "tep": "features/home/KhoiHero.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chạy thử trước khi ký",
+       "dong": 10,
+       "tep": "features/home/KhoiHero.tsx"
+      },
+      {
+       "nhan": "Chữ đậm",
+       "chu": "Mới",
+       "dong": 23,
+       "tep": "features/home/KhoiHero.tsx"
+      },
+      {
+       "nhan": "Chữ đậm",
+       "chu": "Trợ lý AI gắn vào phần mềm có sẵn",
+       "dong": 24,
+       "tep": "features/home/KhoiHero.tsx"
+      },
+      {
+       "nhan": "Tiêu đề trang (H1)",
+       "chu": "Hỏi một câu, AI hướng dẫn cho bạn",
+       "dong": 27,
+       "tep": "features/home/KhoiHero.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Nhận tư vấn miễn phí",
+       "dong": 33,
+       "tep": "features/home/KhoiHero.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Xem giải pháp",
+       "dong": 35,
+       "tep": "features/home/KhoiHero.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Chọn ngành để xem trợ lý trong phần mềm của ngành đó",
+       "dong": 100,
+       "tep": "features/home/demo/DemoNganh.tsx"
+      },
+      {
+       "nhan": "Nội dung",
+       "chu": "Chào bạn, mình hướng dẫn cách dùng phần mềm {…}. Bạn cần làm gì?",
+       "dong": 50,
+       "tep": "features/home/demo/DemoTroLy.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Bước {…}",
+       "dong": 89,
+       "tep": "features/home/demo/DemoTroLy.tsx"
+      },
+      {
+       "nhan": "Nội dung",
+       "chu": "Bản chạy thử chỉ trả lời các câu gợi ý. Bản thật sẽ tra trong tài liệu phần mềm của bạn.",
+       "dong": 121,
+       "tep": "features/home/demo/DemoTroLy.tsx"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Chưa có nguồn phù hợp, có thể chuyển nhân viên hỗ trợ",
+       "dong": 122,
+       "tep": "features/home/demo/DemoTroLy.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Bản chạy thử trợ lý AI trong phần mềm {…}",
+       "dong": 179,
+       "tep": "features/home/demo/DemoTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ đậm",
+       "chu": "Trợ lý hướng dẫn",
+       "dong": 288,
+       "tep": "features/home/demo/DemoTroLy.tsx"
+      },
+      {
+       "nhan": "Chú thích nhỏ",
+       "chu": "Trả lời theo tài liệu của phần mềm",
+       "dong": 289,
+       "tep": "features/home/demo/DemoTroLy.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Trợ lý đang trả lời",
+       "dong": 297,
+       "tep": "features/home/demo/DemoTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bạn làm {…} bước:",
+       "dong": 311,
+       "tep": "features/home/demo/DemoTroLy.tsx"
+      },
+      {
+       "nhan": "Chú thích nhỏ",
+       "chu": "Nguồn: {…}",
+       "dong": 343,
+       "tep": "features/home/demo/DemoTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ gợi ý trong ô nhập",
+       "chu": "Hỏi cách làm một việc...",
+       "dong": 375,
+       "tep": "features/home/demo/DemoTroLy.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Câu hỏi",
+       "dong": 376,
+       "tep": "features/home/demo/DemoTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Gửi",
+       "dong": 380,
+       "tep": "features/home/demo/DemoTroLy.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Minh hoạ trợ lý AI trong phần mềm {…}",
+       "dong": 40,
+       "tep": "features/home/demo/DemoTroLyGon.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bạn làm {…} bước:",
+       "dong": 76,
+       "tep": "features/home/demo/DemoTroLyGon.tsx"
+      }
+     ],
+     "ds": {
+      "nguon": "nganhNghe",
+      "cot": [
+       {
+        "k": "ten",
+        "nhan": "Tên"
+       }
+      ]
+     }
+    },
+    {
+     "id": "kich-ban-demo",
+     "ten": "Kịch bản demo theo ngành",
+     "mo": "Câu hỏi, câu trả lời mẫu chạy trong demo của banner, theo từng ngành",
+     "tep": [
+      "features/home/demo/kich-ban-demo.ts"
+     ],
+     "truong": [
+      {
+       "nhan": "Tên phần mềm",
+       "chu": "Quản lý kho",
+       "dong": 42,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tổng quan",
+       "dong": 43,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đơn hàng",
+       "dong": 43,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Kho hàng",
+       "dong": 43,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Khách hàng",
+       "dong": 43,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Báo cáo",
+       "dong": 43,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Cài đặt",
+       "dong": 43,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tồn kho",
+       "dong": 45,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Phiếu nhập",
+       "dong": 45,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Phiếu xuất",
+       "dong": 45,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ (oTim)",
+       "chu": "Tìm mã hoặc tên hàng",
+       "dong": 46,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Sắp hết hàng",
+       "dong": 47,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Xuất Excel",
+       "dong": 47,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tạo phiếu",
+       "dong": 47,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mã",
+       "dong": 48,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tên hàng",
+       "dong": 48,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tồn",
+       "dong": 48,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đơn vị",
+       "dong": 48,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Ống nhựa PVC phi 21",
+       "dong": 50,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Xi măng PCB40",
+       "dong": 51,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "bao",
+       "dong": 51,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Sơn lót chống kiềm 18L",
+       "dong": 52,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "thùng",
+       "dong": 52,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Dây điện đôi 2x1.5",
+       "dong": 53,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Vít bắn tôn 5cm",
+       "dong": 54,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "hộp",
+       "dong": 54,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Gạch ốp 30x60",
+       "dong": 55,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Keo dán gạch 25kg",
+       "dong": 56,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Tạo phiếu xuất kho thế nào?",
+       "dong": 60,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mở mục Kho hàng ở menu trái",
+       "dong": 62,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chọn thẻ Phiếu xuất",
+       "dong": 63,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bấm Tạo phiếu, chọn hàng, số lượng rồi Gửi duyệt",
+       "dong": 64,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Hướng dẫn sử dụng, mục 4.2",
+       "dong": 66,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Xem hàng sắp hết ở đâu?",
+       "dong": 69,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mở thẻ Tồn kho",
+       "dong": 71,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bấm bộ lọc Sắp hết hàng, số đỏ là dưới mức tối thiểu",
+       "dong": 72,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Câu hỏi thường gặp, mục Tồn kho",
+       "dong": 74,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Xuất báo cáo tồn ra Excel",
+       "dong": 77,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bấm Xuất Excel, file tải về máy",
+       "dong": 80,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Hướng dẫn sử dụng, mục 6.1",
+       "dong": 82,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Tên phần mềm",
+       "chu": "Quản lý khám bệnh",
+       "dong": 89,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tiếp đón",
+       "dong": 90,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Lịch hẹn",
+       "dong": 90,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Khám bệnh",
+       "dong": 90,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Viện phí",
+       "dong": 90,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Hôm nay",
+       "dong": 92,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tái khám",
+       "dong": 92,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đã huỷ",
+       "dong": 92,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ (oTim)",
+       "chu": "Tìm tên hoặc mã bệnh nhân",
+       "dong": 93,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chưa đến",
+       "dong": 94,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Gửi SMS nhắc",
+       "dong": 94,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đặt lịch",
+       "dong": 94,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mã BN",
+       "dong": 95,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bệnh nhân",
+       "dong": 95,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Giờ hẹn",
+       "dong": 95,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Khoa",
+       "dong": 95,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Nguyễn Thị Lan",
+       "dong": 97,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Nội tổng quát",
+       "dong": 97,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Trần Văn Hùng",
+       "dong": 98,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tim mạch",
+       "dong": 98,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Lê Minh Châu",
+       "dong": 99,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Nhi",
+       "dong": 99,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Phạm Thu Trang",
+       "dong": 100,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Sản phụ khoa",
+       "dong": 100,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đặng Quốc Việt",
+       "dong": 101,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Cơ xương khớp",
+       "dong": 101,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bùi Hải Yến",
+       "dong": 102,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Da liễu",
+       "dong": 102,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Võ Thành Nam",
+       "dong": 103,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tai mũi họng",
+       "dong": 103,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Đặt lịch tái khám thế nào?",
+       "dong": 107,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mở mục Lịch hẹn ở menu trái",
+       "dong": 109,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chọn thẻ Tái khám",
+       "dong": 110,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bấm Đặt lịch, chọn bác sĩ và giờ còn trống",
+       "dong": 111,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Quy trình tiếp đón, mục 2.3",
+       "dong": 113,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Nhắc bệnh nhân chưa đến?",
+       "dong": 116,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bấm lọc Chưa đến, giờ đỏ là đã quá hẹn",
+       "dong": 118,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bấm Gửi SMS nhắc cho các bệnh nhân đã chọn",
+       "dong": 119,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Câu hỏi thường gặp, mục Lịch hẹn",
+       "dong": 121,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Xem lịch đã huỷ ở đâu?",
+       "dong": 124,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chọn thẻ Đã huỷ, mỗi lịch có ghi lý do huỷ",
+       "dong": 125,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Hướng dẫn sử dụng, mục 3.1",
+       "dong": 126,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Tên phần mềm",
+       "chu": "Chăm sóc khách hàng",
+       "dong": 133,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Thẻ",
+       "dong": 134,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Khoản vay",
+       "dong": 134,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Giao dịch",
+       "dong": 134,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đang hoạt động",
+       "dong": 136,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tạm khoá",
+       "dong": 136,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Phát hành",
+       "dong": 136,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ (oTim)",
+       "chu": "Tìm số thẻ, CCCD hoặc tên",
+       "dong": 137,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Sắp hết hạn",
+       "dong": 138,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Khoá tạm",
+       "dong": 138,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Phát hành thẻ",
+       "dong": 138,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Số thẻ",
+       "dong": 139,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chủ thẻ",
+       "dong": 139,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Hạn",
+       "dong": 139,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Loại",
+       "dong": 139,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Phạm Quốc Bảo",
+       "dong": 141,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Ghi nợ",
+       "dong": 141,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đỗ Thu Hà",
+       "dong": 142,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tín dụng",
+       "dong": 142,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Lý Thanh Tùng",
+       "dong": 143,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Trịnh Mai Phương",
+       "dong": 144,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Nội địa",
+       "dong": 144,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Cao Minh Khôi",
+       "dong": 145,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Hồ Ngọc Diệp",
+       "dong": 146,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mai Văn Lực",
+       "dong": 147,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Khoá thẻ tạm thời cho khách?",
+       "dong": 151,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mở mục Thẻ ở menu trái",
+       "dong": 153,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Ở thẻ Đang hoạt động, tìm theo số CCCD của khách",
+       "dong": 154,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bấm Khoá tạm, chọn lý do Mất thẻ",
+       "dong": 155,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Quy trình nghiệp vụ thẻ, mục 5.1",
+       "dong": 157,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Thẻ nào sắp hết hạn?",
+       "dong": 160,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mở thẻ Đang hoạt động",
+       "dong": 162,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bấm lọc Sắp hết hạn, hạn đỏ là còn dưới 60 ngày",
+       "dong": 163,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Câu hỏi thường gặp, mục Thẻ",
+       "dong": 165,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Phát hành lại thẻ bị hỏng?",
+       "dong": 168,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chọn thẻ Phát hành",
+       "dong": 170,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bấm Phát hành thẻ, chọn lý do Thẻ hỏng",
+       "dong": 171,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Quy trình nghiệp vụ thẻ, mục 6.2",
+       "dong": 173,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Tên phần mềm",
+       "chu": "Một cửa điện tử",
+       "dong": 180,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tiếp nhận",
+       "dong": 181,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Hồ sơ",
+       "dong": 181,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Trả kết quả",
+       "dong": 181,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Thống kê",
+       "dong": 181,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đang xử lý",
+       "dong": 183,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Quá hạn",
+       "dong": 183,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đã trả",
+       "dong": 183,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ (oTim)",
+       "chu": "Tìm mã hồ sơ hoặc tên công dân",
+       "dong": 184,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Sắp đến hạn",
+       "dong": 185,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chuyển xử lý",
+       "dong": 185,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mã hồ sơ",
+       "dong": 186,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Thủ tục",
+       "dong": 186,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Còn lại",
+       "dong": 186,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Người nộp",
+       "dong": 186,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đăng ký khai sinh",
+       "dong": 188,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "3 ngày",
+       "dong": 188,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Ngô Văn Tài",
+       "dong": 188,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chứng thực bản sao",
+       "dong": 189,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Lương Thị Hoa",
+       "dong": 189,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đăng ký tạm trú",
+       "dong": 190,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "5 ngày",
+       "dong": 190,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Kiều Minh Tâm",
+       "dong": 190,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Xác nhận tình trạng hôn nhân",
+       "dong": 191,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "2 ngày",
+       "dong": 191,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tạ Quang Huy",
+       "dong": 191,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đăng ký kết hôn",
+       "dong": 192,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đinh Thị Mến",
+       "dong": 192,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Cấp bản sao trích lục",
+       "dong": 193,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "4 ngày",
+       "dong": 193,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Châu Văn Lộc",
+       "dong": 193,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đăng ký khai tử",
+       "dong": 194,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "6 ngày",
+       "dong": 194,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Lâm Thị Bích",
+       "dong": 194,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Tiếp nhận hồ sơ mới thế nào?",
+       "dong": 198,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mở mục Hồ sơ ở menu trái",
+       "dong": 200,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chọn thẻ Đang xử lý",
+       "dong": 201,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bấm Tiếp nhận, quét CCCD gắn chip để tự điền thông tin",
+       "dong": 202,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Quy trình một cửa, mục 1.2",
+       "dong": 204,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Hồ sơ nào sắp trễ hạn?",
+       "dong": 207,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mở thẻ Đang xử lý",
+       "dong": 209,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bấm lọc Sắp đến hạn, chữ đỏ là phải trả trong hôm nay",
+       "dong": 210,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Câu hỏi thường gặp, mục Thời hạn",
+       "dong": 212,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Chuyển hồ sơ cho cán bộ khác?",
+       "dong": 215,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chọn hồ sơ, bấm Chuyển xử lý rồi chọn cán bộ nhận",
+       "dong": 216,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Hướng dẫn sử dụng, mục 2.4",
+       "dong": 217,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Tên phần mềm",
+       "chu": "Quản lý bán hàng",
+       "dong": 224,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bán hàng",
+       "dong": 225,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Sản phẩm",
+       "dong": 225,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Khuyến mãi",
+       "dong": 225,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đang chạy",
+       "dong": 227,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Sắp tới",
+       "dong": 227,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đã kết thúc",
+       "dong": 227,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ (oTim)",
+       "chu": "Tìm tên chương trình",
+       "dong": 228,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Sắp hết lượt",
+       "dong": 229,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Sao chép",
+       "dong": 229,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tạo khuyến mãi",
+       "dong": 229,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chương trình",
+       "dong": 230,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Còn lượt",
+       "dong": 230,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Áp dụng",
+       "dong": 230,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Giảm 10% hoá đơn từ 500k",
+       "dong": 232,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mọi chi nhánh",
+       "dong": 232,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mua 2 tặng 1 nước suối",
+       "dong": 233,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chi nhánh Quận 3",
+       "dong": 233,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đồng giá 49k đồ gia dụng",
+       "dong": 234,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tặng túi vải đơn từ 300k",
+       "dong": 235,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chi nhánh Thủ Đức",
+       "dong": 235,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Giảm 15% thành viên Vàng",
+       "dong": 236,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Combo bữa sáng 25k",
+       "dong": 237,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chi nhánh Quận 1",
+       "dong": 237,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Freeship đơn online",
+       "dong": 238,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Tạo khuyến mãi giảm 10%?",
+       "dong": 242,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mở mục Khuyến mãi ở menu trái",
+       "dong": 244,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Ở thẻ Đang chạy",
+       "dong": 245,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bấm Tạo khuyến mãi, chọn Giảm theo % rồi nhập 10",
+       "dong": 246,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Hướng dẫn sử dụng, mục 7.1",
+       "dong": 248,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Chương trình nào sắp hết lượt?",
+       "dong": 251,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mở thẻ Đang chạy",
+       "dong": 253,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bấm lọc Sắp hết lượt, số đỏ là còn dưới 10 lượt",
+       "dong": 254,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Câu hỏi thường gặp, mục Khuyến mãi",
+       "dong": 256,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Chạy lại khuyến mãi cũ?",
+       "dong": 259,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chọn thẻ Đã kết thúc",
+       "dong": 261,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chọn chương trình, bấm Sao chép rồi đổi ngày chạy",
+       "dong": 262,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Hướng dẫn sử dụng, mục 7.4",
+       "dong": 264,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Tên phần mềm",
+       "chu": "Quản lý đào tạo",
+       "dong": 271,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Lớp học",
+       "dong": 272,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Điểm",
+       "dong": 272,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Lịch học",
+       "dong": 272,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Học viên",
+       "dong": 272,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Giữa kỳ",
+       "dong": 274,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Cuối kỳ",
+       "dong": 274,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tổng kết",
+       "dong": 274,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ (oTim)",
+       "chu": "Tìm lớp hoặc học viên",
+       "dong": 275,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chưa đạt",
+       "dong": 276,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Nhập từ Excel",
+       "dong": 276,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Nhập điểm",
+       "dong": 276,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mã HV",
+       "dong": 277,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Lớp",
+       "dong": 277,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Vũ Ngọc Anh",
+       "dong": 279,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tin học VP 01",
+       "dong": 279,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Hoàng Minh Đức",
+       "dong": 280,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Phan Thảo My",
+       "dong": 281,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tiếng Anh B1",
+       "dong": 281,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Kim Gia Huy",
+       "dong": 282,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Dương Bảo Ngọc",
+       "dong": 283,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Kế toán 02",
+       "dong": 283,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tôn Thất Long",
+       "dong": 284,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "La Thị Quỳnh",
+       "dong": 285,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tin học VP 02",
+       "dong": 285,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Nhập điểm cuối kỳ thế nào?",
+       "dong": 289,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mở mục Điểm ở menu trái",
+       "dong": 291,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chọn thẻ Cuối kỳ",
+       "dong": 292,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bấm Nhập điểm, chọn lớp rồi điền từng học viên",
+       "dong": 293,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Hướng dẫn giảng viên, mục 3.2",
+       "dong": 295,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Xem học viên chưa đạt?",
+       "dong": 298,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mở thẻ Giữa kỳ",
+       "dong": 300,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bấm lọc Chưa đạt, điểm đỏ là dưới 5",
+       "dong": 301,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Câu hỏi thường gặp, mục Điểm",
+       "dong": 303,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Nhập điểm từ file Excel?",
+       "dong": 306,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bấm Nhập từ Excel, tải file mẫu về điền rồi tải lên",
+       "dong": 307,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Hướng dẫn giảng viên, mục 3.5",
+       "dong": 308,
+       "tep": "features/home/demo/kich-ban-demo.ts"
+      }
+     ]
+    },
+    {
+     "id": "KhoiTinhNang",
+     "ten": "Tính năng",
+     "mo": "Lưới 6 thẻ tính năng ngay dưới banner",
+     "tep": [
+      "features/home/KhoiTinhNang.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Chúng tôi làm AI cho **công việc thật** của doanh nghiệp",
+       "dong": 23,
+       "tep": "features/home/KhoiTinhNang.tsx"
+      },
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "Từ trợ lý trả lời người dùng đến AI đọc chứng từ, tự động hoá quy trình.",
+       "dong": 26,
+       "tep": "features/home/KhoiTinhNang.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Làm theo đúng hệ thống bạn đang có.",
+       "dong": 27,
+       "tep": "features/home/KhoiTinhNang.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Tính năng",
+       "dong": 31,
+       "tep": "features/home/KhoiTinhNang.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Xem giải pháp",
+       "dong": 70,
+       "tep": "features/home/KhoiTinhNang.tsx"
+      }
+     ],
+     "ds": {
+      "nguon": "tinhNang",
+      "cot": [
+       {
+        "k": "tieuDe",
+        "nhan": "Tiêu đề"
+       },
+       {
+        "k": "moTa",
+        "nhan": "Mô tả"
+       },
+       {
+        "k": "chiTiet",
+        "nhan": "Câu hiện khi rê chuột"
+       }
+      ]
+     }
+    },
+    {
+     "id": "KhoiGiaiPhap",
+     "ten": "Xem AI làm việc (demo)",
+     "mo": "Ba hoạt cảnh minh hoạ trợ lý, kiosk, chứng từ",
+     "tep": [
+      "features/home/KhoiGiaiPhap.tsx",
+      "features/video/NutVideo.tsx",
+      "features/video/NetPhat.tsx",
+      "features/video/OPhat.tsx",
+      "features/video/KhungPhat.tsx",
+      "features/home/animations/HinhGon.tsx",
+      "features/home/animations/HoatCanhChungTu.tsx",
+      "features/home/animations/HoatCanhKiosk.tsx",
+      "features/home/animations/HoatCanhTroLy.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Xem AI **làm việc** ra sao",
+       "dong": 38,
+       "tep": "app/(site)/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "Ba ví dụ từ những bài toán khách hàng hay mang đến.",
+       "dong": 41,
+       "tep": "app/(site)/page.tsx"
+      },
+      {
+       "nhan": "Chú thích nhỏ",
+       "chu": "Hoạt cảnh minh hoạ, dữ liệu mẫu.",
+       "dong": 42,
+       "tep": "app/(site)/page.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Xem chi tiết",
+       "dong": 34,
+       "tep": "features/home/KhoiGiaiPhap.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Giải pháp",
+       "dong": 76,
+       "tep": "features/home/KhoiGiaiPhap.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Xem video",
+       "dong": 29,
+       "tep": "features/video/NutVideo.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "{…}: {…}, dài {…}",
+       "dong": 34,
+       "tep": "features/video/NutVideo.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Đóng video",
+       "dong": 94,
+       "tep": "features/video/OPhat.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Chưa phát được video này. Bạn tải lại trang rồi thử lại nhé.",
+       "dong": 32,
+       "tep": "features/video/KhungPhat.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Số thứ tự",
+       "dong": 82,
+       "tep": "features/home/animations/HinhGon.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Duyệt",
+       "dong": 130,
+       "tep": "features/home/animations/HinhGon.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Nhận ảnh chụp hoá đơn",
+       "dong": 10,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Căn thẳng, làm rõ ảnh",
+       "dong": 10,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đọc và điền từng trường",
+       "dong": 10,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Người dùng duyệt, lưu vào ERP",
+       "dong": 10,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (nhanHoaDon)",
+       "chu": "Số",
+       "dong": 17,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (nhanErp)",
+       "chu": "Số hoá đơn",
+       "dong": 17,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (nhanHoaDon)",
+       "chu": "Ngày",
+       "dong": 18,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (nhanErp)",
+       "chu": "Ngày hoá đơn",
+       "dong": 18,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (nhanHoaDon)",
+       "chu": "MST bên bán",
+       "dong": 19,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (nhanErp)",
+       "chu": "Mã số thuế",
+       "dong": 19,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (nhanHoaDon)",
+       "chu": "Tổng thanh toán",
+       "dong": 20,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (nhanErp)",
+       "chu": "Tổng tiền",
+       "dong": 20,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Minh hoạ AI đọc hoá đơn rồi điền vào phiếu nhập kho trong ERP",
+       "dong": 183,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ đậm",
+       "chu": "Hoá đơn giá trị gia tăng",
+       "dong": 194,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Chú thích nhỏ",
+       "chu": "Ảnh chụp bằng điện thoại",
+       "dong": 195,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "ERP, phiếu nhập kho",
+       "dong": 256,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ nghiêng",
+       "chu": "Đã lưu vào ERP",
+       "dong": 284,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ nghiêng",
+       "chu": "Chờ bạn duyệt",
+       "dong": 284,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đã duyệt",
+       "dong": 294,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Duyệt",
+       "dong": 294,
+       "tep": "features/home/animations/HoatCanhChungTu.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Minh hoạ màn hình kiosk in phiếu số thứ tự",
+       "dong": 52,
+       "tep": "features/home/animations/HoatCanhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Đang nghe",
+       "dong": 64,
+       "tep": "features/home/animations/HoatCanhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Bấm hoặc nói để hỏi",
+       "dong": 64,
+       "tep": "features/home/animations/HoatCanhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tôi muốn đổi thẻ ngân hàng bị hỏng",
+       "dong": 67,
+       "tep": "features/home/animations/HoatCanhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bạn lấy số quầy 2 và mang CCCD gắn chip nhé.",
+       "dong": 70,
+       "tep": "features/home/animations/HoatCanhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Lấy số quầy 2",
+       "dong": 79,
+       "tep": "features/home/animations/HoatCanhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Giấy tờ cần mang",
+       "dong": 81,
+       "tep": "features/home/animations/HoatCanhKiosk.tsx"
+      },
+      {
+       "nhan": "Chú thích nhỏ",
+       "chu": "Số thứ tự",
+       "dong": 93,
+       "tep": "features/home/animations/HoatCanhKiosk.tsx"
+      },
+      {
+       "nhan": "Chú thích nhỏ",
+       "chu": "Quầy 2, còn 3 người",
+       "dong": 95,
+       "tep": "features/home/animations/HoatCanhKiosk.tsx"
+      },
+      {
+       "nhan": "Mô tả ảnh (alt)",
+       "chu": "Nhóm nhân viên cùng xem phần mềm trên máy tính",
+       "dong": 46,
+       "tep": "features/home/animations/HoatCanhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Sao tôi không xoá được đơn?",
+       "dong": 54,
+       "tep": "features/home/animations/HoatCanhTroLy.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Trợ lý đang trả lời",
+       "dong": 57,
+       "tep": "features/home/animations/HoatCanhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đơn đã duyệt chỉ huỷ được. Vào Thao tác, chọn Huỷ đơn và ghi lý do.",
+       "dong": 64,
+       "tep": "features/home/animations/HoatCanhTroLy.tsx"
+      },
+      {
+       "nhan": "Chú thích nhỏ",
+       "chu": "Nguồn: Câu hỏi thường gặp",
+       "dong": 65,
+       "tep": "features/home/animations/HoatCanhTroLy.tsx"
+      }
+     ]
+    },
+    {
+     "id": "KhoiCacBuoc",
+     "ten": "Các bước triển khai",
+     "mo": "Ba bước có ảnh, ghim khi cuộn",
+     "tep": [
+      "features/home/KhoiCacBuoc.tsx",
+      "features/home/CacBuocGhim.tsx",
+      "features/home/NetBuoc.tsx",
+      "features/home/TienTrinhBuoc.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "QUY TRÌNH",
+       "dong": 23,
+       "tep": "features/home/KhoiCacBuoc.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Bắt đầu trong **3 bước**",
+       "dong": 29,
+       "tep": "features/home/KhoiCacBuoc.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Bạn không cần đội kỹ thuật. Chúng tôi làm cùng bạn từ đầu đến khi chạy ổn.",
+       "dong": 30,
+       "tep": "features/home/KhoiCacBuoc.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Bước {…}",
+       "dong": 131,
+       "tep": "features/home/CacBuocGhim.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Cuộn xuống để sang bước tiếp",
+       "dong": 145,
+       "tep": "features/home/CacBuocGhim.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bước cuối, cuộn xuống để xem tiếp",
+       "dong": 145,
+       "tep": "features/home/CacBuocGhim.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Bước {…}",
+       "dong": 199,
+       "tep": "features/home/TienTrinhBuoc.tsx"
+      }
+     ],
+     "ds": {
+      "nguon": "buocTrienKhai",
+      "cot": [
+       {
+        "k": "tieuDe",
+        "nhan": "Tiêu đề"
+       },
+       {
+        "k": "moTa",
+        "nhan": "Mô tả"
+       },
+       {
+        "k": "moTaAnh",
+        "nhan": "Mô tả ảnh (alt)"
+       }
+      ]
+     }
+    },
+    {
+     "id": "KhoiBangGia",
+     "ten": "Bảng giá",
+     "mo": "Ba gói dịch vụ",
+     "tep": [
+      "features/home/KhoiBangGia.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Gói giải pháp **vừa với quy mô** của bạn",
+       "dong": 21,
+       "tep": "features/home/KhoiBangGia.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Chạy nhanh trên cloud, hoặc xây phiên bản riêng đặt trên máy chủ của bạn.",
+       "dong": 22,
+       "tep": "features/home/KhoiBangGia.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Các gói dịch vụ",
+       "dong": 26,
+       "tep": "features/home/KhoiBangGia.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Được chọn nhiều nhất",
+       "dong": 50,
+       "tep": "features/home/KhoiBangGia.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Bao gồm",
+       "dong": 69,
+       "tep": "features/home/KhoiBangGia.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Nội dung các gói là mẫu để bàn, giá và hạn mức chờ Kiosk AI chốt.",
+       "dong": 91,
+       "tep": "features/home/KhoiBangGia.tsx"
+      }
+     ],
+     "ds": {
+      "nguon": "goiDichVu",
+      "cot": [
+       {
+        "k": "ten",
+        "nhan": "Tên"
+       },
+       {
+        "k": "gia",
+        "nhan": "Giá"
+       },
+       {
+        "k": "ghiChuGia",
+        "nhan": "Ghi chú giá"
+       },
+       {
+        "k": "moTa",
+        "nhan": "Mô tả"
+       },
+       {
+        "k": "nutBam",
+        "nhan": "Chữ trên nút"
+       },
+       {
+        "k": "quyenLoi",
+        "nhan": "Quyền lợi (mỗi dòng một ý)"
+       }
+      ]
+     }
+    },
+    {
+     "id": "KhoiCauHoi",
+     "ten": "Câu hỏi thường gặp",
+     "mo": "Danh sách hỏi đáp bấm để mở",
+     "tep": [
+      "features/home/KhoiCauHoi.tsx",
+      "features/home/DanhSachCauHoi.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Chưa thấy câu trả lời?",
+       "dong": 12,
+       "tep": "features/home/KhoiCauHoi.tsx"
+      },
+      {
+       "nhan": "Chữ trên link",
+       "chu": "Hỏi chuyên viên",
+       "dong": 14,
+       "tep": "features/home/KhoiCauHoi.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Câu hỏi thường gặp",
+       "dong": 29,
+       "tep": "features/home/KhoiCauHoi.tsx"
+      },
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "Trước khi bắt đầu, bạn có thể thắc mắc",
+       "dong": 30,
+       "tep": "features/home/KhoiCauHoi.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Những điều doanh nghiệp hay hỏi trước khi đưa AI vào phần mềm, kiosk và quy trình của mình.",
+       "dong": 32,
+       "tep": "features/home/KhoiCauHoi.tsx"
+      },
+      {
+       "nhan": "Mô tả ảnh (alt)",
+       "chu": "Hai người trao đổi bên bàn gỗ, có sổ tay và điện thoại",
+       "dong": 36,
+       "tep": "features/home/KhoiCauHoi.tsx"
+      }
+     ],
+     "ds": {
+      "nguon": "cauHoi",
+      "cot": [
+       {
+        "k": "hoi",
+        "nhan": "Câu hỏi"
+       },
+       {
+        "k": "dap",
+        "nhan": "Câu trả lời"
+       }
+      ]
+     }
+    },
+    {
+     "id": "KhoiLienHe",
+     "ten": "Form liên hệ cuối trang",
+     "mo": "Form để lại số điện thoại, kèm kênh liên hệ",
+     "tep": [
+      "features/contact/KhoiLienHe.tsx",
+      "features/contact/FormLienHe.tsx",
+      "features/contact/ChonNhuCau.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Nhãn",
+       "chu": "Gọi hotline",
+       "dong": 28,
+       "tep": "features/contact/KhoiLienHe.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Gửi email",
+       "dong": 29,
+       "tep": "features/contact/KhoiLienHe.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Chỉ đường",
+       "dong": 30,
+       "tep": "features/contact/KhoiLienHe.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Hotline",
+       "dong": 33,
+       "tep": "features/contact/KhoiLienHe.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Email",
+       "dong": 34,
+       "tep": "features/contact/KhoiLienHe.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Văn phòng",
+       "dong": 35,
+       "tep": "features/contact/KhoiLienHe.tsx"
+      },
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "Liên hệ để được tư vấn giải pháp AI",
+       "dong": 42,
+       "tep": "features/contact/KhoiLienHe.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Chuyên viên gọi lại trong ngày làm việc. Tư vấn hoàn toàn miễn phí.",
+       "dong": 43,
+       "tep": "features/contact/KhoiLienHe.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Để lại thông tin, chuyên viên Kiosk AI sẽ gọi lại trong ngày làm việc để tìm hiểu nhu cầu và tư vấn giải pháp phù hợp với doanh nghiệp của bạn. Tư vấn hoàn toàn miễn phí.",
+       "dong": 66,
+       "tep": "features/contact/KhoiLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bạn cần đồng ý để chúng tôi liên hệ lại.",
+       "dong": 44,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chưa gửi được, bạn thử lại sau ít phút.",
+       "dong": 50,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Đã nhận yêu cầu tư vấn",
+       "dong": 59,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Chuyên viên sẽ gọi lại cho bạn trong ngày làm việc.",
+       "dong": 60,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Mã yêu cầu: {…}",
+       "dong": 61,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Gửi yêu cầu khác",
+       "dong": 63,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Tiêu đề thẻ (H3)",
+       "chu": "Nhận tư vấn miễn phí",
+       "dong": 78,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Nhãn ô nhập",
+       "chu": "Họ và tên",
+       "dong": 84,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ gợi ý trong ô nhập",
+       "chu": "Nguyễn Văn A",
+       "dong": 85,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Nhãn ô nhập",
+       "chu": "Số điện thoại",
+       "dong": 88,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ gợi ý trong ô nhập",
+       "chu": "09xx xxx xxx",
+       "dong": 89,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Nhãn ô nhập",
+       "chu": "Công ty, cơ quan",
+       "dong": 92,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ gợi ý trong ô nhập",
+       "chu": "Tên đơn vị",
+       "dong": 93,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Nhãn ô nhập",
+       "chu": "Nhu cầu của bạn",
+       "dong": 98,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ gợi ý trong ô nhập",
+       "chu": "Ví dụ: muốn có trợ lý AI trả lời khách trên website công ty",
+       "dong": 102,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Tôi đồng ý để Kiosk AI dùng thông tin này để liên hệ tư vấn.",
+       "dong": 114,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ trên link",
+       "chu": "Xem chính sách",
+       "dong": 116,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Đang gửi...",
+       "dong": 122,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Gửi yêu cầu tư vấn",
+       "dong": 122,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Thông tin chỉ dùng để liên hệ tư vấn.",
+       "dong": 124,
+       "tep": "features/contact/FormLienHe.tsx"
+      },
+      {
+       "nhan": "Nhãn nhóm",
+       "chu": "Bạn quan tâm",
+       "dong": 43,
+       "tep": "features/contact/ChonNhuCau.tsx"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ve-chung-toi",
+   "ten": "Giới thiệu",
+   "url": "/ve-chung-toi",
+   "section": [
+    {
+     "id": "seo",
+     "ten": "SEO của trang",
+     "mo": "Không hiện trên trang: tiêu đề và mô tả khi trang hiện trên Google, khi chia sẻ link",
+     "tep": [
+      "app/(site)/ve-chung-toi/page.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề trên Google",
+       "chu": "Giới thiệu: đội ngũ đưa AI vào công việc hằng ngày",
+       "dong": 0,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Mô tả trên Google",
+       "chu": "Kiosk AI là đội làm AI cho doanh nghiệp: trợ lý trong phần mềm, kiosk tự phục vụ, AI đọc chứng từ và tự động hoá quy trình.",
+       "dong": 0,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "DauTrang",
+     "ten": "Đầu trang",
+     "mo": "Đường dẫn và tiêu đề trang (H1)",
+     "tep": [
+      "components/ui/DauTrang.tsx",
+      "components/ui/DuongDan.tsx",
+      "components/ui/TieuDeTrang.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Làm trên hệ thống sẵn có",
+       "dong": 33,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Không bắt khách hàng thay phần mềm. AI gắn vào website, ERP, ứng dụng đang chạy.",
+       "dong": 33,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Dữ liệu thuộc về khách hàng",
+       "dong": 34,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Dữ liệu đặt tại Việt Nam hoặc trên máy chủ riêng, không dùng để huấn luyện cho bên khác.",
+       "dong": 34,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Đo bằng việc thật",
+       "dong": 35,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Mỗi dự án có chỉ số rõ: số câu AI trả lời đúng, thời gian tiết kiệm, số phiếu xử lý.",
+       "dong": 35,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Nói thẳng, làm đủ",
+       "dong": 36,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Việc gì AI chưa làm tốt, chúng tôi nói trước. Chạy thử trước khi ký hợp đồng.",
+       "dong": 36,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Kỹ sư AI",
+       "dong": 40,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Xây mô hình hiểu tiếng Việt, tra cứu tài liệu và đọc chứng từ.",
+       "dong": 40,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Kỹ sư phần mềm",
+       "dong": 41,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Gắn AI vào website, ERP, ứng dụng của khách hàng và làm phần mềm kiosk.",
+       "dong": 41,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Tư vấn triển khai",
+       "dong": 42,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Khảo sát nghiệp vụ, dựng bản chạy thử, đào tạo người dùng.",
+       "dong": 42,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Hỗ trợ khách hàng",
+       "dong": 43,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Theo dõi chất lượng câu trả lời, cập nhật tài liệu cho AI hằng tuần.",
+       "dong": 43,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Giới thiệu",
+       "dong": 52,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Chúng tôi đưa AI vào **công việc hằng ngày** của doanh nghiệp Việt",
+       "dong": 53,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Kiosk AI là đội ngũ kỹ sư AI và phần mềm. Chúng tôi làm trợ lý, chatbot, kiosk và công cụ đọc chứng từ chạy ngay trên hệ thống doanh nghiệp đang dùng, nói tiếng Việt và hiểu đúng nghiệp vụ.",
+       "dong": 54,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Trang chủ",
+       "dong": 14,
+       "tep": "components/ui/DuongDan.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Đường dẫn",
+       "dong": 16,
+       "tep": "components/ui/DuongDan.tsx"
+      }
+     ]
+    },
+    {
+     "id": "KhoiMoDau",
+     "ten": "Mở đầu",
+     "mo": "Giới thiệu ngắn về Kiosk AI",
+     "tep": [
+      "features/about/KhoiMoDau.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Nhãn",
+       "chu": "Sứ mệnh",
+       "dong": 20,
+       "tep": "features/about/KhoiMoDau.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Giúp mỗi người dùng phần mềm tự làm được việc của mình, không phải chờ ai hướng dẫn.",
+       "dong": 21,
+       "tep": "features/about/KhoiMoDau.tsx"
+      },
+      {
+       "nhan": "Chữ (them)",
+       "chu": "Trợ lý trả lời ngay trong phần mềm, trên website và ở quầy, không cần gọi hỗ trợ.",
+       "dong": 22,
+       "tep": "features/about/KhoiMoDau.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Tầm nhìn",
+       "dong": 25,
+       "tep": "features/about/KhoiMoDau.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Trở thành đơn vị tích hợp AI mà doanh nghiệp và cơ quan Việt Nam yên tâm giao hệ thống cốt lõi.",
+       "dong": 26,
+       "tep": "features/about/KhoiMoDau.tsx"
+      },
+      {
+       "nhan": "Chữ (them)",
+       "chu": "Dữ liệu đặt tại Việt Nam, đo hiệu quả bằng việc thật, đi cùng đến khi chạy ổn định.",
+       "dong": 27,
+       "tep": "features/about/KhoiMoDau.tsx"
+      },
+      {
+       "nhan": "Mô tả ảnh (alt)",
+       "chu": "Ba người cùng xem màn hình máy tính xách tay và tài liệu trên bàn làm việc",
+       "dong": 73,
+       "tep": "features/about/KhoiMoDau.tsx"
+      },
+      {
+       "nhan": "Chú thích ảnh",
+       "chu": "Ảnh minh hoạ",
+       "dong": 78,
+       "tep": "features/about/KhoiMoDau.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Ví dụ trợ lý trả lời trong phần mềm và khoanh nút cần bấm",
+       "dong": 88,
+       "tep": "features/about/KhoiMoDau.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Nút tạo phiếu xuất ở đâu vậy?",
+       "dong": 91,
+       "tep": "features/about/KhoiMoDau.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Sắp hết hàng",
+       "dong": 96,
+       "tep": "features/about/KhoiMoDau.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Xuất Excel",
+       "dong": 97,
+       "tep": "features/about/KhoiMoDau.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Tạo phiếu",
+       "dong": 98,
+       "tep": "features/about/KhoiMoDau.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bạn vào Kho hàng, chọn tab Phiếu xuất, rồi bấm {…} ở góc phải. Mình đã khoanh vàng cho bạn.",
+       "dong": 101,
+       "tep": "features/about/KhoiMoDau.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Những câu hỏi nhỏ như thế này là lý do Kiosk AI ra đời.",
+       "dong": 105,
+       "tep": "features/about/KhoiMoDau.tsx"
+      }
+     ]
+    },
+    {
+     "id": "KhoiCauChuyen",
+     "ten": "Câu chuyện",
+     "mo": "Các tab câu chuyện hình thành",
+     "tep": [
+      "features/about/KhoiCauChuyen.tsx",
+      "features/about/cau-chuyen.ts",
+      "features/about/TabCauChuyen.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Bắt đầu từ một câu hỏi **rất quen**",
+       "dong": 17,
+       "tep": "features/about/KhoiCauChuyen.tsx"
+      },
+      {
+       "nhan": "Nhãn nhỏ trên tiêu đề",
+       "chu": "Câu chuyện",
+       "dong": 19,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Ba chặng đường từ những câu hỏi nhỏ mỗi ngày đến các giải pháp AI hôm nay.",
+       "dong": 20,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Chữ (nhanTab)",
+       "chu": "Chặng đường của Kiosk AI",
+       "dong": 21,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Chữ (anhMinhHoa)",
+       "chu": "Ảnh minh hoạ",
+       "dong": 23,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Câu hỏi quen",
+       "dong": 28,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Những câu hỏi nhỏ lặp lại mỗi ngày",
+       "dong": 29,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Ở nhiều doanh nghiệp, câu hỏi lặp lại nhiều nhất không phải chuyện lớn. Mỗi câu chỉ mất vài phút để trả lời, nhưng cộng lại là hàng giờ của đội hỗ trợ mỗi ngày, và người dùng thì phải chờ.",
+       "dong": 30,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "“Nút tạo phiếu ở đâu?”",
+       "dong": 33,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "“Sao không xuất được báo cáo?”",
+       "dong": 33,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "“Hồ sơ nộp ở quầy nào?”",
+       "dong": 33,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Chữ (altAnh)",
+       "chu": "Hai người ngồi bên máy tính xách tay, một người chỉ cách làm và ghi chú",
+       "dong": 35,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Kiosk AI ra đời",
+       "dong": 38,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Trả lời ngay tại chỗ người dùng đang đứng",
+       "dong": 39,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Kiosk AI ra đời để trả lời những câu hỏi đó ngay lúc chúng xuất hiện. Trợ lý chỉ từng bước, khoanh đúng nút trên màn hình, người dùng tự làm xong mà không phải gọi ai.",
+       "dong": 40,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Trong phần mềm",
+       "dong": 43,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Trên website",
+       "dong": 43,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Ở quầy tự phục vụ",
+       "dong": 43,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Chữ (altAnh)",
+       "chu": "Nhóm làm việc quanh bàn với giấy ghi chú, phác thảo cách trả lời người dùng",
+       "dong": 45,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Mở rộng",
+       "dong": 48,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Từ trợ lý chỉ đường đến AI cho cả quy trình",
+       "dong": 49,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Chúng tôi mở rộng sang chatbot đa kênh, AI đọc chứng từ và tự động hoá quy trình. Cách làm vẫn giữ nguyên: gắn AI vào hệ thống khách hàng đang có, chạy thử trên dữ liệu thật rồi mới triển khai.",
+       "dong": 50,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chatbot đa kênh",
+       "dong": 53,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "AI đọc chứng từ",
+       "dong": 53,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tự động hoá quy trình",
+       "dong": 53,
+       "tep": "features/about/cau-chuyen.ts"
+      },
+      {
+       "nhan": "Chữ (altAnh)",
+       "chu": "Máy tính xách tay hiện biểu đồ theo dõi hiệu quả công việc",
+       "dong": 55,
+       "tep": "features/about/cau-chuyen.ts"
+      }
+     ]
+    },
+    {
+     "id": "LuoiThe",
+     "ten": "Lưới thẻ",
+     "mo": "Các thẻ có biểu tượng",
+     "tep": [
+      "components/ui/TheThongTin.tsx",
+      "components/ui/BieuTuong.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Những điều chúng tôi **giữ trong mọi dự án**",
+       "dong": 62,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Bốn nguyên tắc giúp khách hàng yên tâm đưa AI vào hệ thống đang chạy.",
+       "dong": 63,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Nguyên tắc làm việc",
+       "dong": 65,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "KhoiCongNghe",
+     "ten": "Công nghệ",
+     "mo": "Công nghệ đang dùng",
+     "tep": [
+      "features/about/KhoiCongNghe.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Công nghệ",
+       "dong": 49,
+       "tep": "features/about/KhoiCongNghe.tsx"
+      },
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "AI nằm giữa người dùng và **hệ thống bạn đang có**",
+       "dong": 51,
+       "tep": "features/about/KhoiCongNghe.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Người dùng hỏi ở kênh quen thuộc. Lõi AI của Kiosk AI hiểu câu hỏi, tra trong tài liệu và dữ liệu của bạn, rồi trả lời hoặc thao tác thay. Hệ thống cũ giữ nguyên.",
+       "dong": 54,
+       "tep": "features/about/KhoiCongNghe.tsx"
+      },
+      {
+       "nhan": "Dòng danh sách",
+       "chu": "Không thay hệ thống đang dùng",
+       "dong": 59,
+       "tep": "features/about/KhoiCongNghe.tsx"
+      },
+      {
+       "nhan": "Dòng danh sách",
+       "chu": "Dữ liệu đặt tại Việt Nam hoặc máy chủ riêng",
+       "dong": 60,
+       "tep": "features/about/KhoiCongNghe.tsx"
+      },
+      {
+       "nhan": "Dòng danh sách",
+       "chu": "Phân quyền theo đúng tài khoản người dùng",
+       "dong": 61,
+       "tep": "features/about/KhoiCongNghe.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Sơ đồ: người dùng hỏi ở website, phần mềm, kiosk, Zalo; lõi AI xử lý; kết nối với ERP, CRM, kế toán, kho tài liệu",
+       "dong": 64,
+       "tep": "features/about/KhoiCongNghe.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Nơi người dùng hỏi",
+       "dong": 65,
+       "tep": "features/about/KhoiCongNghe.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Phần mềm nội bộ",
+       "dong": 65,
+       "tep": "features/about/KhoiCongNghe.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Kiosk tại quầy",
+       "dong": 65,
+       "tep": "features/about/KhoiCongNghe.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Lõi AI Kiosk AI",
+       "dong": 69,
+       "tep": "features/about/KhoiCongNghe.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Hiểu câu hỏi tiếng Việt",
+       "dong": 70,
+       "tep": "features/about/KhoiCongNghe.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tra trong tài liệu của bạn",
+       "dong": 70,
+       "tep": "features/about/KhoiCongNghe.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đọc chứng từ",
+       "dong": 70,
+       "tep": "features/about/KhoiCongNghe.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Thao tác thay người dùng",
+       "dong": 70,
+       "tep": "features/about/KhoiCongNghe.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Hệ thống bạn đang có",
+       "dong": 73,
+       "tep": "features/about/KhoiCongNghe.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Phần mềm kế toán",
+       "dong": 73,
+       "tep": "features/about/KhoiCongNghe.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Kho tài liệu",
+       "dong": 73,
+       "tep": "features/about/KhoiCongNghe.tsx"
+      }
+     ]
+    },
+    {
+     "id": "KhoiUocTinh",
+     "ten": "Ước tính",
+     "mo": "Công cụ ước tính thời gian, chi phí",
+     "tep": [
+      "features/about/KhoiUocTinh.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Ước tính **giờ làm việc tiết kiệm**",
+       "dong": 70,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Kéo theo số liệu của bạn. Phép tính để hình dung, không phải cam kết.",
+       "dong": 71,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Câu hỏi người dùng mỗi ngày",
+       "dong": 22,
+       "tep": "features/about/KhoiUocTinh.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Thời gian nhân viên trả lời một câu",
+       "dong": 23,
+       "tep": "features/about/KhoiUocTinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "{…} phút",
+       "dong": 23,
+       "tep": "features/about/KhoiUocTinh.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Tỷ lệ câu AI tự trả lời được",
+       "dong": 24,
+       "tep": "features/about/KhoiUocTinh.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Mỗi tháng (22 ngày làm việc) tiết kiệm khoảng",
+       "dong": 58,
+       "tep": "features/about/KhoiUocTinh.tsx"
+      },
+      {
+       "nhan": "Chữ đậm",
+       "chu": "{…} giờ",
+       "dong": 59,
+       "tep": "features/about/KhoiUocTinh.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "tương đương khoảng {…} nhân sự",
+       "dong": 61,
+       "tep": "features/about/KhoiUocTinh.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "làm toàn thời gian",
+       "dong": 62,
+       "tep": "features/about/KhoiUocTinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Nhận tư vấn",
+       "dong": 69,
+       "tep": "features/about/KhoiUocTinh.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "theo số liệu này",
+       "dong": 72,
+       "tep": "features/about/KhoiUocTinh.tsx"
+      }
+     ]
+    },
+    {
+     "id": "KhoiTinTuc",
+     "ten": "Bài viết liên quan",
+     "mo": "Vài bài mới, tự lấy từ mục Bài viết",
+     "tep": [
+      "features/news/KhoiTinTuc.tsx",
+      "features/news/BiaBai.tsx",
+      "features/news/DongBai.tsx",
+      "features/news/TheBai.tsx",
+      "features/news/DongMeta.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Đội ngũ **làm từ đầu đến cuối**",
+       "dong": 77,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Một nhóm đi cùng dự án từ buổi khảo sát đến khi AI chạy ổn định.",
+       "dong": 78,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Đội ngũ",
+       "dong": 80,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Xem vị trí đang tuyển",
+       "dong": 83,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "Tin tức **Kiosk AI**",
+       "dong": 21,
+       "tep": "features/news/KhoiTinTuc.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Xem tất cả",
+       "dong": 24,
+       "tep": "features/news/KhoiTinTuc.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "{…} phút đọc",
+       "dong": 18,
+       "tep": "features/news/DongMeta.tsx"
+      }
+     ],
+     "muc": "bai-viet"
+    },
+    {
+     "id": "KhoiKeuGoi",
+     "ten": "Kêu gọi liên hệ",
+     "mo": "Dải cuối trang với câu kêu gọi và nút",
+     "tep": [
+      "components/ui/KhoiKeuGoi.tsx",
+      "components/ui/AnhTheoMan.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Muốn xem AI làm được gì cho doanh nghiệp bạn?",
+       "dong": 91,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Kể cho chúng tôi việc đang tốn thời gian nhất, chuyên viên sẽ gọi lại và tư vấn miễn phí.",
+       "dong": 92,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Liên hệ tư vấn",
+       "dong": 95,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Xem giải pháp",
+       "dong": 98,
+       "tep": "app/(site)/ve-chung-toi/page.tsx"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "giai-phap",
+   "ten": "Giải pháp dịch vụ",
+   "url": "/giai-phap",
+   "section": [
+    {
+     "id": "seo",
+     "ten": "SEO của trang",
+     "mo": "Không hiện trên trang: tiêu đề và mô tả khi trang hiện trên Google, khi chia sẻ link",
+     "tep": [
+      "app/(site)/giai-phap/page.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề trên Google",
+       "chu": "Giải pháp dịch vụ AI cho doanh nghiệp",
+       "dong": 0,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Mô tả trên Google",
+       "chu": "Trợ lý AI trong phần mềm, chatbot đa kênh, kiosk tự phục vụ, AI đọc chứng từ, tự động hoá quy trình. Chạy thử trên dữ liệu của bạn trước khi triển khai.",
+       "dong": 0,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "NoiDungBanner",
+     "ten": "Banner đầu trang",
+     "mo": "Ảnh nền, tiêu đề trang (H1), câu dẫn, nút",
+     "tep": [
+      "components/ui/NoiDungBanner.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Tư vấn và khảo sát",
+       "dong": 34,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Gặp đội của bạn, xem phần mềm đang dùng, chọn việc AI làm được ngay và việc nên để sau.",
+       "dong": 34,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Tích hợp hệ thống",
+       "dong": 35,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Kết nối AI với ERP, CRM, phần mềm kế toán qua API hoặc cơ sở dữ liệu, giữ nguyên quy trình cũ.",
+       "dong": 35,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Đào tạo và chuyển giao",
+       "dong": 36,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Hướng dẫn người dùng, hướng dẫn đội IT cập nhật tài liệu cho AI và đọc báo cáo.",
+       "dong": 36,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Vận hành và bảo trì",
+       "dong": 37,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Theo dõi chất lượng câu trả lời, cập nhật mô hình, hỗ trợ khi có sự cố.",
+       "dong": 37,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Khảo sát",
+       "dong": 41,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Tìm hiểu nghiệp vụ và hệ thống đang dùng, chọn việc nên làm trước.",
+       "dong": 41,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Chạy thử",
+       "dong": 42,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Dựng bản thử trên dữ liệu thật để đội của bạn dùng thử.",
+       "dong": 42,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Triển khai",
+       "dong": 43,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Gắn vào hệ thống chính thức, phân quyền và đào tạo người dùng.",
+       "dong": 43,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Đo và cải tiến",
+       "dong": 44,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Theo dõi câu hỏi, đo thời gian tiết kiệm, cập nhật hằng tháng.",
+       "dong": 44,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Mô tả ảnh (alt)",
+       "chu": "Dãy phòng làm việc vách kính ánh xanh",
+       "dong": 56,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Giải pháp dịch vụ",
+       "dong": 58,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Giải pháp AI gắn vào **đúng chỗ** doanh nghiệp cần",
+       "dong": 59,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Chọn một giải pháp để bắt đầu, hoặc kết hợp nhiều giải pháp trên cùng nguồn dữ liệu. Giải pháp nào cũng được chạy thử trên dữ liệu của bạn trước khi triển khai.",
+       "dong": 61,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Nhận tư vấn miễn phí",
+       "dong": 67,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Xem gói giải pháp",
+       "dong": 70,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "LuoiGiaiPhap",
+     "ten": "Danh sách giải pháp",
+     "mo": "Lưới thẻ giải pháp, tự lấy từ mục Giải pháp",
+     "tep": [
+      "features/solutions/LuoiGiaiPhap.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Các giải pháp",
+       "dong": 77,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      }
+     ],
+     "muc": "giai-phap"
+    },
+    {
+     "id": "OGiaiPhap",
+     "ten": "Ô chọn nhanh giải pháp",
+     "mo": "Các ô ảnh nhỏ trên banner",
+     "tep": [
+      "features/solutions/OGiaiPhap.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Chữ",
+       "chu": "Tìm hiểu",
+       "dong": 26,
+       "tep": "features/solutions/OGiaiPhap.tsx"
+      }
+     ],
+     "muc": "giai-phap"
+    },
+    {
+     "id": "MucGiaiPhap",
+     "ten": "Từng giải pháp",
+     "mo": "Mỗi giải pháp một khối: lợi ích, giới thiệu",
+     "tep": [
+      "features/solutions/MucGiaiPhap.tsx",
+      "features/solutions/HaiDanhSach.tsx",
+      "features/solutions/HinhGiaiPhap.tsx",
+      "features/solutions/illustrations/HinhAiRieng.tsx",
+      "features/solutions/illustrations/HuongDan.tsx",
+      "features/solutions/illustrations/KhungHinh.tsx",
+      "features/solutions/illustrations/HinhChatbot.tsx",
+      "features/solutions/illustrations/HinhChungTu.tsx",
+      "features/solutions/illustrations/HinhKiosk.tsx",
+      "features/solutions/illustrations/HinhQuyTrinh.tsx",
+      "features/solutions/illustrations/HinhTroLy.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Nhận tư vấn",
+       "dong": 23,
+       "tep": "features/solutions/MucGiaiPhap.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Xem chi tiết",
+       "dong": 25,
+       "tep": "features/solutions/MucGiaiPhap.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Phù hợp khi",
+       "dong": 10,
+       "tep": "features/solutions/HaiDanhSach.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Bạn nhận được",
+       "dong": 11,
+       "tep": "features/solutions/HaiDanhSach.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Minh hoạ: {…}",
+       "dong": 39,
+       "tep": "features/solutions/HinhGiaiPhap.tsx"
+      },
+      {
+       "nhan": "Chữ (taiLieu)",
+       "chu": "Tài liệu nội bộ",
+       "dong": 13,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Quy trình nhập kho 2026.pdf",
+       "dong": 15,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bảng giá đại lý T12.xlsx",
+       "dong": 16,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Mẫu hợp đồng dịch vụ.docx",
+       "dong": 17,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Sổ tay nhân viên.pdf",
+       "dong": 18,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "và 1.236 tệp khác",
+       "dong": 19,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Chữ (moHinh)",
+       "chu": "Mô hình AI riêng",
+       "dong": 21,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Chữ (daHoc)",
+       "chu": "Đã học 1.240 tài liệu, tự cập nhật lúc 2 giờ sáng",
+       "dong": 22,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Chữ (phanQuyen)",
+       "chu": "Phân quyền: Kế toán, Kho, Kinh doanh, Nhân sự",
+       "dong": 23,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Chữ (hoiThu)",
+       "chu": "Hỏi thử: Hạn mức tạm ứng công tác phí?",
+       "dong": 24,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Câu trả lời",
+       "chu": "Tối đa 10 triệu đồng mỗi chuyến, cần trưởng phòng duyệt.",
+       "dong": 25,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Nguồn: Quy chế chi tiêu nội bộ 2026, mục 4.2",
+       "dong": 26,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Chữ (noiChay)",
+       "chu": "Nơi chạy",
+       "dong": 27,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Chữ (cloud)",
+       "chu": "Cloud tại Việt Nam",
+       "dong": 28,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Máy chủ riêng",
+       "dong": 28,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Chữ (cloud)",
+       "chu": "Đặt ở trung tâm dữ liệu tại Việt Nam, không cần mua máy chủ.",
+       "dong": 30,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chạy trong mạng nội bộ, dữ liệu không rời khỏi đơn vị.",
+       "dong": 31,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "AI học từ tài liệu nội bộ",
+       "dong": 33,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Hỏi thử, AI trả lời kèm nguồn",
+       "dong": 33,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chọn nơi chạy: cloud hoặc máy chủ riêng",
+       "dong": 33,
+       "tep": "features/solutions/illustrations/HinhAiRieng.tsx"
+      },
+      {
+       "nhan": "Chữ (tuThu)",
+       "chu": "Bạn đang tự bấm thử",
+       "dong": 33,
+       "tep": "features/solutions/illustrations/HuongDan.tsx"
+      },
+      {
+       "nhan": "Chữ (xemLai)",
+       "chu": "Xem hướng dẫn",
+       "dong": 34,
+       "tep": "features/solutions/illustrations/HuongDan.tsx"
+      },
+      {
+       "nhan": "Chữ (cacBuoc)",
+       "chu": "Các bước",
+       "dong": 35,
+       "tep": "features/solutions/illustrations/HuongDan.tsx"
+      },
+      {
+       "nhan": "Chữ (chonKenh)",
+       "chu": "Chọn kênh chat",
+       "dong": 14,
+       "tep": "features/solutions/illustrations/HinhChatbot.tsx"
+      },
+      {
+       "nhan": "Câu gợi ý",
+       "chu": "Bấm thử một câu hỏi của khách",
+       "dong": 15,
+       "tep": "features/solutions/illustrations/HinhChatbot.tsx"
+      },
+      {
+       "nhan": "Chữ (daNhan)",
+       "chu": "Nhân viên đã nhận cuộc trò chuyện",
+       "dong": 16,
+       "tep": "features/solutions/illustrations/HinhChatbot.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Khách hỏi trên Zalo",
+       "dong": 17,
+       "tep": "features/solutions/illustrations/HinhChatbot.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "AI trả lời từ kho kiến thức",
+       "dong": 17,
+       "tep": "features/solutions/illustrations/HinhChatbot.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Câu khó chuyển nhân viên",
+       "dong": 17,
+       "tep": "features/solutions/illustrations/HinhChatbot.tsx"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Áo khoác size L màu xám còn không shop?",
+       "dong": 29,
+       "tep": "features/solutions/illustrations/HinhChatbot.tsx"
+      },
+      {
+       "nhan": "Câu trả lời",
+       "chu": "Còn 6 chiếc ạ. Giao nội thành 1 đến 2 ngày, phí ship 25.000 đ, đơn từ 500.000 đ được miễn phí.",
+       "dong": 30,
+       "tep": "features/solutions/illustrations/HinhChatbot.tsx"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Ship ra Hà Nội bao nhiêu?",
+       "dong": 33,
+       "tep": "features/solutions/illustrations/HinhChatbot.tsx"
+      },
+      {
+       "nhan": "Câu trả lời",
+       "chu": "Ship ra Hà Nội 35.000 đ, nhận sau 2 đến 3 ngày. Đơn từ 500.000 đ được miễn phí ship.",
+       "dong": 34,
+       "tep": "features/solutions/illustrations/HinhChatbot.tsx"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Mình muốn đổi đơn hôm qua sang size M",
+       "dong": 37,
+       "tep": "features/solutions/illustrations/HinhChatbot.tsx"
+      },
+      {
+       "nhan": "Câu trả lời",
+       "chu": "Đổi size cần kiểm đơn nên mình chuyển cho nhân viên, kèm mã đơn DH-24816 và yêu cầu của bạn.",
+       "dong": 38,
+       "tep": "features/solutions/illustrations/HinhChatbot.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Giấy A4 70gsm, 50 ram",
+       "dong": 10,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Mực in laser, 12 hộp",
+       "dong": 11,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Bìa hồ sơ, 200 cái",
+       "dong": 12,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Thuế GTGT 10%",
+       "dong": 13,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (hoaDon)",
+       "chu": "Hoá đơn GTGT",
+       "dong": 18,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (kyHieu)",
+       "chu": "Ký hiệu 1C26TAA, số 0001248",
+       "dong": 19,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (tongCong)",
+       "chu": "Tổng cộng",
+       "dong": 20,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (phieuNhap)",
+       "chu": "Phiếu nhập trong ERP",
+       "dong": 22,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (oCanKiem)",
+       "chu": "Tổng tiền, bấm để kiểm",
+       "dong": 23,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (oDaKiem)",
+       "chu": "Tổng tiền, đã khớp hoá đơn",
+       "dong": 24,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (giaTriTong)",
+       "chu": "12.584.000 đ",
+       "dong": 25,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (choDuyet)",
+       "chu": "Đã điền sẵn, chờ duyệt",
+       "dong": 26,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (nhacKiem)",
+       "chu": "Kiểm ô tô vàng trước khi duyệt",
+       "dong": 27,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (daLuu)",
+       "chu": "Đã lưu phiếu nhập PN-0932",
+       "dong": 28,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (duyet)",
+       "chu": "Duyệt",
+       "dong": 29,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (lamLai)",
+       "chu": "Làm lại",
+       "dong": 30,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "AI đọc hoá đơn, điền sẵn phiếu nhập",
+       "dong": 31,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Ô AI chưa chắc được tô vàng để kiểm",
+       "dong": 31,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bấm Duyệt, phiếu vào ERP",
+       "dong": 31,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Số hoá đơn",
+       "dong": 36,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Ngày",
+       "dong": 37,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Nhà cung cấp",
+       "dong": 38,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (giaTri)",
+       "chu": "NCC-0215, văn phòng phẩm",
+       "dong": 38,
+       "tep": "features/solutions/illustrations/HinhChungTu.tsx"
+      },
+      {
+       "nhan": "Chữ (chao)",
+       "chu": "Xin chào, hôm nay bạn cần khám gì?",
+       "dong": 10,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ (dangNghe)",
+       "chu": "Đang nghe: “tôi hay đau dạ dày”",
+       "dong": 11,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ (daDoc)",
+       "chu": "Đã đọc CCCD, thẻ BHYT còn hạn",
+       "dong": 12,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ (chonThuTuc)",
+       "chu": "Chọn thủ tục trên kiosk",
+       "dong": 13,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ (soThuTu)",
+       "chu": "Số thứ tự của bạn",
+       "dong": 14,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Người bệnh nói hoặc chạm để chọn",
+       "dong": 15,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Kiosk hướng dẫn và in số thứ tự",
+       "dong": 15,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chọn việc khác, phiếu in lại ngay",
+       "dong": 15,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Khám Nội tiêu hoá, có BHYT",
+       "dong": 21,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ (huongDan)",
+       "chu": "Mang CCCD, lên tầng 2 khu B",
+       "dong": 22,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ (noi)",
+       "chu": "Phòng 204, khoa Nội",
+       "dong": 24,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ (cho)",
+       "chu": "Chờ khoảng 12 phút",
+       "dong": 25,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Khám theo yêu cầu",
+       "dong": 28,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ (huongDan)",
+       "chu": "Đóng phí ở quầy 5 rồi vào khám",
+       "dong": 29,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ (noi)",
+       "chu": "Phòng 108, khu dịch vụ",
+       "dong": 31,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ (cho)",
+       "chu": "Chờ khoảng 5 phút",
+       "dong": 32,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Lấy kết quả xét nghiệm",
+       "dong": 35,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ (huongDan)",
+       "chu": "Kết quả máu có sau 14:00",
+       "dong": 36,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ (noi)",
+       "chu": "Quầy 9, tầng 1",
+       "dong": 38,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ (cho)",
+       "chu": "Chờ khoảng 3 phút",
+       "dong": 39,
+       "tep": "features/solutions/illustrations/HinhKiosk.tsx"
+      },
+      {
+       "nhan": "Chữ (thu)",
+       "chu": "Thử một yêu cầu mẫu",
+       "dong": 14,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "AI phân loại",
+       "dong": 15,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chuyển đến",
+       "dong": 15,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tóm tắt gửi người nhận",
+       "dong": 15,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Yêu cầu mới đến từ email, Zalo, phiếu",
+       "dong": 16,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "AI phân loại và chuyển đúng nơi",
+       "dong": 16,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Người nhận đọc bản tóm tắt",
+       "dong": 16,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Khiếu nại",
+       "dong": 23,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Email khách hàng, 08:12",
+       "dong": 25,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đơn DH-30592 giao thiếu 2 thùng, nhờ gửi bù trước thứ Sáu",
+       "dong": 27,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Khiếu nại giao hàng, mức ưu tiên cao",
+       "dong": 28,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bộ phận kho vận, hạn xử lý 24 giờ",
+       "dong": 29,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Khách báo đơn DH-30592 thiếu 2 thùng, cần giao bù trước thứ Sáu 18/12.",
+       "dong": 30,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Báo giá",
+       "dong": 34,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Zalo đại lý, 09:40",
+       "dong": 36,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Cho xin báo giá 50 thùng nước suối 500ml, giao tận nơi ở Long An",
+       "dong": 38,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Yêu cầu báo giá, mức thường",
+       "dong": 39,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Phòng kinh doanh, hạn trả lời trong ngày",
+       "dong": 40,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đại lý ở Long An cần báo giá 50 thùng nước suối 500ml, giao tận nơi.",
+       "dong": 41,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Báo hỏng",
+       "dong": 45,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Nguồn trích",
+       "chu": "Phiếu nội bộ, 10:05",
+       "dong": 47,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Máy in tầng 3 kẹt giấy từ sáng, phòng kế toán chưa in được hoá đơn",
+       "dong": 49,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Sự cố thiết bị, mức thường",
+       "dong": 50,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Phòng IT, hạn xử lý trong ngày",
+       "dong": 51,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Máy in tầng 3 kẹt giấy từ sáng, cần kiểm tra khay 2 trước 11:00.",
+       "dong": 52,
+       "tep": "features/solutions/illustrations/HinhQuyTrinh.tsx"
+      },
+      {
+       "nhan": "Chữ (tenCuaSo)",
+       "chu": "Quản lý kho",
+       "dong": 16,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tổng quan",
+       "dong": 17,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Kho hàng",
+       "dong": 17,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đơn hàng",
+       "dong": 17,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Khách hàng",
+       "dong": 17,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Báo cáo",
+       "dong": 17,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Phiếu xuất",
+       "dong": 18,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ (timKiem)",
+       "chu": "Tìm mã phiếu",
+       "dong": 19,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ (xuatExcel)",
+       "chu": "Xuất Excel",
+       "dong": 20,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ (taoPhieu)",
+       "chu": "Tạo phiếu",
+       "dong": 21,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đã xuất",
+       "dong": 22,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chờ duyệt",
+       "dong": 22,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ (nhap)",
+       "chu": "Nháp",
+       "dong": 22,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Câu gợi ý",
+       "chu": "Bấm thử một câu hỏi",
+       "dong": 23,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Người dùng hỏi ngay trong phần mềm",
+       "dong": 24,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "AI khoanh đúng nút cần bấm",
+       "dong": 24,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Hỏi tiếp, AI chỉ đúng dòng phiếu",
+       "dong": 24,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ (noiNhan)",
+       "chu": "Chi nhánh Thủ Đức",
+       "dong": 30,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ (noiNhan)",
+       "chu": "Đại lý Biên Hoà",
+       "dong": 31,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ (noiNhan)",
+       "chu": "Cửa hàng Quận 7",
+       "dong": 32,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Chữ (noiNhan)",
+       "chu": "Chi nhánh Hà Đông",
+       "dong": 33,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Tạo phiếu xuất ở đâu?",
+       "dong": 39,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Câu trả lời",
+       "chu": "Bấm {…} ở góc phải, chọn kho xuất. Mình đã khoanh vàng.",
+       "dong": 40,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Phiếu nào đang chờ duyệt?",
+       "dong": 44,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Câu trả lời",
+       "chu": "Phiếu {…} đi Chi nhánh Thủ Đức đang chờ quản lý kho duyệt.",
+       "dong": 45,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Câu hỏi",
+       "chu": "Hàng đi Biên Hoà xuất chưa?",
+       "dong": 49,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      },
+      {
+       "nhan": "Câu trả lời",
+       "chu": "Rồi, phiếu {…} đã xuất kho, đang trên đường giao.",
+       "dong": 50,
+       "tep": "features/solutions/illustrations/HinhTroLy.tsx"
+      }
+     ],
+     "muc": "giai-phap"
+    },
+    {
+     "id": "LuoiThe",
+     "ten": "Lưới thẻ",
+     "mo": "Các thẻ có biểu tượng",
+     "tep": [
+      "components/ui/TheThongTin.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Dịch vụ **đi kèm giải pháp**",
+       "dong": 95,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Chúng tôi không giao phần mềm rồi để đó. Đội ngũ đi cùng bạn từ khảo sát đến vận hành.",
+       "dong": 96,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Dịch vụ đi kèm",
+       "dong": 98,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "DaiBuoc",
+     "ten": "Các bước",
+     "mo": "Dải các bước đánh số",
+     "tep": [
+      "components/ui/DaiBuoc.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Bốn bước **triển khai**",
+       "dong": 102,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Bắt đầu nhỏ, đo được kết quả rồi mới mở rộng.",
+       "dong": 102,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Các bước triển khai",
+       "dong": 103,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bước {…}: {…}",
+       "dong": 13,
+       "tep": "components/ui/DaiBuoc.tsx"
+      }
+     ]
+    },
+    {
+     "id": "KhoiKeuGoi",
+     "ten": "Kêu gọi liên hệ",
+     "mo": "Dải cuối trang với câu kêu gọi và nút",
+     "tep": [
+      "components/ui/KhoiKeuGoi.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Chưa chắc nên bắt đầu từ giải pháp nào?",
+       "dong": 106,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Kể cho chúng tôi việc đang tốn thời gian nhất. Chuyên viên sẽ gọi lại, tư vấn miễn phí và đề xuất cách bắt đầu.",
+       "dong": 107,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Liên hệ tư vấn",
+       "dong": 110,
+       "tep": "app/(site)/giai-phap/page.tsx"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "giai-phap-chi-tiet",
+   "ten": "Trang chi tiết giải pháp",
+   "url": "/giai-phap/[slug]",
+   "section": [
+    {
+     "id": "seo",
+     "ten": "SEO của trang",
+     "mo": "Không hiện trên trang: tiêu đề và mô tả khi trang hiện trên Google, khi chia sẻ link",
+     "tep": [
+      "app/(site)/giai-phap/[slug]/page.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề trên Google",
+       "chu": "Không tìm thấy giải pháp",
+       "dong": 0,
+       "tep": "app/(site)/giai-phap/[slug]/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "NoiDungBanner",
+     "ten": "Banner đầu trang",
+     "mo": "Ảnh nền, tiêu đề trang (H1), câu dẫn, nút",
+     "tep": [
+      "components/ui/NoiDungBanner.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Mô tả ảnh (alt)",
+       "chu": "Văn phòng tầng cao với dãy cửa kính lớn",
+       "dong": 54,
+       "tep": "app/(site)/giai-phap/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Giải pháp dịch vụ",
+       "dong": 56,
+       "tep": "app/(site)/giai-phap/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Nhận tư vấn",
+       "dong": 66,
+       "tep": "app/(site)/giai-phap/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Xem bản demo",
+       "dong": 72,
+       "tep": "app/(site)/giai-phap/[slug]/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "KhoiViDu",
+     "ten": "Ví dụ thực tế",
+     "mo": "Tình huống minh hoạ theo ngành",
+     "tep": [
+      "features/solutions/KhoiViDu.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Ví dụ **thực tế**",
+       "dong": 8,
+       "tep": "features/solutions/KhoiViDu.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Tình huống minh hoạ, giúp bạn hình dung giải pháp chạy thế nào trong từng ngành.",
+       "dong": 9,
+       "tep": "features/solutions/KhoiViDu.tsx"
+      },
+      {
+       "nhan": "Ghi chú",
+       "chu": "Tình huống minh hoạ",
+       "dong": 10,
+       "tep": "features/solutions/KhoiViDu.tsx"
+      },
+      {
+       "nhan": "Chữ (dangGap)",
+       "chu": "Đang gặp",
+       "dong": 11,
+       "tep": "features/solutions/KhoiViDu.tsx"
+      },
+      {
+       "nhan": "Chữ (aiLam)",
+       "chu": "AI làm gì",
+       "dong": 12,
+       "tep": "features/solutions/KhoiViDu.tsx"
+      }
+     ]
+    },
+    {
+     "id": "LuoiGiaiPhap",
+     "ten": "Danh sách giải pháp",
+     "mo": "Lưới thẻ giải pháp, tự lấy từ mục Giải pháp",
+     "tep": [
+      "features/solutions/LuoiGiaiPhap.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Giải pháp khác",
+       "dong": 98,
+       "tep": "app/(site)/giai-phap/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Các giải pháp dùng chung được một nguồn dữ liệu, kết hợp với nhau khi cần.",
+       "dong": 98,
+       "tep": "app/(site)/giai-phap/[slug]/page.tsx"
+      }
+     ],
+     "muc": "giai-phap"
+    },
+    {
+     "id": "KhoiKeuGoi",
+     "ten": "Kêu gọi liên hệ",
+     "mo": "Dải cuối trang với câu kêu gọi và nút",
+     "tep": [
+      "components/ui/KhoiKeuGoi.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Muốn chạy thử trên dữ liệu của bạn?",
+       "dong": 104,
+       "tep": "app/(site)/giai-phap/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Để lại thông tin, chuyên viên sẽ gọi lại trong ngày làm việc, tư vấn miễn phí và đề xuất cách bắt đầu.",
+       "dong": 105,
+       "tep": "app/(site)/giai-phap/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Liên hệ tư vấn",
+       "dong": 108,
+       "tep": "app/(site)/giai-phap/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Xem gói giải pháp",
+       "dong": 111,
+       "tep": "app/(site)/giai-phap/[slug]/page.tsx"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tin-tuc",
+   "ten": "Tin tức",
+   "url": "/tin-tuc",
+   "section": [
+    {
+     "id": "seo",
+     "ten": "SEO của trang",
+     "mo": "Không hiện trên trang: tiêu đề và mô tả khi trang hiện trên Google, khi chia sẻ link",
+     "tep": [
+      "app/(site)/tin-tuc/page.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề trên Google",
+       "chu": "Tin tức và góc kiến thức AI cho doanh nghiệp",
+       "dong": 0,
+       "tep": "app/(site)/tin-tuc/page.tsx"
+      },
+      {
+       "nhan": "Mô tả trên Google",
+       "chu": "Tin từ Kiosk AI, kinh nghiệm đưa AI vào phần mềm và ghi chép từ các dự án triển khai: trợ lý AI, kiosk tự phục vụ, AI đọc chứng từ.",
+       "dong": 0,
+       "tep": "app/(site)/tin-tuc/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "NoiDungBanner",
+     "ten": "Banner đầu trang",
+     "mo": "Ảnh nền, tiêu đề trang (H1), câu dẫn, nút",
+     "tep": [
+      "components/ui/NoiDungBanner.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Mô tả ảnh (alt)",
+       "chu": "Bàn làm việc có máy tính xách tay, giấy ghi chú và tài liệu",
+       "dong": 35,
+       "tep": "app/(site)/tin-tuc/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Tin tức",
+       "dong": 37,
+       "tep": "app/(site)/tin-tuc/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Tin tức và **góc kiến thức**",
+       "dong": 38,
+       "tep": "app/(site)/tin-tuc/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Tin từ Kiosk AI, kinh nghiệm đưa AI vào phần mềm và ghi chép từ các dự án triển khai thật.",
+       "dong": 40,
+       "tep": "app/(site)/tin-tuc/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "TimBai",
+     "ten": "Danh sách bài viết",
+     "mo": "Ô tìm, lọc chủ đề, thẻ bài; bài lấy từ mục Bài viết",
+     "tep": [
+      "features/news/TimBai.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Nhãn",
+       "chu": "Tất cả",
+       "dong": 22,
+       "tep": "features/news/TimBai.tsx"
+      },
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "{…} bài phù hợp",
+       "dong": 69,
+       "tep": "features/news/TimBai.tsx"
+      },
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "Bài viết mới",
+       "dong": 69,
+       "tep": "features/news/TimBai.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Xoá bộ lọc",
+       "dong": 73,
+       "tep": "features/news/TimBai.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Tìm bài viết",
+       "dong": 79,
+       "tep": "features/news/TimBai.tsx"
+      },
+      {
+       "nhan": "Chữ (nhanO)",
+       "chu": "Từ khoá",
+       "dong": 80,
+       "tep": "features/news/TimBai.tsx"
+      },
+      {
+       "nhan": "Câu gợi ý",
+       "chu": "Ví dụ: hoá đơn, chatbot",
+       "dong": 81,
+       "tep": "features/news/TimBai.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Chủ đề",
+       "dong": 88,
+       "tep": "features/news/TimBai.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Thời gian",
+       "dong": 96,
+       "tep": "features/news/TimBai.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Đọc bài viết",
+       "dong": 124,
+       "tep": "features/news/TimBai.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Chưa có bài nào khớp. Bạn thử từ khoá khác hoặc bỏ bớt điều kiện.",
+       "dong": 139,
+       "tep": "features/news/TimBai.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Chưa có bài viết nào.",
+       "dong": 139,
+       "tep": "features/news/TimBai.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Phân trang bài viết",
+       "dong": 143,
+       "tep": "features/news/TimBai.tsx"
+      },
+      {
+       "nhan": "Chữ (donVi)",
+       "chu": "bài viết",
+       "dong": 147,
+       "tep": "features/news/TimBai.tsx"
+      }
+     ],
+     "muc": "bai-viet"
+    },
+    {
+     "id": "KhoiKeuGoi",
+     "ten": "Kêu gọi liên hệ",
+     "mo": "Dải cuối trang với câu kêu gọi và nút",
+     "tep": [
+      "components/ui/KhoiKeuGoi.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Nhận bài viết mới",
+       "dong": 48,
+       "tep": "app/(site)/tin-tuc/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Mỗi tháng một email tổng hợp, không quảng cáo. Huỷ đăng ký bất cứ lúc nào.",
+       "dong": 49,
+       "tep": "app/(site)/tin-tuc/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "FormNhanTin",
+     "ten": "Đăng ký nhận tin",
+     "mo": "Ô nhập email nhận bản tin",
+     "tep": [
+      "features/news/FormNhanTin.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Muốn viết bài cùng chúng tôi hoặc cần thông tin báo chí? {…}",
+       "dong": 54,
+       "tep": "app/(site)/tin-tuc/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên link",
+       "chu": "Liên hệ với chúng tôi",
+       "dong": 57,
+       "tep": "app/(site)/tin-tuc/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Email chưa đúng, bạn kiểm tra lại giúp.",
+       "dong": 25,
+       "tep": "features/news/FormNhanTin.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đã ghi nhận email của bạn. Bài tổng hợp đầu tiên sẽ tới trong tháng này.",
+       "dong": 33,
+       "tep": "features/news/FormNhanTin.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chưa gửi được, bạn thử lại sau ít phút.",
+       "dong": 35,
+       "tep": "features/news/FormNhanTin.tsx"
+      },
+      {
+       "nhan": "Nhãn ô nhập",
+       "chu": "Email của bạn",
+       "dong": 52,
+       "tep": "features/news/FormNhanTin.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Đăng ký",
+       "dong": 65,
+       "tep": "features/news/FormNhanTin.tsx"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tin-tuc-chi-tiet",
+   "ten": "Trang bài viết",
+   "url": "/tin-tuc/[slug]",
+   "section": [
+    {
+     "id": "seo",
+     "ten": "SEO của trang",
+     "mo": "Không hiện trên trang: tiêu đề và mô tả khi trang hiện trên Google, khi chia sẻ link",
+     "tep": [
+      "app/(site)/tin-tuc/[slug]/page.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề trên Google",
+       "chu": "Không tìm thấy bài viết",
+       "dong": 0,
+       "tep": "app/(site)/tin-tuc/[slug]/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "DongMeta",
+     "ten": "Dòng thông tin bài",
+     "mo": "Chủ đề, ngày đăng, thời gian đọc",
+     "tep": [
+      "features/news/DongMeta.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Nhãn",
+       "chu": "Tin tức",
+       "dong": 59,
+       "tep": "app/(site)/tin-tuc/[slug]/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "CotTinTuc",
+     "ten": "Cột bên bài viết",
+     "mo": "Mục lục, bài mới, nhận tin",
+     "tep": [
+      "features/news/CotTinTuc.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Tin tức khác",
+       "dong": 24,
+       "tep": "features/news/CotTinTuc.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Tìm bài viết",
+       "dong": 25,
+       "tep": "features/news/CotTinTuc.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Từ khoá",
+       "dong": 26,
+       "tep": "features/news/CotTinTuc.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Tìm",
+       "dong": 27,
+       "tep": "features/news/CotTinTuc.tsx"
+      },
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "Bài viết liên quan",
+       "dong": 36,
+       "tep": "features/news/CotTinTuc.tsx"
+      },
+      {
+       "nhan": "Chữ trên link",
+       "chu": "Xem tất cả tin tức",
+       "dong": 39,
+       "tep": "features/news/CotTinTuc.tsx"
+      },
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "Chủ đề",
+       "dong": 44,
+       "tep": "features/news/CotTinTuc.tsx"
+      }
+     ]
+    },
+    {
+     "id": "TheViTri",
+     "ten": "Thẻ vị trí",
+     "mo": "",
+     "tep": [
+      "features/careers/TheViTri.tsx",
+      "features/careers/NhanTuyen.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "Kiosk AI **đang tuyển**",
+       "dong": 89,
+       "tep": "app/(site)/tin-tuc/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Xem tất cả",
+       "dong": 92,
+       "tep": "app/(site)/tin-tuc/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Địa điểm",
+       "dong": 10,
+       "tep": "features/careers/TheViTri.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Mức lương",
+       "dong": 11,
+       "tep": "features/careers/TheViTri.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Kinh nghiệm",
+       "dong": 12,
+       "tep": "features/careers/TheViTri.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Xem chi tiết",
+       "dong": 33,
+       "tep": "features/careers/TheViTri.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Tuyển gấp",
+       "dong": 23,
+       "tep": "features/careers/NhanTuyen.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Đang tuyển",
+       "dong": 23,
+       "tep": "features/careers/NhanTuyen.tsx"
+      }
+     ],
+     "muc": "tuyen-dung"
+    }
+   ]
+  },
+  {
+   "id": "tuyen-dung",
+   "ten": "Tuyển dụng",
+   "url": "/tuyen-dung",
+   "section": [
+    {
+     "id": "seo",
+     "ten": "SEO của trang",
+     "mo": "Không hiện trên trang: tiêu đề và mô tả khi trang hiện trên Google, khi chia sẻ link",
+     "tep": [
+      "app/(site)/tuyen-dung/page.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề trên Google",
+       "chu": "Tuyển dụng kỹ sư AI, lập trình, tư vấn giải pháp",
+       "dong": 0,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      },
+      {
+       "nhan": "Mô tả trên Google",
+       "chu": "Các vị trí đang tuyển tại Kiosk AI: kỹ sư AI, backend, frontend, triển khai, tư vấn giải pháp. Cùng làm AI cho công việc thật của doanh nghiệp.",
+       "dong": 0,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "NoiDungBanner",
+     "ten": "Banner đầu trang",
+     "mo": "Ảnh nền, tiêu đề trang (H1), câu dẫn, nút",
+     "tep": [
+      "components/ui/NoiDungBanner.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Gửi hồ sơ",
+       "dong": 36,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Điền form hoặc gửi CV, chúng tôi phản hồi trong 5 ngày làm việc.",
+       "dong": 36,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Trao đổi 30 phút",
+       "dong": 37,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Nói chuyện với trưởng nhóm về kinh nghiệm và mong muốn của bạn.",
+       "dong": 37,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Bài thực hành ngắn",
+       "dong": 38,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Một bài gần với việc thật, làm trong 2 đến 3 giờ, làm tại nhà.",
+       "dong": 38,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Gặp đội và nhận thư mời",
+       "dong": 39,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Gặp những người sẽ làm cùng, trao đổi thu nhập và ngày bắt đầu.",
+       "dong": 39,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      },
+      {
+       "nhan": "Mô tả ảnh (alt)",
+       "chu": "Văn phòng mở với cửa kính lớn, vài người đang làm việc tại bàn",
+       "dong": 50,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Tuyển dụng",
+       "dong": 52,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Cùng xây AI cho **công việc thật**",
+       "dong": 53,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Sản phẩm bạn làm ở Kiosk AI sẽ chạy trên phần mềm của bệnh viện, ngân hàng, cửa hàng và cơ quan nhà nước. Hồ sơ gửi về được phản hồi trong 5 ngày làm việc.",
+       "dong": 55,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "TimViec",
+     "ten": "Danh sách vị trí",
+     "mo": "Ô tìm, lọc, thẻ vị trí; vị trí lấy từ mục Tuyển dụng",
+     "tep": [
+      "features/careers/TimViec.tsx",
+      "features/careers/NutUngTuyen.tsx",
+      "features/careers/HopUngTuyen.tsx",
+      "features/careers/FormUngTuyen.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Nhãn",
+       "chu": "Tất cả",
+       "dong": 20,
+       "tep": "features/careers/TimViec.tsx"
+      },
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "{…} vị trí phù hợp",
+       "dong": 70,
+       "tep": "features/careers/TimViec.tsx"
+      },
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "{…} vị trí đang tuyển",
+       "dong": 70,
+       "tep": "features/careers/TimViec.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Xoá bộ lọc",
+       "dong": 74,
+       "tep": "features/careers/TimViec.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Tìm vị trí tuyển dụng",
+       "dong": 80,
+       "tep": "features/careers/TimViec.tsx"
+      },
+      {
+       "nhan": "Chữ (nhanO)",
+       "chu": "Tên vị trí",
+       "dong": 81,
+       "tep": "features/careers/TimViec.tsx"
+      },
+      {
+       "nhan": "Câu gợi ý",
+       "chu": "Ví dụ: kỹ sư AI",
+       "dong": 82,
+       "tep": "features/careers/TimViec.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Ngành nghề",
+       "dong": 90,
+       "tep": "features/careers/TimViec.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Kinh nghiệm",
+       "dong": 99,
+       "tep": "features/careers/TimViec.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Mức lương",
+       "dong": 107,
+       "tep": "features/careers/TimViec.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Phân trang vị trí",
+       "dong": 123,
+       "tep": "features/careers/TimViec.tsx"
+      },
+      {
+       "nhan": "Chữ (donVi)",
+       "chu": "vị trí",
+       "dong": 127,
+       "tep": "features/careers/TimViec.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Chưa có vị trí khớp với lựa chọn của bạn. Bạn có thể bỏ bớt điều kiện, hoặc gửi hồ sơ để chúng tôi liên hệ khi có vị trí phù hợp.",
+       "dong": 137,
+       "tep": "features/careers/TimViec.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Hiện chưa có vị trí nào đang mở. Bạn vẫn có thể gửi hồ sơ, chúng tôi sẽ liên hệ khi có vị trí phù hợp.",
+       "dong": 138,
+       "tep": "features/careers/TimViec.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Gửi hồ sơ",
+       "dong": 140,
+       "tep": "features/careers/TimViec.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chưa gửi được, bạn thử lại sau ít phút.",
+       "dong": 57,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "Đã nhận hồ sơ",
+       "dong": 67,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Cảm ơn bạn. Chúng tôi sẽ phản hồi trong 5 ngày làm việc.",
+       "dong": 69,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Đóng",
+       "dong": 71,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "Ứng tuyển",
+       "dong": 81,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Điền thông tin, chúng tôi phản hồi trong 5 ngày làm việc.",
+       "dong": 83,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Vị trí ứng tuyển",
+       "dong": 87,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Ứng tuyển chung, chưa chọn vị trí",
+       "dong": 88,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Nhãn ô nhập",
+       "chu": "Họ và tên",
+       "dong": 94,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Chữ gợi ý trong ô nhập",
+       "chu": "Nguyễn Văn A",
+       "dong": 95,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Nhãn ô nhập",
+       "chu": "Số điện thoại",
+       "dong": 98,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Chữ gợi ý trong ô nhập",
+       "chu": "ban@email.com",
+       "dong": 104,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Nhãn ô nhập",
+       "chu": "CV của bạn",
+       "dong": 107,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Chọn tệp PDF hoặc Word, tối đa 5 MB",
+       "dong": 117,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Nhãn ô nhập",
+       "chu": "Hoặc link hồ sơ",
+       "dong": 121,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Chữ gợi ý trong ô nhập",
+       "chu": "GitHub, LinkedIn, trang cá nhân",
+       "dong": 122,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Nhãn ô nhập",
+       "chu": "Giới thiệu ngắn",
+       "dong": 125,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Chữ gợi ý trong ô nhập",
+       "chu": "Bạn đã làm gì, muốn làm gì ở Kiosk AI",
+       "dong": 126,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tôi đồng ý để Kiosk AI lưu hồ sơ này để liên hệ tuyển dụng.",
+       "dong": 130,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Đang gửi...",
+       "dong": 139,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Gửi hồ sơ",
+       "dong": 139,
+       "tep": "features/careers/FormUngTuyen.tsx"
+      }
+     ],
+     "muc": "tuyen-dung"
+    },
+    {
+     "id": "KhoiViSao",
+     "ten": "Vì sao chọn Kiosk AI",
+     "mo": "Lý do làm việc tại Kiosk AI",
+     "tep": [
+      "features/careers/KhoiViSao.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Sản phẩm có người dùng thật",
+       "dong": 15,
+       "tep": "features/careers/KhoiViSao.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Việc bạn làm chạy ở bệnh viện, ngân hàng, cửa hàng và bộ phận một cửa, không nằm trong ngăn kéo.",
+       "dong": 16,
+       "tep": "features/careers/KhoiViSao.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Thu nhập rõ ràng",
+       "dong": 18,
+       "tep": "features/careers/KhoiViSao.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Lương theo năng lực, thưởng theo dự án, xét tăng lương hai lần mỗi năm.",
+       "dong": 18,
+       "tep": "features/careers/KhoiViSao.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Học liên tục",
+       "dong": 19,
+       "tep": "features/careers/KhoiViSao.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Ngân sách khoá học và hội thảo hằng năm, buổi chia sẻ kỹ thuật mỗi tuần.",
+       "dong": 19,
+       "tep": "features/careers/KhoiViSao.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Linh hoạt và khoẻ mạnh",
+       "dong": 22,
+       "tep": "features/careers/KhoiViSao.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Giờ làm linh hoạt, làm từ xa khi cần, bảo hiểm đầy đủ và khám sức khoẻ hằng năm.",
+       "dong": 23,
+       "tep": "features/careers/KhoiViSao.tsx"
+      },
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Vì sao chọn **Kiosk AI**",
+       "dong": 33,
+       "tep": "features/careers/KhoiViSao.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Đội nhỏ, việc thật, người dùng thật. Bạn thấy rõ phần mình làm đi đến đâu.",
+       "dong": 34,
+       "tep": "features/careers/KhoiViSao.tsx"
+      },
+      {
+       "nhan": "Mô tả ảnh (alt)",
+       "chu": "Nhóm nhân viên cùng xem phần mềm trên máy tính",
+       "dong": 40,
+       "tep": "features/careers/KhoiViSao.tsx"
+      },
+      {
+       "nhan": "Chú thích ảnh",
+       "chu": "Ảnh minh hoạ",
+       "dong": 45,
+       "tep": "features/careers/KhoiViSao.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Phúc lợi",
+       "dong": 47,
+       "tep": "features/careers/KhoiViSao.tsx"
+      }
+     ]
+    },
+    {
+     "id": "DaiBuoc",
+     "ten": "Các bước",
+     "mo": "Dải các bước đánh số",
+     "tep": [
+      "components/ui/DaiBuoc.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Quy trình **tuyển dụng**",
+       "dong": 66,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Bốn bước, thường xong trong khoảng hai tuần.",
+       "dong": 67,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Các bước tuyển dụng",
+       "dong": 69,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "KhoiKeuGoi",
+     "ten": "Kêu gọi liên hệ",
+     "mo": "Dải cuối trang với câu kêu gọi và nút",
+     "tep": [
+      "components/ui/KhoiKeuGoi.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề",
+       "chu": "Chưa thấy vị trí phù hợp?",
+       "dong": 73,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Gửi hồ sơ cho chúng tôi. Khi có vị trí hợp với bạn, chúng tôi sẽ liên hệ trước.",
+       "dong": 74,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "HopUngTuyen",
+     "ten": "Form ứng tuyển",
+     "mo": "Hộp nộp hồ sơ",
+     "tep": [
+      "features/careers/HopUngTuyen.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Tìm hiểu Kiosk AI",
+       "dong": 78,
+       "tep": "app/(site)/tuyen-dung/page.tsx"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tuyen-dung-chi-tiet",
+   "ten": "Trang chi tiết vị trí",
+   "url": "/tuyen-dung/[slug]",
+   "section": [
+    {
+     "id": "seo",
+     "ten": "SEO của trang",
+     "mo": "Không hiện trên trang: tiêu đề và mô tả khi trang hiện trên Google, khi chia sẻ link",
+     "tep": [
+      "app/(site)/tuyen-dung/[slug]/page.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề trên Google",
+       "chu": "Không tìm thấy vị trí",
+       "dong": 0,
+       "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "NoiDungBanner",
+     "ten": "Banner đầu trang",
+     "mo": "Ảnh nền, tiêu đề trang (H1), câu dẫn, nút",
+     "tep": [
+      "components/ui/NoiDungBanner.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Mô tả",
+       "chu": "Kiosk AI tuyển {…} tại {…}, kinh nghiệm: {…}. {…}.",
+       "dong": 41,
+       "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Mô tả công việc",
+       "dong": 63,
+       "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Yêu cầu",
+       "dong": 64,
+       "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Điểm cộng",
+       "dong": 65,
+       "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Tên",
+       "chu": "Quyền lợi",
+       "dong": 66,
+       "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Mô tả ảnh (alt)",
+       "chu": "Văn phòng mở với cửa kính lớn, vài người đang làm việc tại bàn",
+       "dong": 74,
+       "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Tuyển dụng",
+       "dong": 77,
+       "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Mô tả",
+       "chu": "Ngành {…}, làm việc tại {…}. Nhận hồ sơ đến hết ngày {…}.",
+       "dong": 83,
+       "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "DsThongTin",
+     "ten": "Thông tin vị trí",
+     "mo": "Lương, địa điểm, hạn nộp",
+     "tep": [
+      "features/careers/MucThongTin.tsx",
+      "features/careers/hinh-thuc.ts"
+     ],
+     "truong": [
+      {
+       "nhan": "Mô tả",
+       "chu": "Ngành {…}, làm việc tại {…}. Nhận hồ sơ đến hết ngày {…}.",
+       "dong": 83,
+       "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Thu nhập",
+       "dong": 60,
+       "tep": "features/careers/MucThongTin.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Khu vực",
+       "dong": 61,
+       "tep": "features/careers/MucThongTin.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Kinh nghiệm",
+       "dong": 62,
+       "tep": "features/careers/MucThongTin.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Hình thức",
+       "dong": 63,
+       "tep": "features/careers/MucThongTin.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Ngành nghề",
+       "dong": 64,
+       "tep": "features/careers/MucThongTin.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Hạn nộp",
+       "dong": 65,
+       "tep": "features/careers/MucThongTin.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Toàn thời gian",
+       "dong": 7,
+       "tep": "features/careers/hinh-thuc.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bán thời gian",
+       "dong": 8,
+       "tep": "features/careers/hinh-thuc.ts"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Thực tập",
+       "dong": 9,
+       "tep": "features/careers/hinh-thuc.ts"
+      }
+     ]
+    },
+    {
+     "id": "NutUngTuyen",
+     "ten": "Nút ứng tuyển",
+     "mo": "",
+     "tep": [
+      "features/careers/NutUngTuyen.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Thông tin chung",
+       "dong": 98,
+       "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "NutChepLink",
+     "ten": "Nút chép link",
+     "mo": "",
+     "tep": [
+      "features/careers/NutChepLink.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Ứng tuyển ngay",
+       "dong": 103,
+       "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đã chép link",
+       "dong": 19,
+       "tep": "features/careers/NutChepLink.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Máy không cho chép",
+       "dong": 19,
+       "tep": "features/careers/NutChepLink.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Chép link gửi bạn bè",
+       "dong": 19,
+       "tep": "features/careers/NutChepLink.tsx"
+      }
+     ]
+    },
+    {
+     "id": "TheViTri",
+     "ten": "Thẻ vị trí",
+     "mo": "",
+     "tep": [
+      "features/careers/TheViTri.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "Cách ứng tuyển",
+       "dong": 123,
+       "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Bấm Ứng tuyển ngay, điền thông tin và đính kèm CV trước ngày {…}. Chúng tôi phản hồi trong 5 ngày làm việc.",
+       "dong": 125,
+       "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "Vị trí khác",
+       "dong": 139,
+       "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Xem tất cả",
+       "dong": 141,
+       "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
+      }
+     ],
+     "muc": "tuyen-dung"
+    }
+   ]
+  },
+  {
+   "id": "tim-kiem",
+   "ten": "Tìm kiếm",
+   "url": "/tim-kiem",
+   "section": [
+    {
+     "id": "seo",
+     "ten": "SEO của trang",
+     "mo": "Không hiện trên trang: tiêu đề và mô tả khi trang hiện trên Google, khi chia sẻ link",
+     "tep": [
+      "app/(site)/tim-kiem/page.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề trên Google",
+       "chu": "Tìm kiếm",
+       "dong": 0,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      },
+      {
+       "nhan": "Mô tả trên Google",
+       "chu": "Tìm bài viết, giải pháp, video, vị trí tuyển dụng và chính sách trên web Kiosk AI.",
+       "dong": 0,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "TheViTri",
+     "ten": "Thẻ vị trí",
+     "mo": "",
+     "tep": [
+      "features/careers/TheViTri.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Mô tả",
+       "chu": "Xem nhanh sáu giải pháp AI của Kiosk AI.",
+       "dong": 58,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Bài viết",
+       "dong": 90,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Giải pháp dịch vụ",
+       "dong": 93,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Video",
+       "dong": 97,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Tuyển dụng",
+       "dong": 98,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      }
+     ],
+     "muc": "tuyen-dung"
+    },
+    {
+     "id": "TabKetQua",
+     "ten": "Kết quả tìm kiếm",
+     "mo": "Các tab kết quả",
+     "tep": [
+      "features/search/TabKetQua.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Nhãn",
+       "chu": "Chính sách",
+       "dong": 101,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Tìm kiếm",
+       "dong": 115,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      },
+      {
+       "nhan": "Tiêu đề trang (H1)",
+       "chu": "Tìm kiếm theo từ khoá **“{…}”**",
+       "dong": 122,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Có {…} kết quả.",
+       "dong": 127,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Chưa có kết quả nào khớp.",
+       "dong": 128,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Gõ từ khoá để tìm bài viết, giải pháp, video, vị trí tuyển dụng và chính sách.",
+       "dong": 129,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Từ khoá",
+       "dong": 134,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      },
+      {
+       "nhan": "Chữ gợi ý trong ô nhập",
+       "chu": "Tìm từ khoá khác",
+       "dong": 143,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Tìm",
+       "dong": 149,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Thử từ ngắn hơn, hoặc một trong các từ hay tìm:",
+       "dong": 158,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Từ hay tìm:",
+       "dong": 158,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Hỏi chuyên viên tư vấn",
+       "dong": 160,
+       "tep": "app/(site)/tim-kiem/page.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Nhóm kết quả",
+       "dong": 62,
+       "tep": "features/search/TabKetQua.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Không có kết quả nào ở mục này.",
+       "dong": 114,
+       "tep": "features/search/TabKetQua.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Phân trang {…}",
+       "dong": 117,
+       "tep": "features/search/TabKetQua.tsx"
+      },
+      {
+       "nhan": "Chữ (donVi)",
+       "chu": "kết quả",
+       "dong": 121,
+       "tep": "features/search/TabKetQua.tsx"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chinh-sach-khung",
+   "ten": "Trang chính sách (khung chung)",
+   "url": "/[chinh-sach]",
+   "section": [
+    {
+     "id": "seo",
+     "ten": "SEO của trang",
+     "mo": "Không hiện trên trang: tiêu đề và mô tả khi trang hiện trên Google, khi chia sẻ link",
+     "tep": [
+      "app/(site)/[chinhSach]/page.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề trên Google",
+       "chu": "Không tìm thấy trang",
+       "dong": 0,
+       "tep": "app/(site)/[chinhSach]/page.tsx"
+      }
+     ]
+    },
+    {
+     "id": "DauChinhSach",
+     "ten": "Đầu trang chính sách",
+     "mo": "Banner, tiêu đề, ba ý chính",
+     "tep": [
+      "features/policies/DauChinhSach.tsx",
+      "features/policies/ChuChinhSach.tsx",
+      "features/policies/HinhHaiLop.tsx",
+      "features/policies/net-hai-lop.ts",
+      "features/policies/NutIn.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Chữ",
+       "chu": "Áp dụng từ {…}",
+       "dong": 32,
+       "tep": "features/policies/DauChinhSach.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Cập nhật {…}",
+       "dong": 33,
+       "tep": "features/policies/DauChinhSach.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Ý chính",
+       "dong": 41,
+       "tep": "features/policies/DauChinhSach.tsx"
+      },
+      {
+       "nhan": "Chữ hiện khi rê chuột",
+       "chu": "Thông tin tạm, chờ chốt",
+       "dong": 18,
+       "tep": "features/policies/ChuChinhSach.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "In hoặc lưu PDF",
+       "dong": 16,
+       "tep": "features/policies/NutIn.tsx"
+      }
+     ]
+    },
+    {
+     "id": "KhungMucLuc",
+     "ten": "Mục lục",
+     "mo": "Cột mục lục bên trái",
+     "tep": [
+      "features/policies/KhungMucLuc.tsx",
+      "features/policies/id-muc.ts"
+     ],
+     "truong": [
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Tóm tắt nội dung",
+       "dong": 25,
+       "tep": "features/policies/KhungMucLuc.tsx"
+      }
+     ]
+    },
+    {
+     "id": "KhoiNoiDung",
+     "ten": "Nội dung chính sách",
+     "mo": "Các mục, sửa ở mục Chính sách",
+     "tep": [
+      "features/policies/blocks/KhoiNoiDung.tsx",
+      "features/policies/blocks/KhoiBang.tsx",
+      "features/policies/blocks/kieu.ts",
+      "features/policies/blocks/NhanMau.tsx",
+      "features/policies/blocks/KhoiHinhVe.tsx",
+      "features/policies/blocks/KhoiTaiKhoan.tsx",
+      "features/policies/NutChep.tsx",
+      "features/policies/blocks/KhoiThe.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Giờ làm việc",
+       "dong": 82,
+       "tep": "features/policies/blocks/KhoiNoiDung.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Bảng: {…}",
+       "dong": 47,
+       "tep": "features/policies/blocks/KhoiBang.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Các mốc thời gian",
+       "dong": 27,
+       "tep": "features/policies/blocks/KhoiHinhVe.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Thời hạn theo từng yêu cầu",
+       "dong": 58,
+       "tep": "features/policies/blocks/KhoiHinhVe.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "{…} ngày",
+       "dong": 65,
+       "tep": "features/policies/blocks/KhoiHinhVe.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "thêm {…}",
+       "dong": 68,
+       "tep": "features/policies/blocks/KhoiHinhVe.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Thời hạn thực hiện",
+       "dong": 77,
+       "tep": "features/policies/blocks/KhoiHinhVe.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Số ngày gia hạn tối đa, chỉ một lần",
+       "dong": 81,
+       "tep": "features/policies/blocks/KhoiHinhVe.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Các đợt thanh toán",
+       "dong": 95,
+       "tep": "features/policies/blocks/KhoiHinhVe.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Đợt {…}",
+       "dong": 109,
+       "tep": "features/policies/blocks/KhoiHinhVe.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Đoạn chat mẫu",
+       "dong": 132,
+       "tep": "features/policies/blocks/KhoiHinhVe.tsx"
+      },
+      {
+       "nhan": "Chú thích ảnh",
+       "chu": "Ví dụ minh hoạ",
+       "dong": 151,
+       "tep": "features/policies/blocks/KhoiHinhVe.tsx"
+      },
+      {
+       "nhan": "Chữ",
+       "chu": "Tài khoản công ty",
+       "dong": 18,
+       "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Số tài khoản",
+       "dong": 21,
+       "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Chép số tài khoản",
+       "dong": 26,
+       "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Chủ tài khoản",
+       "dong": 31,
+       "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Ngân hàng",
+       "dong": 37,
+       "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
+      },
+      {
+       "nhan": "Tiêu đề thẻ (H3)",
+       "chu": "Nội dung chuyển khoản",
+       "dong": 45,
+       "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Ghi theo thứ tự này để chúng tôi nhận ra khoản tiền ngay.",
+       "dong": 46,
+       "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Đã chép số tài khoản.",
+       "dong": 13,
+       "tep": "features/policies/NutChep.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Trình duyệt không cho chép, bạn chọn số rồi chép tay giúp.",
+       "dong": 15,
+       "tep": "features/policies/NutChep.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Chép",
+       "dong": 26,
+       "tep": "features/policies/NutChep.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Các bước",
+       "dong": 14,
+       "tep": "features/policies/blocks/KhoiThe.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "Bước {…}: {…}",
+       "dong": 14,
+       "tep": "features/policies/blocks/KhoiThe.tsx"
+      },
+      {
+       "nhan": "Đoạn văn",
+       "chu": "Bước {…}",
+       "dong": 20,
+       "tep": "features/policies/blocks/KhoiThe.tsx"
+      },
+      {
+       "nhan": "Chữ trên trang",
+       "chu": "và",
+       "dong": 143,
+       "tep": "features/policies/blocks/KhoiThe.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Kênh hỗ trợ",
+       "dong": 177,
+       "tep": "features/policies/blocks/KhoiThe.tsx"
+      }
+     ],
+     "muc": "chinh-sach"
+    },
+    {
+     "id": "KhoiBaiLienQuan",
+     "ten": "Bài liên quan",
+     "mo": "Cuối trang chính sách",
+     "tep": [
+      "features/policies/KhoiBaiLienQuan.tsx"
+     ],
+     "truong": [
+      {
+       "nhan": "Tiêu đề section (H2)",
+       "chu": "Bài viết **liên quan**",
+       "dong": 19,
+       "tep": "features/policies/KhoiBaiLienQuan.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Xem tất cả",
+       "dong": 22,
+       "tep": "features/policies/KhoiBaiLienQuan.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Bài viết liên quan",
+       "dong": 25,
+       "tep": "features/policies/KhoiBaiLienQuan.tsx"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
