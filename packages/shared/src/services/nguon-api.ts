@@ -1,15 +1,18 @@
 import type {
   BaiViet,
   ChinhSach,
+  DuLieuChung,
   DuLieuTrangChu,
   GiaiPhap,
   KetQuaGui,
   KetQuaGuiTuVan,
+  KemForm,
   ViTriTuyenDung,
 } from "../types";
+import { O_BAY, O_MO_FORM } from "../utils/chong-spam";
 import type { NguonDuLieu } from "./nguon-du-lieu";
 
-/** Envelope backend dự kiến, cùng quy ước với ERP: { data } hoặc { error }. */
+/** Envelope của backend, cùng quy ước với ERP: { data } hoặc { error }. */
 interface PhanHoiThanhCong<T> {
   data: T;
 }
@@ -34,12 +37,24 @@ export class LoiApi extends Error {
 export type TuyChonFetch = RequestInit & Record<string, unknown>;
 
 export interface CauHinhNguonApi {
-  /** vd "https://api.<domain-kiosk>/v1", không có "/" cuối. */
+  /** Gốc cổng công khai của backend, vd "https://api.<domain-kiosk>/website/cong", không có "/" cuối. */
   urlGoc: string;
   tuyChonMacDinh?: TuyChonFetch;
 }
 
-/** Nguồn dữ liệu từ backend. Khung sẵn, bật khi có backend (NEXT_PUBLIC_NGUON_DU_LIEU=api). */
+/** Trường kèm theo thân gửi đi: tên ô bẫy, ô mốc mở form theo đúng tên backend kiểm (utils/chong-spam). */
+function truongKem(kem: KemForm | undefined): Record<string, string | number | boolean> {
+  const ra: Record<string, string | number | boolean> = {};
+  if (!kem) return ra;
+  if (kem.nguon) ra.nguon = kem.nguon;
+  if (kem.trang) ra.trang = kem.trang;
+  if (kem.dongY !== undefined) ra.dongY = kem.dongY;
+  if (kem.moLuc) ra[O_MO_FORM] = kem.moLuc;
+  if (kem.bay) ra[O_BAY] = kem.bay;
+  return ra;
+}
+
+/** Nguồn dữ liệu của web: đọc, gửi qua cổng công khai /website/cong của apps/api. */
 export function taoNguonApi({ urlGoc, tuyChonMacDinh }: CauHinhNguonApi): NguonDuLieu {
   async function goi<T>(duongDan: string, tuyChon?: TuyChonFetch): Promise<T> {
     const res = await fetch(`${urlGoc}${duongDan}`, {
@@ -74,14 +89,21 @@ export function taoNguonApi({ urlGoc, tuyChonMacDinh }: CauHinhNguonApi): NguonD
     layDanhSachChinhSach: () => goi<ChinhSach[]>("/chinh-sach"),
     layChinhSach: (slug) => goiHoacNull<ChinhSach>(`/chinh-sach/${encodeURIComponent(slug)}`),
     layViTriTuyenDung: () => goi<ViTriTuyenDung[]>("/tuyen-dung"),
-    guiYeuCauTuVan: (yeuCau) =>
-      goi<KetQuaGuiTuVan>("/lien-he", { method: "POST", body: JSON.stringify(yeuCau), cache: "no-store" }),
-    dangKyNhanTin: (email) =>
-      goi<KetQuaGui>("/nhan-tin", { method: "POST", body: JSON.stringify({ email }), cache: "no-store" }),
-    guiHoSoUngTuyen: (hoSo) => {
+    layDuLieuChung: () => goi<DuLieuChung>("/chung"),
+    guiYeuCauTuVan: (yeuCau, kem) =>
+      goi<KetQuaGuiTuVan>("/lien-he", { method: "POST", body: JSON.stringify({ ...yeuCau, ...truongKem(kem) }), cache: "no-store" }),
+    dangKyNhanTin: (email, kem) =>
+      goi<KetQuaGui>("/nhan-tin", { method: "POST", body: JSON.stringify({ email, ...truongKem(kem) }), cache: "no-store" }),
+    guiHoSoUngTuyen: (hoSo, kem) => {
+      // Phần chữ trước, tệp CV cuối cùng: backend đọc lần lượt, gặp tệp là đã có đủ thông tin để kiểm.
       const form = new FormData();
-      for (const [khoa, giaTri] of Object.entries(hoSo)) if (giaTri) form.append(khoa, giaTri);
+      for (const [khoa, giaTri] of Object.entries({ ...truongKem(kem), ...hoSo }))
+        if (khoa !== "cv" && giaTri !== undefined && giaTri !== "") form.append(khoa, String(giaTri));
+      if (hoSo.cv) form.append("cv", hoSo.cv);
       return goi<KetQuaGui>("/tuyen-dung/ho-so", { method: "POST", body: form, cache: "no-store" });
+    },
+    demLuotXem: async (slug) => {
+      await goi<unknown>(`/tin-tuc/${encodeURIComponent(slug)}/xem`, { method: "POST", body: "{}", cache: "no-store" });
     },
   };
 }

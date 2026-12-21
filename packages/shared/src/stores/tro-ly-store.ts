@@ -1,10 +1,10 @@
 import { create } from "zustand";
-import { CHU_TRO_LY } from "../data/tro-ly";
+import { chuTroLy } from "../data/tro-ly";
 import type { LienHeTroLy, TinNhanTroLy } from "../types/tro-ly";
 
 let dem = 0;
 const taoId = () => `tn-${++dem}`;
-const tinNhanMoDau = (): TinNhanTroLy[] => CHU_TRO_LY.loiChao.map((t) => ({ ...t, id: taoId(), vaiTro: "tro-ly" }));
+const tinNhanMoDau = (): TinNhanTroLy[] => chuTroLy().loiChao.map((t) => ({ ...t, id: taoId(), vaiTro: "tro-ly" }));
 
 export type TinNhanMoi = Omit<TinNhanTroLy, "id">;
 

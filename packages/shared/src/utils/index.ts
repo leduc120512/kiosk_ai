@@ -7,3 +7,7 @@ export * from "./tin-tuc";
 export * from "./tuyen-dung";
 export * from "./uoc-tinh";
 export * from "./tim-kiem";
+export * from "./chu-web";
+export * from "./chong-spam";
+export * from "./website";
+export * from "./chu-chay";

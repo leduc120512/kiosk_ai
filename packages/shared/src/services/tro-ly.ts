@@ -1,6 +1,6 @@
-import { CAU_HINH_SITE } from "../data/site";
-import { CHU_TRO_LY } from "../data/tro-ly";
+import { chuTroLy } from "../data/tro-ly";
 import type { CauHinhSite, DuLieuTrangChu, GiaiPhap, HanhDongTroLy, TraLoiTroLy } from "../types";
+import { laySite } from "../utils/chu-chay";
 import { dienMau as dien } from "../utils/dinh-dang";
 import { boDau } from "../utils/tim-chu";
 import type { NguonDuLieu } from "./nguon-du-lieu";
@@ -19,7 +19,7 @@ interface MucKienThuc {
   traLoi: TraLoiTroLy;
 }
 
-const { traLoi: MAU, tuKhoa: TU_KHOA, goiY: GOI_Y } = CHU_TRO_LY;
+type ChuTroLy = ReturnType<typeof chuTroLy>;
 
 /** Chữ thường, bỏ dấu, chỉ giữ chữ và số, cách nhau một dấu cách, có dấu cách hai đầu để so cả cụm từ. */
 const chuanHoa = (v: string) => ` ${boDau(v).replace(/[^a-z0-9]+/g, " ").trim()} `;
@@ -31,13 +31,19 @@ const thuongDau = (v: string) => (/^\p{Lu}{2}/u.test(v) ? v : v.charAt(0).toLoca
 const coSo = (v: string) => /\d/.test(v);
 const coEmail = (v: string) => v.includes("@");
 
-const LIEN_HE: HanhDongTroLy = { kieu: "lien-he", nhan: MAU.deLaiSo };
+/** Câu trả lời khi không khớp mục nào (chữ đang dùng, gọi lúc trả lời). */
+export function traLoiChuaHieu(): TraLoiTroLy {
+  const { traLoi: MAU, goiY: GOI_Y } = chuTroLy();
+  return { ...MAU.chuaHieu, hanhDong: [{ kieu: "lien-he", nhan: MAU.deLaiSo }], goiY: GOI_Y };
+}
 
-/** Câu trả lời khi không khớp mục nào. */
-export const TRA_LOI_CHUA_HIEU: TraLoiTroLy = { ...MAU.chuaHieu, hanhDong: [LIEN_HE], goiY: GOI_Y };
-
-/** Dựng bảng kiến thức từ dữ liệu của web. Thứ tự trong mảng là thứ tự ưu tiên khi bằng điểm. */
-function taoKienThuc(dsGiaiPhap: GiaiPhap[], trangChu: DuLieuTrangChu, site: CauHinhSite): MucKienThuc[] {
+/**
+ * Dựng bảng kiến thức từ dữ liệu của web và chữ của trợ lý đang dùng (`chuTroLy()`, đã qua chữ sửa ở quản trị).
+ * Thứ tự trong mảng là thứ tự ưu tiên khi bằng điểm.
+ */
+function taoKienThuc(dsGiaiPhap: GiaiPhap[], trangChu: DuLieuTrangChu, site: CauHinhSite, chuTl: ChuTroLy): MucKienThuc[] {
+  const { traLoi: MAU, tuKhoa: TU_KHOA, goiY: GOI_Y } = chuTl;
+  const LIEN_HE: HanhDongTroLy = { kieu: "lien-he", nhan: MAU.deLaiSo };
   const ds: MucKienThuc[] = [];
   const cauHoi = (id: string) => trangChu.cauHoi.find((c) => c.id === id);
   const { lienHe } = site;
@@ -210,11 +216,19 @@ function chonMuc(q: string, ds: MucKienThuc[]): MucKienThuc | null {
 /**
  * Trợ lý tĩnh: lấy dữ liệu qua nguồn dữ liệu của web (tĩnh hoặc API), dựng bảng kiến thức một lần,
  * rồi dò từ khoá không dấu để chọn câu trả lời. Không gọi dịch vụ ngoài, chưa có AI thật.
+ * `site` bỏ trống: lấy thông tin chung đang dùng (`laySite()`) lúc dựng bảng. Bảng dựng lại khi chữ hoặc thông tin chung đổi.
  */
-export function taoTroLyTinh(nguon: NguonDuLieu, site: CauHinhSite = CAU_HINH_SITE): TroLy {
+export function taoTroLyTinh(nguon: NguonDuLieu, site?: CauHinhSite): TroLy {
   let kienThuc: Promise<MucKienThuc[]> | null = null;
-  const napKienThuc = () =>
-    (kienThuc ??= Promise.all([nguon.layDanhSachGiaiPhap(), nguon.layTrangChu()]).then(([gp, tc]) => taoKienThuc(gp, tc, site)));
+  let theo: { chu: ChuTroLy; site: CauHinhSite } | null = null;
+  const napKienThuc = () => {
+    const hienTai = { chu: chuTroLy(), site: site ?? laySite() };
+    if (!theo || theo.chu !== hienTai.chu || theo.site !== hienTai.site) {
+      theo = hienTai;
+      kienThuc = null;
+    }
+    return (kienThuc ??= Promise.all([nguon.layDanhSachGiaiPhap(), nguon.layTrangChu()]).then(([gp, tc]) => taoKienThuc(gp, tc, hienTai.site, hienTai.chu)));
+  };
 
   return {
     async traLoi(cauHoi) {
@@ -224,11 +238,11 @@ export function taoTroLyTinh(nguon: NguonDuLieu, site: CauHinhSite = CAU_HINH_SI
       } catch {
         // Nguồn dữ liệu lỗi (API): lần sau thử nạp lại.
         kienThuc = null;
-        return TRA_LOI_CHUA_HIEU;
+        return traLoiChuaHieu();
       }
       const q = chuanHoa(cauHoi);
       const tot = chonMuc(q, ds);
-      if (!tot) return TRA_LOI_CHUA_HIEU;
+      if (!tot) return traLoiChuaHieu();
       // "Muốn tư vấn kiosk": trả lời kèm form, chủ đề lấy từ phần còn lại của câu (bỏ các cụm "muốn tư vấn", "gọi lại"...,
       // để "gọi lại" không bị hiểu là "gói").
       if (tot.traLoi.moFormSo && !tot.traLoi.chuDe) {

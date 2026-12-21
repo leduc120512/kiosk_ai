@@ -46,3 +46,10 @@ export interface CauHinhSite {
   /** Video giới thiệu chung: ảnh đầu trang Giới thiệu và banner trang Giải pháp. Bỏ trống thì hai chỗ đó không có nút xem video. */
   videoGioiThieu?: Video;
 }
+
+/** Dữ liệu chung cả web lấy từ backend: chữ đã sửa ở quản trị (khoá là chữ gốc đã chuẩn hoá), thông tin chung đã xuất bản. */
+export interface DuLieuChung {
+  chu: Record<string, string>;
+  /** null: chưa có bản trong quản trị, web dùng CAU_HINH_SITE trong code. */
+  site: CauHinhSite | null;
+}

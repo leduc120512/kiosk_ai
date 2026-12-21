@@ -3,7 +3,9 @@ import type {
   ChinhSach,
   DuLieuTrangChu,
   GiaiPhap,
+  DuLieuChung,
   HoSoUngTuyen,
+  KemForm,
   KetQuaGui,
   KetQuaGuiTuVan,
   ViTriTuyenDung,
@@ -11,8 +13,8 @@ import type {
 } from "../types";
 
 /**
- * Hợp đồng lấy dữ liệu. Page và component CHỈ gọi qua interface này,
- * không import thẳng data tĩnh, để sau đổi sang backend không phải sửa giao diện.
+ * Hợp đồng lấy dữ liệu của web khách. Page và component CHỈ gọi qua interface này; bản cài là `taoNguonApi`
+ * (cổng công khai /website/cong của apps/api). App mobile sau này dùng lại đúng hợp đồng này.
  */
 export interface NguonDuLieu {
   layTrangChu(): Promise<DuLieuTrangChu>;
@@ -25,9 +27,11 @@ export interface NguonDuLieu {
   layChinhSach(slug: string): Promise<ChinhSach | null>;
   /** Chỉ trả vị trí còn hạn nộp. */
   layViTriTuyenDung(): Promise<ViTriTuyenDung[]>;
-  guiYeuCauTuVan(yeuCau: YeuCauTuVan): Promise<KetQuaGuiTuVan>;
-  dangKyNhanTin(email: string): Promise<KetQuaGui>;
-  guiHoSoUngTuyen(hoSo: HoSoUngTuyen): Promise<KetQuaGui>;
+  /** Chữ đã sửa ở quản trị và thông tin chung (tên, liên hệ, menu, chân trang). */
+  layDuLieuChung(): Promise<DuLieuChung>;
+  guiYeuCauTuVan(yeuCau: YeuCauTuVan, kem?: KemForm): Promise<KetQuaGuiTuVan>;
+  dangKyNhanTin(email: string, kem?: KemForm): Promise<KetQuaGui>;
+  guiHoSoUngTuyen(hoSo: HoSoUngTuyen, kem?: KemForm): Promise<KetQuaGui>;
+  /** Báo đã mở bài viết (cộng lượt xem, backend tự bỏ lượt xem lại). */
+  demLuotXem(slug: string): Promise<void>;
 }
-
-export type KieuNguonDuLieu = "tinh" | "api";

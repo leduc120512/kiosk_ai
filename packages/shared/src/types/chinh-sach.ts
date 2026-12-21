@@ -6,7 +6,7 @@
  * - `{ho-tro-bao-hanh|chính sách hỗ trợ}`: link sang trang chính sách khác (slug, rồi tới chữ hiện ra).
  */
 
-/** Khoá biểu tượng hai lớp màu, web vẽ ở features/chinh-sach/HinhHaiLop.tsx. */
+/** Khoá biểu tượng hai lớp màu, web vẽ ở features/policies/HinhHaiLop.tsx. */
 export type KhoaHinh =
   | "an"
   | "bieudo"

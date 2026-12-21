@@ -1,7 +1,7 @@
 import type { GiaiPhap } from "../types";
 import { VIDEO_GIAI_PHAP } from "./video";
 
-/** Sáu giải pháp, nội dung lấy theo bản preview giai-phap-dich-vu.html. Thứ tự ở đây là thứ tự hiện trên trang. */
+/** Sáu giải pháp: bản nạp lần đầu vào MongoDB (sau đó sửa ở quản trị, Trang > Giải pháp). Thứ tự ở đây là thứ tự lúc nạp. */
 export const DS_GIAI_PHAP: GiaiPhap[] = [
   {
     slug: "tro-ly-ai-trong-phan-mem",

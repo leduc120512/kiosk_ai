@@ -1,7 +1,7 @@
 import type { ViTriTuyenDung } from "../types";
 
 /**
- * Phần chung của tin mẫu. diaDiem tạm theo trụ sở, hanNop và `luong` từng vị trí là số tạm, chờ nhân sự chốt.
+ * Phần chung của các vị trí nạp lần đầu (ẩn khỏi Google tới khi nhân sự chốt). diaDiem tạm theo trụ sở, hanNop và `luong` từng vị trí là số tạm, chờ nhân sự chốt.
  * Tạm để mọi vị trí "Tuyển gấp"; vị trí nào không gấp thì ghi `tuyenGap: false` ngay trong vị trí đó.
  */
 const MAU = {
@@ -9,10 +9,10 @@ const MAU = {
   hinhThuc: "toan-thoi-gian",
   hanNop: "2027-01-31",
   tuyenGap: true,
-  banMau: true,
+  khongIndex: true,
 } satisfies Partial<ViTriTuyenDung>;
 
-/** Bảy vị trí, nội dung lấy theo bản preview tuyen-dung.html. */
+/** Bảy vị trí nạp lần đầu vào MongoDB (sau đó sửa ở quản trị, mục Tuyển dụng). */
 export const DS_VI_TRI_TUYEN_DUNG: ViTriTuyenDung[] = [
   {
     ...MAU,

@@ -1,5 +1,7 @@
 import type { NhuCauTuVan } from "../types/lien-he";
+import type { DuLieuChung } from "../types/site";
 import type { TraLoiTroLy } from "../types/tro-ly";
+import { BIEN_CHUNG, dichSau } from "../utils/chu-chay";
 import { CAU_HINH_SITE } from "./site";
 
 /**
@@ -234,3 +236,16 @@ export const CHU_TRO_LY = {
     } as Record<string, string[]>,
   },
 };
+
+let nhoChu: { bang: DuLieuChung["chu"] | undefined; chu: typeof CHU_TRO_LY } | null = null;
+
+/**
+ * Chữ của trợ lý đang dùng: CHU_TRO_LY qua `dichSau()` (ô đã sửa ở quản trị thay chữ gốc). Gọi lúc chạy (trong component,
+ * trong hàm), không gọi ở đầu module: bảng chữ đã sửa chỉ có sau khi nạp. Nhớ theo bảng chữ đang dùng, bảng đổi thì dịch lại.
+ * Giá trị so sánh ("Cần tư vấn về": nhuCauTheoChuDe, nhuCauMacDinh) đọc thẳng CHU_TRO_LY, không qua hàm này.
+ */
+export function chuTroLy(): typeof CHU_TRO_LY {
+  const bang = (globalThis as { [BIEN_CHUNG]?: DuLieuChung })[BIEN_CHUNG]?.chu;
+  if (!nhoChu || nhoChu.bang !== bang) nhoChu = { bang, chu: dichSau(CHU_TRO_LY) };
+  return nhoChu.chu;
+}

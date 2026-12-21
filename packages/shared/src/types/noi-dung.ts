@@ -161,8 +161,8 @@ export interface BaiViet {
   phutDoc: number;
   /** Bài to ở đầu trang Tin tức. */
   noiBat?: boolean;
-  /** Bài mẫu, chưa biên tập: vẫn xem được nhưng không cho Google lập chỉ mục, không vào sitemap. */
-  banMau?: boolean;
+  /** Ẩn khỏi Google: vẫn xem được trên web nhưng có noindex, không vào sitemap (bài chưa biên tập xong, bài nội bộ). */
+  khongIndex?: boolean;
   /** ISO 8601. */
   ngayDang: string;
   tacGia: string;
@@ -186,8 +186,8 @@ export interface ViTriTuyenDung {
   diemCong: string[];
   /** Cần người ngay: nhãn "Tuyển gấp" (đỏ, chấm nhấp nháy) thay "Đang tuyển", và được xếp lên đầu danh sách. */
   tuyenGap?: boolean;
-  /** Tin mẫu, chờ nhân sự chốt. */
-  banMau?: boolean;
+  /** Ẩn khỏi Google: có noindex, không vào sitemap (tin chưa chốt lương, hạn nộp). */
+  khongIndex?: boolean;
 }
 
 export interface DuLieuTrangChu {
