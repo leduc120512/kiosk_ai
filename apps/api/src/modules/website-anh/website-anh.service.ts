@@ -3,10 +3,10 @@ import path from "node:path";
 import type { Filter } from "mongodb";
 import type { AnhLuu } from "@kiosk-ai/shared/types";
 import { taoSlug } from "@kiosk-ai/shared/utils";
-import { bang } from "../../db/collections.js";
-import { chuTrongCode, kichThuocWebp, laWebp, tepCua } from "../../lib/anh-web.js";
+import { bang } from "../website-chung/bang.js";
+import { chuTrongCode, kichThuocWebp, laWebp, tepCua } from "../website-chung/kho-anh.js";
 import { AppError, badRequest, conflict, notFound } from "../../lib/http.js";
-import { ghiNhatKy } from "../../lib/nhat-ky.js";
+import { ghiNhatKy } from "../website-chung/nhat-ky.js";
 import type { LocAnh } from "./website-anh.schema.js";
 
 /** Luật ảnh của web (CLAUDE.md luật 5): chỉ .webp, mỗi tệp dưới 1 MB. */

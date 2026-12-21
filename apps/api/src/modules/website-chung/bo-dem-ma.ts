@@ -1,4 +1,4 @@
-import { bang } from "../db/collections.js";
+import { bang } from "./bang.js";
 
 /** Mã theo ngày giờ Việt Nam: KA-261219-0001 (bộ đếm từng ngày trong web_bo_dem, tăng nguyên tử). */
 export async function sinhMa(dau: string): Promise<string> {

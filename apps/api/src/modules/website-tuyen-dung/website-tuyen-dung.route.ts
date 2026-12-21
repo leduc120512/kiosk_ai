@@ -3,8 +3,8 @@ import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 import { KHOA_BIEU_TUONG } from "@kiosk-ai/shared/utils";
 import { paginated } from "../../lib/http.js";
-import { chuTimQuery, trangQuery } from "../../lib/truy-van.js";
-import { tenNguoi } from "../../plugins/auth.plugin.js";
+import { chuTimQuery, trangQuery } from "../website-chung/truy-van.js";
+import { tenNguoi } from "../website-chung/nguoi-thao-tac.js";
 import {
   danhDauDaXem,
   demHoSo,

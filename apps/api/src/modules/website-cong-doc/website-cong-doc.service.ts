@@ -1,7 +1,7 @@
 import { DU_LIEU_TRANG_CHU } from "@kiosk-ai/shared/data";
 import type { BaiViet, BaiVietLuu, ChinhSach, DanhSachWeb, DuLieuChung, DuLieuTrangChu, GiaiPhap, ViTriTuyenDung } from "@kiosk-ai/shared/types";
 import { khoaChu } from "@kiosk-ai/shared/utils";
-import { bang } from "../../db/collections.js";
+import { bang } from "../website-chung/bang.js";
 
 /*
  * Đọc công khai cho web khách (apps/web, NEXT_PUBLIC_NGUON_DU_LIEU=api). Chỉ trả bản ĐÃ XUẤT BẢN (giaTri), không bao giờ

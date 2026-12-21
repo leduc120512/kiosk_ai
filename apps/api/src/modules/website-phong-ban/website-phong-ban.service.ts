@@ -1,8 +1,8 @@
 import type { PhongBanLuu } from "@kiosk-ai/shared/types";
-import { bang } from "../../db/collections.js";
+import { bang } from "../website-chung/bang.js";
 import { badRequest, notFound } from "../../lib/http.js";
-import { coKhoaMaHoa, maHoa } from "../../lib/ma-hoa.js";
-import { ghiNhatKy } from "../../lib/nhat-ky.js";
+import { coKhoaMaHoa, maHoa } from "../website-chung/ma-hoa.js";
+import { ghiNhatKy } from "../website-chung/nhat-ky.js";
 
 /** Phòng ban trả ra giao diện: không bao giờ có mật khẩu SMTP (chỉ biết đã lưu hay chưa qua smtp.coMatKhau). */
 export type PhongBanCongKhai = Omit<PhongBanLuu, "smtpMatKhau"> & { thanhVien: string[] };

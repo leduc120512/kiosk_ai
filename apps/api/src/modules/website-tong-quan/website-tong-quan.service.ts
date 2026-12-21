@@ -2,7 +2,7 @@ import { CAU_HINH_SITE } from "@kiosk-ai/shared/data";
 import type { NhatKy } from "@kiosk-ai/shared/types";
 import { demChoChot } from "@kiosk-ai/shared/utils";
 import { env } from "../../config/env.js";
-import { bang } from "../../db/collections.js";
+import { bang } from "../website-chung/bang.js";
 
 /** Số đếm cho cột trái, đầu trang và Tổng quan. */
 export interface SoDem {

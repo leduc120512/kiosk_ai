@@ -1,9 +1,9 @@
 import type { Filter } from "mongodb";
 import type { BaiVietLuu, TrangThaiBai } from "@kiosk-ai/shared/types";
 import { CHU_DE_BAI, KHOA_BIEU_TUONG, MAU_BIA, taoSlug } from "@kiosk-ai/shared/utils";
-import { bang } from "../../db/collections.js";
+import { bang } from "../website-chung/bang.js";
 import { badRequest, conflict, notFound } from "../../lib/http.js";
-import { ghiNhatKy } from "../../lib/nhat-ky.js";
+import { ghiNhatKy } from "../website-chung/nhat-ky.js";
 import type { BaiGui, LocBai, ViecBai } from "./website-bai-viet.schema.js";
 
 const thoatRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

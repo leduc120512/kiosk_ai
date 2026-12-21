@@ -5,7 +5,7 @@ import { serializerCompiler, validatorCompiler } from "fastify-type-provider-zod
 import { z } from "zod";
 import { env } from "./config/env.js";
 import { registerErrorHandler } from "./lib/http.js";
-import { dangKyLamMoiWeb } from "./lib/lam-moi-web.js";
+import { dangKyLamMoiWeb } from "./modules/website-chung/lam-moi-web.js";
 import authPlugin from "./plugins/auth.plugin.js";
 import dbPlugin from "./plugins/db.plugin.js";
 import jwtPlugin from "./plugins/jwt.plugin.js";

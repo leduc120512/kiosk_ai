@@ -1,6 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { LAM_MOI_KHOA_DEV } from "@kiosk-ai/shared/utils";
-import { env, laBanThat } from "../config/env.js";
+import { env, laBanThat } from "../../config/env.js";
 
 /*
  * Báo web khách làm mới trang ngay sau khi quản trị sửa (không chờ hết nhịp ISR): POST <WEB_URL>/api/lam-moi, khoá ở header.

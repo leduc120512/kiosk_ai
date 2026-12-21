@@ -1,6 +1,6 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
-import { env } from "../config/env.js";
-import { AppError } from "./http.js";
+import { env } from "../../config/env.js";
+import { AppError } from "../../lib/http.js";
 
 /**
  * Mã hoá mật khẩu SMTP trước khi lưu MongoDB: AES-256-GCM, khoá suy từ biến SMTP_KHOA (sha256).

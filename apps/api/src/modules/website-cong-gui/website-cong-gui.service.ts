@@ -1,10 +1,10 @@
 import type { NguonYeuCau } from "@kiosk-ai/shared/types";
 import { chuanHoaTrang, chuTim, dauHieuRac, kiemTraYeuCauTuVan, laEmail, laSoDienThoai, SDT_TOI_DA_24H } from "@kiosk-ai/shared/utils";
-import { bang } from "../../db/collections.js";
-import { sinhMa } from "../../lib/bo-dem-ma.js";
-import { ghiChan } from "../../lib/chong-spam.js";
+import { bang } from "../website-chung/bang.js";
+import { sinhMa } from "../website-chung/bo-dem-ma.js";
+import { ghiChan } from "../website-chung/chong-spam.js";
 import { AppError, badRequest } from "../../lib/http.js";
-import { duoiCv, luuCv } from "../../lib/kho-cv.js";
+import { duoiCv, luuCv } from "../website-chung/kho-cv.js";
 
 const NGUON: NguonYeuCau[] = ["form-lien-he", "popup-lien-he", "tro-ly"];
 
@@ -83,7 +83,7 @@ export interface HoSoGui {
 
 /**
  * Nhận hồ sơ ứng tuyển (đã qua giới hạn lượt và kiểm bot ở route). Kiểm lại mọi ô như form web (kiemTraHoSoUngTuyen),
- * vị trí phải đang tuyển, CV kiểm theo nội dung tệp. Lưu CV vào kho riêng (lib/kho-cv), hồ sơ vào web_ho_so.
+ * vị trí phải đang tuyển, CV kiểm theo nội dung tệp. Lưu CV vào kho riêng (modules/website-chung/kho-cv), hồ sơ vào web_ho_so.
  */
 export async function nhanHoSo({ o, cv }: HoSoGui): Promise<{ maHoSo: string }> {
   const hoTen = (o.hoTen ?? "").trim().slice(0, 120);

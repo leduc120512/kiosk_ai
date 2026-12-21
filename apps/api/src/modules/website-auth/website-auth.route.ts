@@ -3,7 +3,7 @@ import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 import { LUAT_LUOT } from "@kiosk-ai/shared/utils";
 import { AppError } from "../../lib/http.js";
-import { ghiChan, ghiDangNhapSai, khoaDangNhap } from "../../lib/chong-spam.js";
+import { ghiChan, ghiDangNhapSai, khoaDangNhap } from "../website-chung/chong-spam.js";
 import { coTaiKhoan, kiemDangNhap } from "./website-auth.service.js";
 
 const dangNhapSchema = z.object({

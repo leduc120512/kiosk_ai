@@ -3,7 +3,7 @@ import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 import type { CongGioiHan } from "@kiosk-ai/shared/utils";
 import { CV_TOI_DA_BYTE, dauHieuBot, THONG_BAO_QUA_NHANH } from "@kiosk-ai/shared/utils";
-import { ghiChan, luotCong } from "../../lib/chong-spam.js";
+import { ghiChan, luotCong } from "../website-chung/chong-spam.js";
 import { AppError, badRequest } from "../../lib/http.js";
 import { dangKyNhanTin, nhanHoSo, nhanYeuCau, type HoSoGui } from "./website-cong-gui.service.js";
 

@@ -1,7 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { paginated } from "../../lib/http.js";
-import { tenNguoi } from "../../plugins/auth.plugin.js";
+import { tenNguoi } from "../website-chung/nguoi-thao-tac.js";
 import { doiTrangThaiSchema, locBaiSchema, luuBaiSchema, thamIdBai } from "./website-bai-viet.schema.js";
 import { demBaiViet, doiTrangThaiBai, dsBaiViet, ghimBai, luuBai, motBai } from "./website-bai-viet.service.js";
 

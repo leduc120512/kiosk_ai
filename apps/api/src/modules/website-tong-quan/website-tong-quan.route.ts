@@ -2,7 +2,7 @@ import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 import { paginated } from "../../lib/http.js";
-import { trangQuery } from "../../lib/truy-van.js";
+import { trangQuery } from "../website-chung/truy-van.js";
 import { dsNhatKy, khung, soDem, tongQuan } from "./website-tong-quan.service.js";
 
 const trangSchema = z.object(trangQuery);

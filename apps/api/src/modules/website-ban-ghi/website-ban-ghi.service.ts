@@ -1,9 +1,9 @@
 import type { Collection } from "mongodb";
 import type { BanGhiNoiDung, CauHinhSite, ChinhSach, GiaiPhap } from "@kiosk-ai/shared/types";
 import { saiKhuon } from "@kiosk-ai/shared/utils";
-import { bang } from "../../db/collections.js";
+import { bang } from "../website-chung/bang.js";
 import { badRequest, conflict, notFound } from "../../lib/http.js";
-import { ghiNhatKy } from "../../lib/nhat-ky.js";
+import { ghiNhatKy } from "../website-chung/nhat-ky.js";
 
 /*
  * Bản ghi có nháp, xuất bản, phiên bản: giải pháp, chính sách (_id là slug), thông tin chung (một bản ghi _id "site":

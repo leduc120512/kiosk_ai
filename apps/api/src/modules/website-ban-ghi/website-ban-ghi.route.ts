@@ -2,8 +2,8 @@ import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 import { paginated } from "../../lib/http.js";
-import { trangQuery } from "../../lib/truy-van.js";
-import { tenNguoi } from "../../plugins/auth.plugin.js";
+import { trangQuery } from "../website-chung/truy-van.js";
+import { tenNguoi } from "../website-chung/nguoi-thao-tac.js";
 import { boBanNhap, doiThuTuGiaiPhap, dsBanGhi, LOAI_BAN_GHI, luuBanNhap, motBanGhi, xuatBan } from "./website-ban-ghi.service.js";
 
 const trangSchema = z.object(trangQuery);

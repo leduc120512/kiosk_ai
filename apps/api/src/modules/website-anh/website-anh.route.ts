@@ -2,7 +2,7 @@ import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 import { AppError, badRequest, paginated } from "../../lib/http.js";
-import { tenNguoi } from "../../plugins/auth.plugin.js";
+import { tenNguoi } from "../website-chung/nguoi-thao-tac.js";
 import { locAnhSchema, suaAltSchema, trangChonSchema, xoaAnhSchema } from "./website-anh.schema.js";
 import { demThuMuc, docTepAnh, dsAnhChon, dsAnhTrang, suaAlt, taiAnh, xoaAnh, type AnhTaiLen } from "./website-anh.service.js";
 

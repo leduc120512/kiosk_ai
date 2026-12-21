@@ -1,4 +1,4 @@
-import { bang } from "../db/collections.js";
+import { bang } from "./bang.js";
 
 /**
  * Ghi một dòng nhật ký (ai làm gì, lúc nào). Mọi thao tác sửa trong quản trị đều ghi.

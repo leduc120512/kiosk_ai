@@ -38,5 +38,3 @@ export default fp(
   { name: "auth", dependencies: ["jwt"] },
 );
 
-/** Tên người thao tác, ghi vào nhật ký. */
-export const tenNguoi = (req: FastifyRequest): string => req.user?.ten ?? req.user?.sub ?? "Không rõ";

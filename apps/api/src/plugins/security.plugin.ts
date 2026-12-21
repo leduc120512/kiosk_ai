@@ -5,7 +5,7 @@ import helmet from "@fastify/helmet";
 import rateLimit from "@fastify/rate-limit";
 import { LUAT_LUOT, THONG_BAO_QUA_NHANH } from "@kiosk-ai/shared/utils";
 import { env } from "../config/env.js";
-import { ghiChan } from "../lib/chong-spam.js";
+import { ghiChan } from "../modules/website-chung/chong-spam.js";
 
 /**
  * Bảo vệ chung như ERP Long Đỗ: đầu bảo mật (helmet), CORS theo danh sách, giới hạn lượt gọi.

@@ -2,8 +2,8 @@ import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 import { paginated } from "../../lib/http.js";
-import { trangQuery } from "../../lib/truy-van.js";
-import { tenNguoi } from "../../plugins/auth.plugin.js";
+import { trangQuery } from "../website-chung/truy-van.js";
+import { tenNguoi } from "../website-chung/nguoi-thao-tac.js";
 import { dsPhongBan, luuPhongBan, nguoiNhanViec, trangThaiMaHoa } from "./website-phong-ban.service.js";
 
 const idSchema = z.object({ id: z.string().trim().min(1).max(60) });

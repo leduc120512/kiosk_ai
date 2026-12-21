@@ -1,11 +1,11 @@
 import type { DongLichSu, NhanTinLuu, TrangThaiYeuCau, YeuCauLuu } from "@kiosk-ai/shared/types";
 import { boDau } from "@kiosk-ai/shared/utils";
-import { bang } from "../../db/collections.js";
-import { demChan } from "../../lib/chong-spam.js";
-import { cheSo } from "../../lib/du-lieu-ca-nhan.js";
+import { bang } from "../website-chung/bang.js";
+import { demChan } from "../website-chung/chong-spam.js";
+import { cheSo } from "../website-chung/du-lieu-ca-nhan.js";
 import { badRequest, notFound } from "../../lib/http.js";
-import { ghiNhatKy } from "../../lib/nhat-ky.js";
-import { thoatRegex } from "../../lib/truy-van.js";
+import { ghiNhatKy } from "../website-chung/nhat-ky.js";
+import { thoatRegex } from "../website-chung/truy-van.js";
 import { nguoiNhanViec } from "../website-phong-ban/website-phong-ban.service.js";
 
 /*

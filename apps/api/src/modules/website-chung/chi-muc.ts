@@ -1,4 +1,4 @@
-import { bang } from "./collections.js";
+import { bang } from "./bang.js";
 
 /** Tạo chỉ mục (idempotent: chạy nhiều lần không sao). Gọi lúc khởi động và lệnh db:indexes. */
 export async function ensureIndexes(): Promise<void> {

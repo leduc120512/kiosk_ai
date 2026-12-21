@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { env } from "../config/env.js";
+import { env } from "../../config/env.js";
 
 /*
  * Kho CV ứng viên: thư mục riêng trên máy chủ, KHÔNG nằm trong thư mục public của web, không có đường công khai.

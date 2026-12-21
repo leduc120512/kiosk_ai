@@ -25,8 +25,7 @@ export const unauthorized = (msg = "Chưa đăng nhập hoặc phiên đã hết
 export const forbidden = (msg = "Bạn không có quyền thực hiện thao tác này") => new AppError(403, "FORBIDDEN", msg);
 export const conflict = (msg = "Dữ liệu bị xung đột") => new AppError(409, "CONFLICT", msg);
 
-/** Phân trang chung (mọi danh sách đều phân trang, luật Long Đỗ). Mặc định 50 dòng. */
-export const MOI_TRANG = 50;
+/** Khuôn danh sách có phân trang, dùng cho mọi đường trả danh sách. */
 export function paginated<T>(items: T[], total: number, page: { limit: number; offset: number }) {
   return { data: items, meta: { total, limit: page.limit, offset: page.offset, hasMore: page.offset + items.length < total } };
 }

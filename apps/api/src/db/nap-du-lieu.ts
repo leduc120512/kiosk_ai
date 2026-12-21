@@ -5,8 +5,8 @@
 //   thêm giải pháp, trang chính sách mới có trong code. Không ghi đè nội dung nào đã có.
 // Không bao giờ tạo dữ liệu khách (yêu cầu, hồ sơ, email): đó là dữ liệu thật do khách gửi.
 import { mongoClient } from "./client.js";
-import { bang } from "./collections.js";
-import { ensureIndexes } from "./indexes.js";
+import { bang } from "../modules/website-chung/bang.js";
+import { ensureIndexes } from "../modules/website-chung/chi-muc.js";
 import { ghiChuTuCode, napDuLieuGoc, themNoiDungThieu } from "../modules/website-nap-du-lieu/website-nap-du-lieu.service.js";
 
 await mongoClient.connect();

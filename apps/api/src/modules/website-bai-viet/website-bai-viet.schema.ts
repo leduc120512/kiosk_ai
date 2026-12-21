@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { MOI_TRANG } from "../../lib/http.js";
+import { MOI_TRANG } from "../website-chung/truy-van.js";
 
 /** Id bài: chính là đường dẫn lúc tạo (chữ thường, số, gạch ngang). */
 export const idBai = z.string().trim().min(1).max(100).regex(/^[a-z0-9-]+$/, "Mã bài không hợp lệ.");

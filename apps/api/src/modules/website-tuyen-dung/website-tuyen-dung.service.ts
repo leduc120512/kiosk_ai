@@ -1,12 +1,12 @@
 import type { DongLichSu, HoSoLuu, TrangThaiHoSo, TrangThaiViTri, ViTriLuu, ViTriTuyenDung } from "@kiosk-ai/shared/types";
 import { boDau, taoSlug } from "@kiosk-ai/shared/utils";
-import { bang } from "../../db/collections.js";
-import { cheSo } from "../../lib/du-lieu-ca-nhan.js";
+import { bang } from "../website-chung/bang.js";
+import { cheSo } from "../website-chung/du-lieu-ca-nhan.js";
 import { badRequest, conflict, notFound } from "../../lib/http.js";
-import { ghiNhatKy } from "../../lib/nhat-ky.js";
-import { thoatRegex } from "../../lib/truy-van.js";
+import { ghiNhatKy } from "../website-chung/nhat-ky.js";
+import { thoatRegex } from "../website-chung/truy-van.js";
 import { nguoiNhanViec } from "../website-phong-ban/website-phong-ban.service.js";
-import { docCv, KIEU_CV } from "../../lib/kho-cv.js";
+import { docCv, KIEU_CV } from "../website-chung/kho-cv.js";
 
 /*
  * Tuyển dụng: vị trí (tin trên web), hồ sơ ứng tuyển, lịch phỏng vấn.

@@ -1,5 +1,7 @@
 import { z } from "zod";
-import { MOI_TRANG } from "./http.js";
+
+/** Số dòng mặc định một trang (mọi danh sách đều phân trang, luật Long Đỗ). */
+export const MOI_TRANG = 50;
 
 /** Tham số phân trang chung của mọi danh sách: ?limit=50&offset=0 (tối đa 200 dòng một lần). */
 export const trangQuery = {

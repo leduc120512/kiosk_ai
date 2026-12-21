@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { MOI_TRANG } from "../../lib/http.js";
+import { MOI_TRANG } from "../website-chung/truy-van.js";
 
 /** Đường dẫn web của một ảnh trong thư viện: /images/....webp (không có "..", ký tự lạ). */
 export const duongAnh = z

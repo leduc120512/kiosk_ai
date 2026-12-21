@@ -1,6 +1,6 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
-import { env } from "../config/env.js";
+import { env } from "../../config/env.js";
 
 /**
  * Ảnh của web nằm ở apps/web/public (đường dẫn web /images/...). Backend đọc, ghi thẳng thư mục đó

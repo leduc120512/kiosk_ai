@@ -4,8 +4,8 @@ import { DS_CHINH_SACH } from "@kiosk-ai/shared/data/chinh-sach";
 import type { BanGhiNoiDung, ChuWeb, CotDanhSach, DanhSachWeb, DongDanhSach, MucMenu, SectionWeb, TrangWeb } from "@kiosk-ai/shared/types";
 import { boDau, khoaChu } from "@kiosk-ai/shared/utils";
 import keChu from "../../../data/noi-dung-web.json" with { type: "json" };
-import { bang } from "../../db/collections.js";
-import { keAnhWeb } from "../../lib/anh-web.js";
+import { bang } from "../website-chung/bang.js";
+import { keAnhWeb } from "../website-chung/kho-anh.js";
 import { conflict } from "../../lib/http.js";
 
 /**

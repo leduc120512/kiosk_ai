@@ -1,7 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
-import { ghiNhatKy } from "../../lib/nhat-ky.js";
-import { tenNguoi } from "../../plugins/auth.plugin.js";
+import { ghiNhatKy } from "../website-chung/nhat-ky.js";
+import { tenNguoi } from "../website-chung/nguoi-thao-tac.js";
 import { napDuLieuGoc } from "./website-nap-du-lieu.service.js";
 
 /**

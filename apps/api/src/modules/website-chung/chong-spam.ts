@@ -1,5 +1,5 @@
 import { cheIp, LUAT_LUOT, type CongGioiHan } from "@kiosk-ai/shared/utils";
-import { bang } from "../db/collections.js";
+import { bang } from "./bang.js";
 
 /*
  * Chống spam cho cổng công khai (/website/cong/*), làm theo ERP Long Đỗ:

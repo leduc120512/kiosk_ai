@@ -1,9 +1,9 @@
 import type { ChuWeb, DanhSachWeb, DongDanhSach, TrangWeb } from "@kiosk-ai/shared/types";
 import { boDau, loiChuWeb } from "@kiosk-ai/shared/utils";
-import { bang } from "../../db/collections.js";
+import { bang } from "../website-chung/bang.js";
 import { badRequest, notFound } from "../../lib/http.js";
-import { thoatRegex } from "../../lib/truy-van.js";
-import { ghiNhatKy } from "../../lib/nhat-ky.js";
+import { thoatRegex } from "../website-chung/truy-van.js";
+import { ghiNhatKy } from "../website-chung/nhat-ky.js";
 
 /*
  * Nội dung web: trang > section > ô chữ, danh sách lặp. Sửa là ghi nháp (banNhap), xuất bản thì chép nháp sang giaTri.
