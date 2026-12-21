@@ -3,11 +3,12 @@ import type { FastifyInstance } from "fastify";
 import jwt from "@fastify/jwt";
 import { env } from "../config/env.js";
 
-/** Nội dung token. `sub` là mã người dùng; `ten` để ghi nhật ký. Gộp vào ERP thì dùng JwtUser của ERP. */
+/** Nội dung token. `sub` là mã người dùng; `ten` để ghi nhật ký; `sid` là mã phiên (cùng tên claim với ERP). Gộp vào ERP thì dùng JwtUser của ERP. */
 export interface JwtUser {
   sub: string;
   role?: string;
   ten?: string;
+  sid?: string;
 }
 
 declare module "@fastify/jwt" {

@@ -26,7 +26,7 @@ export const LUAT_LUOT = {
   "lien-he": { toiDa: 5, cuaSoGiay: 600 },
   "nhan-tin": { toiDa: 5, cuaSoGiay: 600 },
   "ho-so": { toiDa: 3, cuaSoGiay: 600 },
-  /** Đăng nhập trang quản trị sai mật khẩu. */
+  /** Đăng nhập trang quản trị sai mật khẩu, đếm theo từng tài khoản. */
   "dang-nhap-sai": { toiDa: 10, cuaSoGiay: 900 },
 } as const satisfies Record<string, LuatLuot>;
 

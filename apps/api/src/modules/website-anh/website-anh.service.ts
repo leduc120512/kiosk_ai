@@ -1,10 +1,8 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
 import type { Filter } from "mongodb";
 import type { AnhLuu } from "@kiosk-ai/shared/types";
 import { taoSlug, TIEN_TO_KHO_ANH } from "@kiosk-ai/shared/utils";
 import { bang } from "../website-chung/bang.js";
-import { ANH_TRONG_CODE, tepTrongKho } from "../website-chung/kho-anh.js";
+import { ANH_TRONG_CODE, docTepKhoAnh, ghiTepAnh, laDuongKhoAnh } from "../website-chung/kho-anh.js";
 import { kichThuocWebp, laWebp } from "../website-chung/webp.js";
 import { AppError, badRequest, conflict, notFound } from "../../lib/http.js";
 import { ghiNhatKy } from "../website-chung/nhat-ky.js";
@@ -100,7 +98,7 @@ export interface AnhTaiLen {
 }
 
 /**
- * Tải ảnh lên kho ảnh của backend (ANH_DIR), đường dẫn `/kho-anh/<thư mục>/<tên>.webp`. Không bao giờ ghi đè tệp đã có:
+ * Tải ảnh lên kho ảnh của backend (bảng web_kho_anh), đường dẫn `/kho-anh/<thư mục>/<tên>.webp`. Không bao giờ ghi đè tệp đã có:
  * trùng tên thì thêm -2, -3... Nhờ vậy địa chỉ một ảnh không đổi nội dung, web và trình duyệt giữ ảnh lâu được.
  */
 export async function taiAnh(t: AnhTaiLen, ai: string): Promise<{ duong: string }> {
@@ -120,16 +118,9 @@ export async function taiAnh(t: AnhTaiLen, ai: string): Promise<{ duong: string 
     if (i > 500) throw conflict("Đã có quá nhiều ảnh trùng tên này, đặt tên khác rồi tải lại.");
     ten = i === 1 ? `${goc}.webp` : `${goc}-${i}.webp`;
     duong = tienTo + ten;
-    const dich = tepTrongKho(duong);
-    if (!dich) throw badRequest("Đường dẫn ảnh không hợp lệ.");
-    await mkdir(path.dirname(dich), { recursive: true });
-    try {
-      // "wx": tệp đã có thì báo lỗi, không ghi đè (kể cả hai lần tải cùng lúc).
-      await writeFile(dich, t.du, { flag: "wx" });
-      break;
-    } catch (e) {
-      if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
-    }
+    if (!laDuongKhoAnh(duong)) throw badRequest("Đường dẫn ảnh không hợp lệ.");
+    // Đường dẫn đã có thì thử tên kế tiếp, không ghi đè (kể cả hai lần tải cùng lúc).
+    if (await ghiTepAnh(duong, t.du)) break;
   }
   await bang().anh.updateOne(
     { _id: duong },
@@ -149,14 +140,8 @@ export async function xoaAnh(duong: string, ai: string): Promise<void> {
   await ghiNhatKy(ai, `xoá ảnh ${duong} khỏi thư viện (xoá mềm, tệp vẫn giữ)`);
 }
 
-/** Đọc tệp ảnh tải lên theo đường dẫn `/kho-anh/...webp`. Null nếu đường dẫn sai, ra ngoài kho hoặc không có tệp. */
+/** Đọc tệp ảnh tải lên theo đường dẫn `/kho-anh/...webp`. Null nếu đường dẫn sai khuôn hoặc không có tệp. */
 export async function docTepAnh(duong: string): Promise<Buffer | null> {
-  const tep = tepTrongKho(duong);
-  if (!tep) return null;
-  try {
-    const b = await readFile(tep);
-    return laWebp(b) ? b : null;
-  } catch {
-    return null;
-  }
+  const b = await docTepKhoAnh(duong);
+  return b && laWebp(b) ? b : null;
 }

@@ -32,9 +32,9 @@ pnpm --filter @kiosk-ai/api ke-web    # kê chữ, ảnh giao diện trong code 
 `pnpm build` của web gọi backend để dựng trang, nên backend phải đang chạy. Sửa ở quản trị thì web tự làm mới (backend gọi `/api/lam-moi` của web).
 Chữ trên web: `docs/CHU-WEB.md`.
 
-Ảnh có hai nguồn: ảnh giao diện nằm trong code web (`apps/web/public/images`, theo git); ảnh tải lên ở quản trị nằm ở kho riêng
-của backend (`ANH_DIR`, mặc định `apps/api/storage/anh`, không commit), backend phát ở `<NEXT_PUBLIC_API_URL>/anh/...`.
-Backend không đọc ghi thư mục của web, nên web chạy ở máy nào cũng hiện được ảnh tải lên.
+Ảnh có hai nguồn: ảnh giao diện nằm trong code web (`apps/web/public/images`, theo git); ảnh tải lên ở quản trị lưu ngay trong
+MongoDB (bảng `web_kho_anh`, CV ứng viên ở `web_kho_cv`), backend phát ở `<NEXT_PUBLIC_API_URL>/anh/...`.
+Backend không ghi ổ đĩa, nên chạy ở máy không giữ ổ đĩa (Render gói miễn phí) vẫn không mất tệp, và web ở máy nào cũng hiện được ảnh.
 
 ## Tài liệu
 
@@ -58,33 +58,61 @@ vòng qua web, build web gọi backend ngay trong máy. Mẫu nginx: `deploy/ngi
 
 1. Máy có Node 22, pnpm, MongoDB, nginx. Lấy code về, `pnpm install --frozen-lockfile`.
 2. Biến môi trường (chép từ từng `.env.example`):
-   - `apps/api/.env.local`: `JWT_SECRET`, `QUAN_TRI_TAI_KHOAN`, `QUAN_TRI_MAT_KHAU`, `CORS_ALLOWLIST=https://kiosk.vn`, `TRUST_PROXY_HOPS=1`,
-     `WEB_URL=http://127.0.0.1:3050`, `LAM_MOI_KHOA`, `SMTP_KHOA`; `CV_DIR`, `ANH_DIR` nếu muốn để kho ngoài thư mục code.
+   - `apps/api/.env.local`: `JWT_SECRET`, `CORS_ALLOWLIST=https://kiosk.vn`, `TRUST_PROXY_HOPS=1`,
+     `WEB_URL=http://127.0.0.1:3050`, `LAM_MOI_KHOA`, `SMTP_KHOA`.
    - `apps/web/.env.local`: `NEXT_PUBLIC_URL_GOC=https://kiosk.vn`, `NEXT_PUBLIC_API_URL=https://api.kiosk.vn/website/cong`, `LAM_MOI_KHOA` (trùng backend).
    - `apps/admin/.env.local`: `BACKEND_URL=http://127.0.0.1:3070`, `WEB_HOST=kiosk.vn`.
 3. Backend trước: `pnpm --filter @kiosk-ai/api build`, `pnpm --filter @kiosk-ai/api db:seed`, rồi chạy `pnpm start:api` (pm2 hoặc systemd).
+   Tạo tài khoản quản trị đầu tiên: `pnpm --filter @kiosk-ai/api tai-khoan -- --tai-khoan admin --ho-ten "Họ tên"` (in mật khẩu tạm một lần,
+   lần đăng nhập đầu phải đổi). Các tài khoản sau thêm ở Cài đặt > Tài khoản.
 4. Web và quản trị: `pnpm --filter @kiosk-ai/web --filter @kiosk-ai/admin build`, rồi `pnpm start:web`, `pnpm start:admin`.
 5. nginx theo `deploy/nginx.conf.example`, bật HTTPS. Chỉ mở cổng 80, 443.
 
 Mỗi lần đưa code mới: `git pull`, `pnpm install`, build backend, `db:seed` (thêm chữ, ảnh giao diện mới, giữ mọi chỗ đã sửa), khởi động lại
-backend, rồi build và khởi động lại web, quản trị. Sao lưu: MongoDB (`mongodump`) và hai kho `storage/cv`, `storage/anh`.
+backend, rồi build và khởi động lại web, quản trị. Sao lưu: MongoDB (`mongodump`), gồm cả ảnh tải lên và CV.
 
-### Cách khác: web trên Vercel
+### Gói miễn phí: Render + Vercel + Atlas (đang dùng từ 21/12/2026)
 
-Chạy được (ảnh tải lên lấy từ backend nên không còn phụ thuộc thư mục web), nhưng vẫn phải tự chạy backend, quản trị, MongoDB ở máy khác:
+| Phần | Chạy ở | Địa chỉ (ví dụ, đặt tên project như dưới thì ra địa chỉ này nếu tên còn trống) |
+|---|---|---|
+| MongoDB | Atlas M0, AWS Singapore | chuỗi `mongodb+srv://...` |
+| Backend `apps/api` | Render free (`render.yaml`), Singapore | `https://kiosk-ai-api.onrender.com` |
+| Quản trị `apps/admin` | Vercel project `kiosk-ai-admin` | `https://kiosk-ai-admin.vercel.app` (khách mở qua web `/quan-tri`) |
+| Web `apps/web` | Vercel project `kiosk-ai-web` | `https://kiosk-ai-web.vercel.app` |
 
-- Backend phải có địa chỉ công khai còn sống lúc Vercel build (build web gọi backend). Backend khai `WEB_URL` = địa chỉ web trên Vercel,
-  `CORS_ALLOWLIST` có địa chỉ đó, `LAM_MOI_KHOA`.
-- Quản trị: web khai `QUAN_TRI_URL` = địa chỉ app quản trị, Vercel chuyển tiếp `/quan-tri` sang đó (hai lần chuyển tiếp, web sập là quản trị cũng sập).
+Giới hạn của gói miễn phí và cách đã xử lý:
 
-#### Cấu hình Vercel
+- Render free không giữ ổ đĩa: backend không ghi ổ đĩa, ảnh tải lên và CV lưu trong MongoDB (`web_kho_anh`, `web_kho_cv`).
+- Render free ngủ sau khoảng 15 phút không ai gọi (lần gọi sau chờ gần một phút, Vercel build web có thể lỗi vì gọi backend quá lâu):
+  đặt lịch gọi `https://<địa chỉ Render>/health` mỗi 10 phút (cron-job.org). 750 giờ miễn phí mỗi tháng đủ cho một server chạy suốt.
+- Atlas M0 có 512 MB cho cả dữ liệu, ảnh (tối đa 1 MB mỗi ảnh) và CV (tối đa 5 MB mỗi CV).
+- Vercel Hobby chỉ cho dùng cá nhân, không thương mại: web công ty chạy thật nên lên gói Pro hoặc chuyển sang VPS ở trên.
 
-App Next.js nằm ở `apps/web`, thư mục gốc chỉ là workspace pnpm. Trong Vercel, mục Settings > Build and Deployment:
+Dựng lần đầu (code phải đã đẩy lên GitHub):
 
-- **Root Directory**: `apps/web`, bật "Include files outside the root directory" (cần `packages/shared`).
-- Framework, lệnh cài và lệnh build đã chốt trong `apps/web/vercel.json`. Output Directory để mặc định, không override.
-- Biến môi trường: xem `apps/web/.env.example` (`NEXT_PUBLIC_URL_GOC` = địa chỉ web thật, `NEXT_PUBLIC_API_URL` = cổng công khai
-  của backend đã đưa lên mạng, `LAM_MOI_KHOA` trùng với backend). Backend phải gọi được từ máy build của Vercel; backend khai
-  `WEB_URL` (địa chỉ web), `CORS_ALLOWLIST` (có địa chỉ web), `LAM_MOI_KHOA`.
+1. **Render**: New > Blueprint, chọn repo, Render đọc `render.yaml`. Điền các biến `sync: false`: `MONGODB_URI` (chuỗi Atlas),
+   `WEB_URL` và `CORS_ALLOWLIST` (địa chỉ web Vercel, vd `https://kiosk-ai-web.vercel.app`), `LAM_MOI_KHOA` (chuỗi ngẫu nhiên dài,
+   ghi lại để khai ở Vercel). `JWT_SECRET`, `SMTP_KHOA` Render tự sinh.
+2. **Atlas**: trang dịch vụ trên Render > Connect > Outbound, chép các dải IP đi ra; Atlas > Network Access > IP Access List thêm từng dải.
+   Không mở `0.0.0.0/0`. Mở `https://<địa chỉ Render>/health` thấy `{"data":{"ok":true}}` là backend đã vào được Atlas.
+3. **Vercel, quản trị**: Add New > Project, chọn repo, tên `kiosk-ai-admin`, Root Directory `apps/admin`. Biến môi trường:
+   `BACKEND_URL` = địa chỉ Render, `WEB_HOST` = host web (vd `kiosk-ai-web.vercel.app`, không có https), `ENABLE_EXPERIMENTAL_COREPACK=1`.
+4. **Vercel, web**: project `kiosk-ai-web`, Root Directory `apps/web`. Biến môi trường: `NEXT_PUBLIC_URL_GOC` = địa chỉ web,
+   `NEXT_PUBLIC_API_URL` = `<địa chỉ Render>/website/cong`, `LAM_MOI_KHOA` (trùng Render), `QUAN_TRI_URL` = địa chỉ quản trị ở bước 3,
+   `ENABLE_EXPERIMENTAL_COREPACK=1`.
+5. **cron-job.org**: tạo lịch GET `<địa chỉ Render>/health` mỗi 10 phút.
+6. Vào `<địa chỉ web>/quan-tri`, đăng nhập bằng tài khoản quản trị trong MongoDB.
+
+Đổi tên miền thật sau này: sửa `WEB_URL`, `CORS_ALLOWLIST` ở Render; `WEB_HOST` ở quản trị; `NEXT_PUBLIC_URL_GOC` ở web.
+Thêm chữ, ảnh giao diện mới trong code: chạy `pnpm --filter @kiosk-ai/api db:seed` trên máy (máy có `apps/api/.env.local` trỏ Atlas).
+
+#### Cấu hình Vercel (web và quản trị)
+
+App Next.js nằm ở `apps/web`, `apps/admin`; thư mục gốc chỉ là workspace pnpm. Trong Vercel, mục Settings > Build and Deployment:
+
+- **Root Directory**: `apps/web` (hoặc `apps/admin`), bật "Include files outside the root directory" (cần `packages/shared`).
+- Framework, lệnh cài và lệnh build đã chốt trong `vercel.json` của từng app. Output Directory để mặc định, không override.
+- `ENABLE_EXPERIMENTAL_COREPACK=1` để Vercel dùng đúng bản pnpm ở `package.json` gốc (`packageManager`).
+- Build web gọi backend nên backend phải đang thức lúc build. Quản trị là lần chuyển tiếp thứ hai (web sập là quản trị cũng sập).
 
 Để Root Directory là thư mục gốc sẽ lỗi `No Output Directory named "public"`.

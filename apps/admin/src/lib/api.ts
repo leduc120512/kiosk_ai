@@ -35,7 +35,7 @@ interface TuyChon {
   body?: unknown;
   form?: FormData;
   query?: Tham;
-  /** 401 thì ném LoiApi thay vì chuyển về /dang-nhap (dùng cho chính lệnh đăng nhập: sai mật khẩu phải hiện đúng câu). */
+  /** 401, 403 thì ném LoiApi thay vì chuyển về /dang-nhap, /doi-mat-khau (dùng cho chính lệnh đăng nhập: sai mật khẩu phải hiện đúng câu). */
   khongChuyen?: boolean;
 }
 
@@ -79,6 +79,8 @@ async function goi(duong: string, t: TuyChon = {}): Promise<{ data: unknown; met
     throw new LoiApi(res.status, "ERROR", `Máy chủ trả lỗi ${res.status}, thử lại sau.`);
   }
   if (res.status === 401 && !t.khongChuyen) redirect("/dang-nhap");
+  // Mật khẩu do người khác đặt (tài khoản mới, vừa đặt lại): backend chỉ cho gọi đăng nhập, đổi mật khẩu tới khi đổi xong.
+  if (res.status === 403 && json.error?.code === "PHAI_DOI_MAT_KHAU" && !t.khongChuyen) redirect("/doi-mat-khau");
   if (!res.ok || json.error) throw new LoiApi(res.status, json.error?.code ?? "ERROR", json.error?.message ?? `Backend trả lỗi ${res.status}.`);
   return { data: json.data, meta: json.meta };
 }

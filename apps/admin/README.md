@@ -8,13 +8,18 @@ Mô hình (học WordPress ở giao diện, cấu trúc theo ERP Long Đỗ), b�
 
 1. Backend đang chạy: ở thư mục gốc repo `pnpm dev:api` (cần MongoDB).
 2. Tuỳ chọn: chép `.env.example` thành `.env.local`, điền `BACKEND_URL` (bỏ trống là `http://localhost:3070`).
-3. Ở thư mục gốc repo: `pnpm dev:admin`, mở http://localhost:3050/quan-tri, đăng nhập. Máy dev backend chưa khai tài khoản thì không hỏi mật khẩu.
+3. Ở thư mục gốc repo: `pnpm dev:admin`, mở http://localhost:3050/quan-tri, đăng nhập bằng tài khoản thật (luôn hỏi mật khẩu, kể cả máy dev).
+   Chưa có tài khoản nào thì màn đăng nhập chỉ cách tạo: `pnpm --filter @kiosk-ai/api tai-khoan -- --tai-khoan admin --ho-ten "Họ tên"`.
 4. Lần đầu (cơ sở dữ liệu trống): Bảng tin hiện nút **Nạp dữ liệu ban đầu** (hoặc chạy `pnpm --filter @kiosk-ai/api db:seed`). Đã có dữ liệu thì không nạp lại: nội dung đã sửa không bao giờ bị code ghi đè.
 
 ## Đăng nhập và gọi API
 
-- `/dang-nhap` gửi tài khoản tới `POST /website/auth/dang-nhap`, nhận JWT, giữ trong cookie `kiosk_qt_phien` (httpOnly, sameSite lax, secure ở bản thật, 12 giờ).
-- `src/proxy.ts`: không có cookie thì về `/dang-nhap`. Backend trả 401 (hết hạn) thì `api.ts` chuyển về `/dang-nhap`.
+- `/dang-nhap` gửi tên đăng nhập, mật khẩu tới `POST /website/auth/dang-nhap`, nhận JWT, giữ trong cookie `kiosk_qt_phien`
+  (httpOnly, sameSite lax, secure ở bản thật, hết hạn cùng phiên ở backend). Đăng xuất gọi backend xoá phiên rồi xoá cookie.
+- `src/proxy.ts`: không có cookie thì về `/dang-nhap`. Backend trả 401 (hết hạn, đã đăng xuất, tài khoản bị khoá) thì `api.ts` chuyển về `/dang-nhap`;
+  403 `PHAI_DOI_MAT_KHAU` (mật khẩu tạm do người khác đặt) thì chuyển về `/doi-mat-khau`.
+- `/doi-mat-khau` nằm ngoài khung `(panel)` vì tài khoản phải đổi mật khẩu chưa gọi được API nào khác (khung có thanh bên không dựng được).
+  Luật tài khoản, phiên, khoá do nhập sai: `apps/api/README.md` mục "Tài khoản, đăng nhập".
 - Mỗi khu một thư mục `src/features/<khu>/`: đọc ở `queries.ts` (gọi `api()`, `apiTrang()`), ghi bằng server action ở `actions.ts`
   (gọi `hanhDong()` hoặc `layVe()`, xong thì `revalidatePath`), giao diện ở `components/`. Trang trong `src/app` chỉ ghép các mảnh đó.
 - Dùng chung: khung trang `src/components/layout/`, mảnh nhiều khu dùng `src/components/common/`, gọi API và tiện ích `src/lib/`.
@@ -39,7 +44,9 @@ Thanh bên sắp như WordPress (mục chính luôn hiện, mục đang mở x�
 | Tuyển dụng | `/tuyen-dung[/<id>\|moi]`, `/tuyen-dung/ho-so/<mã>` | Vị trí (đang tuyển, tạm dừng có lý do, đã đóng; hạn nộp, tuyển gấp, Ẩn khỏi Google); hồ sơ (mở là tự "Đã xem", hẹn phỏng vấn, kết quả); lịch phỏng vấn |
 | Menu & Footer | `/menu` | Menu chính (tối đa 8, bật "Chưa làm"), liên kết chân trang (giữ đủ 7 trang chính sách) |
 | Cài đặt > Thông tin & SEO | `/thong-tin` | Tên, mô tả, địa chỉ web, liên hệ, mạng xã hội, video giới thiệu; phòng ban (thành viên, email nhận thư báo, tài khoản SMTP: mật khẩu mã hoá, chỉ ghi) |
+| Cài đặt > Tài khoản | `/tai-khoan` | Tài khoản đăng nhập quản trị: thêm (mật khẩu tạm, nút Tạo sinh ngẫu nhiên), sửa họ tên, đặt lại mật khẩu, khoá, mở khoá, xoá. Dòng của mình chỉ sửa tên, đổi mật khẩu |
 | Cài đặt > Nhật ký | `/nhat-ky` | Ai làm gì, lúc nào (phân trang) |
+| Chân thanh bên | `/doi-mat-khau` | Người đang đăng nhập, Đổi mật khẩu, Đăng xuất |
 
 Người phụ trách yêu cầu, người phỏng vấn chọn từ thành viên các phòng ban (Thông tin chung > Phòng ban). Số điện thoại khách, ứng viên luôn che; bấm “Hiện số” mới thấy đủ và được ghi nhật ký.
 

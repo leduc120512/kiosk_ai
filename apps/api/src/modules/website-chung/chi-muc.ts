@@ -28,5 +28,10 @@ export async function ensureIndexes(): Promise<void> {
     b.luotGui.createIndex({ luc: 1 }, { expireAfterSeconds: 86_400 }),
     b.luotGui.createIndex({ khoa: 1, luc: -1 }),
     b.chanSpam.createIndex({ luc: 1 }, { expireAfterSeconds: 30 * 86_400 }),
+    // Tên đăng nhập duy nhất trong các tài khoản chưa xoá (xoá mềm rồi thì tên dùng lại được).
+    b.nguoiDung.createIndex({ taiKhoan: 1 }, { unique: true, partialFilterExpression: { daXoa: false } }),
+    // Phiên tự xoá lúc hết hạn (TTL).
+    b.phien.createIndex({ hetHan: 1 }, { expireAfterSeconds: 0 }),
+    b.phien.createIndex({ nguoiDungId: 1 }),
   ]);
 }

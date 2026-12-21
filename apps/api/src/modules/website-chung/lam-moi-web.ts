@@ -40,7 +40,8 @@ export function dangKyLamMoiWeb(app: FastifyInstance): void {
   app.addHook("onResponse", async (req, reply) => {
     if (req.method === "GET" || req.method === "HEAD" || req.method === "OPTIONS" || reply.statusCode >= 400) return;
     const duong = req.url.split("?")[0] ?? "";
-    if (!duong.startsWith("/website/") || duong.startsWith("/website/cong/") || duong.startsWith("/website/auth")) return;
+    // Đăng nhập, tài khoản quản trị không đổi gì trên web khách.
+    if (!duong.startsWith("/website/") || ["/website/cong/", "/website/auth", "/website/tai-khoan"].some((g) => duong.startsWith(g))) return;
     if (hen) clearTimeout(hen);
     hen = setTimeout(() => {
       hen = null;

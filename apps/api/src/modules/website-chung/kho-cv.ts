@@ -1,16 +1,24 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { env } from "../../config/env.js";
+import { Binary } from "mongodb";
+import { bang } from "./bang.js";
 
 /*
- * Kho CV ứng viên: thư mục riêng trên máy chủ, KHÔNG nằm trong thư mục public của web, không có đường công khai.
+ * Kho CV ứng viên: tệp lưu ngay trong MongoDB (bảng web_kho_cv), không có đường công khai.
  * Chỉ trang quản trị (đã đăng nhập) tải được, qua backend, mỗi lần tải ghi lịch sử hồ sơ và nhật ký.
- * Tên tệp trong kho là mã hồ sơ (do backend sinh), không dùng tên tệp ứng viên gửi.
+ * Khoá của tệp là mã hồ sơ (do backend sinh), không dùng tên tệp ứng viên gửi.
+ * Không ghi ổ đĩa nên backend chạy ở máy không giữ ổ đĩa (Render gói miễn phí) vẫn không mất CV.
  */
 
-const THU_MUC = path.resolve(env.CV_DIR || "storage/cv");
-
 export type DuoiCv = ".pdf" | ".doc" | ".docx";
+
+/** Tệp CV của một hồ sơ trong bảng web_kho_cv. Thông tin hồ sơ (tên tệp gốc, KB) ở web_ho_so, cùng `_id`. */
+export interface TepCvLuu {
+  /** Mã hồ sơ (HS-261221-0001). */
+  _id: string;
+  duoi: DuoiCv;
+  du: Binary;
+  luc: Date;
+}
 
 export const KIEU_CV: Record<DuoiCv, string> = {
   ".pdf": "application/pdf",
@@ -31,22 +39,20 @@ export function duoiCv(ten: string, du: Buffer): DuoiCv | null {
   return null;
 }
 
-/** Mã hồ sơ chỉ gồm chữ, số, gạch (HS-261221-0001): chặn đi ra ngoài thư mục kho. */
-function duongTep(ma: string, duoi: DuoiCv): string {
+/** Mã hồ sơ đúng khuôn do backend sinh (HS-261221-0001). */
+function kiemMa(ma: string): void {
   if (!/^[A-Z]{2}-\d{6}-\d{4}$/.test(ma)) throw new Error("Mã hồ sơ không hợp lệ");
-  return path.join(THU_MUC, `${ma}${duoi}`);
 }
 
+/** Lưu CV của hồ sơ. Không ghi đè: hồ sơ đã có tệp thì báo lỗi (`_id` duy nhất). */
 export async function luuCv(ma: string, duoi: DuoiCv, du: Buffer): Promise<void> {
-  await mkdir(THU_MUC, { recursive: true });
-  // flag "wx": không ghi đè tệp đã có.
-  await writeFile(duongTep(ma, duoi), du, { flag: "wx" });
+  kiemMa(ma);
+  await bang().khoCv.insertOne({ _id: ma, duoi, du: new Binary(du), luc: new Date() });
 }
 
+/** Tệp CV của hồ sơ. Null nếu không có. */
 export async function docCv(ma: string, duoi: DuoiCv): Promise<Buffer | null> {
-  try {
-    return await readFile(duongTep(ma, duoi));
-  } catch {
-    return null;
-  }
+  kiemMa(ma);
+  const t = await bang().khoCv.findOne({ _id: ma, duoi });
+  return t ? Buffer.from(t.du.buffer.subarray(0, t.du.position)) : null;
 }

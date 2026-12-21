@@ -28,33 +28,27 @@ const envSchema = z
 
     // Máy dev có khoá mặc định cho tiện; nghe ra ngoài hay bản chạy thật thì bắt buộc khai khoá riêng (kiểm ở superRefine).
     JWT_SECRET: z.string().min(32, "JWT_SECRET phải có ít nhất 32 ký tự").default(KHOA_DEV),
-    ACCESS_TOKEN_TTL: z.string().default("12h"),
-
-    QUAN_TRI_TAI_KHOAN: z.string().default(""),
-    QUAN_TRI_MAT_KHAU: z.string().default(""),
+    // Thời hạn phiên đăng nhập quản trị: số kèm đơn vị s, m, h, d (vd 12h).
+    ACCESS_TOKEN_TTL: z.string().regex(/^\d+[smhd]$/, "ACCESS_TOKEN_TTL dạng số kèm s, m, h, d (vd 12h)").default("12h"),
 
     CORS_ALLOWLIST: z.string().default(""),
     TRUST_PROXY_HOPS: z.coerce.number().int().nonnegative().default(0),
 
     WEB_URL: z.string().default(""),
-    // Kho ảnh tải lên ở quản trị (backend phát công khai ở /website/cong/anh/...). Bỏ trống: storage/anh trong thư mục backend.
-    ANH_DIR: z.string().default(""),
     SMTP_KHOA: z.string().default(""),
-    // Thư mục lưu CV ứng viên (kho riêng, KHÔNG nằm trong thư mục public của web). Bỏ trống: storage/cv trong thư mục backend.
-    CV_DIR: z.string().default(""),
     // Khoá gọi route làm mới trang của web (POST <WEB_URL>/api/lam-moi) sau mỗi lần sửa ở quản trị. Hai bên khai cùng giá trị.
     LAM_MOI_KHOA: z.string().default(""),
   })
   .superRefine((v, ctx) => {
-    // Đăng nhập không mật khẩu và khoá mặc định chỉ chấp nhận khi máy dev nghe ở chính máy: lộ ra mạng thì ai cũng vào được.
+    // Khoá JWT mặc định công khai trong mã: chỉ chấp nhận khi máy dev nghe ở chính máy, lộ ra mạng thì ai cũng tự ký được token.
     const moRaNgoai = v.NODE_ENV === "production" || !laChiTrenMay(v.SERVER_HOST);
     if (!moRaNgoai) return;
     if (v.JWT_SECRET === KHOA_DEV) ctx.addIssue({ code: "custom", path: ["JWT_SECRET"], message: "Bản chạy thật hoặc máy nghe ngoài localhost bắt buộc khai JWT_SECRET riêng" });
-    if (!v.QUAN_TRI_TAI_KHOAN || !v.QUAN_TRI_MAT_KHAU) ctx.addIssue({ code: "custom", path: ["QUAN_TRI_TAI_KHOAN"], message: "Bản chạy thật hoặc máy nghe ngoài localhost bắt buộc khai QUAN_TRI_TAI_KHOAN, QUAN_TRI_MAT_KHAU" });
     if (v.NODE_ENV === "production" && !v.CORS_ALLOWLIST) ctx.addIssue({ code: "custom", path: ["CORS_ALLOWLIST"], message: "Bản chạy thật bắt buộc khai CORS_ALLOWLIST" });
   });
 
-const kq = envSchema.safeParse(process.env);
+// Khoá để trống (chép nguyên .env.example) coi như không khai, để nhận giá trị mặc định.
+const kq = envSchema.safeParse(Object.fromEntries(Object.entries(process.env).filter(([, v]) => v !== "")));
 if (!kq.success) {
   // Chỉ in tên khoá và lý do, không in giá trị.
   console.error("[env] Cấu hình sai:", kq.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; "));

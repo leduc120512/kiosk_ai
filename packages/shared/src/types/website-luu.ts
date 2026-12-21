@@ -251,6 +251,50 @@ export interface ChanSpam {
   soLan?: number;
 }
 
+/**
+ * Tài khoản đăng nhập trang quản trị (bảng web_nguoi_dung). Mật khẩu chỉ lưu bản băm scrypt, không bao giờ gửi ra API.
+ * Gộp vào ERP thì bỏ bảng này, dùng tài khoản ERP.
+ */
+export interface NguoiDungLuu {
+  _id: string;
+  /** Tên đăng nhập, chữ thường, không dấu, duy nhất trong các tài khoản chưa xoá. */
+  taiKhoan: string;
+  hoTen: string;
+  matKhauBam: string;
+  trangThai: TrangThaiTaiKhoan;
+  /** Mật khẩu do người khác đặt (tạo mới, đặt lại): lần đăng nhập tới phải đổi rồi mới dùng được quản trị. */
+  phaiDoiMatKhau: boolean;
+  taoLuc: Date;
+  taoBoi: string;
+  suaLuc: Date;
+  dangNhapLuc?: Date;
+  /** Xoá mềm: tài khoản xoá không đăng nhập được, không hiện trong danh sách, tên đăng nhập dùng lại được. */
+  daXoa: boolean;
+  xoaLuc?: Date;
+}
+
+export type TrangThaiTaiKhoan = "hoat-dong" | "da-khoa";
+
+/** Một phiên đăng nhập (bảng web_phien). Đăng xuất, đổi mật khẩu, khoá tài khoản thì xoá phiên; tới hạn tự xoá. */
+export interface PhienLuu {
+  _id: string;
+  nguoiDungId: string;
+  taoLuc: Date;
+  hetHan: Date;
+}
+
+/** Tài khoản trả ra trang quản trị (không có mật khẩu). */
+export interface TaiKhoan {
+  id: string;
+  taiKhoan: string;
+  hoTen: string;
+  trangThai: TrangThaiTaiKhoan;
+  phaiDoiMatKhau: boolean;
+  taoLuc: Date;
+  taoBoi: string;
+  dangNhapLuc: Date | null;
+}
+
 /** Bộ đếm theo ngày để sinh mã yêu cầu, hồ sơ (KA-261219-0001). _id: "KA-261219". */
 export interface BoDem {
   _id: string;

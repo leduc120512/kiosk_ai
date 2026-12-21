@@ -61,7 +61,8 @@ kiosk-ai/
    │     │                      #   queries.ts (đọc qua API, chạy ở máy chủ Next), actions.ts (server action ghi), components/
    │     │                      #   dashboard (Bảng tin, Nhật ký), posts (Bài viết), media (Media), content (Trang: chữ trên web),
    │     │                      #   records (giải pháp, chính sách, menu, thông tin: bản ghi có nháp, xuất bản), contacts (Liên hệ),
-   │     │                      #   recruitment (Tuyển dụng), settings (Cài đặt: phòng ban, SMTP), auth (đăng nhập)
+   │     │                      #   recruitment (Tuyển dụng), settings (Cài đặt: phòng ban, SMTP), accounts (Cài đặt: tài khoản),
+   │     │                      #   auth (đăng nhập, đổi mật khẩu)
    │     ├─ components/layout/  # khung trang quản trị: thanh bên, đầu trang, bảng, biểu tượng
    │     ├─ components/common/  # mảnh dùng chung nhiều khu: nhãn trạng thái, thông báo, lỗi kết nối, số điện thoại, ui.ts (lớp CSS)
    │     ├─ lib/                # api (gọi backend), trang-thai (nhãn trạng thái), so-dien-thoai, phan-trang, dinh-dang, duong-goc...
@@ -70,8 +71,7 @@ kiosk-ai/
       ├─ src/                   # config, db, lib/http (y như ERP), plugins, modules/website-<khu>/ (route, service, schema)
       │                         # modules/website-chung/: bảng web_, chỉ mục, nhật ký, chống spam, kho CV, kho ảnh, du-lieu-goc/
       ├─ scripts/               # build.mjs (esbuild), ke-web.ts (kê chữ, ảnh giao diện của web)
-      ├─ data/                  # sinh bằng ke-web: noi-dung-web.json (chữ trên web), anh-web.json (ảnh giao diện, ảnh code dùng)
-      └─ storage/               # kho CV (cv/), kho ảnh tải lên (anh/) khi không khai CV_DIR, ANH_DIR (không commit)
+      └─ data/                  # sinh bằng ke-web: noi-dung-web.json (chữ trên web), anh-web.json (ảnh giao diện, ảnh code dùng)
 ```
 
 ## Luồng dữ liệu
@@ -80,7 +80,7 @@ kiosk-ai/
 page.tsx (server) ──> lib/du-lieu.ts ──> taoNguonApi ──> backend /website/cong/* ──> MongoDB (bản đã xuất bản)
 form (client)     ──> lib/gui-du-lieu.ts ──────────────> backend /website/cong/lien-he, nhan-tin, tuyen-dung/ho-so
 trang quản trị (/quan-tri) ──> backend /website/* ──> MongoDB ──> gọi web /api/lam-moi
-ảnh tải lên ở quản trị     ──> backend kho ANH_DIR ──> GET /website/cong/anh/* ──> next/image của web
+ảnh tải lên ở quản trị     ──> backend, bảng web_kho_anh ──> GET /website/cong/anh/* ──> next/image của web
 ```
 
 - Mọi nội dung web nằm ở MongoDB, sửa ở trang quản trị (`docs/BACKEND.md`). Web không còn chế độ dữ liệu tĩnh: thiếu `NEXT_PUBLIC_API_URL` thì build dừng.

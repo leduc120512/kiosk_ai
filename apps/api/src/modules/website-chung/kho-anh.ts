@@ -1,27 +1,50 @@
-import path from "node:path";
+import { Binary, MongoServerError } from "mongodb";
 import { TIEN_TO_KHO_ANH } from "@kiosk-ai/shared/utils";
-import { env } from "../../config/env.js";
+import { bang } from "./bang.js";
 import anhWeb from "../../../data/anh-web.json" with { type: "json" };
 
 /*
  * Ảnh của web có hai nguồn, backend KHÔNG đọc ghi thư mục của web:
  * - Ảnh giao diện `/images/...`: nằm trong code web (apps/web/public/images, theo git), web tự phát. Backend chỉ biết danh sách
  *   qua data/anh-web.json (sinh bằng `pnpm --filter @kiosk-ai/api ke-web`), để thư viện ảnh hiện và nạp vào web_anh.
- * - Ảnh tải lên ở quản trị `/kho-anh/...`: lưu ở kho riêng của backend (ANH_DIR, mặc định storage/anh), phát công khai
- *   ở GET /website/cong/anh/... Web, quản trị đổi tiền tố `/kho-anh/` sang địa chỉ đó. Web chạy ở máy khác (Vercel) vẫn hiện được.
+ * - Ảnh tải lên ở quản trị `/kho-anh/...`: tệp lưu ngay trong MongoDB (bảng web_kho_anh), phát công khai ở
+ *   GET /website/cong/anh/... Web, quản trị đổi tiền tố `/kho-anh/` sang địa chỉ đó. Không ghi ổ đĩa nên backend chạy ở máy
+ *   không giữ ổ đĩa (Render gói miễn phí làm mới ổ mỗi lần khởi động lại) vẫn không mất ảnh; sao lưu MongoDB là đủ.
  */
 
 /** Đường dẫn một ảnh trong thư viện: ảnh giao diện /images/....webp hoặc ảnh tải lên /kho-anh/....webp (không "..", ký tự lạ). */
 export const DUONG_ANH_HOP_LE = /^\/(?:images|kho-anh)\/[\w/-]+\.webp$/;
 
-/** Thư mục kho ảnh tải lên. Không nằm trong thư mục web, không commit (storage/ trong .gitignore). */
-export const THU_MUC_KHO_ANH = path.resolve(env.ANH_DIR || "storage/anh");
+/** Tệp một ảnh tải lên trong bảng web_kho_anh. Thông tin ảnh (tên, alt, kích thước) ở web_anh, cùng `_id`. */
+export interface TepAnhLuu {
+  /** Đường dẫn `/kho-anh/<thư mục>/<tên>.webp`. */
+  _id: string;
+  du: Binary;
+  luc: Date;
+}
 
-/** Tệp thật trong kho của một đường dẫn `/kho-anh/...webp`. Null nếu sai khuôn hoặc ra ngoài kho. */
-export function tepTrongKho(duong: string): string | null {
-  if (!duong.startsWith(TIEN_TO_KHO_ANH) || !/^[\w/.-]+\.webp$/.test(duong) || duong.includes("..")) return null;
-  const tep = path.resolve(THU_MUC_KHO_ANH, "." + path.posix.normalize("/" + duong.slice(TIEN_TO_KHO_ANH.length)));
-  return tep.startsWith(THU_MUC_KHO_ANH + path.sep) ? tep : null;
+/** Đường dẫn `/kho-anh/...webp` đúng khuôn: các đoạn chỉ chữ, số, gạch, không "..", không đoạn rỗng. */
+export function laDuongKhoAnh(duong: string): boolean {
+  return duong.startsWith(TIEN_TO_KHO_ANH) && /^(?:[\w-]+\/)*[\w-]+\.webp$/.test(duong.slice(TIEN_TO_KHO_ANH.length));
+}
+
+/** Ghi tệp ảnh vào kho. Không bao giờ ghi đè: đường dẫn đã có thì trả false (kể cả hai lần tải cùng lúc, nhờ `_id` duy nhất). */
+export async function ghiTepAnh(duong: string, du: Buffer): Promise<boolean> {
+  if (!laDuongKhoAnh(duong)) throw new Error("Đường dẫn ảnh không hợp lệ");
+  try {
+    await bang().khoAnh.insertOne({ _id: duong, du: new Binary(du), luc: new Date() });
+    return true;
+  } catch (e) {
+    if (e instanceof MongoServerError && e.code === 11000) return false;
+    throw e;
+  }
+}
+
+/** Đọc tệp ảnh trong kho. Null nếu đường dẫn sai khuôn hoặc không có tệp. */
+export async function docTepKhoAnh(duong: string): Promise<Buffer | null> {
+  if (!laDuongKhoAnh(duong)) return null;
+  const t = await bang().khoAnh.findOne({ _id: duong });
+  return t ? Buffer.from(t.du.buffer.subarray(0, t.du.position)) : null;
 }
 
 export interface TepAnhGiaoDien {

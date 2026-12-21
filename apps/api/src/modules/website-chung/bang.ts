@@ -11,14 +11,18 @@ import type {
   GiaiPhap,
   HoSoLuu,
   LuotGui,
+  NguoiDungLuu,
   NhanTinLuu,
   NhatKy,
+  PhienLuu,
   PhongBanLuu,
   TrangWeb,
   ViTriLuu,
   YeuCauLuu,
 } from "@kiosk-ai/shared/types";
 import { getDb } from "../../db/client.js";
+import type { TepAnhLuu } from "./kho-anh.js";
+import type { TepCvLuu } from "./kho-cv.js";
 
 /**
  * Tên bảng (collection) của phần website. Mọi bảng có tiền tố `web_` để sau gộp chung cơ sở dữ liệu với ERP Long Đỗ
@@ -38,11 +42,18 @@ export const BANG_WEB = {
   yeuCau: "web_yeu_cau",
   nhanTin: "web_nhan_tin",
   anh: "web_anh",
+  /** Tệp ảnh tải lên ở quản trị (`_id` là đường /kho-anh/...webp). Thông tin ảnh ở web_anh. */
+  khoAnh: "web_kho_anh",
+  /** Tệp CV ứng viên (`_id` là mã hồ sơ), không có đường công khai. */
+  khoCv: "web_kho_cv",
   phongBan: "web_phong_ban",
   nhatKy: "web_nhat_ky",
   luotGui: "web_luot_gui",
   chanSpam: "web_chan_spam",
   boDem: "web_bo_dem",
+  /** Tài khoản, phiên đăng nhập quản trị. Gộp vào ERP thì bỏ hai bảng này (dùng tài khoản ERP). */
+  nguoiDung: "web_nguoi_dung",
+  phien: "web_phien",
 } as const;
 
 /** Các bảng, có kiểu. Gọi trong service/repository: `const b = bang(); await b.yeuCau.find(...)`. */
@@ -62,11 +73,15 @@ export function bang() {
     yeuCau: d.collection<YeuCauLuu>(BANG_WEB.yeuCau),
     nhanTin: d.collection<NhanTinLuu>(BANG_WEB.nhanTin),
     anh: d.collection<AnhLuu>(BANG_WEB.anh),
+    khoAnh: d.collection<TepAnhLuu>(BANG_WEB.khoAnh),
+    khoCv: d.collection<TepCvLuu>(BANG_WEB.khoCv),
     phongBan: d.collection<PhongBanLuu>(BANG_WEB.phongBan),
     nhatKy: d.collection<NhatKy>(BANG_WEB.nhatKy),
     luotGui: d.collection<LuotGui>(BANG_WEB.luotGui),
     chanSpam: d.collection<ChanSpam>(BANG_WEB.chanSpam),
     boDem: d.collection<BoDem>(BANG_WEB.boDem),
+    nguoiDung: d.collection<NguoiDungLuu>(BANG_WEB.nguoiDung),
+    phien: d.collection<PhienLuu>(BANG_WEB.phien),
   };
 }
 export type Bang = ReturnType<typeof bang>;

@@ -1,0 +1,54 @@
+# Render Blueprint: backend Kiosk (apps/api) trên gói miễn phí. Web, quản trị ở Vercel; MongoDB ở Atlas.
+# Cách dựng từng bước: README.md mục "Gói miễn phí: Render + Vercel + Atlas".
+#
+# Gói miễn phí: ổ đĩa không giữ tệp (backend không ghi ổ đĩa, ảnh và CV nằm trong MongoDB nên không sao) và server ngủ sau
+# khoảng 15 phút không có ai gọi. Đặt lịch gọi https://<địa chỉ Render>/health mỗi 10 phút (vd cron-job.org) để luôn thức.
+services:
+  - type: web
+    name: kiosk-ai-api
+    runtime: node
+    plan: free
+    # Gần MongoDB Atlas (AWS Singapore).
+    region: singapore
+    # Chỉ cài phần backend và gói dùng chung (không cài Next của web, quản trị). pnpm đúng bản ở package.json gốc.
+    buildCommand: npx --yes pnpm@11.5.1 install --frozen-lockfile --filter "@kiosk-ai/api..." && npx --yes pnpm@11.5.1 --filter @kiosk-ai/api build
+    startCommand: node apps/api/dist/server.js
+    healthCheckPath: /health
+    # Chỉ dựng lại khi đổi code backend hoặc phần dùng chung.
+    buildFilter:
+      paths:
+        - apps/api/**
+        - packages/shared/**
+        - pnpm-lock.yaml
+        - render.yaml
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      # Render chuyển tiếp vào cổng 10000 của máy, phải nghe mọi địa chỉ.
+      - key: SERVER_HOST
+        value: 0.0.0.0
+      - key: SERVER_PORT
+        value: "10000"
+      # Một tầng proxy của Render đứng trước, để lấy đúng IP khách khi chống spam.
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: MONGODB_DB
+        value: kiosk_web
+      # Chuỗi kết nối Atlas: dán ở trang Render (không để trong git).
+      - key: MONGODB_URI
+        sync: false
+      # Render tự sinh khoá ngẫu nhiên. Đừng đổi SMTP_KHOA sau khi đã lưu mật khẩu SMTP (đổi là không giải mã được nữa).
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SMTP_KHOA
+        generateValue: true
+      # Địa chỉ web trên Vercel (https://...vercel.app hoặc tên miền thật), CORS_ALLOWLIST cùng giá trị.
+      - key: WEB_URL
+        sync: false
+      - key: CORS_ALLOWLIST
+        sync: false
+      # Khoá gọi /api/lam-moi của web: cùng giá trị LAM_MOI_KHOA khai ở Vercel (web).
+      - key: LAM_MOI_KHOA
+        sync: false

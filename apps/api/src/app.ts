@@ -25,7 +25,7 @@ export async function buildApp(): Promise<FastifyInstance> {
   const app = Fastify({
     logger: {
       level: env.NODE_ENV === "production" ? "warn" : "info",
-      redact: ["req.headers.authorization", "req.headers.cookie", "req.body.matKhau", "*.token", "*.smtpMatKhau"],
+      redact: ["req.headers.authorization", "req.headers.cookie", "req.body.matKhau", "req.body.matKhauCu", "req.body.matKhauMoi", "*.token", "*.smtpMatKhau"],
       serializers: { req: (req) => ({ method: req.method, url: req.url, remoteAddress: req.ip }) },
     },
     genReqId: () => randomUUID(),

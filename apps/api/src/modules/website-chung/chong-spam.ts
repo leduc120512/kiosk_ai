@@ -26,23 +26,28 @@ export async function luotCong(cong: CongGioiHan, ip: string): Promise<number> {
 }
 
 /**
- * Đăng nhập quản trị: chỉ lần SAI mới bị đếm (đăng nhập đúng không tính, văn phòng dùng chung IP vẫn vào được).
- * Trả số giây còn bị khoá nếu IP đã sai đủ số lần trong cửa sổ, 0 là cho thử.
+ * Đăng nhập quản trị: đếm lần SAI theo TÊN ĐĂNG NHẬP (không theo IP: trang quản trị gọi backend từ máy chủ Next nên mọi người
+ * chung một IP, khoá theo IP là khoá cả văn phòng). Trả số giây tài khoản còn bị khoá nếu đã sai đủ số lần trong cửa sổ, 0 là cho thử.
  */
-export async function khoaDangNhap(ip: string): Promise<number> {
+export async function khoaDangNhap(taiKhoan: string): Promise<number> {
   const luat = LUAT_LUOT["dang-nhap-sai"];
   const bayGio = Date.now();
   const tuLuc = new Date(bayGio - luat.cuaSoGiay * 1000);
-  const khoa = `dang-nhap-sai|${ip}`;
+  const khoa = `dang-nhap-sai|${taiKhoan}`;
   const sai = await bang().luotGui.countDocuments({ khoa, luc: { $gt: tuLuc } });
   if (sai < luat.toiDa) return 0;
   const dau = await bang().luotGui.findOne({ khoa, luc: { $gt: tuLuc } }, { sort: { luc: 1 }, projection: { luc: 1 } });
   return Math.max(1, Math.ceil(((dau?.luc.getTime() ?? bayGio) + luat.cuaSoGiay * 1000 - bayGio) / 1000));
 }
 
-/** Ghi một lần đăng nhập sai của IP. */
-export async function ghiDangNhapSai(ip: string): Promise<void> {
-  await bang().luotGui.insertOne({ khoa: `dang-nhap-sai|${ip}`, luc: new Date() });
+/** Ghi một lần nhập sai mật khẩu của tài khoản (đăng nhập hay đổi mật khẩu). */
+export async function ghiDangNhapSai(taiKhoan: string): Promise<void> {
+  await bang().luotGui.insertOne({ khoa: `dang-nhap-sai|${taiKhoan}`, luc: new Date() });
+}
+
+/** Đăng nhập đúng thì xoá các lần sai trước đó của tài khoản. */
+export async function xoaDangNhapSai(taiKhoan: string): Promise<void> {
+  await bang().luotGui.deleteMany({ khoa: `dang-nhap-sai|${taiKhoan}` });
 }
 
 export type LoaiChan = "qua-nhanh" | "o-bay" | "dien-qua-nhanh" | "rac" | "dang-nhap-sai";

@@ -132,9 +132,10 @@ const CUM: MucChinh[][] = [
       href: "/thong-tin",
       ic: "cai",
       tone: "amber",
-      goc: ["/thong-tin", "/nhat-ky"],
+      goc: ["/thong-tin", "/tai-khoan", "/nhat-ky"],
       con: [
         { ten: "Thông tin & SEO", href: "/thong-tin", khop: (d) => d.startsWith("/thong-tin") },
+        { ten: "Tài khoản", href: "/tai-khoan", khop: (d) => d.startsWith("/tai-khoan") },
         { ten: "Nhật ký", href: "/nhat-ky", khop: (d) => d.startsWith("/nhat-ky") },
       ],
     },
