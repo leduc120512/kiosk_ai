@@ -4,7 +4,7 @@ Mọi chữ khách thấy trên web (apps/web) phải sửa được ở trang q
 (bản gốc), nhưng bọc bằng `chu("...")` hoặc `chuNoi("...")` (`@/lib/chu`). Lúc chạy, hai hàm này tra bảng "chữ gốc → chữ đã sửa"
 lấy từ backend (`GET /website/cong/chung`, chỉ gồm ô đã sửa). Ô nào chưa sửa thì hiện chữ gốc.
 
-Script kê chữ (`pnpm --filter @kiosk-ai/api ke-chu`) quét chính các lời gọi `chu(...)`/`chuNoi(...)` để dựng danh sách ô chữ
+Script kê chữ (`pnpm --filter @kiosk-ai/api ke-web`) quét chính các lời gọi `chu(...)`/`chuNoi(...)` để dựng danh sách ô chữ
 trong quản trị (theo trang, section), nên **chữ nào không bọc thì quản trị không thấy, không sửa được**.
 
 Kiểm còn sót: `node apps/web/scripts/kiem-chu.mjs [tệp hoặc thư mục]` in mọi chữ tiếng Việt chưa bọc. Không còn dòng nào là xong.

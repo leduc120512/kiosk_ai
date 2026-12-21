@@ -7,7 +7,7 @@ Web giới thiệu Kiosk AI và trang quản trị của nó. Workspace pnpm, đ
 | FE web khách | `apps/web` | Next.js 16 (App Router) + Tailwind v4 + Lenis + Swiper + Zustand, cổng 3050, cửa vào duy nhất. Hiệu ứng xuất hiện là CSS tự viết; GSAP chỉ import động khi thật cần |
 | FE quản trị | `apps/admin` | Next.js, cổng 3060, khách mở ở `<web>/quan-tri`. Chỉ gọi API, không đọc MongoDB |
 | BE | `apps/api` | Fastify + MongoDB + Zod, cổng 3070, khuôn ERP Long Đỗ (route `/website/...`, bảng `web_...`) |
-| Dùng chung | `packages/shared` | Kiểu dữ liệu, kiểm form, dữ liệu gốc để nạp lần đầu |
+| Dùng chung | `packages/shared` | Kiểu dữ liệu, kiểm form, tiện ích thuần, nguồn dữ liệu đọc qua backend; dữ liệu gốc web và backend cùng dùng (thông tin chung, chữ trợ lý, video) |
 
 ## Cấu trúc (chốt 21/12/2026)
 
@@ -15,7 +15,9 @@ Web giới thiệu Kiosk AI và trang quản trị của nó. Workspace pnpm, đ
   cấu trúc (đường dẫn, module, bảng) theo mô hình ERP Long Đỗ. Bảng thanh bên > đường dẫn > module > bảng: `docs/BACKEND.md`.
 - **MongoDB là bản thật**, code chỉ là dữ liệu nạp lần đầu. Không thêm đường nào ghi đè nội dung đã sửa bằng bản trong code; không dựng dữ liệu, chức năng giả.
 - Mọi đọc ghi dữ liệu viết ở backend (`apps/api/README.md`). Web không có chế độ dữ liệu tĩnh.
-- Chữ mới trên web bọc `chu()`/`chuNoi()` (`docs/CHU-WEB.md`), rồi `pnpm --filter @kiosk-ai/api ke-chu` và `db:seed`.
+- Chữ mới trên web bọc `chu()`/`chuNoi()` (`docs/CHU-WEB.md`), page/layout mới `await napChung()`; thêm chữ hay ảnh giao diện thì `pnpm --filter @kiosk-ai/api ke-web` và `db:seed`.
+- **Ảnh tải lên ở quản trị nằm ở kho của backend** (`/kho-anh/...`, phát ở `<NEXT_PUBLIC_API_URL>/anh/...`); backend không đọc ghi thư mục của web.
+- **Phần riêng của website ở backend nằm trong `apps/api/src/modules/website-*`** (dùng chung giữa module: `website-chung`), để gộp ERP chỉ cần chép thư mục.
 - **Thư mục đặt tên tiếng Anh** theo khuôn monorepo chung: `apps/web`, `apps/admin`, `apps/api`, `packages/shared`; trong app `features/<khu>`
   (vd `contacts`, `recruitment`), `components/layout`, `components/common`, `lib`. Ngoại lệ: thư mục route trong `src/app` giữ tiếng Việt vì là URL,
   module backend giữ `website-<khu>`. Quản trị: mỗi khu `features/<khu>/queries.ts` (đọc), `actions.ts` (server action), `components/`;
@@ -39,4 +41,4 @@ Dự án Kiosk là dự án RIÊNG, không theo quy ước thư mục, nhánh, d
 
 ## Gate trước khi báo xong
 
-`pnpm typecheck`, `node apps/web/scripts/kiem-chu.mjs` (0 chữ chưa bọc) và `pnpm build` (xem bảng route đúng kiểu render). Build web gọi backend nên backend phải đang chạy.
+`pnpm typecheck`, `node apps/web/scripts/kiem-chu.mjs` (0 chữ chưa bọc, 0 chỗ thiếu napChung) và `pnpm build` (xem bảng route đúng kiểu render). Build web gọi backend nên backend phải đang chạy.

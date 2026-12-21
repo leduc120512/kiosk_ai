@@ -25,7 +25,7 @@ Tên trên thanh bên lấy theo WordPress, nên có chỗ khác tên đường 
 |---|---|---|---|---|---|
 | Bảng tin | | `/` | `dashboard` | `website-tong-quan` | đọc nhiều bảng |
 | Bài viết | Tất cả bài viết, Viết bài mới | `/bai-viet`, `/bai-viet/moi`, `/bai-viet/<id>` | `posts` | `website-bai-viet` | `web_bai_viet` |
-| Media | | `/thu-vien` | `media` | `website-anh` | `web_anh` |
+| Media | | `/thu-vien` | `media` | `website-anh` | `web_anh` (tệp tải lên ở kho `ANH_DIR`) |
 | Trang | Trang web | `/noi-dung`, `/noi-dung/<trang>` | `content` | `website-noi-dung` | `web_trang`, `web_chu`, `web_danh_sach` |
 | | Giải pháp | `/giai-phap`, `/giai-phap/<slug>` | `records` | `website-ban-ghi` | `web_giai_phap` |
 | | Chính sách | `/chinh-sach`, `/chinh-sach/<slug>` | `records` | `website-ban-ghi` | `web_chinh_sach` |
@@ -40,7 +40,7 @@ Cổng công khai cho web khách: `website-cong-doc` (đọc bản đã xuất b
 ## 2. Nội dung đi từ đâu tới đâu
 
 ```
-code web (chu("..."), packages/shared/src/data)
+code web (chu("...")), dữ liệu gốc (apps/api/src/modules/website-chung/du-lieu-goc)
    │  nạp lần đầu (Bảng tin khi DB trống, hoặc db:seed)
    ▼
 MongoDB (bản thật) ── sửa ở /quan-tri: nháp ── Xuất bản ──▶ giaTri
@@ -51,7 +51,7 @@ web khách (lib/du-lieu.ts) ◀── backend gọi /api/lam-moi sau mỗi lần
 
 - **MongoDB là bản thật.** Code chỉ là bản nạp lần đầu. Trang quản trị không có đường nào ghi đè nội dung đã sửa bằng bản trong code.
 - Web không còn chế độ dữ liệu tĩnh: thiếu `NEXT_PUBLIC_API_URL` thì build dừng ngay, không dựng trang mẫu.
-- Đưa code mới lên (có chữ mới, giải pháp hay trang chính sách mới): chạy `ke-chu` rồi `db:seed`. Lệnh này thêm ô chữ, mục mới,
+- Đưa code mới lên (có chữ mới, ảnh giao diện mới, giải pháp hay trang chính sách mới): chạy `ke-web` rồi `db:seed`. Lệnh này thêm ô chữ, ảnh, mục mới,
   giữ mọi chỗ đã sửa, không ghi đè gì.
 - Phần không phải chữ của danh sách lặp trang chủ (biểu tượng, ảnh của từng thẻ), giải pháp nổi bật ở trang chủ vẫn theo code:
   đổi những thứ đó là đổi giao diện, cần sửa code.

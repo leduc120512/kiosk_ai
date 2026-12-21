@@ -74,7 +74,7 @@ Không bắt buộc, chưa tính vào tổng số file ở đầu tài liệu. �
 
 | Chỗ dùng | Số ảnh | Web (px) | Mobile (px) | Tên file | Đang hiện (px) | Lưu ý |
 | --- | --- | --- | --- | --- | --- | --- |
-| Banner đầu trang | 7 | 1920 × 800 | dùng chung bản web | theo đường dẫn, vd `cs-dieu-khoan-dich-vu` | web 1440 × 364, mobile 390 × 290 | Phủ xanh từ bên trái: chủ thể nửa phải. Đổi ảnh ở `anh` trong `packages/shared/src/data/chinh-sach.ts`. |
+| Banner đầu trang | 7 | 1920 × 800 | dùng chung bản web | theo đường dẫn, vd `cs-dieu-khoan-dich-vu` | web 1440 × 364, mobile 390 × 290 | Phủ xanh từ bên trái: chủ thể nửa phải. Đổi ảnh ở `anh` trong `apps/api/src/modules/website-chung/du-lieu-goc/chinh-sach.ts` (cơ sở dữ liệu mới) hoặc ở quản trị. |
 
 ## Dùng chung (`mọi trang`)
 
@@ -84,8 +84,10 @@ Không bắt buộc, chưa tính vào tổng số file ở đầu tài liệu. �
 
 ## Gắn ảnh vào code
 
-1. Ảnh nhận về là WebP dưới 1 MB: đặt thẳng vào `apps/web/public/images/`, đúng tên file trong bảng. Nếu nhận JPG, PNG thì đặt vào `apps/web/assets-src/` rồi chạy `pnpm webp` (ra WebP rộng tối đa 1920px, báo file nào vượt 1 MB).
-2. Banner đầu trang: `NoiDungBanner` nhận `anh` (web) và `anhMobile` (mobile). Trang chi tiết giải pháp lấy từ `anhNen`, `anhNenMobile` trong `packages/shared/src/data/giai-phap.ts`.
+1. Ảnh nhận về là WebP dưới 1 MB: đặt thẳng vào `apps/web/public/images/`, đúng tên file trong bảng. Nếu nhận JPG, PNG thì đặt vào `apps/web/assets-src/` rồi chạy `pnpm webp` (ra WebP rộng tối đa 1920px, báo file nào vượt 1 MB). Xong chạy `pnpm --filter @kiosk-ai/api ke-web` rồi `db:seed` để thư viện ảnh ở quản trị thấy ảnh mới.
+2. Banner đầu trang: `NoiDungBanner` nhận `anh` (web) và `anhMobile` (mobile). Trang chi tiết giải pháp lấy từ `anhNen`, `anhNenMobile` của giải pháp (sửa ở quản trị; dữ liệu gốc ở `apps/api/src/modules/website-chung/du-lieu-goc/giai-phap.ts`).
 3. Khối kêu gọi: `KhoiKeuGoi` nhận `anh` và `anhMobile`.
 4. Có `anhMobile` thì `AnhTheoMan` dùng `<picture>`: dưới 640px chỉ tải ảnh mobile, từ 640px chỉ tải ảnh web.
 5. Đổi ảnh xong, xem lại điểm giữ khi cắt (`lopAnh`, vd `object-[50%_55%]`) ở web và mobile.
+6. Ảnh nội dung (bìa bài viết, ảnh giải pháp, chính sách) không cần sửa code: tải lên ở quản trị (Media), ảnh vào kho của backend
+   (`/kho-anh/...`), web lấy từ `<NEXT_PUBLIC_API_URL>/anh/...` qua `next/image`.

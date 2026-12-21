@@ -17,15 +17,14 @@ kiosk-ai/
 │  └─ shared/                   # @kiosk-ai/shared: dùng chung web, quản trị, backend. KHÔNG phụ thuộc React DOM, Next
 │     └─ src/
 │        ├─ types/              # kiểu dữ liệu: web đọc (noi-dung.ts...), bảng MongoDB (website-luu.ts)
-│        ├─ data/               # DỮ LIỆU GỐC: backend nạp lần đầu vào MongoDB; chữ trợ lý, CAU_HINH_SITE làm chữ gốc
-│        ├─ services/           # NguonDuLieu: taoNguonApi (đọc, gửi qua backend), trợ lý dò từ khoá
-│        ├─ stores/             # zustand: trạng thái giao diện dùng chung
+│        ├─ data/               # dữ liệu gốc web và backend cùng dùng: CAU_HINH_SITE (chữ gốc, dự phòng SEO), chữ trợ lý, video
+│        ├─ services/           # NguonDuLieu: taoNguonApi (đọc, gửi qua backend; đổi /kho-anh/ sang địa chỉ ảnh), trợ lý dò từ khoá
 │        └─ utils/              # breakpoint, định dạng, kiểm form (web và backend dùng chung), chống spam, tìm kiếm
 └─ apps/
    ├─ web/                      # @kiosk-ai/web: Next.js 16 App Router, cổng 3050, cửa vào duy nhất (chuyển /quan-tri sang admin)
    │  ├─ assets-src/            # ảnh gốc png/jpg (đầu vào pnpm webp)
    │  ├─ public/images/         # CHỈ ảnh .webp
-   │  ├─ scripts/chuyen-webp.mjs
+   │  ├─ scripts/               # chuyen-webp.mjs (pnpm webp), kiem-chu.mjs (chữ chưa bọc, page thiếu napChung)
    │  └─ src/
    │     ├─ app/
    │     │  ├─ layout.tsx       # html, font, metadata gốc
@@ -51,12 +50,13 @@ kiosk-ai/
    │     │                      #   home (trang chủ; demo/, animations/), about (Về chúng tôi), solutions (Giải pháp; illustrations/),
    │     │                      #   news (Tin tức), careers (Tuyển dụng), contact (popup, form liên hệ), auth (hộp đăng nhập),
    │     │                      #   policies (trang chính sách; blocks/), search (Tìm kiếm), video, assistant (trợ lý AI)
+   │     ├─ stores/             # zustand: trạng thái giao diện (hộp đăng nhập, popup, video, trợ lý)
    │     ├─ hooks/              # useGiaoDien, useLaGiaoDienWeb, useTuChuyenSlide, useVuotNgang (vuốt, kéo chuột để đổi tab), useHoatCanhKhiHien
    │     ├─ lib/                # du-lieu (điểm lấy dữ liệu), gui-du-lieu (form gửi đi, client), chu (chữ sửa được), seo, render, gsap, cn
    │     └─ styles/globals.css  # Tailwind v4 + token + mốc sm (640px)
    ├─ admin/                    # @kiosk-ai/admin: Next.js, cổng 3060, basePath /quan-tri, chỉ gọi API (apps/admin/README.md)
    │  └─ src/
-   │     ├─ app/                # route = URL sau /quan-tri: (panel)/ là nhóm trang có thanh bên; dang-nhap/, anh-web/ (ảnh qua backend)
+   │     ├─ app/                # route = URL sau /quan-tri: (panel)/ là nhóm trang có thanh bên; dang-nhap/, anh-web/ (ảnh tải lên, chuyển tiếp từ backend)
    │     ├─ features/<khu>/     # mỗi khu một thư mục, cùng khuôn features của web ERP Long Đỗ:
    │     │                      #   queries.ts (đọc qua API, chạy ở máy chủ Next), actions.ts (server action ghi), components/
    │     │                      #   dashboard (Bảng tin, Nhật ký), posts (Bài viết), media (Media), content (Trang: chữ trên web),
@@ -67,10 +67,11 @@ kiosk-ai/
    │     ├─ lib/                # api (gọi backend), trang-thai (nhãn trạng thái), so-dien-thoai, phan-trang, dinh-dang, duong-goc...
    │     └─ proxy.ts            # chưa đăng nhập thì về /dang-nhap
    └─ api/                      # @kiosk-ai/api: Fastify + MongoDB, cổng 3070, khuôn ERP Long Đỗ (apps/api/README.md)
-      ├─ src/                   # config, db, lib, plugins, modules/website-<khu>/ (route, service, schema)
-      ├─ scripts/               # build.mjs (esbuild), ke_chu.py (kê chữ trên web)
-      ├─ data/                  # noi-dung-web.json: bảng kê chữ trên web để nạp lần đầu (sinh bằng ke-chu)
-      └─ storage/               # kho CV ứng viên khi không khai CV_DIR (dữ liệu cá nhân, không commit)
+      ├─ src/                   # config, db, lib/http (y như ERP), plugins, modules/website-<khu>/ (route, service, schema)
+      │                         # modules/website-chung/: bảng web_, chỉ mục, nhật ký, chống spam, kho CV, kho ảnh, du-lieu-goc/
+      ├─ scripts/               # build.mjs (esbuild), ke-web.ts (kê chữ, ảnh giao diện của web)
+      ├─ data/                  # sinh bằng ke-web: noi-dung-web.json (chữ trên web), anh-web.json (ảnh giao diện, ảnh code dùng)
+      └─ storage/               # kho CV (cv/), kho ảnh tải lên (anh/) khi không khai CV_DIR, ANH_DIR (không commit)
 ```
 
 ## Luồng dữ liệu
@@ -79,6 +80,7 @@ kiosk-ai/
 page.tsx (server) ──> lib/du-lieu.ts ──> taoNguonApi ──> backend /website/cong/* ──> MongoDB (bản đã xuất bản)
 form (client)     ──> lib/gui-du-lieu.ts ──────────────> backend /website/cong/lien-he, nhan-tin, tuyen-dung/ho-so
 trang quản trị (/quan-tri) ──> backend /website/* ──> MongoDB ──> gọi web /api/lam-moi
+ảnh tải lên ở quản trị     ──> backend kho ANH_DIR ──> GET /website/cong/anh/* ──> next/image của web
 ```
 
 - Mọi nội dung web nằm ở MongoDB, sửa ở trang quản trị (`docs/BACKEND.md`). Web không còn chế độ dữ liệu tĩnh: thiếu `NEXT_PUBLIC_API_URL` thì build dừng.
@@ -86,12 +88,14 @@ trang quản trị (/quan-tri) ──> backend /website/* ──> MongoDB ──
 - Form ở trình duyệt (component `"use client"`) gửi qua `guiDuLieu.guiXxx()` (`lib/gui-du-lieu.ts`).
 - Backend trả đúng kiểu ở `packages/shared/src/types`, envelope `{ data }` hoặc `{ error: { code, message } }`.
 - Bài viết, vị trí tuyển dụng có cờ `khongIndex` (quản trị: "Ẩn khỏi Google"): trang có `noindex`, không vào sitemap.
-- Thêm loại dữ liệu mới: thêm type, bảng và module ở backend (`apps/api/README.md`), hàm trong `NguonDuLieu` và `taoNguonApi`, màn quản trị. Dữ liệu ban đầu (nếu có) để ở `packages/shared/src/data`, backend nạp lần đầu.
-- Trang chính sách: nội dung gốc ở `data/chinh-sach.ts`, mỗi mục gồm nhiều khối có `kieu` (bảng, các bước, lưới thẻ...), `features/policies/blocks/KhoiNoiDung.tsx` vẽ theo `kieu`. Chữ trong `[[...]]` là số liệu tạm chờ chốt: web tô vàng, và trang chưa cho Google lập chỉ mục. Chốt xong thì bỏ cặp ngoặc. Link sang chính sách khác viết `{slug|chữ}`.
+- Thêm loại dữ liệu mới: thêm type, bảng và module ở backend (`apps/api/README.md`), hàm trong `NguonDuLieu` và `taoNguonApi`, màn quản trị. Dữ liệu ban đầu (nếu có) để ở `apps/api/src/modules/website-chung/du-lieu-goc` (chỉ web cũng cần thì `packages/shared/src/data`), backend nạp lần đầu.
+- Ảnh: ảnh giao diện trong `apps/web/public/images` (theo git, web tự phát); ảnh tải lên ở quản trị lưu `/kho-anh/...` trong MongoDB, tệp ở kho
+  backend, `taoNguonApi` đổi sang `<NEXT_PUBLIC_API_URL>/anh/...` lúc đọc nên component dùng như mọi ảnh, `next.config.ts` cho `next/image` nhận địa chỉ đó.
+- Trang chính sách: nội dung gốc ở `du-lieu-goc/chinh-sach.ts` (backend), mỗi mục gồm nhiều khối có `kieu` (bảng, các bước, lưới thẻ...), `features/policies/blocks/KhoiNoiDung.tsx` vẽ theo `kieu`. Chữ trong `[[...]]` là số liệu tạm chờ chốt: web tô vàng, và trang chưa cho Google lập chỉ mục. Chốt xong thì bỏ cặp ngoặc. Link sang chính sách khác viết `{slug|chữ}`.
 - Menu header: `lib/menu.ts` ghép `menuChinh` với danh sách con (giải pháp, chủ đề và bài mới, vị trí tuyển dụng, chính sách) lấy qua `duLieu`, nên thêm giải pháp hay bài viết là menu tự có. Danh sách con làm mới theo nhịp ISR của từng trang. Link trong menu tới trang có ô lọc (`/tin-tuc?chuDe=`) khi đang ở chính trang đó: `khiBamLinkLoc`, `ngheLinkLoc` trong `lib/ghi-link.ts`.
 - Trang Tìm kiếm: `timTrongWeb` (`packages/shared/src/utils/tim-kiem.ts`) tìm không dấu theo đầu từ, chia 5 nhóm thành 5 tab. Thêm loại nội dung mới thì thêm nhóm ở đó và một tab trong `app/(site)/tim-kiem/page.tsx`.
 - Video: `docs/VIDEO.md`.
-- `data/chinh-sach.ts` không xuất ở `data/index.ts`: nội dung dài, chỉ backend dùng khi nạp dữ liệu.
+- Dữ liệu gốc giải pháp, bài viết, vị trí, chính sách, danh sách lặp trang chủ ở `apps/api/src/modules/website-chung/du-lieu-goc`: chỉ backend dùng.
 
 ## Thư viện
 
@@ -104,7 +108,7 @@ trang quản trị (/quan-tri) ──> backend /website/* ──> MongoDB ──
 | Lenis | Cuộn mượt cả trang (máy có chuột), không dùng ScrollSmoother vì nặng. Import động: máy cảm ứng không tải | `components/motion/CuonMuot.tsx` |
 | Tự viết (thay thư viện AOS) | Hiện khi cuộn tới: `data-aos="fade-up"`, tuỳ chọn `data-aos-delay` (ms). Một IntersectionObserver, animation ở globals.css | `components/motion/HienKhiCuon.tsx` |
 | Swiper | Slider ở giao diện web | `components/slider/Slider.tsx` |
-| Zustand | Trạng thái giao diện (hộp đăng nhập, menu, thông báo) | `packages/shared/src/stores` |
+| Zustand | Trạng thái giao diện (hộp đăng nhập, menu, thông báo) | `apps/web/src/stores` |
 
 ## Rem
 

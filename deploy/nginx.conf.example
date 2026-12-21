@@ -1,0 +1,57 @@
+# Một máy (VPS) chạy cả ba phần của Kiosk AI sau nginx. Cách dựng đầy đủ: README.md mục "Đưa lên máy thật".
+# Chép thành /etc/nginx/sites-available/kiosk, đổi tên miền (kiosk.vn, api.kiosk.vn), bật HTTPS bằng certbot.
+#
+#   web khách   127.0.0.1:3050   https://kiosk.vn
+#   quản trị    127.0.0.1:3060   https://kiosk.vn/quan-tri   (nginx chuyển thẳng, không đi qua web)
+#   backend     127.0.0.1:3070   https://api.kiosk.vn        (web, trình duyệt gửi form, ảnh tải lên)
+#
+# Ba cổng 3050, 3060, 3070 chỉ nghe trong máy, không mở ra ngoài (tường lửa chỉ mở 80, 443).
+# Backend khai TRUST_PROXY_HOPS=1 để lấy đúng IP khách khi chống spam.
+
+server {
+    listen 80;
+    server_name kiosk.vn www.kiosk.vn;
+
+    # Ảnh tải lên ở quản trị tối đa 1 MB (server action nhận 1,2 MB).
+    client_max_body_size 2m;
+
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+
+    # Trang quản trị (basePath /quan-tri): đi thẳng app quản trị. Web có sập thì quản trị vẫn vào được.
+    location = /quan-tri {
+        proxy_pass http://127.0.0.1:3060;
+    }
+    location /quan-tri/ {
+        proxy_pass http://127.0.0.1:3060;
+    }
+
+    # Backend gọi /api/lam-moi qua 127.0.0.1:3050 (WEB_URL), không cần mở ra ngoài.
+    location = /api/lam-moi {
+        return 404;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:3050;
+    }
+}
+
+server {
+    listen 80;
+    server_name api.kiosk.vn;
+
+    # CV ứng viên tối đa 5 MB.
+    client_max_body_size 6m;
+
+    location / {
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://127.0.0.1:3070;
+    }
+}

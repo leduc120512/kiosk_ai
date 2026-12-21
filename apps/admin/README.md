@@ -19,7 +19,8 @@ Mô hình (học WordPress ở giao diện, cấu trúc theo ERP Long Đỗ), b�
   (gọi `hanhDong()` hoặc `layVe()`, xong thì `revalidatePath`), giao diện ở `components/`. Trang trong `src/app` chỉ ghép các mảnh đó.
 - Dùng chung: khung trang `src/components/layout/`, mảnh nhiều khu dùng `src/components/common/`, gọi API và tiện ích `src/lib/`.
   Cây đầy đủ: `docs/KIEN-TRUC.md`.
-- Ảnh trên trang quản trị đi qua `/anh-web/*`, route này lấy tệp từ backend `/website/anh-tep/*`.
+- Ảnh tải lên (`/kho-anh/...`) hiện qua `/quan-tri/anh-web/kho-anh/*`, route này lấy tệp từ backend `/website/cong/anh/*`.
+  Ảnh giao diện (`/images/...`) lấy thẳng từ web (quản trị mở cùng địa chỉ với web). Quản trị không đọc thư mục nào trên đĩa.
 
 ## Đang có
 
