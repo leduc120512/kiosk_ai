@@ -84,7 +84,7 @@ Không bắt buộc, chưa tính vào tổng số file ở đầu tài liệu. �
 
 ## Gắn ảnh vào code
 
-1. Ảnh nhận về là WebP dưới 1 MB: đặt thẳng vào `apps/web/public/images/`, đúng tên file trong bảng. Nếu nhận JPG, PNG thì đặt vào `apps/web/assets-goc/` rồi chạy `pnpm webp` (ra WebP rộng tối đa 1920px, báo file nào vượt 1 MB).
+1. Ảnh nhận về là WebP dưới 1 MB: đặt thẳng vào `apps/web/public/images/`, đúng tên file trong bảng. Nếu nhận JPG, PNG thì đặt vào `apps/web/assets-src/` rồi chạy `pnpm webp` (ra WebP rộng tối đa 1920px, báo file nào vượt 1 MB).
 2. Banner đầu trang: `NoiDungBanner` nhận `anh` (web) và `anhMobile` (mobile). Trang chi tiết giải pháp lấy từ `anhNen`, `anhNenMobile` trong `packages/shared/src/data/giai-phap.ts`.
 3. Khối kêu gọi: `KhoiKeuGoi` nhận `anh` và `anhMobile`.
 4. Có `anhMobile` thì `AnhTheoMan` dùng `<picture>`: dưới 640px chỉ tải ảnh mobile, từ 640px chỉ tải ảnh web.

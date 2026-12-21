@@ -10,3 +10,6 @@ next-env.d.ts
 .DS_Store
 Thumbs.db
 *.log
+
+# Kho CV ứng viên (dữ liệu cá nhân): không bao giờ commit
+apps/api/storage/

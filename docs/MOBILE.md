@@ -46,7 +46,7 @@ Chọn theo thứ tự, cái trên ưu tiên:
 3. **Khác hẳn cả khối**, cần đúng ngay từ khung hình đầu: bọc mỗi bản trong `ChiMobile`, `ChiWeb` (`components/ui/ChiManHinh.tsx`), vd `KhoiCacBuoc.tsx`. Khối nhiều thẻ thành slide thì dùng `DaiSlide`, không phải tách.
 4. **Khác hẳn và dài**: tách tệp trong thư mục feature:
    ```
-   features/trang-chu/
+   features/home/
      KhoiGiaiPhap.tsx         # chọn bản, page chỉ import tệp này
      KhoiGiaiPhap.mobile.tsx  # chỉ mobile
      KhoiGiaiPhap.web.tsx     # chỉ web

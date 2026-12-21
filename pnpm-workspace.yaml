@@ -1,3 +1,6 @@
 packages:
   - "apps/*"
   - "packages/*"
+allowBuilds:
+  # esbuild (đóng gói backend) cần chạy script cài đặt để lấy bản chạy đúng máy.
+  esbuild: true

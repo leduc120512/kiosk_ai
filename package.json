@@ -1,15 +1,22 @@
 {
-  "name": "kiosk-web-fe",
+  "name": "kiosk-ai",
   "private": true,
   "packageManager": "pnpm@11.5.1",
   "scripts": {
-    "dev": "pnpm --filter @kiosk-web/web dev",
-    "build": "pnpm --filter @kiosk-web/web build",
-    "start": "pnpm --filter @kiosk-web/web start",
+    "dev": "pnpm --parallel --filter @kiosk-ai/api --filter @kiosk-ai/admin --filter @kiosk-ai/web dev",
+    "dev:web": "pnpm --filter @kiosk-ai/web dev",
+    "dev:admin": "pnpm --filter @kiosk-ai/admin dev",
+    "dev:api": "pnpm --filter @kiosk-ai/api dev",
+    "build": "pnpm --filter @kiosk-ai/web --filter @kiosk-ai/admin --filter @kiosk-ai/api build",
+    "start": "pnpm --parallel --filter @kiosk-ai/api --filter @kiosk-ai/admin --filter @kiosk-ai/web start",
+    "start:web": "pnpm --filter @kiosk-ai/web start",
+    "start:admin": "pnpm --filter @kiosk-ai/admin start",
+    "start:api": "pnpm --filter @kiosk-ai/api start",
     "typecheck": "pnpm -r typecheck",
-    "webp": "pnpm --filter @kiosk-web/web webp"
+    "webp": "pnpm --filter @kiosk-ai/web webp"
   },
   "devDependencies": {
     "typescript": "^5.9.3"
-  }
+  },
+  "description": "Web Kiosk AI: FE web khách (apps/web), FE trang quản trị (apps/admin), BE API (apps/api), gói dùng chung (packages/shared)."
 }

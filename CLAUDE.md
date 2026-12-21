@@ -1,13 +1,32 @@
-# kiosk-web-fe: luật cho Claude
+# kiosk-ai: luật cho Claude
 
-Web giới thiệu Next.js 16 (App Router) + Tailwind v4 + Lenis + Swiper + Zustand. Hiệu ứng xuất hiện là CSS tự viết; GSAP tạm không dùng (chỉ import động khi thật cần). Workspace pnpm: `apps/web`, `packages/shared`. Đọc `docs/*.md` trước khi sửa.
+Web giới thiệu Kiosk AI và trang quản trị của nó. Workspace pnpm, đọc `docs/*.md` trước khi sửa:
+
+| Phần | Thư mục | Ghi chú |
+|---|---|---|
+| FE web khách | `apps/web` | Next.js 16 (App Router) + Tailwind v4 + Lenis + Swiper + Zustand, cổng 3050, cửa vào duy nhất. Hiệu ứng xuất hiện là CSS tự viết; GSAP chỉ import động khi thật cần |
+| FE quản trị | `apps/admin` | Next.js, cổng 3060, khách mở ở `<web>/quan-tri`. Chỉ gọi API, không đọc MongoDB |
+| BE | `apps/api` | Fastify + MongoDB + Zod, cổng 3070, khuôn ERP Long Đỗ (route `/website/...`, bảng `web_...`) |
+| Dùng chung | `packages/shared` | Kiểu dữ liệu, kiểm form, dữ liệu gốc để nạp lần đầu |
+
+## Cấu trúc (chốt 21/12/2026)
+
+- Quản trị là một phần bình thường của web, không phải bản mẫu. **WordPress chỉ là tham khảo giao diện** (một địa chỉ `/quan-tri`, thanh bên, tên mục ngắn);
+  cấu trúc (đường dẫn, module, bảng) theo mô hình ERP Long Đỗ. Bảng thanh bên > đường dẫn > module > bảng: `docs/BACKEND.md`.
+- **MongoDB là bản thật**, code chỉ là dữ liệu nạp lần đầu. Không thêm đường nào ghi đè nội dung đã sửa bằng bản trong code; không dựng dữ liệu, chức năng giả.
+- Mọi đọc ghi dữ liệu viết ở backend (`apps/api/README.md`). Web không có chế độ dữ liệu tĩnh.
+- Chữ mới trên web bọc `chu()`/`chuNoi()` (`docs/CHU-WEB.md`), rồi `pnpm --filter @kiosk-ai/api ke-chu` và `db:seed`.
+- **Thư mục đặt tên tiếng Anh** theo khuôn monorepo chung: `apps/web`, `apps/admin`, `apps/api`, `packages/shared`; trong app `features/<khu>`
+  (vd `contacts`, `recruitment`), `components/layout`, `components/common`, `lib`. Ngoại lệ: thư mục route trong `src/app` giữ tiếng Việt vì là URL,
+  module backend giữ `website-<khu>`. Quản trị: mỗi khu `features/<khu>/queries.ts` (đọc), `actions.ts` (server action), `components/`;
+  không dồn file vào `lib/`. Cây đầy đủ: `docs/KIEN-TRUC.md`.
 
 ## Luật bắt buộc
 
 1. **Mỗi trang đúng một `<h1>`** qua `TieuDeTrang`. Khối: h2 (`TieuDeKhoi`), thẻ con: h3.
 2. **Mỗi page có metadata** qua `taoMetadata()` (`src/lib/seo.ts`), trang `[slug]` dùng `generateMetadata`.
 3. **Mỗi page khai kiểu render** (`revalidate`, `dynamic = "force-static"` hoặc `"force-dynamic"`), chọn theo `docs/RENDERING.md`. Mặc định ISR; CSR chỉ cho khối tương tác.
-4. **Lấy dữ liệu chỉ qua `duLieu`** (`src/lib/du-lieu.ts`), không import thẳng `@kiosk-web/shared/data` trong page (trừ `CAU_HINH_SITE`). Form ở client gửi qua `guiDuLieu` (`src/lib/gui-du-lieu.ts`), không import `duLieu` trong component client.
+4. **Web lấy dữ liệu chỉ qua `duLieu`** (`src/lib/du-lieu.ts`, đọc từ backend), không import thẳng `@kiosk-ai/shared/data` trong page (trừ chữ gốc của trợ lý). Form ở client gửi qua `guiDuLieu` (`src/lib/gui-du-lieu.ts`).
 5. **Ảnh chỉ `.webp`, mỗi file dưới 1 MB** trong `public/images`, qua `next/image`, có `alt`. Kích thước từng chỗ: `docs/ANH.md`.
 6. **Chỉ 2 màn, mobile trước**: dưới 640px là mobile (class không tiền tố), từ 640px là desktop (`sm:`). Không dùng `xsm:`, `md:`, `lg:`... để đổi bố cục (chốt 15/12/2026; code cũ còn mốc `md:`, chuyển theo đợt). Vuốt: mobile flex `.dai-vuot`, web Swiper (`Slider`). Xem `docs/MOBILE.md`.
 7. **Không hardcode màu**: dùng token ở `@theme` (`text-ink`, `bg-soft`, `text-brand`...). Kích thước bằng rem.
@@ -20,4 +39,4 @@ Dự án Kiosk là dự án RIÊNG, không theo quy ước thư mục, nhánh, d
 
 ## Gate trước khi báo xong
 
-`pnpm typecheck` và `pnpm build` (xem bảng route đúng kiểu render).
+`pnpm typecheck`, `node apps/web/scripts/kiem-chu.mjs` (0 chữ chưa bọc) và `pnpm build` (xem bảng route đúng kiểu render). Build web gọi backend nên backend phải đang chạy.

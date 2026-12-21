@@ -31,5 +31,5 @@
 
 ## Ảnh webp
 
-Ảnh gốc bỏ vào `apps/web/assets-goc/`, chạy `pnpm webp`, ảnh ra `apps/web/public/images/*.webp`. `next.config.ts` đặt `images.formats = ["image/webp"]`.
+Ảnh gốc bỏ vào `apps/web/assets-src/`, chạy `pnpm webp`, ảnh ra `apps/web/public/images/*.webp`. `next.config.ts` đặt `images.formats = ["image/webp"]`.
 Ảnh `og-mac-dinh.webp`, `logo.webp` hiện là ảnh giữ chỗ, thay khi chốt giao diện.

@@ -1,0 +1,92 @@
+# Trang quản trị và backend
+
+Cập nhật 21/12/2026. Trang quản trị là một phần bình thường của web Kiosk AI, không còn là bản mẫu.
+Chi tiết cách chạy, API, bảng: `apps/api/README.md`, `apps/admin/README.md`. Chữ trên web: `docs/CHU-WEB.md`.
+
+## 1. Mô hình: học WordPress ở giao diện, cấu trúc theo ERP Long Đỗ
+
+| Học từ WordPress (chỉ phần người dùng thấy) | Theo mô hình hiện tại (cấu trúc) |
+|---|---|
+| Một địa chỉ: web ở `/`, quản trị ở `/quan-tri` (như `/wp-admin`) | Ba phần tách riêng như ERP: FE web khách, FE quản trị (chỉ gọi API), BE Fastify + MongoDB |
+| Thanh bên: mục chính luôn hiện, mục đang mở xổ mục con | Đường dẫn quản trị, module backend, bảng đặt theo loại dữ liệu của Kiosk (bảng dưới) |
+| Tên ngắn quen CMS: Bảng tin, Bài viết, Media, Trang, Menu & Footer, Cài đặt | Giao diện theo màn Đề xuất của ERP (màu, font Inter, bảng, tab có số) |
+| Nạp lần đầu như bước cài đặt (Bảng tin khi cơ sở dữ liệu trống) | Route `/website/...`, bảng `web_...`: sau này chép `modules/website-*` sang ERP là gộp được |
+
+Không chép của WordPress: trang dựng từ khối tự do, theme, plugin. Trang web Kiosk có section cố định vẽ bằng component; quản trị sửa
+**mọi chữ** theo trang > section > ô, và sửa riêng các loại nội dung có cấu trúc (giải pháp, chính sách, bài viết, vị trí tuyển dụng).
+
+### Thanh bên, đường dẫn, thư mục code, module, bảng
+
+Tên trên thanh bên lấy theo WordPress, nên có chỗ khác tên đường dẫn (Media là `/thu-vien`, Trang là `/noi-dung`, Cài đặt là `/thong-tin`).
+Đường dẫn giữ theo loại dữ liệu, không đổi theo tên hiển thị. Code giao diện của mỗi khu nằm ở `apps/admin/src/features/<thư mục>`
+(tên tiếng Anh, chốt 21/12/2026); module backend đặt theo loại dữ liệu, khớp tên bảng.
+
+| Thanh bên | Mục con | Đường dẫn (sau `/quan-tri`) | Thư mục `features/` | Module backend | Bảng |
+|---|---|---|---|---|---|
+| Bảng tin | | `/` | `dashboard` | `website-tong-quan` | đọc nhiều bảng |
+| Bài viết | Tất cả bài viết, Viết bài mới | `/bai-viet`, `/bai-viet/moi`, `/bai-viet/<id>` | `posts` | `website-bai-viet` | `web_bai_viet` |
+| Media | | `/thu-vien` | `media` | `website-anh` | `web_anh` |
+| Trang | Trang web | `/noi-dung`, `/noi-dung/<trang>` | `content` | `website-noi-dung` | `web_trang`, `web_chu`, `web_danh_sach` |
+| | Giải pháp | `/giai-phap`, `/giai-phap/<slug>` | `records` | `website-ban-ghi` | `web_giai_phap` |
+| | Chính sách | `/chinh-sach`, `/chinh-sach/<slug>` | `records` | `website-ban-ghi` | `web_chinh_sach` |
+| Liên hệ | Yêu cầu tư vấn, Đăng ký nhận tin | `/lien-he`, `/lien-he/<mã>`, `/lien-he?tab=nhan-tin` | `contacts` | `website-khach` | `web_yeu_cau`, `web_nhan_tin`, `web_chan_spam` |
+| Tuyển dụng | Vị trí, Hồ sơ ứng tuyển, Lịch phỏng vấn, Thêm vị trí | `/tuyen-dung[?tab=ho-so\|lich]`, `/tuyen-dung/<id>`, `/tuyen-dung/ho-so/<mã>` | `recruitment` | `website-tuyen-dung` | `web_vi_tri`, `web_ho_so` |
+| Menu & Footer | | `/menu` | `records` | `website-ban-ghi` | `web_cau_hinh` |
+| Cài đặt | Thông tin & SEO, Nhật ký | `/thong-tin`, `/nhat-ky` | `settings`, `records`, `dashboard` | `website-ban-ghi`, `website-phong-ban`, `website-tong-quan` | `web_cau_hinh`, `web_phong_ban`, `web_nhat_ky` |
+
+Cổng công khai cho web khách: `website-cong-doc` (đọc bản đã xuất bản), `website-cong-gui` (form gửi về). Đăng nhập: `website-auth`
+(bỏ khi gộp vào ERP, dùng đăng nhập ERP).
+
+## 2. Nội dung đi từ đâu tới đâu
+
+```
+code web (chu("..."), packages/shared/src/data)
+   │  nạp lần đầu (Bảng tin khi DB trống, hoặc db:seed)
+   ▼
+MongoDB (bản thật) ── sửa ở /quan-tri: nháp ── Xuất bản ──▶ giaTri
+   │  /website/cong/* chỉ trả bản đã xuất bản
+   ▼
+web khách (lib/du-lieu.ts) ◀── backend gọi /api/lam-moi sau mỗi lần sửa
+```
+
+- **MongoDB là bản thật.** Code chỉ là bản nạp lần đầu. Trang quản trị không có đường nào ghi đè nội dung đã sửa bằng bản trong code.
+- Web không còn chế độ dữ liệu tĩnh: thiếu `NEXT_PUBLIC_API_URL` thì build dừng ngay, không dựng trang mẫu.
+- Đưa code mới lên (có chữ mới, giải pháp hay trang chính sách mới): chạy `ke-chu` rồi `db:seed`. Lệnh này thêm ô chữ, mục mới,
+  giữ mọi chỗ đã sửa, không ghi đè gì.
+- Phần không phải chữ của danh sách lặp trang chủ (biểu tượng, ảnh của từng thẻ), giải pháp nổi bật ở trang chủ vẫn theo code:
+  đổi những thứ đó là đổi giao diện, cần sửa code.
+
+## 3. Luật nghiệp vụ đang chạy
+
+- **Xuất bản**: chữ, danh sách lặp, giải pháp, chính sách, thông tin chung sửa xong là nháp; bấm Xuất bản mới lên web. Chính sách mỗi lần xuất bản
+  tăng phiên bản (bằng chứng đồng ý của khách trỏ tới số này). Bài viết: Nháp, Đã đăng, Ẩn, Đã xoá (xoá mềm, khôi phục được).
+- **Cách viết trong ô** (`docs/CHU-WEB.md`): `**chữ**` là phần tô màu, `{…}` là chỗ web tự điền (giữ đủ), `[[chữ]]` là số liệu chờ chốt
+  (web tô vàng, trang chưa cho Google lập chỉ mục).
+- **Ẩn khỏi Google** (bài viết, vị trí tuyển dụng): vẫn xem được trên web, có `noindex`, không vào sitemap. Các bài, vị trí nạp lần đầu
+  đang bật cờ này vì nội dung chưa biên tập xong.
+- **Vị trí tuyển dụng**: Đang tuyển, Tạm dừng, Đã đóng; tạm dừng, đóng thì bắt buộc lý do. Web chỉ hiện vị trí đang tuyển còn hạn nộp, tuyển gấp lên đầu.
+- **Hồ sơ**: mở chi tiết là tự "Đã xem"; hẹn phỏng vấn cần ngày giờ và người phỏng vấn (chọn từ thành viên phòng ban); Không đạt cần lý do.
+  CV chỉ tải qua backend (cần đăng nhập, ghi nhật ký).
+- **Dữ liệu cá nhân** (NĐ 13/2023, Luật Bảo vệ dữ liệu cá nhân 2026): số điện thoại khách, ứng viên luôn che, "Hiện số" ghi nhật ký;
+  lưu bằng chứng đồng ý (lúc nào, phiên bản chính sách nào); số để lại để tư vấn không tự vào danh sách bản tin.
+- **Chống spam** theo ERP Long Đỗ: `apps/api/README.md`.
+- Luật chung: xoá mềm, danh sách phân trang, không `any`, không em dash, không đọc giá trị `.env*`, không dựng dữ liệu hay chức năng giả.
+
+## 4. Chưa làm
+
+| Việc | Ghi chú |
+|---|---|
+| Gửi thư qua SMTP | Tài khoản SMTP theo phòng ban đã lưu (mật khẩu mã hoá, chỉ ghi). Chưa gửi: thư báo yêu cầu mới, thư mời phỏng vấn, xác nhận nhận tin hai bước |
+| Đăng nhập LONGDO | Đang dùng tài khoản ở biến môi trường của backend |
+| Phân quyền khi gộp ERP | `requireRoles` cho dữ liệu khách (`website-khach`, `website-tuyen-dung`), SMTP (`website-phong-ban`), nạp dữ liệu |
+| Hạn lưu, tự xoá dữ liệu khách | Tìm, xuất, xoá theo yêu cầu của khách; hạn lưu đang là chữ chờ chốt trong trang Bảo vệ dữ liệu cá nhân |
+| Tuyển dụng theo BA 17/12 còn thiếu | Đóng vị trí tự chuyển hồ sơ chưa có kết quả sang Không đạt; mở lại khi đã qua hạn nộp thì bắt buộc hạn mới; HR nhập hồ sơ tay |
+| Thư viện ảnh | Tải lên chỉ nhận `.webp` dưới 1 MB (chưa tự đổi jpg, png); chưa có "Thay ảnh ở mọi nơi đang dùng" |
+| Nội dung bài viết | Đang là các đoạn văn thường; tiêu đề mục, danh sách, ảnh giữa bài cần web có trình đọc định dạng |
+
+## 5. Câu hỏi còn mở
+
+1. Nút "Đăng nhập" trên header web khách dành cho ai (khách hàng dùng sản phẩm, hay bỏ)? Hiện hộp đăng nhập chỉ là giao diện.
+2. Nội dung bài viết: giữ đoạn văn thường hay làm trình soạn có định dạng?
+3. Hạn lưu CV, yêu cầu tư vấn bao lâu (đang là `[[...]]` trong trang chính sách)?
+4. LONGDO xác thực bằng gì để backend Kiosk kiểm khi gộp?

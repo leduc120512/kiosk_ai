@@ -2,21 +2,28 @@
 
 ## Cây thư mục
 
+Chốt 21/12/2026: thư mục đặt tên tiếng Anh theo khuôn monorepo chung (`apps/web`, `apps/admin`, `apps/api`, `packages/shared`).
+Riêng thư mục route của Next (`app/...`) giữ tên tiếng Việt vì đó chính là URL (`/tuyen-dung`, `/quan-tri/lien-he`); module backend
+giữ `website-<khu>` để sau chép sang ERP Long Đỗ. Tên file, tên hàm vẫn tiếng Việt như cũ.
+
+Thư mục gốc `Documents\Kiosk\` (ngoài repo): `kiosk-ai/` (repo này), `preview-html/` (bản xem trước HTML cũ), `reviews/` (kết quả rà soát),
+`backups/` (bản sao lưu), `.claude/skills/` (skill riêng Kiosk).
+
 ```
-kiosk-web-fe/
+kiosk-ai/
 ├─ package.json, pnpm-workspace.yaml, tsconfig.base.json
-├─ docs/                        # KIEN-TRUC, RENDERING, SEO, MOBILE
+├─ docs/                        # KIEN-TRUC, RENDERING, SEO, MOBILE, BACKEND (quản trị + backend), CHU-WEB
 ├─ packages/
-│  └─ shared/                   # @kiosk-web/shared: KHÔNG phụ thuộc React DOM, Next
+│  └─ shared/                   # @kiosk-ai/shared: dùng chung web, quản trị, backend. KHÔNG phụ thuộc React DOM, Next
 │     └─ src/
-│        ├─ types/              # kiểu dữ liệu nghiệp vụ (hợp đồng với backend sau này)
-│        ├─ data/               # DATA TĨNH hiện tại
-│        ├─ services/           # NguonDuLieu: nguon-tinh (đang dùng), nguon-api (khung sẵn)
+│        ├─ types/              # kiểu dữ liệu: web đọc (noi-dung.ts...), bảng MongoDB (website-luu.ts)
+│        ├─ data/               # DỮ LIỆU GỐC: backend nạp lần đầu vào MongoDB; chữ trợ lý, CAU_HINH_SITE làm chữ gốc
+│        ├─ services/           # NguonDuLieu: taoNguonApi (đọc, gửi qua backend), trợ lý dò từ khoá
 │        ├─ stores/             # zustand: trạng thái giao diện dùng chung
-│        └─ utils/              # breakpoint, định dạng, kiểm form, tính toán
+│        └─ utils/              # breakpoint, định dạng, kiểm form (web và backend dùng chung), chống spam, tìm kiếm
 └─ apps/
-   ├─ web/                      # @kiosk-web/web: Next.js 16 App Router, cổng 3050
-   │  ├─ assets-goc/            # ảnh gốc png/jpg (đầu vào pnpm webp)
+   ├─ web/                      # @kiosk-ai/web: Next.js 16 App Router, cổng 3050, cửa vào duy nhất (chuyển /quan-tri sang admin)
+   │  ├─ assets-src/            # ảnh gốc png/jpg (đầu vào pnpm webp)
    │  ├─ public/images/         # CHỈ ảnh .webp
    │  ├─ scripts/chuyen-webp.mjs
    │  └─ src/
@@ -29,6 +36,7 @@ kiosk-web-fe/
    │     │  │  ├─ tin-tuc/[slug]/          # ISR 10 phút
    │     │  │  ├─ tuyen-dung/              # ISR, [slug] cũng ISR
    │     │  │  └─ [chinhSach]/             # 7 trang chính sách ở footer, ISR 1 ngày; đường dẫn lạ ra 404
+   │     │  ├─ api/lam-moi/     # backend gọi sau mỗi lần sửa ở quản trị để dựng lại trang
    │     │  ├─ sitemap.ts, robots.ts, manifest.ts
    │     │  └─ not-found.tsx, error.tsx
    │     ├─ components/         # thẻ dùng chung, không biết nghiệp vụ
@@ -39,32 +47,51 @@ kiosk-web-fe/
    │     │  ├─ slider/          # DaiSlide: mobile slide tự chuyển, web lưới; DaiVuot: mobile vuốt tay kèm chấm, không tự chuyển (trang chính sách); Slider: mobile flex, web Swiper
    │     │  ├─ motion/          # VaoLanLuot, HienKhiCuon, CuonMuot, TheDoChu, KhiHien (hình động chỉ chạy khi nhìn thấy)
    │     │  └─ seo/             # JsonLd
-   │     ├─ features/           # khối theo nghiệp vụ: trang-chu, ve-chung-toi, giai-phap, tin-tuc, tuyen-dung, lien-he, dang-nhap, chinh-sach, tim-kiem, video
+   │     ├─ features/           # khối theo nghiệp vụ, mỗi khu một thư mục:
+   │     │                      #   home (trang chủ; demo/, animations/), about (Về chúng tôi), solutions (Giải pháp; illustrations/),
+   │     │                      #   news (Tin tức), careers (Tuyển dụng), contact (popup, form liên hệ), auth (hộp đăng nhập),
+   │     │                      #   policies (trang chính sách; blocks/), search (Tìm kiếm), video, assistant (trợ lý AI)
    │     ├─ hooks/              # useGiaoDien, useLaGiaoDienWeb, useTuChuyenSlide, useVuotNgang (vuốt, kéo chuột để đổi tab), useHoatCanhKhiHien
-   │     ├─ lib/                # du-lieu (điểm lấy dữ liệu, server), gui-du-lieu (form gửi đi, client), seo, render, gsap, cn
+   │     ├─ lib/                # du-lieu (điểm lấy dữ liệu), gui-du-lieu (form gửi đi, client), chu (chữ sửa được), seo, render, gsap, cn
    │     └─ styles/globals.css  # Tailwind v4 + token + mốc sm (640px)
-   └─ (sau này) backend/        # API thật, trả đúng kiểu ở packages/shared/types
+   ├─ admin/                    # @kiosk-ai/admin: Next.js, cổng 3060, basePath /quan-tri, chỉ gọi API (apps/admin/README.md)
+   │  └─ src/
+   │     ├─ app/                # route = URL sau /quan-tri: (panel)/ là nhóm trang có thanh bên; dang-nhap/, anh-web/ (ảnh qua backend)
+   │     ├─ features/<khu>/     # mỗi khu một thư mục, cùng khuôn features của web ERP Long Đỗ:
+   │     │                      #   queries.ts (đọc qua API, chạy ở máy chủ Next), actions.ts (server action ghi), components/
+   │     │                      #   dashboard (Bảng tin, Nhật ký), posts (Bài viết), media (Media), content (Trang: chữ trên web),
+   │     │                      #   records (giải pháp, chính sách, menu, thông tin: bản ghi có nháp, xuất bản), contacts (Liên hệ),
+   │     │                      #   recruitment (Tuyển dụng), settings (Cài đặt: phòng ban, SMTP), auth (đăng nhập)
+   │     ├─ components/layout/  # khung trang quản trị: thanh bên, đầu trang, bảng, biểu tượng
+   │     ├─ components/common/  # mảnh dùng chung nhiều khu: nhãn trạng thái, thông báo, lỗi kết nối, số điện thoại, ui.ts (lớp CSS)
+   │     ├─ lib/                # api (gọi backend), trang-thai (nhãn trạng thái), so-dien-thoai, phan-trang, dinh-dang, duong-goc...
+   │     └─ proxy.ts            # chưa đăng nhập thì về /dang-nhap
+   └─ api/                      # @kiosk-ai/api: Fastify + MongoDB, cổng 3070, khuôn ERP Long Đỗ (apps/api/README.md)
+      ├─ src/                   # config, db, lib, plugins, modules/website-<khu>/ (route, service, schema)
+      ├─ scripts/               # build.mjs (esbuild), ke_chu.py (kê chữ trên web)
+      ├─ data/                  # noi-dung-web.json: bảng kê chữ trên web để nạp lần đầu (sinh bằng ke-chu)
+      └─ storage/               # kho CV ứng viên khi không khai CV_DIR (dữ liệu cá nhân, không commit)
 ```
 
 ## Luồng dữ liệu
 
 ```
-page.tsx (server) ──> lib/du-lieu.ts ──> NguonDuLieu
-                                           ├─ nguonTinh   (NEXT_PUBLIC_NGUON_DU_LIEU=tinh, hiện tại)
-                                           └─ nguonApi    (=api + NEXT_PUBLIC_API_URL, khi có backend)
+page.tsx (server) ──> lib/du-lieu.ts ──> taoNguonApi ──> backend /website/cong/* ──> MongoDB (bản đã xuất bản)
+form (client)     ──> lib/gui-du-lieu.ts ──────────────> backend /website/cong/lien-he, nhan-tin, tuyen-dung/ho-so
+trang quản trị (/quan-tri) ──> backend /website/* ──> MongoDB ──> gọi web /api/lam-moi
 ```
 
-- Page và component **không import thẳng** `@kiosk-web/shared/data`, chỉ gọi `duLieu.layXxx()`. Ngoại lệ: `CAU_HINH_SITE` (menu, tên site).
-- Form ở trình duyệt (component `"use client"`) gửi qua `guiDuLieu.guiXxx()` (`lib/gui-du-lieu.ts`), KHÔNG import `duLieu`: `nguonTinh` import toàn bộ data tĩnh, kéo theo vào JS của mọi trang có form.
-- Có backend: làm API trả đúng kiểu ở `packages/shared/src/types`, envelope `{ data }` hoặc `{ error: { code, message } }`, rồi đổi env. Giao diện không phải sửa.
-- Nội dung mẫu đánh dấu `banMau: true` (bài viết, vị trí tuyển dụng): bài mẫu có `noindex` và không vào sitemap. Có nội dung thật thì bỏ cờ này.
-- Form chưa có backend: `nguonTinh` trả `chayThu: true`, giao diện phải báo thật là chưa gửi.
-- Thêm loại dữ liệu mới: thêm type, data tĩnh, hàm trong `NguonDuLieu`, cài cho cả `nguonTinh` và `nguonApi`.
-- Trang chính sách: nội dung ở `data/chinh-sach.ts`, mỗi mục gồm nhiều khối có `kieu` (bảng, các bước, lưới thẻ...), `features/chinh-sach/khoi/KhoiNoiDung.tsx` vẽ theo `kieu`. Chữ trong `[[...]]` là số liệu tạm chờ chốt: web tô vàng, và trang chưa cho Google lập chỉ mục. Chốt xong thì bỏ cặp ngoặc. Link sang chính sách khác viết `{slug|chữ}`.
+- Mọi nội dung web nằm ở MongoDB, sửa ở trang quản trị (`docs/BACKEND.md`). Web không còn chế độ dữ liệu tĩnh: thiếu `NEXT_PUBLIC_API_URL` thì build dừng.
+- Page và component **không import thẳng** `@kiosk-ai/shared/data`, chỉ gọi `duLieu.layXxx()`. Ngoại lệ: chữ gốc của trợ lý (`chuTroLy()`), `CAU_HINH_SITE` làm giá trị dự phòng trong `lib/seo.ts`.
+- Form ở trình duyệt (component `"use client"`) gửi qua `guiDuLieu.guiXxx()` (`lib/gui-du-lieu.ts`).
+- Backend trả đúng kiểu ở `packages/shared/src/types`, envelope `{ data }` hoặc `{ error: { code, message } }`.
+- Bài viết, vị trí tuyển dụng có cờ `khongIndex` (quản trị: "Ẩn khỏi Google"): trang có `noindex`, không vào sitemap.
+- Thêm loại dữ liệu mới: thêm type, bảng và module ở backend (`apps/api/README.md`), hàm trong `NguonDuLieu` và `taoNguonApi`, màn quản trị. Dữ liệu ban đầu (nếu có) để ở `packages/shared/src/data`, backend nạp lần đầu.
+- Trang chính sách: nội dung gốc ở `data/chinh-sach.ts`, mỗi mục gồm nhiều khối có `kieu` (bảng, các bước, lưới thẻ...), `features/policies/blocks/KhoiNoiDung.tsx` vẽ theo `kieu`. Chữ trong `[[...]]` là số liệu tạm chờ chốt: web tô vàng, và trang chưa cho Google lập chỉ mục. Chốt xong thì bỏ cặp ngoặc. Link sang chính sách khác viết `{slug|chữ}`.
 - Menu header: `lib/menu.ts` ghép `menuChinh` với danh sách con (giải pháp, chủ đề và bài mới, vị trí tuyển dụng, chính sách) lấy qua `duLieu`, nên thêm giải pháp hay bài viết là menu tự có. Danh sách con làm mới theo nhịp ISR của từng trang. Link trong menu tới trang có ô lọc (`/tin-tuc?chuDe=`) khi đang ở chính trang đó: `khiBamLinkLoc`, `ngheLinkLoc` trong `lib/ghi-link.ts`.
 - Trang Tìm kiếm: `timTrongWeb` (`packages/shared/src/utils/tim-kiem.ts`) tìm không dấu theo đầu từ, chia 5 nhóm thành 5 tab. Thêm loại nội dung mới thì thêm nhóm ở đó và một tab trong `app/(site)/tim-kiem/page.tsx`.
 - Video: `docs/VIDEO.md`.
-- `data/chinh-sach.ts` không xuất ở `data/index.ts`: nội dung dài, `nguonTinh` tải động để không lọt vào JS tải đầu.
+- `data/chinh-sach.ts` không xuất ở `data/index.ts`: nội dung dài, chỉ backend dùng khi nạp dữ liệu.
 
 ## Thư viện
 

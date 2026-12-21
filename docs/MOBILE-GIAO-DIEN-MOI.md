@@ -1,6 +1,6 @@
 # Giao diện mobile mới: gom khối dài thành slide
 
-Chốt ngày 15/12/2026. Bản xem trước: https://claude.ai/artifact/UTFgwWWQuWusQa7JJcwtvB (bản lưu: `Documents\Kiosk\kiosk-ai-preview\mobile-toan-web.html`).
+Chốt ngày 15/12/2026. Bản xem trước: https://claude.ai/artifact/UTFgwWWQuWusQa7JJcwtvB (bản lưu: `Documents\Kiosk\preview-html\mobile-toan-web.html`).
 
 Trạng thái: **đã code 15/12/2026**, chờ chỉnh thêm theo góp ý. Áp cho giao diện mobile, tức **dưới 640px** (web chỉ có 2 màn: dưới 640px là mobile, từ 640px là desktop, xem `MOBILE.md`); giao diện desktop giữ nguyên.
 
