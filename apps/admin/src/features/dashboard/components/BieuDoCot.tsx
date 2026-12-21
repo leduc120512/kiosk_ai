@@ -1,0 +1,108 @@
+"use client";
+
+import { useState } from "react";
+
+interface Cot {
+  khoa: string;
+  nhan: string;
+  n: number;
+}
+
+/** Vạch chia trục tròn số: 0, bước đẹp (1, 2, 5 x 10^k), đủ phủ giá trị lớn nhất. */
+function vachTruc(lon: number): number[] {
+  const tran = Math.max(lon, 4);
+  const tho = tran / 4;
+  const mu = 10 ** Math.floor(Math.log10(tho));
+  const buoc = [1, 2, 5, 10].map((x) => x * mu).find((x) => x >= tho) ?? tho;
+  const ds: number[] = [];
+  for (let v = 0; v <= tran + buoc * 0.001; v += buoc) ds.push(v);
+  if (ds[ds.length - 1]! < tran) ds.push(ds[ds.length - 1]! + buoc);
+  return ds;
+}
+
+/**
+ * Biểu đồ cột một chuỗi (số theo ngày). Cột tối đa 24px, đầu bo 4px, mép đáy vuông, lưới mảnh;
+ * rê chuột hoặc chạm vào cột hiện số; bảng ẩn cho trình đọc màn hình.
+ */
+export function BieuDoCot({ ds, donVi, moTa }: { ds: Cot[]; donVi: string; moTa: string }) {
+  const [chon, datChon] = useState<number | null>(null);
+  const R = 640;
+  const C = 240;
+  const trai = 28;
+  const duoi = 22;
+  const tren = 8;
+  const vach = vachTruc(Math.max(0, ...ds.map((x) => x.n)));
+  const tran = vach[vach.length - 1] ?? 1;
+  const rongO = (R - trai) / ds.length;
+  const rongCot = Math.min(24, rongO - 2);
+  const caoVe = C - duoi - tren;
+  const y = (v: number) => tren + caoVe - (v / tran) * caoVe;
+  const buocNhan = Math.ceil(ds.length / 8);
+  const dang = chon !== null ? ds[chon] : undefined;
+  return (
+    <figure className="relative">
+      <svg viewBox={`0 0 ${R} ${C}`} className="h-auto w-full" role="img" aria-label={moTa} onMouseLeave={() => datChon(null)}>
+        {vach.map((v) => (
+          <g key={v}>
+            <line x1={trai} x2={R} y1={y(v)} y2={y(v)} className="stroke-line" strokeWidth={1} />
+            <text x={trai - 6} y={y(v)} dy="0.32em" textAnchor="end" className="fill-ink-3 text-[0.625rem] tabular-nums">
+              {v}
+            </text>
+          </g>
+        ))}
+        {ds.map((c, i) => {
+          const x = trai + i * rongO + (rongO - rongCot) / 2;
+          const h = Math.max(0, y(0) - y(c.n));
+          const r = Math.min(4, h, rongCot / 2);
+          const dinh = y(c.n);
+          const day = y(0);
+          return (
+            <g key={c.khoa}>
+              {h > 0 ? (
+                <path
+                  d={`M${x},${day} V${dinh + r} Q${x},${dinh} ${x + r},${dinh} H${x + rongCot - r} Q${x + rongCot},${dinh} ${x + rongCot},${dinh + r} V${day} Z`}
+                  className={chon === null || chon === i ? "fill-brand" : "fill-brand/35"}
+                />
+              ) : null}
+              {(ds.length - 1 - i) % buocNhan === 0 ? (
+                <text x={i === ds.length - 1 ? x + rongCot : x + rongCot / 2} y={C - 6} textAnchor={i === ds.length - 1 ? "end" : "middle"} className="fill-ink-3 text-[0.625rem] tabular-nums">
+                  {c.nhan}
+                </text>
+              ) : null}
+              {/* Vùng bắt chuột rộng cả ô, cao cả khung: dễ trỏ hơn cột mảnh. */}
+              <rect x={trai + i * rongO} y={tren} width={rongO} height={caoVe} fill="transparent" onMouseEnter={() => datChon(i)} onClick={() => datChon(i)} />
+            </g>
+          );
+        })}
+      </svg>
+      {dang ? (
+        <div
+          className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 rounded-lg border border-line bg-the px-2.5 py-1.5 text-xs whitespace-nowrap shadow-the-noi"
+          style={{ left: `${((trai + (chon ?? 0) * rongO + rongO / 2) / R) * 100}%` }}
+        >
+          <p className="text-ink-3">Ngày {dang.nhan}</p>
+          <p className="font-semibold text-ink tabular-nums">
+            {dang.n} {donVi}
+          </p>
+        </div>
+      ) : null}
+      <table className="sr-only">
+        <caption>{moTa}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Ngày</th>
+            <th scope="col">Số {donVi}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ds.map((c) => (
+            <tr key={c.khoa}>
+              <td>{c.nhan}</td>
+              <td>{c.n}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </figure>
+  );
+}

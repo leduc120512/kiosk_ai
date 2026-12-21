@@ -1,0 +1,48 @@
+# Trang quản trị web Kiosk AI (`apps/admin`, FE)
+
+Next.js 16 + Tailwind v4. Cổng trong 3060, khách mở qua web: `http://localhost:3050/quan-tri` (`basePath`). **Chỉ là giao diện**: không đọc MongoDB, không đọc đĩa; mọi dữ liệu đọc ghi qua backend
+`apps/api` (Fastify, cổng 3070) bằng `src/lib/api.ts`. API, bảng dữ liệu, chống spam: `apps/api/README.md`.
+Mô hình (học WordPress ở giao diện, cấu trúc theo ERP Long Đỗ), bảng thanh bên > đường dẫn > module > bảng, việc chưa làm: `docs/BACKEND.md`.
+
+## Chạy
+
+1. Backend đang chạy: ở thư mục gốc repo `pnpm dev:api` (cần MongoDB).
+2. Tuỳ chọn: chép `.env.example` thành `.env.local`, điền `BACKEND_URL` (bỏ trống là `http://localhost:3070`).
+3. Ở thư mục gốc repo: `pnpm dev:admin`, mở http://localhost:3050/quan-tri, đăng nhập. Máy dev backend chưa khai tài khoản thì không hỏi mật khẩu.
+4. Lần đầu (cơ sở dữ liệu trống): Bảng tin hiện nút **Nạp dữ liệu ban đầu** (hoặc chạy `pnpm --filter @kiosk-ai/api db:seed`). Đã có dữ liệu thì không nạp lại: nội dung đã sửa không bao giờ bị code ghi đè.
+
+## Đăng nhập và gọi API
+
+- `/dang-nhap` gửi tài khoản tới `POST /website/auth/dang-nhap`, nhận JWT, giữ trong cookie `kiosk_qt_phien` (httpOnly, sameSite lax, secure ở bản thật, 12 giờ).
+- `src/proxy.ts`: không có cookie thì về `/dang-nhap`. Backend trả 401 (hết hạn) thì `api.ts` chuyển về `/dang-nhap`.
+- Mỗi khu một thư mục `src/features/<khu>/`: đọc ở `queries.ts` (gọi `api()`, `apiTrang()`), ghi bằng server action ở `actions.ts`
+  (gọi `hanhDong()` hoặc `layVe()`, xong thì `revalidatePath`), giao diện ở `components/`. Trang trong `src/app` chỉ ghép các mảnh đó.
+- Dùng chung: khung trang `src/components/layout/`, mảnh nhiều khu dùng `src/components/common/`, gọi API và tiện ích `src/lib/`.
+  Cây đầy đủ: `docs/KIEN-TRUC.md`.
+- Ảnh trên trang quản trị đi qua `/anh-web/*`, route này lấy tệp từ backend `/website/anh-tep/*`.
+
+## Đang có
+
+Thanh bên sắp như WordPress (mục chính luôn hiện, mục đang mở xổ mục con), giao diện theo màn Đề xuất của ERP Long Đỗ (màu, font Inter, ô icon màu, bảng, tab có số).
+Đầu trang: đường dẫn, tiêu đề, nút thao tác, chuông yêu cầu mới, sáng tối. Nút thu cột ở đầu trang, sáng tối nhớ trong trình duyệt. Đường dẫn dưới đây tính sau `/quan-tri`.
+
+| Thanh bên | Đường dẫn | Làm gì |
+|---|---|---|
+| Bảng tin | `/` | 4 thẻ số; biểu đồ yêu cầu theo ngày, theo trạng thái, nguồn khách, hồ sơ theo bước và vị trí; chờ xuất bản; yêu cầu mới; hoạt động gần đây. Cơ sở dữ liệu trống thì hiện nút nạp lần đầu |
+| Bài viết | `/bai-viet[/<id>\|moi]` | Lọc trạng thái, chuyên mục, tìm; chọn nhiều để đăng, ẩn, xoá (mềm), khôi phục; ghim Nổi bật; soạn bài (đoạn cách dòng trống), ảnh từ thư viện, alt bắt buộc, video (YouTube hoặc tệp mp4), Ẩn khỏi Google, xem trước Google |
+| Media | `/thu-vien` | Ảnh .webp của web: lọc thư mục, tìm, sửa alt, xem chỗ đang dùng, tải lên (.webp dưới 1 MB), xoá mềm khi không còn dùng |
+| Trang > Trang web | `/noi-dung/<trang>` | Mọi chữ trên web theo trang > section. Rời ô là lưu nháp, Xuất bản (ở đầu trang) mới lên web. Tìm chữ toàn web |
+| Trang > Giải pháp | `/giai-phap[/<slug>]` | Đổi thứ tự; sửa theo nhóm; nháp, xuất bản, phiên bản |
+| Trang > Chính sách | `/chinh-sach[/<slug>]` | Sửa từng mục, từng khối; đếm chỗ chờ chốt `[[...]]`; mỗi lần xuất bản tăng phiên bản |
+| Liên hệ | `/lien-he[/<mã>]`, `?tab=nhan-tin` | Yêu cầu tư vấn (lọc, tìm, số che bớt, chép số có ghi nhật ký, giao người, ghi chú); đăng ký nhận tin (chép email BCC, huỷ thay khách); thống kê chống spam |
+| Tuyển dụng | `/tuyen-dung[/<id>\|moi]`, `/tuyen-dung/ho-so/<mã>` | Vị trí (đang tuyển, tạm dừng có lý do, đã đóng; hạn nộp, tuyển gấp, Ẩn khỏi Google); hồ sơ (mở là tự "Đã xem", hẹn phỏng vấn, kết quả); lịch phỏng vấn |
+| Menu & Footer | `/menu` | Menu chính (tối đa 8, bật "Chưa làm"), liên kết chân trang (giữ đủ 7 trang chính sách) |
+| Cài đặt > Thông tin & SEO | `/thong-tin` | Tên, mô tả, địa chỉ web, liên hệ, mạng xã hội, video giới thiệu; phòng ban (thành viên, email nhận thư báo, tài khoản SMTP: mật khẩu mã hoá, chỉ ghi) |
+| Cài đặt > Nhật ký | `/nhat-ky` | Ai làm gì, lúc nào (phân trang) |
+
+Người phụ trách yêu cầu, người phỏng vấn chọn từ thành viên các phòng ban (Thông tin chung > Phòng ban). Số điện thoại khách, ứng viên luôn che; bấm “Hiện số” mới thấy đủ và được ghi nhật ký.
+
+
+## Chưa làm
+
+Xem mục 4 "Chưa làm" trong `docs/BACKEND.md` (gửi thư SMTP, đăng nhập LONGDO, hạn lưu dữ liệu khách...).

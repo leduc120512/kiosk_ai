@@ -1,0 +1,448 @@
+"use client";
+
+import { useId } from "react";
+import { anhXem } from "@/lib/duong-anh";
+import { coDinhDang, SoiChu } from "@/components/common/SoiChu";
+import { TD, TH } from "@/components/layout/Bang";
+import { BieuTuong } from "@/components/layout/bieu-tuong";
+import { NHAN_VANG } from "@/components/common/ui";
+import {
+  chiemCaHang,
+  chuDai,
+  giongNhau,
+  kieuDanhSach,
+  laAnh,
+  laDoiTuong,
+  NHAN,
+  nhanCot,
+  nhanCua,
+  NUT_DONG,
+  oDai,
+  oNhap,
+  rongTheoMau,
+  soDong,
+  tenDong,
+  type DoiTuong,
+  type GiaTri,
+} from "@/features/records/o-sua";
+
+export { rongTheoMau, type GiaTri } from "@/features/records/o-sua";
+
+/** Công tắc bật tắt (như Switch của ERP), dùng cho trường đúng/sai. */
+export function CongTac({ bat, doi, nhan, sua = false }: { bat: boolean; doi: (b: boolean) => void; nhan: string; sua?: boolean }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={bat}
+      aria-label={nhan}
+      onClick={() => doi(!bat)}
+      className={`relative h-5 w-9 shrink-0 rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none ${bat ? "bg-brand" : "bg-ink-3/40"} ${sua ? "ring-2 ring-warn-vien" : ""}`}
+    >
+      <span className={`absolute top-0.5 left-0.5 h-4 w-4 rounded-full bg-the shadow transition-transform ${bat ? "translate-x-4" : ""}`} />
+    </button>
+  );
+}
+
+/** Xem trước chữ có định dạng (**đậm**, [[chờ chốt]]) như trên web. */
+function XemTrenWeb({ v }: { v: string }) {
+  return coDinhDang(v) ? (
+    <span className="mt-1 block text-xs text-ink-2">
+      Trên web: <SoiChu chu={v} />
+    </span>
+  ) : null;
+}
+
+/** Ô chữ không nhãn (dùng trong ô bảng và trong trường có nhãn). */
+function OChu({ id, khoa, v, goc, doi, nhan, dongToiThieu = 2, moiDong, luonDai }: { id?: string; khoa: string; v: string; goc: GiaTri | undefined; doi: (m: GiaTri) => void; nhan: string; dongToiThieu?: number; moiDong?: number; luonDai?: boolean }) {
+  const sua = v !== goc;
+  const o = (luonDai ?? chuDai(khoa, v)) ? (
+    <textarea id={id} rows={soDong(v, dongToiThieu, moiDong)} className={oDai(sua)} value={v} onChange={(e) => doi(e.target.value)} aria-label={id ? undefined : nhan} />
+  ) : (
+    <input id={id} className={oNhap(sua)} value={v} onChange={(e) => doi(e.target.value)} aria-label={id ? undefined : nhan} />
+  );
+  if (!laAnh(khoa, v)) return o;
+  return (
+    <span className="flex items-center gap-2">
+      <img src={anhXem(v)} alt="" className="h-9 w-14 shrink-0 rounded-md bg-soft object-cover ring-1 ring-line" />
+      <span className="min-w-0 flex-1">{o}</span>
+    </span>
+  );
+}
+
+interface Props {
+  /** Tên cột cho danh sách dạng lưới (vd khối Bảng: lấy từ "Tiêu đề cột"). */
+  tenCot?: string[];
+  khoa: string;
+  v: GiaTri;
+  goc: GiaTri | undefined;
+  doi: (moi: GiaTri) => void;
+}
+
+/**
+ * Một trường trong lưới 2 cột: nhãn trên, ô dưới. Chữ ngắn, số, bật tắt chiếm một cột;
+ * chữ dài, danh sách, nhóm con chiếm cả hàng. Ô khác bản đang chạy có viền vàng.
+ */
+export function TruongDuLieu({ khoa, v, goc, doi, tenCot }: Props) {
+  const id = useId();
+  const nhan = nhanCua(khoa);
+  const hang = chiemCaHang(khoa, v) ? "sm:col-span-2" : "";
+
+  if (typeof v === "string") {
+    return (
+      <div className={`min-w-0 ${hang}`}>
+        <label htmlFor={id} className={NHAN}>
+          {nhan}
+          {v.includes("[[") ? <span className={NHAN_VANG}>chờ chốt</span> : null}
+        </label>
+        <OChu id={id} khoa={khoa} v={v} goc={goc} doi={doi} nhan={nhan} />
+        <XemTrenWeb v={v} />
+      </div>
+    );
+  }
+  if (typeof v === "number")
+    return (
+      <div className="min-w-0">
+        <label htmlFor={id} className={NHAN}>
+          {nhan}
+        </label>
+        <input id={id} type="number" className={`${oNhap(v !== goc)} tabular-nums`} value={v} onChange={(e) => doi(Number(e.target.value))} onWheel={(e) => e.currentTarget.blur()} />
+      </div>
+    );
+  if (typeof v === "boolean")
+    return (
+      <div className="min-w-0">
+        <span className={NHAN}>{nhan}</span>
+        <span className="flex h-9 items-center gap-2.5 text-sm text-ink-2">
+          <CongTac bat={v} doi={doi} nhan={nhan} sua={v !== goc} />
+          {v ? "Bật" : "Tắt"}
+        </span>
+      </div>
+    );
+  if (Array.isArray(v))
+    return (
+      <div className={`min-w-0 ${hang}`}>
+        <p className={NHAN}>
+          {nhan}
+          <span className="font-normal text-ink-3">· {v.length} dòng</span>
+        </p>
+        <div className="overflow-hidden rounded-lg border border-line">
+          <BangLap khoa={khoa} v={v} goc={goc} doi={doi} tenCot={tenCot} />
+        </div>
+      </div>
+    );
+  if (laDoiTuong(v))
+    return (
+      <fieldset className={`min-w-0 rounded-lg border border-line px-4 pt-1 pb-4 ${hang}`}>
+        <legend className="px-1 text-[0.8125rem] font-semibold text-ink">{nhan}</legend>
+        <LuoiTruong v={v} goc={goc} doi={doi} />
+      </fieldset>
+    );
+  return null;
+}
+
+/** Các trường của một đối tượng xếp lưới 2 cột (bỏ khoá "kieu": tên kiểu đã hiện ở đầu khối). */
+export function LuoiTruong({ v, goc, doi }: { v: DoiTuong; goc: GiaTri | undefined; doi: (m: GiaTri) => void }) {
+  const gocDt = laDoiTuong(goc) ? goc : {};
+  // Khối Bảng: "Tiêu đề cột" làm đầu cột cho lưới "Các hàng".
+  const cotBang = Array.isArray(v.cot) ? v.cot.map((c) => (typeof c === "string" ? c : "")) : undefined;
+  return (
+    <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
+      {Object.entries(v).map(([k, x]) =>
+        k === "kieu" ? null : <TruongDuLieu key={k} khoa={k} v={x} goc={gocDt[k]} doi={(m) => doi({ ...v, [k]: m })} tenCot={k === "hang" ? cotBang : undefined} />,
+      )}
+    </div>
+  );
+}
+
+/** Nút lên, xuống, xoá của một dòng. */
+function NutDong({ i, n, len, xuong, xoa }: { i: number; n: number; len: () => void; xuong: () => void; xoa: () => void }) {
+  return (
+    <span className="flex items-center justify-end gap-0.5">
+      <button type="button" className={NUT_DONG} disabled={i === 0} onClick={len} aria-label={`Đưa dòng ${i + 1} lên`} title="Đưa lên">
+        <BieuTuong ten="up" className="h-3.5 w-3.5" />
+      </button>
+      <button type="button" className={NUT_DONG} disabled={i === n - 1} onClick={xuong} aria-label={`Đưa dòng ${i + 1} xuống`} title="Đưa xuống">
+        <BieuTuong ten="down" className="h-3.5 w-3.5" />
+      </button>
+      <button type="button" className={`${NUT_DONG} hover:bg-loi-nhat hover:text-loi`} onClick={xoa} aria-label={`Xoá dòng ${i + 1}`} title="Xoá dòng">
+        <BieuTuong ten="trash" className="h-3.5 w-3.5" />
+      </button>
+    </span>
+  );
+}
+
+/** Một giá trị đơn không nhãn (chữ, số, bật tắt) trong ô bảng. */
+function ODon({ khoa, v, goc, doi, nhan }: { khoa: string; v: GiaTri; goc: GiaTri | undefined; doi: (m: GiaTri) => void; nhan: string }) {
+  const chu = typeof v === "string" ? v : "";
+  if (typeof v === "boolean") return <CongTac bat={v} doi={doi} nhan={nhan} sua={v !== goc} />;
+  if (typeof v === "number")
+    return <input type="number" className={`${oNhap(v !== goc)} tabular-nums`} value={v} onChange={(e) => doi(Number(e.target.value))} onWheel={(e) => e.currentTarget.blur()} aria-label={nhan} />;
+  return <OChu khoa={khoa} v={chu} goc={goc} doi={doi} nhan={nhan} dongToiThieu={1} moiDong={14} luonDai={chu.length > 16} />;
+}
+
+/** Ô của bảng lưới: giá trị đơn thì một ô nhập; đối tượng nhỏ thì mỗi trường một dòng có nhãn mờ bên trái. */
+function OLuoi({ v, goc, doi, nhan }: { v: GiaTri; goc: GiaTri | undefined; doi: (m: GiaTri) => void; nhan: string }) {
+  if (!laDoiTuong(v))
+    return (
+      <>
+        <ODon khoa="o" v={v} goc={goc} doi={doi} nhan={nhan} />
+        {typeof v === "string" ? <XemTrenWeb v={v} /> : null}
+      </>
+    );
+  const gocDt = laDoiTuong(goc) ? goc : {};
+  // Trải phẳng hai tầng: {nhan: {mau, chu}} thành "Màu", "Chữ".
+  const la: { duong: [string, string?]; x: GiaTri; g: GiaTri | undefined }[] = [];
+  for (const [k, x] of Object.entries(v)) {
+    const g = gocDt[k];
+    if (laDoiTuong(x)) for (const [k2, y] of Object.entries(x)) la.push({ duong: [k, k2], x: y, g: laDoiTuong(g) ? g[k2] : undefined });
+    else la.push({ duong: [k], x, g });
+  }
+  return (
+    <div className="space-y-1.5">
+      {la.map(({ duong: [k, k2], x, g }) => {
+        const ten = nhanCot(k2 ?? k);
+        const doiLa = (m: GiaTri) => {
+          const cu = v[k];
+          doi({ ...v, [k]: k2 && laDoiTuong(cu) ? { ...cu, [k2]: m } : m });
+        };
+        return (
+          <div key={`${k}.${k2 ?? ""}`}>
+            <span className="mb-0.5 block text-[0.6875rem] font-medium text-ink-2">{ten}</span>
+            <ODon khoa={k2 ?? k} v={x} goc={g} doi={doiLa} nhan={`${nhan}: ${ten}`} />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function NutThem({ them }: { them: () => void }) {
+  return (
+    <button type="button" onClick={them} className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-brand-chu hover:underline">
+      <BieuTuong ten="plus" className="h-4 w-4" />
+      Thêm dòng
+    </button>
+  );
+}
+
+/**
+ * Danh sách lặp sửa tại chỗ. Dòng chữ, dòng đối tượng ngắn: bảng có STT, cột ô nhập không nhãn,
+ * cột thao tác lên/xuống/xoá, dòng "Thêm dòng" cuối bảng. Dòng phức tạp: mỗi dòng một khối có đầu khối.
+ * `tran`: nằm sát mép thẻ (không viền riêng), lề trái phải theo thẻ.
+ */
+export function BangLap({ khoa, v, goc, doi, tran = false, tenCot: tenCotLuoi }: { khoa: string; v: GiaTri[]; goc: GiaTri | undefined; doi: (m: GiaTri) => void; tran?: boolean; tenCot?: string[] }) {
+  const gocMang = Array.isArray(goc) ? goc : [];
+  const mau = v[0] ?? gocMang[0];
+  const kieu = kieuDanhSach(v, mau);
+  const doiDong = (i: number, m: GiaTri) => doi(v.map((y, j) => (j === i ? m : y)));
+  const doiCho = (a: number, b: number) => {
+    const moi = [...v];
+    const x = moi[a];
+    const y = moi[b];
+    if (x === undefined || y === undefined) return;
+    moi[a] = y;
+    moi[b] = x;
+    doi(moi);
+  };
+  const nut = (i: number) => <NutDong i={i} n={v.length} len={() => doiCho(i - 1, i)} xuong={() => doiCho(i, i + 1)} xoa={() => doi(v.filter((_, j) => j !== i))} />;
+  const them = mau !== undefined ? () => doi([...v, rongTheoMau(mau)]) : null;
+  const le = tran ? "first:pl-5 last:pr-5" : "";
+
+  if (!v.length && !them) return <p className="px-5 py-6 text-center text-sm text-ink-3">Chưa có dòng nào.</p>;
+
+  if (kieu.loai === "phuc")
+    return (
+      <div>
+        {v.map((x, i) => {
+          const ten = tenDong(x, i);
+          const sua = !giongNhau(x, gocMang[i]);
+          return (
+            <div key={i} className="border-b border-line last:border-b-0">
+              <div className={`flex items-center gap-3 bg-soft/60 py-2 ${tran ? "px-5" : "px-4"}`}>
+                <span className="grid h-6 min-w-6 shrink-0 place-items-center rounded-md bg-the px-1 text-xs font-semibold text-ink-2 tabular-nums ring-1 ring-line">{i + 1}</span>
+                <span className="min-w-0 flex-1 truncate text-sm">
+                  <b className="font-semibold text-ink">{ten.ten}</b>
+                  {ten.phu ? <span className="ml-2 text-ink-3">{ten.phu}</span> : null}
+                </span>
+                {sua ? <span className={NHAN_VANG}>Đã sửa</span> : null}
+                {nut(i)}
+              </div>
+              <div className={tran ? "px-5 py-4" : "p-4"}>
+                {laDoiTuong(x) ? (
+                  <LuoiTruong v={x} goc={gocMang[i]} doi={(m) => doiDong(i, m)} />
+                ) : Array.isArray(x) ? (
+                  <div className="overflow-hidden rounded-lg border border-line">
+                    <BangLap khoa={khoa} v={x} goc={gocMang[i]} doi={(m) => doiDong(i, m)} />
+                  </div>
+                ) : typeof x === "string" ? (
+                  <OChu khoa={khoa} v={x} goc={gocMang[i]} doi={(m) => doiDong(i, m)} nhan={`${nhanCua(khoa)} ${i + 1}`} />
+                ) : (
+                  <TruongDuLieu khoa={khoa} v={x} goc={gocMang[i]} doi={(m) => doiDong(i, m)} />
+                )}
+              </div>
+            </div>
+          );
+        })}
+        {them ? (
+          <div className={`border-t border-line py-2.5 ${tran ? "px-5" : "px-4"}`}>
+            <NutThem them={them} />
+          </div>
+        ) : null}
+      </div>
+    );
+
+  if (kieu.loai === "luoi") {
+    const soCot = Array.from({ length: kieu.soCot }, (_, j) => j);
+    // Ô thiếu ở một hàng: thêm theo khuôn ô cùng cột ở hàng khác.
+    const mauCot = (j: number): GiaTri => rongTheoMau(v.map((h) => (Array.isArray(h) ? h[j] : undefined)).find((o) => o !== undefined) ?? "");
+    return (
+      <div className="cuon-manh overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-line bg-soft/40">
+              <th scope="col" className={`${TH} w-12 ${le}`}>
+                #
+              </th>
+              {soCot.map((j) => (
+                <th key={j} scope="col" className={TH}>
+                  {tenCotLuoi?.[j] || `Cột ${j + 1}`}
+                </th>
+              ))}
+              <th scope="col" className={`${TH} w-28 text-right ${le}`}>
+                Thao tác
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {v.map((h, i) => {
+              const hang = Array.isArray(h) ? h : [];
+              const gh = gocMang[i];
+              const gocHang = Array.isArray(gh) ? gh : [];
+              return (
+                <tr key={i} className={`border-b border-line-nhat align-top transition-colors hover:bg-soft/50 ${gh === undefined ? "bg-brand-nhat/40" : ""}`}>
+                  <td className={`${TD} ${le} pt-4 text-xs font-medium text-ink-3 tabular-nums`}>{i + 1}</td>
+                  {soCot.map((j) => {
+                    const o = hang[j];
+                    return (
+                      <td key={j} className="min-w-40 px-2 py-2">
+                        {o === undefined ? (
+                          <button type="button" className="h-9 text-xs font-medium text-brand-chu hover:underline" onClick={() => doiDong(i, [...hang, ...soCot.slice(hang.length, j + 1).map(mauCot)])}>
+                            + Thêm ô
+                          </button>
+                        ) : (
+                          <OLuoi v={o} goc={gocHang[j]} doi={(m) => doiDong(i, hang.map((y, t) => (t === j ? m : y)))} nhan={`Hàng ${i + 1} cột ${j + 1}`} />
+                        )}
+                      </td>
+                    );
+                  })}
+                  <td className={`${TD} ${le} pt-3.5`}>{nut(i)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+          {them ? (
+            <tfoot>
+              <tr>
+                <td colSpan={kieu.soCot + 2} className={`py-2.5 ${tran ? "px-5" : "px-4"}`}>
+                  <NutThem them={them} />
+                </td>
+              </tr>
+            </tfoot>
+          ) : null}
+        </table>
+      </div>
+    );
+  }
+
+  const cot = kieu.loai === "phang" ? kieu.cot : [];
+  const tenCot = kieu.loai === "phang" ? cot.map(nhanCot) : ["Nội dung"];
+  const laBat = (k: string) => typeof (laDoiTuong(mau) ? mau[k] : undefined) === "boolean";
+  const laSo = (k: string) => typeof (laDoiTuong(mau) ? mau[k] : undefined) === "number";
+
+  return (
+    <div className="cuon-manh overflow-x-auto">
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="border-b border-line bg-soft/40">
+            <th scope="col" className={`${TH} w-12 ${le}`}>
+              #
+            </th>
+            {tenCot.map((t, j) => (
+              <th key={j} scope="col" className={`${TH} ${laBat(cot[j] ?? "") ? "w-28 text-center" : laSo(cot[j] ?? "") ? "w-32" : ""}`}>
+                {t}
+              </th>
+            ))}
+            <th scope="col" className={`${TH} w-28 text-right ${le}`}>
+              Thao tác
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {v.map((x, i) => {
+            const g = gocMang[i];
+            const moi = g === undefined;
+            return (
+              <tr key={i} className={`border-b border-line-nhat align-top transition-colors hover:bg-soft/50 ${moi ? "bg-brand-nhat/40" : ""}`}>
+                <td className={`${TD} ${le} pt-4 text-xs font-medium text-ink-3 tabular-nums`}>{i + 1}</td>
+                {kieu.loai === "chu" ? (
+                  <td className="px-2 py-2">
+                    {typeof x === "string" ? (
+                      <>
+                        <OChu khoa={khoa} v={x} goc={g} doi={(m) => doiDong(i, m)} nhan={`${nhanCua(khoa)} dòng ${i + 1}`} dongToiThieu={1} moiDong={130} />
+                        <XemTrenWeb v={x} />
+                      </>
+                    ) : (
+                      <input type="number" className={oNhap(x !== g)} value={typeof x === "number" ? x : 0} onChange={(e) => doiDong(i, Number(e.target.value))} aria-label={`${nhanCua(khoa)} dòng ${i + 1}`} />
+                    )}
+                  </td>
+                ) : (
+                  cot.map((k) => {
+                    const dt: DoiTuong = laDoiTuong(x) ? x : {};
+                    const o = dt[k];
+                    const og = laDoiTuong(g) ? g[k] : undefined;
+                    const nhan = `${nhanCot(k)} dòng ${i + 1}`;
+                    const doiO = (m: GiaTri) => doiDong(i, { ...dt, [k]: m });
+                    return (
+                      <td key={k} className={`px-2 py-2 ${typeof o === "boolean" ? "text-center" : ""}`}>
+                        {typeof o === "boolean" ? (
+                          <span className="inline-flex h-9 items-center">
+                            <CongTac bat={o} doi={doiO} nhan={nhan} sua={o !== og} />
+                          </span>
+                        ) : typeof o === "number" ? (
+                          <input type="number" className={`${oNhap(o !== og)} tabular-nums`} value={o} onChange={(e) => doiO(Number(e.target.value))} onWheel={(e) => e.currentTarget.blur()} aria-label={nhan} />
+                        ) : (
+                          <>
+                            <OChu khoa={k} v={typeof o === "string" ? o : ""} goc={og} doi={doiO} nhan={nhan} dongToiThieu={1} moiDong={28} luonDai={typeof o === "string" && o.length > 28} />
+                            {typeof o === "string" ? <XemTrenWeb v={o} /> : null}
+                          </>
+                        )}
+                      </td>
+                    );
+                  })
+                )}
+                <td className={`${TD} ${le} pt-3.5`}>{nut(i)}</td>
+              </tr>
+            );
+          })}
+          {!v.length ? (
+            <tr>
+              <td colSpan={tenCot.length + 2} className="px-4 py-8 text-center text-sm text-ink-3">
+                Chưa có dòng nào.
+              </td>
+            </tr>
+          ) : null}
+        </tbody>
+        {them ? (
+          <tfoot>
+            <tr>
+              <td colSpan={tenCot.length + 2} className={`py-2.5 ${tran ? "px-5" : "px-4"}`}>
+                <NutThem them={them} />
+              </td>
+            </tr>
+          </tfoot>
+        ) : null}
+      </table>
+    </div>
+  );
+}

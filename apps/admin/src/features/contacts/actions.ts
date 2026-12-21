@@ -1,0 +1,37 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { api, hanhDong, layVe, maDuong, type Loi } from "@/lib/api";
+import type { KetQua } from "@/lib/kieu";
+
+/*
+ * Thao tác trên yêu cầu tư vấn, đăng ký nhận tin. Chỉ gọi backend (module website-khach);
+ * backend kiểm dữ liệu, ghi lịch sử bản ghi và nhật ký chung.
+ */
+
+export interface XuLyYeuCau {
+  trangThai: string;
+  phuTrach: string;
+  ghiChu: string;
+}
+
+export async function luuYeuCau(maYc: string, moi: XuLyYeuCau): Promise<KetQua> {
+  return hanhDong(async () => {
+    const kq = await api<{ thongBao: string }>(`/website/khach/yeu-cau/${maDuong(maYc)}`, { method: "PATCH", body: moi });
+    revalidatePath("/", "layout");
+    return kq.thongBao;
+  });
+}
+
+/** Mọi email đang nhận tin (để dán vào BCC), có ghi nhật ký. */
+export async function layEmailNhanTin(): Promise<{ ok: true; ds: string[]; tong: number } | Loi> {
+  return layVe(() => api<{ ds: string[]; tong: number }>("/website/khach/nhan-tin/chep-email", { method: "POST" }));
+}
+
+export async function huyNhanTin(email: string): Promise<KetQua> {
+  return hanhDong(async () => {
+    const kq = await api<{ thongBao: string }>("/website/khach/nhan-tin/huy", { body: { email } });
+    revalidatePath("/lien-he");
+    return kq.thongBao;
+  });
+}

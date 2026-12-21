@@ -1,0 +1,26 @@
+{
+  "name": "@kiosk-ai/admin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FE trang quản trị web Kiosk AI (mở ở <web>/quan-tri): sửa mọi chữ theo trang > section, bài viết, giải pháp, chính sách, tuyển dụng, khách liên hệ. Chỉ gọi API apps/api.",
+  "scripts": {
+    "dev": "next dev -p 3060",
+    "build": "next build",
+    "start": "next start -p 3060",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@kiosk-ai/shared": "workspace:*",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}
