@@ -21,7 +21,7 @@ export default async function TrangTaiKhoan({ searchParams }: { searchParams: Pr
   }
   return (
     <>
-      <DauTrang muc="Cài đặt" hrefMuc="/thong-tin" tieuDe="Tài khoản" dem={`${kq.tong} tài khoản`} />
+      <DauTrang muc="Tài khoản" tieuDe="Tài khoản" dem={`${kq.tong} tài khoản`} />
       <ThanTrang>
         <div className="space-y-6">
           <TheBang

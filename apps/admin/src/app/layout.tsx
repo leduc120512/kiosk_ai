@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Google_Sans } from "next/font/google";
 import { KichBanDau } from "@/components/layout/KichBanDau";
 import "@/styles/globals.css";
 
-// Font Inter như ERP Long Đỗ, tự host qua next/font (không gọi Google lúc chạy).
-const inter = Inter({ subsets: ["latin", "vietnamese"], variable: "--font-inter", display: "swap" });
+// Font Google Sans như web khách, tự host qua next/font (không gọi Google lúc chạy).
+// Next chưa có số đo của Google Sans nên không tạo được font dự phòng khớp cỡ; tắt để build không cảnh báo (như web khách).
+const googleSans = Google_Sans({ subsets: ["latin", "vietnamese"], variable: "--font-google-sans", display: "swap", adjustFontFallback: false });
 
 export const metadata: Metadata = {
   title: { default: "Quản lý website · Kiosk AI", template: "%s · Quản lý website" },
@@ -19,7 +20,7 @@ const KICH_BAN_DAU = `try{var h=document.documentElement;if(localStorage.getItem
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi" className={inter.variable} suppressHydrationWarning>
+    <html lang="vi" className={googleSans.variable} suppressHydrationWarning>
       <head>
         <KichBanDau html={KICH_BAN_DAU} />
       </head>

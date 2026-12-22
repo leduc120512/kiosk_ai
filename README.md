@@ -64,7 +64,7 @@ vòng qua web, build web gọi backend ngay trong máy. Mẫu nginx: `deploy/ngi
    - `apps/admin/.env.local`: `BACKEND_URL=http://127.0.0.1:3070`, `WEB_HOST=kiosk.vn`.
 3. Backend trước: `pnpm --filter @kiosk-ai/api build`, `pnpm --filter @kiosk-ai/api db:seed`, rồi chạy `pnpm start:api` (pm2 hoặc systemd).
    Tạo tài khoản quản trị đầu tiên: `pnpm --filter @kiosk-ai/api tai-khoan -- --tai-khoan admin --ho-ten "Họ tên"` (in mật khẩu tạm một lần,
-   lần đăng nhập đầu phải đổi). Các tài khoản sau thêm ở Cài đặt > Tài khoản.
+   lần đăng nhập đầu phải đổi). Các tài khoản sau thêm ở Hệ thống > Tài khoản.
 4. Web và quản trị: `pnpm --filter @kiosk-ai/web --filter @kiosk-ai/admin build`, rồi `pnpm start:web`, `pnpm start:admin`.
 5. nginx theo `deploy/nginx.conf.example`, bật HTTPS. Chỉ mở cổng 80, 443.
 

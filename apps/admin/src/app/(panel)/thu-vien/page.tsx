@@ -6,7 +6,7 @@ import { TheAnh } from "@/features/media/components/TheAnh";
 import { dsAnhTrang } from "@/features/media/queries";
 import { MOI_TRANG, trangSo } from "@/lib/phan-trang";
 
-export const metadata = { title: "Media" };
+export const metadata = { title: "Thư viện ảnh" };
 export const dynamic = "force-dynamic";
 
 export default async function ThuVien({ searchParams }: { searchParams: Promise<{ tm?: string; q?: string; trang?: string }> }) {
@@ -17,13 +17,13 @@ export default async function ThuVien({ searchParams }: { searchParams: Promise<
   try {
     kq = await dsAnhTrang(tm, q, trangSo(sp.trang));
   } catch (e) {
-    return <LoiKetNoi muc="Media" chiTiet={loiCua(e)} />;
+    return <LoiKetNoi muc="Thư viện ảnh" chiTiet={loiCua(e)} />;
   }
   const tong = kq.thuMucDs.reduce((a, x) => a + x.n, 0);
   const href = (k: string, so = 1) => `/thu-vien?${new URLSearchParams({ ...(k ? { tm: k } : {}), ...(q ? { q } : {}), ...(so > 1 ? { trang: String(so) } : {}) })}`;
   return (
     <>
-      <DauTrang muc="Media" tieuDe="Media" dem={`${tong} ảnh`} />
+      <DauTrang muc="Thư viện ảnh" tieuDe="Thư viện ảnh" dem={`${tong} ảnh`} />
       <ThanTrang>
         <ThanhCongCu phai={<FormTaiAnh dsThuMuc={kq.thuMucDs.map((x) => x._id)} />}>
           <VienLoc ds={[{ khoa: "", ten: "Tất cả", so: tong, href: href("") }, ...kq.thuMucDs.map((x) => ({ khoa: x._id, ten: x._id, so: x.n, href: href(x._id) }))]} dangChon={tm} />

@@ -8,8 +8,8 @@ Chi tiết cách chạy, API, bảng: `apps/api/README.md`, `apps/admin/README.m
 | Học từ WordPress (chỉ phần người dùng thấy) | Theo mô hình hiện tại (cấu trúc) |
 |---|---|
 | Một địa chỉ: web ở `/`, quản trị ở `/quan-tri` (như `/wp-admin`) | Ba phần tách riêng như ERP: FE web khách, FE quản trị (chỉ gọi API), BE Fastify + MongoDB |
-| Thanh bên: mục chính luôn hiện, mục đang mở xổ mục con | Đường dẫn quản trị, module backend, bảng đặt theo loại dữ liệu của Kiosk (bảng dưới) |
-| Tên ngắn quen CMS: Bảng tin, Bài viết, Media, Trang, Menu & Footer, Cài đặt | Giao diện theo màn Đề xuất của ERP (màu, font Inter, bảng, tab có số) |
+| Thanh bên luôn hiện đủ mục, chia nhóm theo việc | Đường dẫn quản trị, module backend, bảng đặt theo loại dữ liệu của Kiosk (bảng dưới) |
+| Tên ngắn quen CMS: Bảng tin, Trang, Bài viết, Menu & Footer | Giao diện theo màn Đề xuất của ERP (màu, bảng, tab có số) |
 | Nạp lần đầu như bước cài đặt (Bảng tin khi cơ sở dữ liệu trống) | Route `/website/...`, bảng `web_...`: sau này chép `modules/website-*` sang ERP là gộp được |
 
 Không chép của WordPress: trang dựng từ khối tự do, theme, plugin. Trang web Kiosk có section cố định vẽ bằng component; quản trị sửa
@@ -17,22 +17,22 @@ Không chép của WordPress: trang dựng từ khối tự do, theme, plugin. T
 
 ### Thanh bên, đường dẫn, thư mục code, module, bảng
 
-Tên trên thanh bên lấy theo WordPress, nên có chỗ khác tên đường dẫn (Media là `/thu-vien`, Trang là `/noi-dung`, Cài đặt là `/thong-tin`).
+Thanh bên chia nhóm Nội dung web, Khách hàng, Tuyển dụng, Hệ thống (chốt 22/12/2026). Có chỗ tên khác đường dẫn (Thư viện ảnh là `/thu-vien`, Trang là `/noi-dung`).
 Đường dẫn giữ theo loại dữ liệu, không đổi theo tên hiển thị. Code giao diện của mỗi khu nằm ở `apps/admin/src/features/<thư mục>`
 (tên tiếng Anh, chốt 21/12/2026); module backend đặt theo loại dữ liệu, khớp tên bảng.
 
-| Thanh bên | Mục con | Đường dẫn (sau `/quan-tri`) | Thư mục `features/` | Module backend | Bảng |
+| Nhóm | Mục | Đường dẫn (sau `/quan-tri`) | Thư mục `features/` | Module backend | Bảng |
 |---|---|---|---|---|---|
-| Bảng tin | | `/` | `dashboard` | `website-tong-quan` | đọc nhiều bảng |
-| Bài viết | Tất cả bài viết, Viết bài mới | `/bai-viet`, `/bai-viet/moi`, `/bai-viet/<id>` | `posts` | `website-bai-viet` | `web_bai_viet` |
-| Media | | `/thu-vien` | `media` | `website-anh` | `web_anh`, `web_kho_anh` (tệp ảnh tải lên) |
-| Trang | Trang web | `/noi-dung`, `/noi-dung/<trang>` | `content` | `website-noi-dung` | `web_trang`, `web_chu`, `web_danh_sach` |
+| | Bảng tin | `/` | `dashboard` | `website-tong-quan` | đọc nhiều bảng |
+| Nội dung web | Trang | `/noi-dung`, `/noi-dung/<trang>` | `content` | `website-noi-dung` | `web_trang`, `web_chu`, `web_danh_sach` |
 | | Giải pháp | `/giai-phap`, `/giai-phap/<slug>` | `records` | `website-ban-ghi` | `web_giai_phap` |
+| | Bài viết | `/bai-viet`, `/bai-viet/moi`, `/bai-viet/<id>` | `posts` | `website-bai-viet` | `web_bai_viet` |
 | | Chính sách | `/chinh-sach`, `/chinh-sach/<slug>` | `records` | `website-ban-ghi` | `web_chinh_sach` |
-| Liên hệ | Yêu cầu tư vấn, Đăng ký nhận tin | `/lien-he`, `/lien-he/<mã>`, `/lien-he?tab=nhan-tin` | `contacts` | `website-khach` | `web_yeu_cau`, `web_nhan_tin`, `web_chan_spam` |
-| Tuyển dụng | Vị trí, Hồ sơ ứng tuyển, Lịch phỏng vấn, Thêm vị trí | `/tuyen-dung[?tab=ho-so\|lich]`, `/tuyen-dung/<id>`, `/tuyen-dung/ho-so/<mã>` | `recruitment` | `website-tuyen-dung` | `web_vi_tri`, `web_ho_so` |
-| Menu & Footer | | `/menu` | `records` | `website-ban-ghi` | `web_cau_hinh` |
-| Cài đặt | Thông tin & SEO, Tài khoản, Nhật ký | `/thong-tin`, `/tai-khoan`, `/nhat-ky` | `settings`, `records`, `accounts`, `dashboard` | `website-ban-ghi`, `website-phong-ban`, `website-auth`, `website-tong-quan` | `web_cau_hinh`, `web_phong_ban`, `web_nguoi_dung`, `web_nhat_ky` |
+| | Menu & Footer | `/menu` | `records` | `website-ban-ghi` | `web_cau_hinh` |
+| | Thư viện ảnh | `/thu-vien` | `media` | `website-anh` | `web_anh`, `web_kho_anh` (tệp ảnh tải lên) |
+| Khách hàng | Liên hệ (Yêu cầu tư vấn, Đăng ký nhận tin) | `/lien-he`, `/lien-he/<mã>`, `/lien-he?tab=nhan-tin` | `contacts` | `website-khach` | `web_yeu_cau`, `web_nhan_tin`, `web_chan_spam` |
+| Tuyển dụng | Vị trí, Hồ sơ ứng tuyển, Lịch phỏng vấn | `/tuyen-dung[?tab=ho-so\|lich]`, `/tuyen-dung/<id>`, `/tuyen-dung/ho-so/<mã>` | `recruitment` | `website-tuyen-dung` | `web_vi_tri`, `web_ho_so` |
+| Hệ thống | Thông tin & SEO, Tài khoản, Nhật ký | `/thong-tin`, `/tai-khoan`, `/nhat-ky` | `settings`, `records`, `accounts`, `dashboard` | `website-ban-ghi`, `website-phong-ban`, `website-auth`, `website-tong-quan` | `web_cau_hinh`, `web_phong_ban`, `web_nguoi_dung`, `web_nhat_ky` |
 
 Cổng công khai cho web khách: `website-cong-doc` (đọc bản đã xuất bản), `website-cong-gui` (form gửi về). Đăng nhập, tài khoản quản trị,
 đổi mật khẩu (`/doi-mat-khau`): `website-auth`, bảng `web_nguoi_dung`, `web_phien` (bỏ khi gộp vào ERP, dùng đăng nhập ERP).
@@ -79,7 +79,7 @@ web khách (lib/du-lieu.ts) ◀── backend gọi /api/lam-moi sau mỗi lần
 | Việc | Ghi chú |
 |---|---|
 | Gửi thư qua SMTP | Tài khoản SMTP theo phòng ban đã lưu (mật khẩu mã hoá, chỉ ghi). Chưa gửi: thư báo yêu cầu mới, thư mời phỏng vấn, xác nhận nhận tin hai bước |
-| Đăng nhập LONGDO | Đang dùng tài khoản riêng của website (`web_nguoi_dung`, Cài đặt > Tài khoản); mọi tài khoản toàn quyền, chưa chia vai trò |
+| Đăng nhập LONGDO | Đang dùng tài khoản riêng của website (`web_nguoi_dung`, Hệ thống > Tài khoản); mọi tài khoản toàn quyền, chưa chia vai trò |
 | Phân quyền khi gộp ERP | `requireRoles` cho dữ liệu khách (`website-khach`, `website-tuyen-dung`), SMTP (`website-phong-ban`), nạp dữ liệu |
 | Hạn lưu, tự xoá dữ liệu khách | Tìm, xuất, xoá theo yêu cầu của khách; hạn lưu đang là chữ chờ chốt trong trang Bảo vệ dữ liệu cá nhân |
 | Tuyển dụng theo BA 17/12 còn thiếu | Đóng vị trí tự chuyển hồ sơ chưa có kết quả sang Không đạt; mở lại khi đã qua hạn nộp thì bắt buộc hạn mới; HR nhập hồ sơ tay |

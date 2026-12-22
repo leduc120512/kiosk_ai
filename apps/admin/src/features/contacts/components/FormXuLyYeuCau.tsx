@@ -50,7 +50,7 @@ export function FormXuLyYeuCau({ ma, trangThai, phuTrach, ghiChu, nguoi }: { ma:
           <p className="mt-1 text-xs text-ink-3">
             Chưa có người để giao. Thêm thành viên ở{" "}
             <Link href="/thong-tin#phong-ban" className="text-brand-chu hover:underline">
-              Cài đặt &gt; Thông tin &amp; SEO
+              Hệ thống &gt; Thông tin &amp; SEO
             </Link>
             .
           </p>

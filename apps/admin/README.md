@@ -34,23 +34,23 @@ Mô hình (học WordPress ở giao diện, cấu trúc theo ERP Long Đỗ), b�
 
 ## Đang có
 
-Thanh bên sắp như WordPress (mục chính luôn hiện, mục đang mở xổ mục con), giao diện theo màn Đề xuất của ERP Long Đỗ (màu, font Inter, ô icon màu, bảng, tab có số).
+Thanh bên chia nhóm Nội dung web, Khách hàng, Tuyển dụng, Hệ thống (chốt 22/12/2026); số cạnh mục chỉ hiện khi có việc cần làm. Icon thanh bên: Phosphor duotone (`components/layout/icon-thanh-ben.tsx`). Font Google Sans như web khách. Còn lại theo màn Đề xuất của ERP Long Đỗ (màu, bảng, tab có số).
 Đầu trang: đường dẫn, tiêu đề, nút thao tác, chuông yêu cầu mới, sáng tối. Nút thu cột ở đầu trang, sáng tối nhớ trong trình duyệt. Đường dẫn dưới đây tính sau `/quan-tri`.
 
 | Thanh bên | Đường dẫn | Làm gì |
 |---|---|---|
 | Bảng tin | `/` | 4 thẻ số; biểu đồ yêu cầu theo ngày, theo trạng thái, nguồn khách, hồ sơ theo bước và vị trí; chờ xuất bản; yêu cầu mới; hoạt động gần đây. Cơ sở dữ liệu trống thì hiện nút nạp lần đầu |
 | Bài viết | `/bai-viet[/<id>\|moi]` | Lọc trạng thái, chuyên mục, tìm; chọn nhiều để đăng, ẩn, xoá (mềm), khôi phục; ghim Nổi bật; soạn bài (đoạn cách dòng trống), ảnh từ thư viện, alt bắt buộc, video (YouTube hoặc tệp mp4), Ẩn khỏi Google, xem trước Google |
-| Media | `/thu-vien` | Ảnh .webp của web: lọc thư mục, tìm, sửa alt, xem chỗ đang dùng, tải lên (.webp dưới 1 MB), xoá mềm khi không còn dùng |
-| Trang > Trang web | `/noi-dung/<trang>` | Mọi chữ trên web theo trang > section. Rời ô là lưu nháp, Xuất bản (ở đầu trang) mới lên web. Tìm chữ toàn web |
-| Trang > Giải pháp | `/giai-phap[/<slug>]` | Đổi thứ tự; sửa theo nhóm; nháp, xuất bản, phiên bản |
-| Trang > Chính sách | `/chinh-sach[/<slug>]` | Sửa từng mục, từng khối; đếm chỗ chờ chốt `[[...]]`; mỗi lần xuất bản tăng phiên bản |
+| Thư viện ảnh | `/thu-vien` | Ảnh .webp của web: lọc thư mục, tìm, sửa alt, xem chỗ đang dùng, tải lên (.webp dưới 1 MB), xoá mềm khi không còn dùng |
+| Trang | `/noi-dung/<trang>` | Mọi chữ trên web theo trang > section. Rời ô là lưu nháp, Xuất bản (ở đầu trang) mới lên web. Tìm chữ toàn web |
+| Giải pháp | `/giai-phap[/<slug>]` | Đổi thứ tự; sửa theo nhóm; nháp, xuất bản, phiên bản |
+| Chính sách | `/chinh-sach[/<slug>]` | Sửa từng mục, từng khối; đếm chỗ chờ chốt `[[...]]`; mỗi lần xuất bản tăng phiên bản |
 | Liên hệ | `/lien-he[/<mã>]`, `?tab=nhan-tin` | Yêu cầu tư vấn (lọc, tìm, số che bớt, chép số có ghi nhật ký, giao người, ghi chú); đăng ký nhận tin (chép email BCC, huỷ thay khách); thống kê chống spam |
 | Tuyển dụng | `/tuyen-dung[/<id>\|moi]`, `/tuyen-dung/ho-so/<mã>` | Vị trí (đang tuyển, tạm dừng có lý do, đã đóng; hạn nộp, tuyển gấp, Ẩn khỏi Google); hồ sơ (mở là tự "Đã xem", hẹn phỏng vấn, kết quả); lịch phỏng vấn |
 | Menu & Footer | `/menu` | Menu chính (tối đa 8, bật "Chưa làm"), liên kết chân trang (giữ đủ 7 trang chính sách) |
-| Cài đặt > Thông tin & SEO | `/thong-tin` | Tên, mô tả, địa chỉ web, liên hệ, mạng xã hội, video giới thiệu; phòng ban (thành viên, email nhận thư báo, tài khoản SMTP: mật khẩu mã hoá, chỉ ghi) |
-| Cài đặt > Tài khoản | `/tai-khoan` | Tài khoản đăng nhập quản trị: thêm (mật khẩu tạm, nút Tạo sinh ngẫu nhiên), sửa họ tên, đặt lại mật khẩu, khoá, mở khoá, xoá. Dòng của mình chỉ sửa tên, đổi mật khẩu |
-| Cài đặt > Nhật ký | `/nhat-ky` | Ai làm gì, lúc nào (phân trang) |
+| Hệ thống > Thông tin & SEO | `/thong-tin` | Tên, mô tả, địa chỉ web, liên hệ, mạng xã hội, video giới thiệu; phòng ban (thành viên, email nhận thư báo, tài khoản SMTP: mật khẩu mã hoá, chỉ ghi) |
+| Hệ thống > Tài khoản | `/tai-khoan` | Tài khoản đăng nhập quản trị: thêm (mật khẩu tạm, nút Tạo sinh ngẫu nhiên), sửa họ tên, đặt lại mật khẩu, khoá, mở khoá, xoá. Dòng của mình chỉ sửa tên, đổi mật khẩu |
+| Hệ thống > Nhật ký | `/nhat-ky` | Ai làm gì, lúc nào (phân trang) |
 | Chân thanh bên | `/doi-mat-khau` | Người đang đăng nhập, Đổi mật khẩu, Đăng xuất |
 
 Người phụ trách yêu cầu, người phỏng vấn chọn từ thành viên các phòng ban (Thông tin chung > Phòng ban). Số điện thoại khách, ứng viên luôn che; bấm “Hiện số” mới thấy đủ và được ghi nhật ký.
