@@ -1,3 +1,4 @@
+import { mocSua } from "@/lib/moc-sua";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SuaBanGhi, type NhomTruong } from "@/features/records/components/SuaBanGhi";
@@ -41,6 +42,7 @@ export default async function SuaGiaiPhap({ params }: Props) {
           slug={slug}
           giaTri={bg.giaTri as unknown as GiaTri}
           banNhap={bg.banNhap as unknown as GiaTri | null}
+          nen={mocSua(bg.suaLuc)}
           nhom={NHOM}
           boCuc="cot"
           tomTat={

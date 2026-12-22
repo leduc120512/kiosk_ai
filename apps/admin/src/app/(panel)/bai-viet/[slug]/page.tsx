@@ -1,3 +1,4 @@
+import { mocSua } from "@/lib/moc-sua";
 import { notFound } from "next/navigation";
 import { SuaBai } from "@/features/posts/components/SuaBai";
 import { DauTrang, ThanTrang } from "@/components/layout/DauTrang";
@@ -37,6 +38,7 @@ export default async function SuaBaiViet({ params }: { params: Promise<{ slug: s
           trangThai={b?.trangThai ?? "nhap"}
           ngayDang={b?.ngayDang ? ngayGio(new Date(b.ngayDang)) : ""}
           suaLuc={b?.suaLuc ? ngayGio(b.suaLuc) : ""}
+          nen={mocSua(b?.suaLuc)}
           urlWeb={web.urlWeb}
           dsAnh={anh.map((a) => ({ duong: a.duong, ten: a.ten, thuMuc: a.thuMuc, alt: a.alt }))}
           dau={{

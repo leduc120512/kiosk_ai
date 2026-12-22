@@ -1,5 +1,5 @@
 import type { NguonYeuCau } from "@kiosk-ai/shared/types";
-import { chuanHoaTrang, chuTim, dauHieuRac, kiemTraYeuCauTuVan, laEmail, laSoDienThoai, SDT_TOI_DA_24H } from "@kiosk-ai/shared/utils";
+import { chuanHoaTrang, chuTim, dauHieuRac, homNayVn, kiemTraYeuCauTuVan, laEmail, laSoDienThoai, SDT_TOI_DA_24H } from "@kiosk-ai/shared/utils";
 import { bang } from "../website-chung/bang.js";
 import { sinhMa } from "../website-chung/bo-dem-ma.js";
 import { ghiChan } from "../website-chung/chong-spam.js";
@@ -105,12 +105,15 @@ export async function nhanHoSo({ o, cv }: HoSoGui): Promise<{ maHoSo: string }> 
   const idViTri = (o.viTri ?? "").trim().slice(0, 80);
   let tenViTri = "Hồ sơ chung";
   if (idViTri) {
-    const v = await b.viTri.findOne({ _id: idViTri }, { projection: { trangThai: 1, "giaTri.ten": 1 } });
+    const v = await b.viTri.findOne({ _id: idViTri }, { projection: { trangThai: 1, "giaTri.ten": 1, "giaTri.hanNop": 1 } });
     if (!v) throw badRequest("Không có vị trí này.");
     if (v.trangThai !== "dang-tuyen") throw new AppError(409, "VI_TRI_DA_DONG", "Vị trí này đã ngừng nhận hồ sơ.");
+    if (v.giaTri.hanNop < homNayVn()) throw new AppError(409, "VI_TRI_HET_HAN", "Vị trí này đã hết hạn nộp hồ sơ.");
     tenViTri = v.giaTri.ten;
   }
 
+  // Nộp lại cùng vị trí: vẫn nhận đủ (có thể là CV mới), chỉ ghi rõ để người xử lý biết là một người.
+  const truoc = await b.hoSo.findOne({ viTri: idViTri, $or: [{ soDienThoai }, { email }] }, { projection: { _id: 1 }, sort: { luc: -1 } });
   const ma = await sinhMa("HS");
   const luc = new Date();
   if (cv && duoi) await luuCv(ma, duoi, cv.du);
@@ -129,7 +132,7 @@ export async function nhanHoSo({ o, cv }: HoSoGui): Promise<{ maHoSo: string }> 
     luc,
     trangThai: "moi",
     dongY: { luc, phienBan: await phienBanChinhSachDuLieu() },
-    lichSu: [{ luc, ai: "Hệ thống", viec: `nhận hồ sơ ứng tuyển ${tenViTri}${cv ? ", kèm CV" : ""}` }],
+    lichSu: [{ luc, ai: "Hệ thống", viec: `nhận hồ sơ ứng tuyển ${tenViTri}${cv ? ", kèm CV" : ""}${truoc ? `; ứng viên đã nộp vị trí này trước đó: ${truoc._id}` : ""}` }],
     timKiem: chuTim(hoTen, soDienThoai, email, ma),
   });
   await b.nhatKy.insertOne({ ai: "Hệ thống", viec: `nhận hồ sơ ứng tuyển ${ma} (${tenViTri})`, luc });

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import type { CauHinhSite, ChinhSach, GiaiPhap } from "@kiosk-ai/shared/types";
-import { api, hanhDong, LoiApi, maDuong } from "@/lib/api";
+import { api, hanhDong, laSuaNoiKhac, LoiApi, maDuong } from "@/lib/api";
 import type { KetQua } from "@/lib/kieu";
 
 /*
@@ -20,17 +20,28 @@ function kiemLoai(loai: string): Loai {
   return l;
 }
 
-export async function luuBanNhap(loai: Loai, slug: string, moi: GiaiPhap | ChinhSach | CauHinhSite): Promise<KetQua> {
+/** Bị từ chối vì nơi khác vừa sửa thì cũng tải lại dữ liệu, để người dùng thấy bản mới mà chọn. */
+async function goi<T>(duong: string, o: { method?: "PUT"; body: object }): Promise<T> {
+  try {
+    return await api<T>(duong, o);
+  } catch (e) {
+    if (laSuaNoiKhac(e)) revalidatePath("/", "layout");
+    throw e;
+  }
+}
+
+/** `nen`: mốc lần sửa cuối của bản đang mở (mocSua). Bỏ trống là chấp nhận lưu đè. */
+export async function luuBanNhap(loai: Loai, slug: string, moi: GiaiPhap | ChinhSach | CauHinhSite, nen?: string): Promise<KetQua> {
   return hanhDong(async () => {
-    const { conNhap } = await api<{ conNhap: boolean }>(`/website/ban-ghi/${kiemLoai(loai)}/${maDuong(slug)}/ban-nhap`, { method: "PUT", body: { giaTri: moi } });
+    const { conNhap } = await goi<{ conNhap: boolean }>(`/website/ban-ghi/${kiemLoai(loai)}/${maDuong(slug)}/ban-nhap`, { method: "PUT", body: { giaTri: moi, nen } });
     revalidatePath("/", "layout");
     return conNhap ? "Đã lưu nháp." : "Giống bản đang chạy, không còn nháp.";
   });
 }
 
-export async function xuatBan(loai: Loai, slug: string): Promise<KetQua> {
+export async function xuatBan(loai: Loai, slug: string, nen?: string): Promise<KetQua> {
   return hanhDong(async () => {
-    const { phienBan } = await api<{ phienBan: number }>(`/website/ban-ghi/${kiemLoai(loai)}/${maDuong(slug)}/xuat-ban`, { method: "POST" });
+    const { phienBan } = await goi<{ phienBan: number }>(`/website/ban-ghi/${kiemLoai(loai)}/${maDuong(slug)}/xuat-ban`, { body: { nen } });
     revalidatePath("/", "layout");
     return `Đã xuất bản bản ${phienBan}.`;
   });

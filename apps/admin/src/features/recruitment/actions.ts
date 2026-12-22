@@ -18,6 +18,8 @@ export interface XuLyHoSo {
   /** Ngày dạng YYYY-MM-DD, giờ HH:MM. */
   phongVan: { ngay: string; gio: string; nguoi: string[]; diaDiem: string } | null;
   ketQua: { diem: string; nhanXet: string; lyDo: string };
+  /** Mốc lần sửa cuối của bản đang mở (mocSua). Bỏ trống là lưu đè. */
+  nen?: string;
 }
 
 export async function luuHoSo(maHs: string, moi: XuLyHoSo): Promise<KetQua> {
@@ -45,6 +47,8 @@ export interface ViTriGui {
   trangThai: string;
   soLuong: number;
   lyDo: string;
+  /** Như XuLyHoSo.nen. */
+  nen?: string;
 }
 
 export async function luuViTri(idCu: string | null, g: ViTriGui): Promise<{ ok: true; id: string; thongBao: string } | Loi> {

@@ -7,7 +7,7 @@ export const CHUA_GOI_DUOC = "Mất kết nối tới máy chủ nên chưa lưu
  * Gọi một server action từ trình duyệt. Mất mạng, máy chủ không trả lời thì lời gọi NÉM lỗi; để lọt ra trong transition là
  * React gỡ cả trang, mất hết chữ đang gõ. Ở đây đổi thành kết quả lỗi bình thường. Chuyển trang (hết phiên) vẫn đi tiếp.
  */
-export async function goiAnToan<T>(viec: () => Promise<T>): Promise<T | { ok: false; loi: string }> {
+export async function goiAnToan<T>(viec: () => Promise<T>): Promise<T | { ok: false; loi: string; trung?: undefined }> {
   try {
     return await viec();
   } catch (e) {

@@ -1,17 +1,20 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { homNayVn } from "@kiosk-ai/shared/utils";
 import { useState, useTransition } from "react";
 import type { ViTriTuyenDung } from "@kiosk-ai/shared/types";
 import { luuViTri } from "@/features/recruitment/actions";
 import { KHOA_BIEU_TUONG, TEN_BIEU_TUONG, TT_VI_TRI } from "@/lib/trang-thai";
 import { baoNoi } from "@/components/common/BaoNoi";
 import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
+import { HopXacNhan } from "@/components/common/HopThoai";
 import { ThanhLuu } from "@/components/common/ThanhLuu";
 import { ONgay } from "@/components/common/ONgay";
 import { NHAN_O, O_NHAP } from "@/components/common/ui";
 import { DsThongTin, HINH_THUC, TheMuc } from "./ChiTiet";
-import { goiAnToan } from "@/lib/goi-an-toan";
+import { useTranhDe } from "@/components/common/tranh-de";
+import type { KetQua } from "@/lib/kieu";
 
 /**
  * Sửa một vị trí: đúng các trường trang Tuyển dụng trên web đang dùng, cộng trạng thái, số người cần.
@@ -25,6 +28,8 @@ export function SuaViTri({
   dangHien,
   soLuong,
   lyDo,
+  nen,
+  chuaXong = 0,
   thongTin,
   children,
 }: {
@@ -35,6 +40,10 @@ export function SuaViTri({
   dangHien: boolean;
   soLuong: number;
   lyDo: string;
+  /** Mốc lần sửa cuối (mocSua). */
+  nen: string;
+  /** Số hồ sơ chưa có kết quả của vị trí. */
+  chuaXong?: number;
   thongTin?: React.ReactNode;
   children?: React.ReactNode;
 }) {
@@ -44,14 +53,26 @@ export function SuaViTri({
   const [dang, batDau] = useTransition();
   const dat = <K extends keyof ViTriTuyenDung>(k: K, x: ViTriTuyenDung[K]) => datV((c) => ({ ...c, [k]: x }));
   const doi = JSON.stringify(v) !== JSON.stringify(dau) || tt.trangThai !== trangThai || tt.soLuong !== soLuong || tt.lyDo !== lyDo;
-  const luu = () =>
+  const [hoi, datHoi] = useState(false);
+  const quaHan = tt.trangThai === "dang-tuyen" && !!v.hanNop && v.hanNop.slice(0, 10) < homNayVn();
+  const dongLai = tt.trangThai === "da-dong" && trangThai !== "da-dong" && chuaXong > 0;
+  const { tranh, hop } = useTranhDe();
+  const goi = () => tranh(luuLen);
+  const luuLen = async (luuDe: boolean): Promise<KetQua> => {
+    const kq = await luuViTri(idCu, { giaTri: v, ...tt, nen: luuDe ? undefined : nen });
+    if (!kq.ok) return kq;
+    if (kq.id !== idCu) r.replace(`/tuyen-dung/${kq.id}`);
+    else r.refresh();
+    return { ok: true, thongBao: kq.thongBao };
+  };
+  const luu = () => {
+    if (quaHan || dongLai) return datHoi(true);
     batDau(async () => {
-      const kq = await goiAnToan(() => luuViTri(idCu, { giaTri: v, ...tt }));
-      if (!kq.ok) return baoNoi(kq.loi, true);
-      baoNoi(kq.thongBao);
-      if (kq.id !== idCu) r.replace(`/tuyen-dung/${kq.id}`);
-      else r.refresh();
+      const kq = await goi();
+      if (!kq.ok) baoNoi(kq.loi, true);
+      else if (kq.thongBao) baoNoi(kq.thongBao);
     });
+  };
   const dong = (k: "viecLam" | "yeuCau" | "diemCong", ten: string) => (
     <div>
       <label htmlFor={`vt-${k}`} className={NHAN_O}>
@@ -63,8 +84,21 @@ export function SuaViTri({
   return (
     <>
       <CanhBaoRoi khi={doi && !dang} />
+      {hop}
+      {hoi ? (
+        <HopXacNhan tieuDe={dongLai ? "Đóng vị trí này?" : "Hạn nộp đã qua"} nut={dongLai ? "Đóng vị trí" : "Vẫn lưu"} lam={goi} dong={() => datHoi(false)}>
+          {dongLai ? (
+            <p>
+              Còn {chuaXong} hồ sơ chưa có kết quả (Đạt hoặc Không đạt). Đóng vị trí thì web ẩn tin ngay, các hồ sơ đó vẫn giữ nguyên để xử lý tiếp.
+            </p>
+          ) : (
+            <p>Vị trí đang để “Đang tuyển” nhưng hạn nộp đã qua, nên web sẽ không hiện tin này và không nhận hồ sơ. Muốn tuyển tiếp thì đổi hạn nộp.</p>
+          )}
+        </HopXacNhan>
+      ) : null}
       <ThanhLuu webNgay={dangHien || tt.trangThai === "dang-tuyen"} tt={doi ? "chua-luu" : dangHien ? "da-xuat-ban" : null} dang={dang} luu={{ lam: luu, tat: !doi }} />
-      <div className="grid items-start gap-5 sm:grid-cols-[minmax(0,1fr)_20rem]">
+      {/* Khoá trong lúc lưu: lưu xong form dựng lại theo bản mới, chữ gõ xen vào sẽ mất. */}
+      <fieldset disabled={dang} className="grid min-w-0 items-start gap-5 sm:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0">
           <TheMuc icon="tin" ten="Tin tuyển dụng trên web" than="space-y-4 p-5">
             <div>
@@ -134,6 +168,7 @@ export function SuaViTri({
                   Hạn nộp
                 </label>
                 <ONgay id="vt-han" className={O_NHAP} value={v.hanNop.slice(0, 10)} onChange={(e) => dat("hanNop", e.target.value)} />
+                {quaHan ? <p className="mt-1 text-xs text-loi">Đã qua hạn, web không hiện tin này.</p> : null}
               </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -206,7 +241,7 @@ export function SuaViTri({
         </TheMuc>
         </div>
         {children ? <div className="min-w-0">{children}</div> : null}
-      </div>
+      </fieldset>
     </>
   );
 }

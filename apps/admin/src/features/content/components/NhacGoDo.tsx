@@ -46,8 +46,8 @@ export function NhacGoDo({ dangCo, danhSach }: { dangCo: Map<string, string>; da
 
   const layLai = async (): Promise<KetQua> => {
     for (const g of ds) {
-      const kq = danhSach.has(g.id) ? await luuDanhSach(g.id, JSON.parse(g.chu) as DongDanhSach[]) : await luuChu(g.id, g.chu);
-      if (!kq.ok) return kq;
+      const kq = danhSach.has(g.id) ? await luuDanhSach(g.id, JSON.parse(g.chu) as DongDanhSach[], g.nen ? (JSON.parse(g.nen) as DongDanhSach[]) : undefined) : await luuChu(g.id, g.chu, g.nen);
+      if (!kq.ok) return kq.trung ? { ok: false, loi: `${kq.loi} Chữ gõ dở: “${g.chu.slice(0, 200)}”.` } : kq;
       xoaGoDo(g.id);
     }
     return { ok: true, thongBao: `Đã lấy lại ${ds.length} chỗ, đang ở bản nháp.` };

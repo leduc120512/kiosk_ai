@@ -1,3 +1,4 @@
+import { mocSua } from "@/lib/moc-sua";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { NhanTrangThai } from "@/components/common/NhanTrangThai";
@@ -9,7 +10,7 @@ import { DongTT, DsThongTin, TheMuc } from "@/features/recruitment/components/Ch
 import { FormHoSo } from "@/features/recruitment/components/FormHoSo";
 import { NUT_PHU } from "@/components/common/ui";
 import { dsNguoiNhanViec } from "@/features/settings/queries";
-import { motHoSo, motViTri } from "@/features/recruitment/queries";
+import { dsViTri, motHoSo, motViTri } from "@/features/recruitment/queries";
 import { ngayGio } from "@/lib/dinh-dang";
 import { TT_HO_SO } from "@/lib/trang-thai";
 import { qt } from "@/lib/duong-goc";
@@ -26,14 +27,21 @@ export default async function HoSo({ params }: { params: Promise<{ ma: string }>
   let hs;
   let vt;
   let nguoi;
+  let tenVt = new Map<string, string>();
   try {
     [hs, nguoi] = await Promise.all([motHoSo(ma), dsNguoiNhanViec()]);
     vt = hs?.viTri ? await motViTri(hs.viTri) : null;
+    if (hs?.cungNguoi.length) tenVt = new Map((await dsViTri()).map((v) => [v._id, v.giaTri.ten]));
   } catch (e) {
     return <LoiKetNoi muc="Tuyển dụng" chiTiet={loiCua(e)} />;
   }
   if (!hs) notFound();
   const lichSu = [...hs.lichSu].reverse();
+  const dau = {
+    trangThai: hs.trangThai === "moi" ? "da-xem" : hs.trangThai,
+    phongVan: hs.phongVan ?? { ngay: "", gio: "", nguoi: [], diaDiem: "" },
+    ketQua: { diem: hs.ketQua?.diem ?? "", nhanXet: hs.ketQua?.nhanXet ?? "", lyDo: hs.ketQua?.lyDo ?? "" },
+  };
   return (
     <>
       <DauTrang
@@ -82,6 +90,23 @@ export default async function HoSo({ params }: { params: Promise<{ ma: string }>
                   <span className="tabular-nums">{ngayGio(hs.luc)}</span>
                   <span className="block text-xs text-ink-3">{hs.nguon}</span>
                 </DongTT>
+                {hs.cungNguoi.length ? (
+                  <DongTT rong nhan="Hồ sơ khác của người này">
+                    <ul className="space-y-1">
+                      {hs.cungNguoi.map((x) => (
+                        <li key={x._id}>
+                          <Link href={`/tuyen-dung/ho-so/${x._id}`} className="text-brand-chu tabular-nums hover:underline">
+                            {x._id}
+                          </Link>{" "}
+                          <span className="text-xs text-ink-2">
+                            {tenVt.get(x.viTri) ?? "Hồ sơ chung"} · {ngayGio(x.luc)} · {TT_HO_SO[x.trangThai].ten}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <span className="mt-1 block text-xs text-ink-3">Chung số điện thoại hoặc email. Xem đủ các bản trước khi quyết định.</span>
+                  </DongTT>
+                ) : null}
                 <DongTT rong nhan="Đồng ý dữ liệu cá nhân">
                   {hs.dongY ? <span className="tabular-nums">Có, {ngayGio(hs.dongY.luc)}</span> : <span className="text-loi">Không có bằng chứng</span>}
                 </DongTT>
@@ -119,15 +144,13 @@ export default async function HoSo({ params }: { params: Promise<{ ma: string }>
           <div className="space-y-5">
             <TheMuc icon="xu-ly" ten="Xử lý hồ sơ">
               <FormHoSo
-                key={`${hs.trangThai}|${hs.lichSu.length}`}
+                // Chỉ dựng lại form khi dữ liệu của form đổi; bấm "Hiện số", tải CV chỉ thêm lịch sử thì giữ chỗ đang sửa.
+                key={`${JSON.stringify(dau)}|${mocSua(hs.suaLuc)}`}
+                nen={mocSua(hs.suaLuc)}
                 ma={hs._id}
                 moi={hs.trangThai === "moi"}
                 nguoi={nguoi}
-                dau={{
-                  trangThai: hs.trangThai === "moi" ? "da-xem" : hs.trangThai,
-                  phongVan: hs.phongVan ?? { ngay: "", gio: "", nguoi: [], diaDiem: "" },
-                  ketQua: { diem: hs.ketQua?.diem ?? "", nhanXet: hs.ketQua?.nhanXet ?? "", lyDo: hs.ketQua?.lyDo ?? "" },
-                }}
+                dau={dau}
               />
             </TheMuc>
             <TheMuc icon="lich-su" ten="Lịch sử" dem={lichSu.length}>

@@ -3,7 +3,7 @@ import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 import { paginated } from "../../lib/http.js";
 import { trangQuery } from "../website-chung/truy-van.js";
-import { dsNhatKy, khung, soDem, tongQuan } from "./website-tong-quan.service.js";
+import { chiTietNhatKy, dsNhatKy, khung, soDem, tongQuan } from "./website-tong-quan.service.js";
 
 const trangSchema = z.object(trangQuery);
 
@@ -13,6 +13,7 @@ const trangSchema = z.object(trangQuery);
  * - GET /website/tong-quan/khung    tên miền, địa chỉ web, lần xuất bản gần nhất
  * - GET /website/tong-quan          mọi số liệu trang Tổng quan (số đếm, chờ xuất bản, biểu đồ, hoạt động gần đây)
  * - GET /website/nhat-ky            nhật ký, mới nhất trước, phân trang
+ * - GET /website/nhat-ky/:id        từng chỗ đã đổi của một lần xuất bản ở mục Trang
  */
 export default async function websiteTongQuanRoutes(app: FastifyInstance) {
   const r = app.withTypeProvider<ZodTypeProvider>();
@@ -32,4 +33,6 @@ export default async function websiteTongQuanRoutes(app: FastifyInstance) {
     const { ds, tong } = await dsNhatKy(req.query);
     return paginated(ds, tong, req.query);
   });
+
+  r.get("/website/nhat-ky/:id", { ...xac, schema: { params: z.object({ id: z.string().regex(/^[a-f\d]{24}$/, "Mã không hợp lệ.") }) } }, async (req) => ({ data: await chiTietNhatKy(req.params.id) }));
 }

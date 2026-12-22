@@ -305,6 +305,8 @@ html[data-phong] {
 body {
   /* Mobile nền xám nhạt để thẻ trắng nổi lên, web nền trắng. */
   @apply bg-soft font-sans text-ink antialiased sm:bg-white;
+/* Chuỗi viết liền quá dài (link, mã) thì ngắt xuống dòng, không đẩy vỡ khung. */
+  overflow-wrap: break-word;
   overflow-x: clip;
 }
 

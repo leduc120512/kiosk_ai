@@ -1,5 +1,7 @@
+import { mocSua } from "@/lib/moc-sua";
 import { notFound } from "next/navigation";
 import type { ViTriTuyenDung } from "@kiosk-ai/shared/types";
+import { homNayVn } from "@kiosk-ai/shared/utils";
 import { NhanTrangThai } from "@/components/common/NhanTrangThai";
 import { ChanBang, TheBang, TieuDeThe } from "@/components/layout/Bang";
 import { DauTrang, ThanTrang } from "@/components/layout/DauTrang";
@@ -42,7 +44,7 @@ export default async function ViTri({ params, searchParams }: { params: Promise<
   const [v, hs] = du;
   if (!moi && !v) notFound();
   // Cùng luật với web khách: đang tuyển và còn hạn nộp (tính theo ngày Việt Nam) thì mới hiện.
-  const conHan = !!v && v.giaTri.hanNop >= new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Ho_Chi_Minh" });
+  const conHan = !!v && v.giaTri.hanNop >= homNayVn();
   const dangHien = v?.trangThai === "dang-tuyen" && conHan;
   return (
     <>
@@ -63,6 +65,8 @@ export default async function ViTri({ params, searchParams }: { params: Promise<
           dangHien={dangHien}
           soLuong={v?.soLuong ?? 1}
           lyDo={v?.lyDo ?? ""}
+          nen={mocSua(v?.suaLuc)}
+          chuaXong={v?.chuaXong ?? 0}
           thongTin={
             v ? (
               <>

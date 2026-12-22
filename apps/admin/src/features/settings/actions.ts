@@ -18,6 +18,8 @@ export interface PhongBanGui {
   smtp: { may: string; cong: number; baoMat: "ssl" | "starttls"; taiKhoan: string } | null;
   /** Rỗng là giữ mật khẩu cũ (ô mật khẩu chỉ ghi, không bao giờ hiện lại). */
   matKhauMoi: string;
+  /** Mốc lần sửa cuối của bản đang mở (mocSua). Bỏ trống là lưu đè. */
+  nen?: string;
 }
 
 export async function luuPhongBan(g: PhongBanGui): Promise<KetQua> {

@@ -13,6 +13,8 @@ export interface XuLyYeuCau {
   trangThai: string;
   phuTrach: string;
   ghiChu: string;
+  /** Mốc lần sửa cuối của bản đang mở (mocSua). Bỏ trống là lưu đè. */
+  nen?: string;
 }
 
 export async function luuYeuCau(maYc: string, moi: XuLyYeuCau): Promise<KetQua> {

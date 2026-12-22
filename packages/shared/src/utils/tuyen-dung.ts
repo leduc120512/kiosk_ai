@@ -51,3 +51,17 @@ export function luaChonLoc(ds: ViTriTuyenDung[]) {
     luong: [...KHOANG_LUONG.map((k) => k.ten as string), THOA_THUAN].filter((ten) => ds.some((v) => hopLuong(v.luong, ten))),
   };
 }
+
+/** Ngày hôm nay theo giờ Việt Nam, dạng YYYY-MM-DD (so được thẳng với hạn nộp). */
+export const homNayVn = (): string => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Ho_Chi_Minh" });
+
+/** Ngày (YYYY-MM-DD), giờ (HH:MM) theo giờ Việt Nam đã qua chưa. */
+export const daQuaGio = (ngay: string, gio: string): boolean => Date.parse(`${ngay}T${gio}:00+07:00`) < Date.now();
+
+/** Điểm phỏng vấn: trống, hoặc số từ 0 đến 10 (nhận 8,5 lẫn 8.5). Trả chữ đã chuẩn, null khi sai. */
+export function chuanDiem(v: string): string | null {
+  const d = v.trim().replace(",", ".");
+  if (!d) return "";
+  return /^\d{1,2}(\.\d{1,2})?$/.test(d) && Number(d) <= 10 ? d : null;
+}
+export const LOI_DIEM = "Điểm là số từ 0 đến 10, ví dụ 8 hoặc 8,5.";

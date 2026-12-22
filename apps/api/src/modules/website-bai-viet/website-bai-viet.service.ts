@@ -4,6 +4,7 @@ import { CHU_DE_BAI, KHOA_BIEU_TUONG, MAU_BIA, taoSlug } from "@kiosk-ai/shared/
 import { bang } from "../website-chung/bang.js";
 import { DUONG_ANH_HOP_LE } from "../website-chung/kho-anh.js";
 import { badRequest, conflict, notFound } from "../../lib/http.js";
+import { conNguyen, kiemNen, suaNoiKhac } from "../website-chung/sua-noi-khac.js";
 import { ghiNhatKy } from "../website-chung/nhat-ky.js";
 import type { BaiGui, LocBai, ViecBai } from "./website-bai-viet.schema.js";
 
@@ -44,7 +45,7 @@ export async function motBai(id: string): Promise<BaiVietLuu> {
  * Lưu bài. `idBai` null là bài mới (id lấy theo đường dẫn lúc tạo rồi giữ cố định; đổi đường dẫn chỉ đổi trường slug,
  * không xoá bản ghi). `dang`: true là đăng (hoặc cập nhật bài đang đăng), false là lưu nháp.
  */
-export async function luuBai(idBai: string | null, g: BaiGui, dang: boolean, ai: string): Promise<{ id: string }> {
+export async function luuBai(idBai: string | null, g: BaiGui, dang: boolean, ai: string, nen?: string): Promise<{ id: string }> {
   const tieuDe = g.tieuDe.trim();
   const slug = taoSlug(g.slug || tieuDe);
   const doan = g.noiDung
@@ -65,6 +66,7 @@ export async function luuBai(idBai: string | null, g: BaiGui, dang: boolean, ai:
   const b = bang();
   const cu = idBai ? await b.baiViet.findOne({ _id: idBai }) : null;
   if (idBai && !cu) throw notFound("Không còn bài này.");
+  if (cu) kiemNen("Bài này", cu, nen);
   if (cu?.trangThai === "da-xoa") throw badRequest("Bài đã xóa: khôi phục trước khi sửa.");
   const id = cu?._id ?? slug;
   // Đường dẫn không được trùng slug hay id của bài khác (bài cũ vẫn mở được theo id). Bài mới thì không trùng bài nào,
@@ -109,7 +111,8 @@ export async function luuBai(idBai: string | null, g: BaiGui, dang: boolean, ai:
   };
   if (cu) {
     try {
-      await b.baiViet.replaceOne({ _id: id }, moi);
+      const kq = await b.baiViet.replaceOne({ _id: id, ...conNguyen(cu) }, moi);
+      if (!kq.matchedCount) throw suaNoiKhac("Bài này", undefined);
     } catch (e) {
       if ((e as { code?: number }).code === 11000) throw conflict(`Đường dẫn /${slug} đã có bài khác dùng.`);
       throw e;
@@ -161,7 +164,7 @@ export async function ghimBai(id: string, ai: string): Promise<{ noiBat: boolean
   const x = await b.baiViet.findOne({ _id: id, trangThai: "da-dang" }, { projection: { noiBat: 1, tieuDe: 1 } });
   if (!x) throw badRequest("Chỉ ghim được bài đang đăng.");
   const noiBat = !x.noiBat;
-  await b.baiViet.updateOne({ _id: id }, { $set: { noiBat } });
+  await b.baiViet.updateOne({ _id: id }, { $set: { noiBat, suaBoi: ai, suaLuc: new Date() } });
   await ghiNhatKy(ai, `${noiBat ? "ghim" : "bỏ ghim"} Nổi bật bài “${x.tieuDe}”`);
   return { noiBat };
 }

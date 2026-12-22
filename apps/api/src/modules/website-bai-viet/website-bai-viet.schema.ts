@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { DUONG_ANH_HOP_LE } from "../website-chung/kho-anh.js";
+import { nenSchema } from "../website-chung/sua-noi-khac.js";
 import { MOI_TRANG } from "../website-chung/truy-van.js";
 
 /** Id bài: chính là đường dẫn lúc tạo (chữ thường, số, gạch ngang). */
@@ -52,6 +53,7 @@ export const luuBaiSchema = z.object({
   bai: baiGuiSchema,
   /** true: đăng (hoặc cập nhật bài đang đăng); false: lưu nháp. */
   dang: z.boolean().default(false),
+  nen: nenSchema,
 });
 
 export const viecBai = z.enum(["dang", "an", "xoa", "khoi-phuc"], { error: "Việc không đúng." });

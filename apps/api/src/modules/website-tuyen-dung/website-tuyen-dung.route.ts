@@ -4,6 +4,7 @@ import { z } from "zod";
 import { KHOA_BIEU_TUONG } from "@kiosk-ai/shared/utils";
 import { paginated } from "../../lib/http.js";
 import { chuTimQuery, trangQuery } from "../website-chung/truy-van.js";
+import { nenSchema } from "../website-chung/sua-noi-khac.js";
 import { tenNguoi } from "../website-chung/nguoi-thao-tac.js";
 import {
   danhDauDaXem,
@@ -50,6 +51,7 @@ const viTriSchema = z.object({
 });
 
 const luuViTriSchema = z.object({
+  nen: nenSchema,
   giaTri: viTriSchema,
   trangThai: z.enum(TT_VI_TRI, { error: "Trạng thái không đúng." }),
   soLuong: z.number({ error: "Số người cần tuyển từ 1 đến 99." }).int("Số người cần tuyển từ 1 đến 99.").min(1, "Số người cần tuyển từ 1 đến 99.").max(99, "Số người cần tuyển từ 1 đến 99."),
@@ -73,6 +75,7 @@ const luuHoSoSchema = z.object({
     })
     .nullable(),
   ketQua: z.object({ diem: z.string().max(10), nhanXet: z.string().max(1000), lyDo: z.string().max(300) }),
+  nen: nenSchema,
 });
 
 /** Tuyển dụng: vị trí, hồ sơ ứng tuyển, lịch phỏng vấn. Mọi đường cần đăng nhập. */

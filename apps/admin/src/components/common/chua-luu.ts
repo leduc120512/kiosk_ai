@@ -34,6 +34,24 @@ export function useGhiChuaLuu(id: string, khi: boolean, luu: Luu) {
   }, [id, khi]);
 }
 
+/* Sổ các ô đang báo lỗi: còn ô lỗi thì khoá nút Xuất bản. */
+const oLoi = new Set<string>();
+
+export function useGhiLoi(id: string, khi: boolean) {
+  useEffect(() => {
+    if (!khi) return;
+    oLoi.add(id);
+    bao();
+    return () => {
+      oLoi.delete(id);
+      bao();
+    };
+  }, [id, khi]);
+}
+
+/** Số ô đang báo lỗi. */
+export const useSoLoi = () => useSyncExternalStore(dangKy, () => oLoi.size, () => 0);
+
 /** Số chỗ đang chưa lưu. */
 export const useSoChuaLuu = () => useSyncExternalStore(dangKy, () => so.size, () => 0);
 

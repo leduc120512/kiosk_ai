@@ -1,4 +1,5 @@
-import { KHOA_DAI, NHAN_KHOA, TEN_KIEU_KHOI } from "./nhan-khoa";
+import { luaChonMa, NHAN_KHOA } from "@kiosk-ai/shared/utils";
+import { KHOA_DAI, TEN_KIEU_KHOI } from "./nhan-khoa";
 
 /*
  * Kiểu, class và hàm thuần cho bộ form sửa bản ghi (giải pháp, chính sách, thông tin chung, menu).
@@ -55,13 +56,13 @@ export function chiemCaHang(khoa: string, v: GiaTri): boolean {
 /** Số dòng ô nhiều dòng theo độ dài chữ (lưới 2 cột rộng chừng 100 chữ một dòng). */
 export const soDong = (v: string, toiThieu = 2, moiDong = 100) => Math.min(8, Math.max(toiThieu, Math.ceil(v.length / moiDong)));
 
-/** Giá trị trống cùng khuôn với mẫu (dùng khi thêm dòng mới). */
+/** Giá trị trống cùng khuôn với mẫu (dùng khi thêm dòng mới). Ô mang mã (biểu tượng, màu...) thì theo mẫu, để trống là web không vẽ được. */
 export function rongTheoMau(x: GiaTri | undefined): GiaTri {
   if (typeof x === "string") return "";
   if (typeof x === "number") return 0;
   if (typeof x === "boolean") return false;
   if (Array.isArray(x)) return [];
-  if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === "kieu" ? v : rongTheoMau(v)]));
+  if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === "kieu" || luaChonMa(k, x) ? v : rongTheoMau(v)]));
   return "";
 }
 

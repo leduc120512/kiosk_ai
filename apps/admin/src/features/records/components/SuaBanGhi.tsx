@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { boBanNhap, luuBanNhap, xuatBan } from "@/features/records/actions";
+import { useEffect, useRef, useState } from "react";
+import { boBanNhap, luuBanNhap } from "@/features/records/actions";
 import type { CauHinhSite, ChinhSach, GiaiPhap } from "@kiosk-ai/shared/types";
 import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
 import { HopXacNhan } from "@/components/common/HopThoai";
@@ -11,6 +11,8 @@ import { TabDangMo } from "@/components/common/tab-dang-mo";
 import { ThanhLuu } from "@/components/common/ThanhLuu";
 import { NHAN_VANG, THE } from "@/components/common/ui";
 import { anTheoAnh, datP, giongNhau, laDoiTuong, layP, nhanCua, type GiaTri } from "@/features/records/o-sua";
+import { useTranhDe } from "@/components/common/tranh-de";
+import { HopXuatBanBanGhi } from "./HopXuatBanBanGhi";
 import { BangLap, TruongDuLieu } from "./TruongDuLieu";
 
 export interface NhomTruong {
@@ -41,6 +43,8 @@ interface Props {
   slug: string;
   giaTri: GiaTri;
   banNhap: GiaTri | null;
+  /** Mốc lần sửa cuối (mocSua). */
+  nen: string;
   nhom: NhomTruong[];
   /**
    * Bố cục: "xep" xếp các thẻ chồng nhau; "tab" mỗi nhóm một tab ngang (như màn Thiết lập của ERP);
@@ -74,9 +78,9 @@ const idNhom = (n: NhomTruong, i: number) => n.id ?? `phan-${i + 1}`;
 
 /**
  * Sửa một giải pháp, chính sách hoặc thông tin chung theo nhóm: Lưu nháp, Xuất bản, Bỏ thay đổi ở đầu trang.
- * Còn chỗ chưa lưu mà bấm Xuất bản thì lưu nháp trước rồi xuất bản luôn.
+ * Còn chỗ chưa lưu mà bấm Xuất bản thì lưu nháp trước, rồi mở hộp xem lại chỗ đã đổi.
  */
-export function SuaBanGhi({ loai, slug, giaTri, banNhap, nhom, boCuc = "xep", tomTat, tabThem = [] }: Props) {
+export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep", tomTat, tabThem = [] }: Props) {
   const dangHien = banNhap ?? giaTri;
   const [ban, datBan] = useState<GiaTri>(dangHien);
   const [hoiBo, datHoiBo] = useState(false);
@@ -111,15 +115,33 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nhom, boCuc = "xep", to
     window.history.replaceState(null, "", `#${id}`);
   };
 
-  const luuNhap = () => luuBanNhap(loai, slug, ban as unknown as GiaiPhap | ChinhSach | CauHinhSite);
+  // Mốc của bản người dùng bắt đầu sửa: còn chỗ chưa lưu thì giữ nguyên, trừ khi chính form này vừa lưu xong.
+  const mocDau = useRef(nen);
+  const vuaLuu = useRef(false);
+  useEffect(() => {
+    if (chuaLuu && !vuaLuu.current) return;
+    if (mocDau.current !== nen) vuaLuu.current = false;
+    mocDau.current = nen;
+  });
+  const [xem, datXem] = useState(false);
+  const { tranh, hop } = useTranhDe({
+    layMoi: () => datBan(dangHien),
+    chuY: loai === "cau-hinh" ? "Thông tin & SEO và Menu & Footer dùng chung một bản nháp: lưu đè thì mất cả chỗ sửa ở trang kia." : undefined,
+  });
+  const luuNhap = () =>
+    tranh(async (luuDe) => {
+      const kq = await luuBanNhap(loai, slug, ban as unknown as GiaiPhap | ChinhSach | CauHinhSite, luuDe ? undefined : mocDau.current);
+      if (kq.ok) vuaLuu.current = true;
+      return kq;
+    });
   // Lưu xong máy chủ có thể tự đổi vài ô (ngày cập nhật): coi bản vừa gửi là bản cũ để bản mới của máy chủ thay vào.
   const theoMayChu = () => datPropTruoc(JSON.stringify(ban));
-  const luuRoiXuatBan = async () => {
-    if (chuaLuu) {
-      const kq = await luuNhap();
-      if (!kq.ok) return kq;
-    }
-    return xuatBan(loai, slug);
+  const moXuatBan = () => {
+    if (!chuaLuu) return datXem(true);
+    chay(luuNhap, () => {
+      theoMayChu();
+      datXem(true);
+    });
   };
 
   const daSua = (n: NhomTruong) => n.khoa.some((k) => !giongNhau(layP(ban, k), layP(giaTri, k)));
@@ -191,9 +213,11 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nhom, boCuc = "xep", to
           dang={dang}
           bo={banNhap || chuaLuu ? { lam: () => datHoiBo(true) } : undefined}
           luuNhap={{ lam: () => chay(luuNhap, theoMayChu), tat: !chuaLuu }}
-          xuatBan={{ lam: () => chay(luuRoiXuatBan, theoMayChu), tat: !banNhap && !chuaLuu }}
+          xuatBan={{ lam: moXuatBan, tat: !banNhap && !chuaLuu }}
         />
       )}
+      {hop}
+      {xem ? <HopXuatBanBanGhi loai={loai} slug={slug} giaTri={giaTri} banNhap={banNhap} nen={nen} dong={() => datXem(false)} sau={theoMayChu} /> : null}
       {hoiBo ? (
         <HopXacNhan
           tieuDe="Bỏ thay đổi?"

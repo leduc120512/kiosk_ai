@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { boDau } from "@kiosk-ai/shared/utils";
+import { boDau, homNayVn } from "@kiosk-ai/shared/utils";
 import { NhanTrangThai } from "@/components/common/NhanTrangThai";
 import { Bang, ChanBang, COT_PHU, DONG, OTimCongCu, TabDem, TD, TheBang, ThanhCongCu, TieuDeThe, VienLoc } from "@/components/layout/Bang";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
@@ -16,7 +16,7 @@ export const metadata = { title: "Tuyển dụng" };
 export const dynamic = "force-dynamic";
 
 const NGAY = 86_400_000;
-const TAB = ["dang-tuyen", "tam-dung", "da-dong", "tat-ca", "ho-so", "lich"] as const;
+const TAB = ["dang-tuyen", "qua-han", "tam-dung", "da-dong", "tat-ca", "ho-so", "lich"] as const;
 type Tab = (typeof TAB)[number];
 const laTab = (x: string | undefined): x is Tab => TAB.some((t) => t === x);
 
@@ -50,7 +50,10 @@ export default async function TuyenDung({ searchParams }: { searchParams: Promis
   const [vt, kqHs, kqLich, demHs] = du;
   const homNay = Date.now();
   const conNgay = (iso: string) => Math.ceil((new Date(iso).getTime() - homNay) / NGAY);
-  const dem = (t: string) => vt.filter((v) => v.trangThai === t).length;
+  // "Đang tuyển" chỉ tính tin còn hạn (đúng như web đang hiện); tin quá hạn đứng riêng một nhóm.
+  const ngayNay = homNayVn();
+  const nhomCua = (v: (typeof vt)[number]) => (v.trangThai === "dang-tuyen" && v.giaTri.hanNop.slice(0, 10) < ngayNay ? "qua-han" : v.trangThai);
+  const dem = (t: string) => vt.filter((v) => nhomCua(v) === t).length;
   const nhom = tab === "ho-so" || tab === "lich" ? tab : "vi-tri";
   const tabs = [
     { khoa: "vi-tri", ten: "Vị trí tuyển dụng", so: vt.length, href: "/tuyen-dung" },
@@ -67,7 +70,7 @@ export default async function TuyenDung({ searchParams }: { searchParams: Promis
   // Vị trí: đọc một lần (ít dòng), tìm và phân trang ngay tại đây.
   const tuKhoa = boDau(q.trim().toLowerCase());
   const dsVt = vt
-    .filter((v) => tab === "tat-ca" || v.trangThai === tab)
+    .filter((v) => tab === "tat-ca" || nhomCua(v) === tab)
     .filter((v) => !tuKhoa || boDau(`${v.giaTri.ten} ${v.giaTri.phongBan} ${v.giaTri.diaDiem}`.toLowerCase()).includes(tuKhoa));
   const trangVt = Math.min(trang, Math.max(1, Math.ceil(dsVt.length / MOI_TRANG)));
   const batDauVt = (trangVt - 1) * MOI_TRANG;
@@ -149,7 +152,7 @@ export default async function TuyenDung({ searchParams }: { searchParams: Promis
               dau={
                 <VienLoc
                   dangChon={tab}
-                  ds={[...Object.entries(TT_VI_TRI).map(([khoa, x]) => ({ khoa, ten: x.ten, so: dem(khoa) })), { khoa: "tat-ca", ten: "Tất cả", so: vt.length }].map((x) => ({ ...x, href: lienKet({ tab: x.khoa, q }) }))}
+                  ds={[...Object.entries(TT_VI_TRI).flatMap(([khoa, x]) => [{ khoa, ten: x.ten, so: dem(khoa) }, ...(khoa === "dang-tuyen" ? [{ khoa: "qua-han", ten: "Quá hạn nộp", so: dem("qua-han") }] : [])]), { khoa: "tat-ca", ten: "Tất cả", so: vt.length }].map((x) => ({ ...x, href: lienKet({ tab: x.khoa, q }) }))}
                 />
               }
               chan={<ChanBang tong={dsVt.length} trang={trangVt} moiTrang={MOI_TRANG} donVi="vị trí" href={(t) => lienKet({ tab, q, trang: String(t) })} />}
@@ -163,6 +166,7 @@ export default async function TuyenDung({ searchParams }: { searchParams: Promis
                 {dsVt.slice(batDauVt, batDauVt + MOI_TRANG).map((v) => {
                   const n = conNgay(v.giaTri.hanNop);
                   const mo = v.trangThai !== "da-dong";
+                  const quaHan = nhomCua(v) === "qua-han";
                   return (
                     <tr key={v._id} className={`relative ${DONG}`}>
                       <td className={TD}>
@@ -190,7 +194,7 @@ export default async function TuyenDung({ searchParams }: { searchParams: Promis
                         {v.hoSo.moi ? <span className="ml-1.5 rounded-full bg-brand-nhat px-1.5 py-0.5 text-[0.6875rem] font-semibold text-brand-chu">{v.hoSo.moi} mới</span> : null}
                       </td>
                       <td className={`${TD} ${COT_PHU}`}>
-                        <NhanTrangThai nhan={TT_VI_TRI[v.trangThai]} />
+                        <NhanTrangThai nhan={quaHan ? { ...TT_VI_TRI["tam-dung"], ten: "Quá hạn nộp" } : TT_VI_TRI[v.trangThai]} />
                       </td>
                     </tr>
                   );

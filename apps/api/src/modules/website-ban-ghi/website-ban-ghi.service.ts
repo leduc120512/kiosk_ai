@@ -1,8 +1,9 @@
 import type { Collection } from "mongodb";
-import type { BanGhiNoiDung, CauHinhSite, ChinhSach, GiaiPhap } from "@kiosk-ai/shared/types";
-import { saiKhuon } from "@kiosk-ai/shared/utils";
+import type { BanGhiNoiDung, NhatKy, CauHinhSite, ChinhSach, GiaiPhap } from "@kiosk-ai/shared/types";
+import { loiBanGhi, saiKhuon, soSanhBanGhi } from "@kiosk-ai/shared/utils";
 import { bang } from "../website-chung/bang.js";
-import { badRequest, conflict, notFound } from "../../lib/http.js";
+import { badRequest, notFound } from "../../lib/http.js";
+import { conNguyen, kiemNen, suaNoiKhac } from "../website-chung/sua-noi-khac.js";
 import { ghiNhatKy } from "../website-chung/nhat-ky.js";
 
 /*
@@ -22,6 +23,8 @@ function bangCua(loai: LoaiBanGhi): Collection<BanGhiNoiDung<GiaTriBanGhi>> {
   const c = loai === "giai-phap" ? b.giaiPhap : loai === "chinh-sach" ? b.chinhSach : b.cauHinh;
   return c as unknown as Collection<BanGhiNoiDung<GiaTriBanGhi>>;
 }
+
+type Loc = Parameters<Collection<BanGhiNoiDung<GiaTriBanGhi>>["updateOne"]>[0];
 
 const LINK_NGOAI = /^https:\/\/\S+$/;
 const LINK_TRONG = /^\/[\w\-/#?=&.]*$/;
@@ -60,10 +63,11 @@ export async function motBanGhi(loai: LoaiBanGhi, slug: string) {
  * Lưu nháp. Kiểm khuôn giống bản đang chạy (đủ ô, đúng kiểu), không đổi slug (đường dẫn đang có link trỏ tới),
  * thông tin chung thì kiểm thêm từng ô. Giống bản đang chạy thì bỏ nháp. Trả true nếu còn nháp.
  */
-export async function luuBanNhap(loai: LoaiBanGhi, slug: string, moi: Record<string, unknown>, ai: string): Promise<boolean> {
+export async function luuBanNhap(loai: LoaiBanGhi, slug: string, moi: Record<string, unknown>, ai: string, nen?: string): Promise<boolean> {
   const c = bangCua(loai);
-  const bg = await c.findOne({ _id: slug }, { projection: { giaTri: 1 } });
+  const bg = await c.findOne({ _id: slug }, { projection: { giaTri: 1, suaLuc: 1, suaBoi: 1 } });
   if (!bg) throw notFound(`Không thấy ${TEN_LOAI[loai]} này.`);
+  kiemNen("Bản này", bg, nen);
   const sai = saiKhuon(moi, bg.giaTri);
   if (sai) throw badRequest(`Ô “${sai}” sai kiểu hoặc bị thiếu.`);
   // Đã qua saiKhuon: cùng khuôn với bản đang chạy.
@@ -72,34 +76,58 @@ export async function luuBanNhap(loai: LoaiBanGhi, slug: string, moi: Record<str
     const loi = loiCauHinh(giaTri as CauHinhSite);
     if (loi) throw badRequest(loi);
   } else if (moi.slug !== slug) throw badRequest("Không đổi đường dẫn (slug) ở đây: đường dẫn đang có link trỏ tới.");
+  const loiNd = loiBanGhi(moi, bg.giaTri);
+  if (loiNd) throw badRequest(loiNd);
   const banNhap = JSON.stringify(moi) === JSON.stringify(bg.giaTri) ? null : giaTri;
-  await c.updateOne({ _id: slug }, { $set: { banNhap, suaBoi: ai, suaLuc: new Date() } });
+  const kq = await c.updateOne({ _id: slug, ...conNguyen(bg) } as Loc, { $set: { banNhap, suaBoi: ai, suaLuc: new Date() } });
+  if (!kq.matchedCount) throw suaNoiKhac("Bản này", undefined);
   return banNhap !== null;
 }
 
 /** Xuất bản nháp: thành bản đang chạy, tăng số phiên bản. Chính sách thì ghi ngày cập nhật. Trả số phiên bản mới. */
-export async function xuatBan(loai: LoaiBanGhi, slug: string, ai: string): Promise<number> {
+export async function xuatBan(loai: LoaiBanGhi, slug: string, ai: string, nen?: string): Promise<number> {
   const c = bangCua(loai);
   const bg = await c.findOne({ _id: slug });
   if (!bg) throw notFound(`Không thấy ${TEN_LOAI[loai]} này.`);
+  kiemNen("Bản nháp", bg, nen);
   if (!bg.banNhap) throw badRequest("Không có thay đổi để xuất bản.");
+  const loi = loiBanGhi(bg.banNhap, bg.giaTri);
+  if (loi) throw badRequest(loi);
   // Ngày cập nhật theo giờ Việt Nam (toISOString là UTC: xuất bản trước 7 giờ sáng sẽ ghi thành hôm qua).
   const homNay = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Ho_Chi_Minh" });
   const giaTri = loai === "chinh-sach" ? { ...(bg.banNhap as ChinhSach), capNhat: homNay } : bg.banNhap;
   const phienBan = bg.phienBan + 1;
   // Chỉ ghi khi bản ghi còn đúng như lúc đọc: người khác vừa lưu nháp mới hay vừa xuất bản thì báo, không ghi đè.
   const kq = await c.updateOne(
-    { _id: slug, phienBan: bg.phienBan, banNhap: bg.banNhap } as Parameters<typeof c.updateOne>[0],
+    { _id: slug, phienBan: bg.phienBan, banNhap: bg.banNhap } as Loc,
     { $set: { giaTri, banNhap: null, phienBan, xuatBanLuc: new Date(), xuatBanBoi: ai } },
   );
-  if (!kq.modifiedCount) throw conflict("Bản nháp vừa được người khác sửa hoặc xuất bản. Tải lại trang rồi xuất bản lại.");
-  await ghiNhatKy(ai, `xuất bản ${TEN_LOAI[loai]} “${giaTri.ten}” bản ${phienBan}`);
+  if (!kq.modifiedCount) throw suaNoiKhac("Bản nháp", undefined);
+  const doi = soSanhBanGhi(bg.giaTri, giaTri).map((x, i) => ({ id: String(i), trang: slug, ...x }));
+  await ghiNhatKy(ai, `xuất bản ${TEN_LOAI[loai]} “${giaTri.ten}” bản ${phienBan}`, doi, { loai, slug, giaTri: bg.giaTri });
   return phienBan;
 }
 
+/** Đưa bản trước một lần xuất bản về bản nháp để xem lại rồi xuất bản (web chưa đổi). Trả câu báo. */
+export async function khoiPhucBanGhi(banCu: NonNullable<NhatKy["banCu"]>, ai: string): Promise<string> {
+  const loai = LOAI_BAN_GHI.find((l) => l === banCu.loai);
+  if (!loai) throw badRequest("Không khôi phục được bản này.");
+  const c = bangCua(loai);
+  const bg = await c.findOne({ _id: banCu.slug });
+  if (!bg) throw notFound(`Không thấy ${TEN_LOAI[loai]} này.`);
+  if (bg.banNhap) throw badRequest(`${bg.giaTri.ten} đang có bản nháp khác. Xuất bản hoặc bỏ bản nháp đó trước rồi khôi phục.`);
+  if (!soSanhBanGhi(bg.giaTri, banCu.giaTri).length) throw badRequest("Web đang chạy đúng bản này rồi.");
+  const sai = saiKhuon(banCu.giaTri, bg.giaTri);
+  if (sai) throw badRequest("Bản cũ khác khuôn với web hiện nay nên không khôi phục được.");
+  const kq = await c.updateOne({ _id: banCu.slug, ...conNguyen(bg) } as Loc, { $set: { banNhap: banCu.giaTri as GiaTriBanGhi, suaBoi: ai, suaLuc: new Date() } });
+  if (!kq.matchedCount) throw suaNoiKhac("Bản này", undefined);
+  await ghiNhatKy(ai, `đưa bản cũ của ${TEN_LOAI[loai]} “${bg.giaTri.ten}” về bản nháp`);
+  return `Đã đưa bản cũ của “${bg.giaTri.ten}” về bản nháp. Mở ra xem lại rồi xuất bản.`;
+}
+
 /** Bỏ nháp, giữ bản đang chạy. */
-export async function boBanNhap(loai: LoaiBanGhi, slug: string): Promise<void> {
-  const kq = await bangCua(loai).updateOne({ _id: slug }, { $set: { banNhap: null } });
+export async function boBanNhap(loai: LoaiBanGhi, slug: string, ai: string): Promise<void> {
+  const kq = await bangCua(loai).updateOne({ _id: slug }, { $set: { banNhap: null, suaBoi: ai, suaLuc: new Date() } });
   if (!kq.matchedCount) throw notFound(`Không thấy ${TEN_LOAI[loai]} này.`);
 }
 

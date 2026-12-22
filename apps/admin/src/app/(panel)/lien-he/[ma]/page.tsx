@@ -1,3 +1,4 @@
+import { mocSua } from "@/lib/moc-sua";
 import { notFound } from "next/navigation";
 import { NhanTrangThai } from "@/components/common/NhanTrangThai";
 import { FormXuLyYeuCau } from "@/features/contacts/components/FormXuLyYeuCau";
@@ -95,7 +96,7 @@ export default async function YeuCau({ params }: { params: Promise<{ ma: string 
             <section className={`${THE} overflow-hidden`}>
               <DauThe ic="pen" ten="Xử lý" />
               <div className="px-5 py-4">
-                <FormXuLyYeuCau key={`${y.trangThai}|${y.phuTrach}|${y.ghiChu}`} ma={y._id} trangThai={y.trangThai} phuTrach={y.phuTrach} ghiChu={y.ghiChu} nguoi={nguoi} />
+                <FormXuLyYeuCau key={`${y.trangThai}|${y.phuTrach}|${y.ghiChu}|${mocSua(y.suaLuc)}`} ma={y._id} trangThai={y.trangThai} phuTrach={y.phuTrach} ghiChu={y.ghiChu} nen={mocSua(y.suaLuc)} nguoi={nguoi} />
               </div>
             </section>
             <section className={`${THE} overflow-hidden`}>

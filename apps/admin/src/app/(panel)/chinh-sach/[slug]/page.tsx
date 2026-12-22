@@ -1,3 +1,4 @@
+import { mocSua } from "@/lib/moc-sua";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { demChoChot } from "@kiosk-ai/shared/utils";
@@ -49,6 +50,7 @@ export default async function SuaChinhSach({ params }: Props) {
           slug={slug}
           giaTri={bg.giaTri as unknown as GiaTri}
           banNhap={bg.banNhap as unknown as GiaTri | null}
+          nen={mocSua(bg.suaLuc)}
           nhom={nhom}
           boCuc="cot"
           tomTat={

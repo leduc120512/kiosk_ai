@@ -1,10 +1,11 @@
 import type { DongLichSu, HoSoLuu, TrangThaiHoSo, TrangThaiViTri, ViTriLuu, ViTriTuyenDung } from "@kiosk-ai/shared/types";
-import { boDau, taoSlug } from "@kiosk-ai/shared/utils";
+import { boDau, chuanDiem, daQuaGio, LOI_DIEM, taoSlug } from "@kiosk-ai/shared/utils";
 import { bang } from "../website-chung/bang.js";
 import { cheSo } from "../website-chung/du-lieu-ca-nhan.js";
 import { badRequest, conflict, notFound } from "../../lib/http.js";
+import { conNguyen, kiemNen, suaNoiKhac } from "../website-chung/sua-noi-khac.js";
 import { ghiNhatKy } from "../website-chung/nhat-ky.js";
-import { thoatRegex } from "../website-chung/truy-van.js";
+import { mauTim } from "../website-chung/truy-van.js";
 import { nguoiNhanViec } from "../website-phong-ban/website-phong-ban.service.js";
 import { docCv, KIEU_CV } from "../website-chung/kho-cv.js";
 
@@ -45,10 +46,15 @@ export async function dsViTri(trang: Trang): Promise<{ ds: (ViTriLuu & { hoSo: D
   return { ds: vt.map((v) => ({ ...v, hoSo: theo.get(v._id) ?? { tong: 0, moi: 0, dat: 0 } })), tong };
 }
 
-export async function motViTri(id: string): Promise<ViTriLuu> {
-  const v = await bang().viTri.findOne({ _id: id });
+/** Trạng thái hồ sơ chưa có kết quả (chưa Đạt, chưa Không đạt). */
+const CHUA_XONG: TrangThaiHoSo[] = ["moi", "da-xem", "phong-van"];
+
+/** Một vị trí, kèm số hồ sơ chưa có kết quả (để nhắc trước khi đóng). */
+export async function motViTri(id: string): Promise<ViTriLuu & { chuaXong: number }> {
+  const b = bang();
+  const [v, chuaXong] = await Promise.all([b.viTri.findOne({ _id: id }), b.hoSo.countDocuments({ viTri: id, trangThai: { $in: CHUA_XONG } })]);
   if (!v) throw notFound("Không còn vị trí này.");
-  return v;
+  return { ...v, chuaXong };
 }
 
 export interface ViTriGui {
@@ -56,6 +62,7 @@ export interface ViTriGui {
   trangThai: TrangThaiViTri;
   soLuong: number;
   lyDo: string;
+  nen?: string | undefined;
 }
 
 const sach = (ds: string[]) => ds.map((x) => x.trim()).filter(Boolean);
@@ -87,10 +94,12 @@ export async function luuViTri(idCu: string | null, g: ViTriGui, ai: string): Pr
   const b = bang();
   const luc = new Date();
   if (idCu) {
-    const cu = await b.viTri.findOne({ _id: idCu }, { projection: { trangThai: 1 } });
+    const cu = await b.viTri.findOne({ _id: idCu }, { projection: { trangThai: 1, suaLuc: 1, suaBoi: 1 } });
     if (!cu) throw notFound("Không còn vị trí này.");
+    kiemNen("Vị trí này", cu, g.nen);
     const set = { giaTri, trangThai: g.trangThai, soLuong: g.soLuong, suaBoi: ai, suaLuc: luc };
-    await b.viTri.updateOne({ _id: idCu }, g.trangThai === "dang-tuyen" ? { $set: set, $unset: { lyDo: "" } } : { $set: { ...set, lyDo: lyDo.slice(0, 300) } });
+    const kq = await b.viTri.updateOne({ _id: idCu, ...conNguyen(cu) }, g.trangThai === "dang-tuyen" ? { $set: set, $unset: { lyDo: "" } } : { $set: { ...set, lyDo: lyDo.slice(0, 300) } });
+    if (!kq.matchedCount) throw suaNoiKhac("Vị trí này", undefined);
     const doiTT = cu.trangThai !== g.trangThai ? ` (${TEN_TT_VI_TRI[cu.trangThai]} → ${TEN_TT_VI_TRI[g.trangThai]})` : "";
     await ghiNhatKy(ai, `sửa vị trí tuyển dụng “${ten}”${doiTT}`);
   } else {
@@ -109,7 +118,11 @@ export async function luuViTri(idCu: string | null, g: ViTriGui, ai: string): Pr
 
 /* ---------- Hồ sơ ứng tuyển ---------- */
 
-export type DongHoSo = Omit<HoSoLuu, "lichSu" | "gioiThieu" | "timKiem">;
+/** `soTrung`: số hồ sơ khác cùng vị trí có chung số điện thoại hoặc email (ứng viên nộp lại). */
+export type DongHoSo = Omit<HoSoLuu, "lichSu" | "gioiThieu" | "timKiem"> & { soTrung: number };
+
+type LienHe = Pick<HoSoLuu, "_id" | "viTri" | "soDienThoai" | "email">;
+const cungNguoi = (a: LienHe, c: LienHe) => a._id !== c._id && (a.soDienThoai === c.soDienThoai || a.email === c.email);
 
 export async function dsHoSo(loc: { viTri: string; tt: TrangThaiHoSo | undefined; q: string }, trang: Trang): Promise<{ ds: DongHoSo[]; tong: number }> {
   const b = bang();
@@ -117,7 +130,7 @@ export async function dsHoSo(loc: { viTri: string; tt: TrangThaiHoSo | undefined
   if (loc.viTri) dk.viTri = loc.viTri;
   if (loc.tt) dk.trangThai = loc.tt;
   const t = boDau(loc.q);
-  if (t) dk.timKiem = { $regex: thoatRegex(t) };
+  if (t) dk.timKiem = { $regex: mauTim(t) };
   const [ds, tong] = await Promise.all([
     b.hoSo
       .find(dk, { projection: { lichSu: 0, gioiThieu: 0, timKiem: 0 } })
@@ -127,7 +140,10 @@ export async function dsHoSo(loc: { viTri: string; tt: TrangThaiHoSo | undefined
       .toArray(),
     b.hoSo.countDocuments(dk),
   ]);
-  return { ds: ds.map((h) => ({ ...h, soDienThoai: cheSo(h.soDienThoai) })), tong };
+  const nghi = await b.hoSo
+    .find({ $or: [{ soDienThoai: { $in: ds.map((h) => h.soDienThoai) } }, { email: { $in: ds.map((h) => h.email) } }] }, { projection: { viTri: 1, soDienThoai: 1, email: 1 } })
+    .toArray();
+  return { ds: ds.map((h) => ({ ...h, soTrung: nghi.filter((x) => x.viTri === h.viTri && cungNguoi(h, x)).length, soDienThoai: cheSo(h.soDienThoai) })), tong };
 }
 
 /** Số cho các thẻ đầu trang Tuyển dụng (mọi hồ sơ, cả hồ sơ chung không theo vị trí). */
@@ -137,10 +153,19 @@ export async function demHoSo(): Promise<{ tong: number; moi: number; phongVan: 
   return { tong, moi, phongVan };
 }
 
-export async function motHoSo(ma: string): Promise<Omit<HoSoLuu, "timKiem">> {
-  const h = await bang().hoSo.findOne({ _id: ma }, { projection: { timKiem: 0 } });
+/** Hồ sơ khác của cùng ứng viên (chung số điện thoại hoặc email), mới trước. */
+export type HoSoCungNguoi = Pick<HoSoLuu, "_id" | "viTri" | "luc" | "trangThai">;
+
+export async function motHoSo(ma: string): Promise<Omit<HoSoLuu, "timKiem"> & { cungNguoi: HoSoCungNguoi[] }> {
+  const b = bang();
+  const h = await b.hoSo.findOne({ _id: ma }, { projection: { timKiem: 0 } });
   if (!h) throw notFound("Không còn hồ sơ này.");
-  return { ...h, soDienThoai: cheSo(h.soDienThoai) };
+  const cung = await b.hoSo
+    .find({ _id: { $ne: ma }, $or: [{ soDienThoai: h.soDienThoai }, { email: h.email }] }, { projection: { viTri: 1, luc: 1, trangThai: 1 } })
+    .sort({ luc: -1 })
+    .limit(10)
+    .toArray();
+  return { ...h, soDienThoai: cheSo(h.soDienThoai), cungNguoi: cung };
 }
 
 /** Mở hồ sơ “Mới” thì chuyển “Đã xem”. Trả true nếu có chuyển. */
@@ -177,14 +202,17 @@ export interface XuLyHoSo {
   /** Ngày dạng YYYY-MM-DD, giờ HH:MM. */
   phongVan: { ngay: string; gio: string; nguoi: string[]; diaDiem: string } | null;
   ketQua: { diem: string; nhanXet: string; lyDo: string };
+  nen?: string | undefined;
 }
 
 const ngayDep = (iso: string) => iso.split("-").reverse().join("/");
 
 export async function luuHoSo(ma: string, moi: XuLyHoSo, ai: string): Promise<string> {
   const b = bang();
-  const hs = await b.hoSo.findOne({ _id: ma }, { projection: { hoTen: 1, trangThai: 1, phongVan: 1, ketQua: 1 } });
+  const hs = await b.hoSo.findOne({ _id: ma }, { projection: { hoTen: 1, trangThai: 1, phongVan: 1, ketQua: 1, suaLuc: 1, suaBoi: 1 } });
   if (!hs) throw notFound("Không còn hồ sơ này.");
+  kiemNen("Hồ sơ này", hs, moi.nen);
+  if (moi.trangThai === "moi" && hs.trangThai !== "moi") throw badRequest("Hồ sơ đã mở xem thì không đưa về “Mới” được.");
   const pvGui = moi.phongVan;
   if (moi.trangThai === "phong-van" && (!pvGui?.ngay || !pvGui.gio || !pvGui.nguoi.length)) throw badRequest("Hẹn phỏng vấn cần ngày, giờ, người phỏng vấn.");
   if (moi.trangThai === "khong-dat" && !moi.ketQua.lyDo.trim()) throw badRequest("Chọn hoặc ghi lý do không đạt.");
@@ -192,6 +220,9 @@ export async function luuHoSo(ma: string, moi: XuLyHoSo, ai: string): Promise<st
   let pv: HoSoLuu["phongVan"];
   if (pvGui?.ngay) {
     if (!pvGui.gio) throw badRequest("Cần giờ phỏng vấn.");
+    // Đặt hay dời lịch thì phải là giờ sắp tới. Lịch cũ giữ nguyên, hoặc ghi bù cho hồ sơ đã có kết quả, thì được.
+    const lichMoi = hs.trangThai !== "phong-van" || pvGui.ngay !== hs.phongVan?.ngay || pvGui.gio !== hs.phongVan?.gio;
+    if (moi.trangThai === "phong-van" && lichMoi && daQuaGio(pvGui.ngay, pvGui.gio)) throw badRequest("Giờ phỏng vấn đã qua, chọn thời điểm sắp tới.");
     const nguoi = [...new Set(pvGui.nguoi.map((n) => n.trim()).filter(Boolean))];
     // Người phỏng vấn phải là thành viên phòng ban; người đã hẹn từ trước thì giữ được (dù đã rời phòng).
     const coSan = new Set([...(await nguoiNhanViec()), ...(hs.phongVan?.nguoi ?? [])]);
@@ -200,14 +231,20 @@ export async function luuHoSo(ma: string, moi: XuLyHoSo, ai: string): Promise<st
     pv = { ngay: pvGui.ngay, gio: pvGui.gio, nguoi, diaDiem: pvGui.diaDiem.trim().slice(0, 300) };
   }
 
+  // Điểm cũ ghi sai kiểu (nhập trước khi có luật này) thì giữ được, chỉ kiểm khi sửa.
+  const diemCu = hs.ketQua?.diem ?? "";
+  const diem = moi.ketQua.diem.trim() === diemCu ? diemCu : chuanDiem(moi.ketQua.diem);
+  if (diem === null) throw badRequest(LOI_DIEM);
+
   const luc = new Date();
   const lichSu: DongLichSu[] = [];
   if (moi.trangThai !== hs.trangThai) lichSu.push({ luc, ai, viec: `chuyển “${TEN_TT_HO_SO[hs.trangThai]}” → “${TEN_TT_HO_SO[moi.trangThai]}”` });
   if (pv && JSON.stringify(pv) !== JSON.stringify(hs.phongVan)) lichSu.push({ luc, ai, viec: `hẹn phỏng vấn: ${pv.gio} · ${ngayDep(pv.ngay)} · ${pv.nguoi.join(", ")}` });
-  const kq = { diem: moi.ketQua.diem.trim().slice(0, 10), nhanXet: moi.ketQua.nhanXet.trim().slice(0, 1000), lyDo: moi.ketQua.lyDo.trim().slice(0, 300) };
+  const kq = { diem, nhanXet: moi.ketQua.nhanXet.trim().slice(0, 1000), lyDo: moi.ketQua.lyDo.trim().slice(0, 300) };
   if (JSON.stringify(kq) !== JSON.stringify({ diem: hs.ketQua?.diem ?? "", nhanXet: hs.ketQua?.nhanXet ?? "", lyDo: hs.ketQua?.lyDo ?? "" })) lichSu.push({ luc, ai, viec: "cập nhật kết quả" });
   if (!lichSu.length) return "Không có thay đổi.";
-  await b.hoSo.updateOne({ _id: ma }, { $set: { trangThai: moi.trangThai, ...(pv ? { phongVan: pv } : {}), ketQua: kq }, $push: { lichSu: { $each: lichSu } } });
+  const ghi = await b.hoSo.updateOne({ _id: ma, ...conNguyen(hs) }, { $set: { suaBoi: ai, suaLuc: luc, trangThai: moi.trangThai, ...(pv ? { phongVan: pv } : {}), ketQua: kq }, $push: { lichSu: { $each: lichSu } } });
+  if (!ghi.matchedCount) throw suaNoiKhac("Hồ sơ này", undefined);
   await ghiNhatKy(ai, `sửa hồ sơ ${ma} (${hs.hoTen})`);
   return "Đã lưu hồ sơ.";
 }

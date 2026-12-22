@@ -81,14 +81,33 @@ export interface BanGhiNoiDung<T> {
   suaLuc?: Date;
 }
 
+/** Một chỗ sửa ở mục Trang: ô chữ (chuỗi) hoặc cả danh sách lặp (mảng dòng), chữ đang chạy và chữ mới. */
+export interface ChoSua {
+  id: string;
+  trang: string;
+  /** Nằm ở đâu, vd "Trang chủ › Banner". */
+  noi: string;
+  cu: string | DongDanhSach[];
+  moi: string | DongDanhSach[];
+  /** Cột của danh sách lặp (chỉ có khi là danh sách). */
+  cot?: CotDanhSach[];
+}
+
 export interface NhatKy {
   ai: string;
   viec: string;
   luc: Date;
+  /** Xuất bản ở mục Trang: từng chỗ đã đổi, để xem lại và khôi phục chữ cũ. */
+  chiTiet?: ChoSua[];
+  /** Xuất bản giải pháp, chính sách, thông tin chung: cả bản trước đó, để khôi phục. */
+  banCu?: { loai: string; slug: string; giaTri: unknown };
 }
 
-/** Kết quả trả về của mọi server action. */
-export type KetQua = { ok: true; thongBao?: string } | { ok: false; loi: string };
+/** Một dòng nhật ký trả ra trang quản trị: chi tiết lấy riêng khi bấm xem. */
+export type DongNhatKy = Omit<NhatKy, "chiTiet" | "banCu"> & { id: string; soChiTiet: number };
+
+/** Kết quả trả về của mọi server action. `trung`: chỗ này vừa được sửa ở nơi khác, chưa lưu để khỏi đè lên. */
+export type KetQua = { ok: true; thongBao?: string } | { ok: false; loi: string; trung?: true };
 
 /* ---------- Các mục làm theo bản xem trước (Khách liên hệ, Bài viết, Tuyển dụng, Thư viện ảnh, Thông tin chung) ---------- */
 
@@ -117,6 +136,9 @@ export interface YeuCauLuu {
   trangThai: TrangThaiYeuCau;
   phuTrach: string;
   ghiChu: string;
+  /** Lần lưu phần xử lý gần nhất, để hai người không đè lên nhau. */
+  suaBoi?: string;
+  suaLuc?: Date;
   /** Bằng chứng đồng ý xử lý dữ liệu cá nhân (docs/BACKEND.md mục 6.2). */
   dongY?: { luc: Date; phienBan: number };
   lichSu: DongLichSu[];
@@ -199,6 +221,9 @@ export interface HoSoLuu {
   trangThai: TrangThaiHoSo;
   phongVan?: { ngay: string; gio: string; nguoi: string[]; diaDiem: string };
   ketQua?: { diem?: string; nhanXet?: string; lyDo?: string };
+  /** Lần lưu phần xử lý gần nhất, để hai người không đè lên nhau. */
+  suaBoi?: string;
+  suaLuc?: Date;
   dongY?: { luc: Date; phienBan: number };
   lichSu: DongLichSu[];
   timKiem: string;
@@ -244,6 +269,8 @@ export interface PhongBanLuu {
   smtp?: { may: string; cong: number; baoMat: "ssl" | "starttls"; taiKhoan: string; coMatKhau: boolean };
   /** Mật khẩu SMTP đã mã hoá (AES-256-GCM, khoá ở biến SMTP_KHOA). Không bao giờ gửi ra trình duyệt. */
   smtpMatKhau?: string;
+  suaBoi?: string;
+  suaLuc?: Date;
 }
 
 /** Một lượt gửi ở cổng công khai (đếm giới hạn). Tự xoá sau 24 giờ. */

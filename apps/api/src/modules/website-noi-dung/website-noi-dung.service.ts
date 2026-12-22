@@ -1,6 +1,9 @@
-import type { ChuWeb, DanhSachWeb, DongDanhSach, TrangWeb } from "@kiosk-ai/shared/types";
-import { boDau, loiChuWeb } from "@kiosk-ai/shared/utils";
+import { ObjectId } from "mongodb";
+import type { ChoSua, ChuWeb, DanhSachWeb, DongDanhSach, TrangWeb } from "@kiosk-ai/shared/types";
+import { boDau, loiChuWeb, loiDanhSach } from "@kiosk-ai/shared/utils";
 import { bang } from "../website-chung/bang.js";
+import { suaNoiKhac } from "../website-chung/sua-noi-khac.js";
+import { khoiPhucBanGhi } from "../website-ban-ghi/website-ban-ghi.service.js";
 import { badRequest, notFound } from "../../lib/http.js";
 import { thoatRegex } from "../website-chung/truy-van.js";
 import { ghiNhatKy } from "../website-chung/nhat-ky.js";
@@ -69,15 +72,19 @@ export async function timChu(q: string): Promise<{ ds: KetQuaTim[]; tong: number
 
 /* ---------- Ô chữ ---------- */
 
-/** Lưu nháp một ô chữ. Giống chữ đang chạy thì bỏ nháp. Phải giữ đủ chỗ {…} như chữ gốc. */
-export async function luuChu(id: string, moi: string, ai: string): Promise<void> {
+/** Lưu nháp một ô chữ. Giống chữ đang chạy thì bỏ nháp. Phải giữ đủ chỗ {…} như chữ gốc. `nen`: chữ người dùng thấy lúc bắt đầu sửa. */
+export async function luuChu(id: string, moi: string, ai: string, nen?: string): Promise<void> {
   const b = bang();
-  const o = await b.chuWeb.findOne({ _id: id }, { projection: { goc: 1, giaTri: 1 } });
+  const o = await b.chuWeb.findOne({ _id: id }, { projection: { goc: 1, nhan: 1, giaTri: 1, banNhap: 1, suaBoi: 1 } });
   if (!o) throw notFound("Không thấy ô chữ này.");
-  const loi = loiChuWeb(o.goc, moi);
+  const loi = loiChuWeb(o.goc, moi, { nhan: o.nhan, dangChay: o.giaTri });
   if (loi) throw badRequest(loi);
+  const hienCo = o.banNhap ?? o.giaTri;
+  if (nen !== undefined && nen !== hienCo && moi !== hienCo) throw suaNoiKhac("Ô này", o.suaBoi);
   const banNhap = moi === o.giaTri ? null : moi;
-  await b.chuWeb.updateOne({ _id: id }, { $set: { banNhap, timKiem: boDau(`${o.giaTri} ${banNhap ?? ""}`), suaBoi: ai, suaLuc: new Date() } });
+  // Chỉ ghi khi ô còn đúng như lúc đọc: hai nơi lưu cùng một lúc thì nơi sau nhận câu báo.
+  const kq = await b.chuWeb.updateOne({ _id: id, giaTri: o.giaTri, banNhap: o.banNhap }, { $set: { banNhap, timKiem: boDau(`${o.giaTri} ${banNhap ?? ""}`), suaBoi: ai, suaLuc: new Date() } });
+  if (!kq.matchedCount) throw suaNoiKhac("Ô này", undefined);
 }
 
 /** Bỏ nháp một ô chữ, về chữ đang chạy. */
@@ -90,16 +97,23 @@ export async function hoanTacChu(id: string): Promise<void> {
 
 /* ---------- Danh sách lặp ---------- */
 
-/** Lưu nháp một danh sách lặp. Chỉ giữ đúng các cột của danh sách, mọi ô là chuỗi; không cho mục trống hết. */
-export async function luuDanhSach(id: string, dong: DongDanhSach[], ai: string): Promise<void> {
+/** Chỉ giữ đúng các cột của danh sách, mọi ô là chuỗi, khoá theo thứ tự cột (để so được hai bản). */
+const sachDong = (cot: DanhSachWeb["cot"], dong: DongDanhSach[]): DongDanhSach[] => dong.map((r) => Object.fromEntries(cot.map((c) => [c.k, typeof r[c.k] === "string" ? r[c.k] : ""])) as DongDanhSach);
+
+/** Lưu nháp một danh sách lặp: không rỗng, không có mục trống hết, đúng độ dài. `nen`: danh sách người dùng thấy lúc bắt đầu sửa. */
+export async function luuDanhSach(id: string, dong: DongDanhSach[], ai: string, nen?: DongDanhSach[]): Promise<void> {
   const b = bang();
-  const ds = await b.danhSachWeb.findOne({ _id: id }, { projection: { cot: 1, giaTri: 1 } });
+  const ds = await b.danhSachWeb.findOne({ _id: id }, { projection: { cot: 1, cotNhieuDong: 1, giaTri: 1, banNhap: 1, suaBoi: 1 } });
   if (!ds) throw notFound("Không thấy danh sách này.");
-  const sach = dong.map((r) => Object.fromEntries(ds.cot.map((c) => [c.k, typeof r[c.k] === "string" ? r[c.k] : ""])) as DongDanhSach);
-  const trong = sach.findIndex((r) => ds.cot.every((c) => !(r[c.k] ?? "").trim()));
-  if (trong >= 0) throw badRequest(`Mục ${trong + 1} đang trống hết. Điền hoặc xoá mục đó.`);
-  const banNhap = JSON.stringify(sach) === JSON.stringify(ds.giaTri) ? null : sach;
-  await b.danhSachWeb.updateOne({ _id: id }, { $set: { banNhap, suaBoi: ai, suaLuc: new Date() } });
+  const chuoi = (d: DongDanhSach[]) => JSON.stringify(sachDong(ds.cot, d));
+  const sach = sachDong(ds.cot, dong);
+  const loi = loiDanhSach(ds, sach);
+  if (loi) throw badRequest(loi);
+  const hienCo = chuoi(ds.banNhap ?? ds.giaTri);
+  if (nen && chuoi(nen) !== hienCo && JSON.stringify(sach) !== hienCo) throw suaNoiKhac("Danh sách này", ds.suaBoi);
+  const banNhap = JSON.stringify(sach) === chuoi(ds.giaTri) ? null : sach;
+  const kq = await b.danhSachWeb.updateOne({ _id: id, giaTri: ds.giaTri, banNhap: ds.banNhap }, { $set: { banNhap, suaBoi: ai, suaLuc: new Date() } });
+  if (!kq.matchedCount) throw suaNoiKhac("Danh sách này", undefined);
 }
 
 export async function hoanTacDanhSach(id: string): Promise<void> {
@@ -109,23 +123,99 @@ export async function hoanTacDanhSach(id: string): Promise<void> {
 
 /* ---------- Xuất bản, bỏ mọi nháp ---------- */
 
-/** Xuất bản mọi chỗ sửa ở Nội dung web. Còn ô chữ lỗi thì không xuất bản gì. Trả số chỗ đã xuất bản. */
-export async function xuatBanNoiDung(ai: string): Promise<number> {
+/** Mọi chỗ sửa chưa xuất bản, xếp theo thứ tự trang, phần trên web; kèm chữ đang chạy và chữ mới để người dùng xem trước khi xuất bản. */
+export async function choXuatBan(): Promise<ChoSua[]> {
   const b = bang();
-  const chu = await b.chuWeb.find({ banNhap: { $ne: null } }, { projection: { goc: 1, giaTri: 1, banNhap: 1 } }).toArray();
-  const loi = chu.filter((o) => o.banNhap !== null && loiChuWeb(o.goc, o.banNhap));
-  if (loi.length) throw badRequest(`${loi.length} ô chữ còn lỗi (ô có dòng đỏ). Sửa xong mới xuất bản được.`);
-  const ds = await b.danhSachWeb.find({ banNhap: { $ne: null } }, { projection: { giaTri: 1, banNhap: 1 } }).toArray();
-  const n = chu.length + ds.length;
-  if (!n) throw badRequest("Không có chỗ sửa nào để xuất bản.");
+  const [trang, chu, ds] = await Promise.all([
+    b.trangWeb.find({}, { projection: { ten: 1, thuTu: 1, "section.id": 1, "section.ten": 1 } }).sort({ thuTu: 1 }).toArray(),
+    b.chuWeb.find({ banNhap: { $ne: null } }, { projection: { trang: 1, section: 1, thuTu: 1, giaTri: 1, banNhap: 1 } }).sort({ thuTu: 1 }).toArray(),
+    b.danhSachWeb.find({ banNhap: { $ne: null } }, { projection: { trang: 1, section: 1, cot: 1, giaTri: 1, banNhap: 1 } }).toArray(),
+  ]);
+  return trang.flatMap((t) =>
+    t.section.flatMap((s) => {
+      const noi = `${t.ten} › ${s.ten}`;
+      const cua = (x: { trang: string; section: string }) => x.trang === t._id && x.section === s.id;
+      return [
+        ...chu.filter(cua).map((o): ChoSua => ({ id: o._id, trang: t._id, noi, cu: o.giaTri, moi: o.banNhap ?? o.giaTri })),
+        ...ds.filter(cua).map((d): ChoSua => ({ id: d._id, trang: t._id, noi: `${noi} (danh sách)`, cu: d.giaTri, moi: d.banNhap ?? d.giaTri, cot: d.cot })),
+      ];
+    }),
+  );
+}
+
+/** Xuất bản các chỗ sửa đã chọn. Còn chỗ lỗi trong số đó thì không xuất bản gì. Nhật ký giữ chữ cũ, chữ mới từng chỗ. Trả số chỗ đã xuất bản. */
+export async function xuatBanNoiDung(ids: string[], ai: string): Promise<number> {
+  const b = bang();
+  const chon = new Set(ids);
+  const cho = (await choXuatBan()).filter((c) => chon.has(c.id));
+  if (!cho.length) throw badRequest("Không có chỗ sửa nào để xuất bản.");
+  const daChon = { _id: { $in: cho.map((c) => c.id) } };
+  const [chu, ds] = await Promise.all([
+    b.chuWeb.find(daChon, { projection: { goc: 1, nhan: 1, giaTri: 1, banNhap: 1 } }).toArray(),
+    b.danhSachWeb.find(daChon, { projection: { cot: 1, cotNhieuDong: 1, giaTri: 1, banNhap: 1 } }).toArray(),
+  ]);
+  const loi = [
+    ...chu.map((o) => ({ id: o._id, loi: o.banNhap === null ? null : loiChuWeb(o.goc, o.banNhap, { nhan: o.nhan, dangChay: o.giaTri }) })),
+    ...ds.map((d) => ({ id: d._id, loi: d.banNhap === null ? null : loiDanhSach(d, d.banNhap) })),
+  ].filter((x) => x.loi);
+  if (loi.length) throw badRequest(`Còn ${loi.length} chỗ lỗi nên chưa xuất bản gì. ${cho.find((c) => c.id === loi[0]?.id)?.noi ?? ""}: ${loi[0]?.loi}`);
+
   const luc = new Date();
-  if (chu.length)
-    await b.chuWeb.bulkWrite(
-      chu.map((o) => ({ updateOne: { filter: { _id: o._id, banNhap: o.banNhap }, update: { $set: { giaTri: o.banNhap ?? o.giaTri, banNhap: null, timKiem: boDau(o.banNhap ?? o.giaTri), suaLuc: luc } } } })),
-    );
-  if (ds.length) await b.danhSachWeb.bulkWrite(ds.map((d) => ({ updateOne: { filter: { _id: d._id, banNhap: d.banNhap }, update: { $set: { giaTri: d.banNhap ?? d.giaTri, banNhap: null, suaLuc: luc } } } })));
-  await ghiNhatKy(ai, `xuất bản ${n} chỗ sửa ở mục Trang`);
-  return n;
+  // Điều kiện banNhap: chỗ vừa được sửa tiếp thì để lại bản nháp, không đưa lên thứ người dùng chưa xem.
+  const nhapDaXem = new Map(cho.map((c) => [c.id, c.moi]));
+  const xong = new Set<string>();
+  await Promise.all([
+    ...chu.map(async (o) => {
+      const moi = nhapDaXem.get(o._id);
+      if (typeof moi !== "string") return;
+      const kq = await b.chuWeb.updateOne({ _id: o._id, banNhap: moi }, { $set: { giaTri: moi, banNhap: null, timKiem: boDau(moi), suaLuc: luc } });
+      if (kq.modifiedCount) xong.add(o._id);
+    }),
+    ...ds.map(async (d) => {
+      const moi = nhapDaXem.get(d._id);
+      if (!Array.isArray(moi)) return;
+      const kq = await b.danhSachWeb.updateOne({ _id: d._id, banNhap: moi }, { $set: { giaTri: moi, banNhap: null, suaLuc: luc } });
+      if (kq.modifiedCount) xong.add(d._id);
+    }),
+  ]);
+  const daLen = cho.filter((c) => xong.has(c.id));
+  if (!daLen.length) throw badRequest("Các chỗ này vừa được sửa hoặc xuất bản ở nơi khác. Mở lại danh sách để xem.");
+  const tenTrang = [...new Set(daLen.map((c) => c.noi.split(" › ")[0]))].join(", ");
+  await ghiNhatKy(ai, `xuất bản ${daLen.length} chỗ sửa ở mục Trang (${tenTrang})`, daLen);
+  return daLen.length;
+}
+
+/**
+ * Đưa chữ cũ của một lần xuất bản về bản nháp để xem lại rồi xuất bản (không đổi web ngay).
+ * Chỗ đang có nháp khác, hoặc không còn trong web thì bỏ qua. Trả câu báo.
+ */
+export async function khoiPhuc(nhatKyId: string, ai: string): Promise<string> {
+  const b = bang();
+  const l = await b.nhatKy.findOne({ _id: new ObjectId(nhatKyId) }, { projection: { chiTiet: 1, banCu: 1 } });
+  if (l?.banCu) return khoiPhucBanGhi(l.banCu, ai);
+  if (!l?.chiTiet?.length) throw notFound("Lần này không lưu chữ cũ nên không khôi phục được.");
+  const luc = new Date();
+  let xong = 0;
+  let dangNhap = 0;
+  let boQua = 0;
+  for (const c of l.chiTiet) {
+    if (typeof c.cu === "string") {
+      const o = await b.chuWeb.findOne({ _id: c.id }, { projection: { goc: 1, giaTri: 1, banNhap: 1 } });
+      // Chữ cũ từng chạy trên web nên không xét lại độ dài.
+      if (!o || o.giaTri === c.cu || loiChuWeb(o.goc, c.cu, { dangChay: c.cu })) boQua++;
+      else if (o.banNhap !== null) dangNhap++;
+      else xong += (await b.chuWeb.updateOne({ _id: c.id, banNhap: null }, { $set: { banNhap: c.cu, timKiem: boDau(`${o.giaTri} ${c.cu}`), suaBoi: ai, suaLuc: luc } })).modifiedCount;
+    } else {
+      const d = await b.danhSachWeb.findOne({ _id: c.id }, { projection: { cot: 1, cotNhieuDong: 1, giaTri: 1, banNhap: 1 } });
+      if (!d || JSON.stringify(d.giaTri) === JSON.stringify(c.cu) || loiDanhSach(d, c.cu)) boQua++;
+      else if (d.banNhap !== null) dangNhap++;
+      else xong += (await b.danhSachWeb.updateOne({ _id: c.id, banNhap: null }, { $set: { banNhap: c.cu, suaBoi: ai, suaLuc: luc } })).modifiedCount;
+    }
+  }
+  const them = [dangNhap ? `${dangNhap} chỗ đang có bản nháp khác nên giữ nguyên` : "", boQua ? `${boQua} chỗ không cần hoặc không còn khôi phục được` : ""].filter(Boolean).join("; ");
+  if (!xong) throw badRequest(`Không khôi phục chỗ nào: ${them}.`);
+  await ghiNhatKy(ai, `đưa chữ cũ của ${xong} chỗ ở mục Trang về bản nháp`);
+  return `Đã đưa chữ cũ của ${xong} chỗ về bản nháp${them ? ` (${them})` : ""}. Vào mục Trang xem lại rồi xuất bản.`;
 }
 
 /** Bỏ mọi chỗ sửa chưa xuất bản ở Nội dung web (web giữ nguyên chữ đang chạy). Trả số chỗ đã bỏ. */

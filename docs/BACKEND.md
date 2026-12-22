@@ -62,12 +62,24 @@ web khách (lib/du-lieu.ts) ◀── backend gọi /api/lam-moi sau mỗi lần
 
 - **Xuất bản**: chữ, danh sách lặp, giải pháp, chính sách, thông tin chung sửa xong là nháp; bấm Xuất bản mới lên web. Chính sách mỗi lần xuất bản
   tăng phiên bản (bằng chứng đồng ý của khách trỏ tới số này). Bài viết: Nháp, Đã đăng, Ẩn, Đã xoá (xoá mềm, khôi phục được).
+- **Xuất bản ở mục Trang**: bấm Xuất bản thì mở hộp kê từng chỗ sửa (chữ cũ, chữ mới) theo trang, bỏ chọn được trang chưa muốn đưa lên; backend chỉ
+  xuất bản đúng các chỗ đã xem. Còn ô báo lỗi thì khoá nút. Nhật ký giữ chữ cũ, chữ mới từng chỗ, "Khôi phục chữ cũ" đưa về bản nháp để xem lại.
+- **Xuất bản giải pháp, chính sách, thông tin chung**: cũng mở hộp kê chỗ đã đổi trước khi đưa lên; nhật ký giữ cả bản cũ (`banCu`) để khôi phục về bản nháp.
+- **Hai nơi cùng sửa một chỗ** (tab khác, người khác): nơi lưu sau không ghi đè, được hỏi lấy bản kia hay giữ bản của mình (backend trả 409 `DA_SUA_NOI_KHAC`).
+  Áp dụng cho mọi form sửa: mục Trang so chữ lúc bắt đầu sửa; các form còn lại gửi kèm `nen` là lần sửa cuối (`suaLuc`), xem `website-chung/sua-noi-khac.ts`.
+  Form mới có lưu thì dùng `useTranhDe` (quản trị) và `kiemNen`, `conNguyen` (backend).
+- **Ô mang mã nội bộ** (biểu tượng, màu, mức độ, kênh) luôn là ô chọn có tên tiếng Việt; nhãn, danh sách chọn, luật kiểm ở `packages/shared/src/utils/ban-ghi.ts`.
+- **Độ dài ô chữ**: tối đa 2,5 lần chữ gốc (ít nhất 60 ký tự), một từ viết liền tối đa 50 ký tự; danh sách lặp từ 1 đến 30 mục
+  (`packages/shared/src/utils/chu-web.ts`, dùng chung cho trang quản trị và backend).
 - **Cách viết trong ô** (`docs/CHU-WEB.md`): `**chữ**` là phần tô màu, `{…}` là chỗ web tự điền (giữ đủ), `[[chữ]]` là số liệu chờ chốt
   (web tô vàng, trang chưa cho Google lập chỉ mục).
 - **Ẩn khỏi Google** (bài viết, vị trí tuyển dụng): vẫn xem được trên web, có `noindex`, không vào sitemap. Các bài, vị trí nạp lần đầu
   đang bật cờ này vì nội dung chưa biên tập xong.
 - **Vị trí tuyển dụng**: Đang tuyển, Tạm dừng, Đã đóng; tạm dừng, đóng thì bắt buộc lý do. Web chỉ hiện vị trí đang tuyển còn hạn nộp, tuyển gấp lên đầu.
+  Quá hạn nộp thì quản trị xếp nhóm riêng, form trên web không nhận hồ sơ. Đóng vị trí còn hồ sơ chưa có kết quả thì hỏi lại.
 - **Hồ sơ**: mở chi tiết là tự "Đã xem"; hẹn phỏng vấn cần ngày giờ và người phỏng vấn (chọn từ thành viên phòng ban); Không đạt cần lý do.
+  Lịch đặt mới hoặc dời phải là giờ sắp tới; điểm từ 0 đến 10; đã xem thì không về "Mới". Bỏ qua phỏng vấn hoặc đổi kết quả đã có thì hỏi lại, không chặn.
+  Nộp lại cùng vị trí (chung số điện thoại hoặc email) vẫn nhận, danh sách gắn nhãn "Nộp N lần", chi tiết có link sang các hồ sơ kia.
   CV chỉ tải qua backend (cần đăng nhập, ghi nhật ký).
 - **Dữ liệu cá nhân** (NĐ 13/2023, Luật Bảo vệ dữ liệu cá nhân 2026): số điện thoại khách, ứng viên luôn che, "Hiện số" ghi nhật ký;
   lưu bằng chứng đồng ý (lúc nào, phiên bản chính sách nào); số để lại để tư vấn không tự vào danh sách bản tin.

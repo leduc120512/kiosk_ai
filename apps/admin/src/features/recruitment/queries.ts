@@ -1,4 +1,4 @@
-import type { HoSoLuu, ViTriLuu } from "@kiosk-ai/shared/types";
+import type { HoSoLuu, TrangThaiHoSo, ViTriLuu } from "@kiosk-ai/shared/types";
 import { api, apiTrang, hoacNull, maDuong } from "@/lib/api";
 import type { Trang } from "@/lib/phan-trang";
 
@@ -17,7 +17,8 @@ export function dsViTri() {
 }
 
 export function motViTri(id: string) {
-  return hoacNull(api<ViTriLuu>(`/website/tuyen-dung/vi-tri/${maDuong(id)}`));
+  // chuaXong: số hồ sơ chưa có kết quả, để nhắc trước khi đóng vị trí.
+  return hoacNull(api<ViTriLuu & { chuaXong: number }>(`/website/tuyen-dung/vi-tri/${maDuong(id)}`));
 }
 
 /** Số cho các thẻ đầu trang Tuyển dụng (mọi hồ sơ, cả hồ sơ chung). */
@@ -25,14 +26,16 @@ export function demHoSo() {
   return api<{ tong: number; moi: number; phongVan: number }>("/website/tuyen-dung/dem");
 }
 
-export type DongHoSo = Omit<HoSoLuu, "lichSu" | "gioiThieu" | "timKiem">;
+/** `soTrung`: số hồ sơ khác cùng vị trí của cùng ứng viên (chung số điện thoại hoặc email). */
+export type DongHoSo = Omit<HoSoLuu, "lichSu" | "gioiThieu" | "timKiem"> & { soTrung: number };
+export type HoSoCungNguoi = { _id: string; viTri: string; luc: Date; trangThai: TrangThaiHoSo };
 
 export function dsHoSo(viTri: string, tt: string, q: string, trang: number): Promise<Trang<DongHoSo>> {
   return apiTrang<DongHoSo>("/website/tuyen-dung/ho-so", trang, { viTri, tt, q });
 }
 
 export function motHoSo(ma: string) {
-  return hoacNull(api<Omit<HoSoLuu, "timKiem">>(`/website/tuyen-dung/ho-so/${maDuong(ma)}`));
+  return hoacNull(api<Omit<HoSoLuu, "timKiem"> & { cungNguoi: HoSoCungNguoi[] }>(`/website/tuyen-dung/ho-so/${maDuong(ma)}`));
 }
 
 export type DongLich = Pick<HoSoLuu, "_id" | "hoTen" | "viTri" | "phongVan">;

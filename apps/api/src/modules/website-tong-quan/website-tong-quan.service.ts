@@ -1,7 +1,9 @@
+import { ObjectId } from "mongodb";
 import { CAU_HINH_SITE } from "@kiosk-ai/shared/data";
-import type { NhatKy } from "@kiosk-ai/shared/types";
+import type { ChoSua, DongNhatKy } from "@kiosk-ai/shared/types";
 import { demChoChot } from "@kiosk-ai/shared/utils";
 import { env } from "../../config/env.js";
+import { notFound } from "../../lib/http.js";
 import { bang } from "../website-chung/bang.js";
 
 /** Số đếm cho cột trái, đầu trang và Tổng quan. */
@@ -59,11 +61,29 @@ export async function khung(): Promise<{ tenMien: string; urlWeb: string; xuatBa
   return { tenMien: url.replace(/^https?:\/\//, ""), urlWeb: url, xuatBanCuoi: cuoi?.luc ?? null };
 }
 
+/** Dòng nhật ký gọn: chỉ đếm số chỗ đã đổi, không gửi kèm chữ cũ chữ mới. */
+const nhatKyGon = (skip: number, limit: number) =>
+  bang()
+    .nhatKy.aggregate<DongNhatKy>([
+      { $sort: { luc: -1 } },
+      { $skip: skip },
+      { $limit: limit },
+      { $project: { _id: 0, id: { $toString: "$_id" }, ai: 1, viec: 1, luc: 1, soChiTiet: { $size: { $ifNull: ["$chiTiet", []] } } } },
+    ])
+    .toArray();
+
+/** Từng chỗ đã đổi trong một lần xuất bản. */
+export async function chiTietNhatKy(id: string): Promise<ChoSua[]> {
+  const l = await bang().nhatKy.findOne({ _id: new ObjectId(id) }, { projection: { chiTiet: 1 } });
+  if (!l) throw notFound("Không còn dòng nhật ký này.");
+  return l.chiTiet ?? [];
+}
+
 /** Nhật ký, mới nhất trước, có phân trang. */
-export async function dsNhatKy(trang: { limit: number; offset: number }): Promise<{ ds: NhatKy[]; tong: number }> {
+export async function dsNhatKy(trang: { limit: number; offset: number }): Promise<{ ds: DongNhatKy[]; tong: number }> {
   const b = bang();
   const [ds, tong] = await Promise.all([
-    b.nhatKy.find({}, { projection: { _id: 0 } }).sort({ luc: -1 }).skip(trang.offset).limit(trang.limit).toArray(),
+    nhatKyGon(trang.offset, trang.limit),
     b.nhatKy.estimatedDocumentCount(),
   ]);
   return { ds, tong };
@@ -164,7 +184,7 @@ export async function tongQuan(soNgay: number) {
     b.baiViet.find({ trangThai: "nhap" }, { projection: { tieuDe: 1, chuDe: 1, tacGia: 1, anh: 1 } }).sort({ suaLuc: -1 }).limit(6).toArray(),
     b.yeuCau.find({ trangThai: "moi" }, { projection: { hoTen: 1, nhuCau: 1, luc: 1, nguon: 1 } }).sort({ luc: -1 }).limit(6).toArray(),
     bieuDo(soNgay),
-    b.nhatKy.find({}, { projection: { _id: 0 } }).sort({ luc: -1 }).limit(6).toArray(),
+    nhatKyGon(0, 6),
   ]);
   return {
     soDem: so,

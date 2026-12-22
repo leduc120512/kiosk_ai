@@ -108,11 +108,15 @@ export async function hanhDong(viec: () => Promise<string | void>): Promise<KetQ
     return thongBao ? { ok: true, thongBao } : { ok: true };
   } catch (e) {
     unstable_rethrow(e);
-    return { ok: false, loi: e instanceof LoiApi ? e.message : "Có lỗi, thử lại sau." };
+    const loi = e instanceof LoiApi ? e.message : "Có lỗi, thử lại sau.";
+    return laSuaNoiKhac(e) ? { ok: false, loi, trung: true } : { ok: false, loi };
   }
 }
 
-export type Loi = { ok: false; loi: string };
+/** Backend không ghi vì chỗ này vừa được sửa ở nơi khác (tab khác, người khác). */
+export const laSuaNoiKhac = (e: unknown) => e instanceof LoiApi && e.code === "DA_SUA_NOI_KHAC";
+
+export type Loi = { ok: false; loi: string; trung?: true };
 
 /** Như hanhDong nhưng trả thêm dữ liệu (số điện thoại, danh sách email, id bản ghi). */
 export async function layVe<T extends object>(viec: () => Promise<T>): Promise<({ ok: true } & T) | Loi> {
@@ -120,7 +124,8 @@ export async function layVe<T extends object>(viec: () => Promise<T>): Promise<(
     return { ok: true, ...(await viec()) };
   } catch (e) {
     unstable_rethrow(e);
-    return { ok: false, loi: e instanceof LoiApi ? e.message : "Có lỗi, thử lại sau." };
+    const loi = e instanceof LoiApi ? e.message : "Có lỗi, thử lại sau.";
+    return laSuaNoiKhac(e) ? { ok: false, loi, trung: true } : { ok: false, loi };
   }
 }
 

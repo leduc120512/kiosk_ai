@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { loiDanhSach } from "@kiosk-ai/shared/utils";
 import { hoanTacDanhSach, luuDanhSach } from "@/features/content/actions";
 import { ghiGoDo, xoaGoDo } from "@/features/content/go-do";
 import { baoVaoO, maDong, useBaoDanhSach } from "@/features/content/kho-sua";
 import type { CotDanhSach, DongDanhSach, KetQua } from "@/lib/kieu";
 import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
 import { HopXacNhan } from "@/components/common/HopThoai";
-import { useGhiChuaLuu } from "@/components/common/chua-luu";
+import { useGhiChuaLuu, useGhiLoi } from "@/components/common/chua-luu";
+import { goiAnToan } from "@/lib/goi-an-toan";
 import { NhanLuu } from "@/components/common/ThanhLuu";
 import { DongThongBao } from "@/components/common/ThongBao";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
@@ -31,6 +33,10 @@ export function SuaDanhSach({ ds }: { ds: DuLieuDanhSach }) {
   const [dong, datDong] = useState<DongDanhSach[]>(dangHien);
   const [hoi, datHoi] = useState(false);
   const [loi, datLoi] = useState("");
+  /** Mục đang hỏi xoá. */
+  const [hoiXoa, datHoiXoa] = useState<number | null>(null);
+  /** Danh sách vừa được sửa ở nơi khác: chờ người dùng chọn giữ bản nào. */
+  const [trung, datTrung] = useState(false);
   const chuCu = JSON.stringify(dangHien);
   const chuMoi = JSON.stringify(dong);
   const doi = chuMoi !== chuCu;
@@ -40,16 +46,29 @@ export function SuaDanhSach({ ds }: { ds: DuLieuDanhSach }) {
     datNen(chuCu);
     if (chuMoi === nen) datDong(dangHien);
   }
-  const luu = async (): Promise<KetQua> => {
-    const kq = await luuDanhSach(ds.id, dong);
-    datLoi(kq.ok ? "" : kq.loi);
+  // Bản lúc bắt đầu sửa: gửi kèm khi lưu để backend biết danh sách có bị sửa ở nơi khác không.
+  const luc = useRef(chuCu);
+  useEffect(() => {
+    if (!doi) luc.current = chuCu;
+  });
+  if (trung && !doi) datTrung(false);
+  const loiNhap = doi ? loiDanhSach(ds, dong) : null;
+  const luu = async (daChon = false): Promise<KetQua> => {
+    if (loiNhap) return { ok: false, loi: loiNhap };
+    if (trung && !daChon) return { ok: false, loi: "Danh sách vừa được sửa ở nơi khác, chọn giữ bản nào rồi lưu." };
+    const kq = await goiAnToan(() => luuDanhSach(ds.id, dong, JSON.parse(luc.current) as DongDanhSach[]));
+    if (kq.ok) luc.current = chuMoi;
+    const biTrung = !kq.ok && !!kq.trung;
+    datTrung(biTrung);
+    datLoi(kq.ok || biTrung ? "" : kq.loi);
     return kq;
   };
-  useGhiChuaLuu(`ds-${ds.id}`, doi, luu);
+  useGhiChuaLuu(`ds-${ds.id}`, doi, () => luu());
+  useGhiLoi(`ds-${ds.id}`, !!loiNhap || trung);
   useBaoDanhSach(ds.id, dong, doi);
   const daGhi = useRef(false);
   useEffect(() => {
-    if (doi) ghiGoDo(ds.id, chuMoi);
+    if (doi) ghiGoDo(ds.id, chuMoi, luc.current);
     else if (daGhi.current) xoaGoDo(ds.id);
     daGhi.current = doi;
   }, [ds.id, chuMoi, doi]);
@@ -64,6 +83,8 @@ export function SuaDanhSach({ ds }: { ds: DuLieuDanhSach }) {
   };
   const them = () => datDong([...dong, Object.fromEntries(ds.cot.map((c) => [c.k, ""]))]);
   const xoa = (i: number) => datDong(dong.filter((_, j) => j !== i));
+  // Mục còn trống thì xoá luôn, có chữ thì hỏi trước.
+  const bamXoa = (i: number) => (Object.values(dong[i] ?? {}).some((v) => v.trim()) ? datHoiXoa(i) : xoa(i));
 
   // Nhiều cột quá thì bảng phải kéo ngang: chuyển mỗi mục thành một khối có nhãn trên từng ô.
   const theoThe = ds.cot.reduce((t, c) => t + (dai(c.k) ? 18 : 9), 0) > 20;
@@ -83,7 +104,7 @@ export function SuaDanhSach({ ds }: { ds: DuLieuDanhSach }) {
       <button type="button" className={NUT_NHO} disabled={i === dong.length - 1} onClick={() => doiCho(i, i + 1)} aria-label={`Đưa mục ${i + 1} xuống`} title="Đưa xuống">
         <BieuTuong ten="down" className="h-3.5 w-3.5" />
       </button>
-      <button type="button" className={`${NUT_NHO} hover:text-loi`} onClick={() => xoa(i)} aria-label={`Xoá mục ${i + 1}`} title="Xoá mục">
+      <button type="button" className={`${NUT_NHO} hover:text-loi`} disabled={dong.length === 1} onClick={() => bamXoa(i)} aria-label={`Xoá mục ${i + 1}`} title={dong.length === 1 ? "Phải còn ít nhất 1 mục, xoá hết thì web trống khối này" : "Xoá mục"}>
         <BieuTuong ten="trash" className="h-4 w-4" />
       </button>
     </span>
@@ -103,8 +124,34 @@ export function SuaDanhSach({ ds }: { ds: DuLieuDanhSach }) {
           </button>
         ) : null}
       </div>
-      <DongThongBao tb={loi ? { loi: true, chu: loi } : null} className="border-b border-line bg-loi-nhat px-4 py-2" />
+      <DongThongBao tb={loiNhap || loi ? { loi: true, chu: loiNhap ?? loi } : null} className="border-b border-line bg-loi-nhat px-4 py-2" />
       <CanhBaoRoi khi={doi} />
+      {trung ? (
+        <div role="alert" className="border-b border-line bg-warn-nhat px-4 py-2.5 text-xs text-warn">
+          <p>Danh sách này vừa được sửa ở nơi khác (bản đó có {dangHien.length} mục), nên chưa lưu. Bạn giữ bản nào?</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" className={NUT_CONG_CU_NHO} onClick={() => datDong(dangHien)}>
+              Lấy bản đó
+            </button>
+            <button
+              type="button"
+              className={NUT_CONG_CU_NHO}
+              onClick={() => {
+                luc.current = chuCu;
+                datTrung(false);
+                void luu(true);
+              }}
+            >
+              Giữ bản của tôi
+            </button>
+          </div>
+        </div>
+      ) : null}
+      {hoiXoa !== null && dong[hoiXoa] ? (
+        <HopXacNhan tieuDe={`Xoá mục ${hoiXoa + 1}?`} nut="Xoá mục" nguy lam={async () => ({ ok: true })} dong={() => datHoiXoa(null)} sau={() => xoa(hoiXoa)}>
+          <p>“{tenMuc(dong[hoiXoa])}” sẽ không còn trong danh sách. Web chỉ đổi khi bạn xuất bản, trước đó vẫn bấm Hoàn tác được.</p>
+        </HopXacNhan>
+      ) : null}
       {hoi ? (
         <HopXacNhan tieuDe="Hoàn tác danh sách?" nut="Hoàn tác" nguy lam={() => hoanTacDanhSach(ds.id)} dong={() => datHoi(false)} sau={() => datDong(ds.giaTri)}>
           <p>Danh sách trở về như bản đang chạy trên web, bỏ mọi chỗ đã sửa trong danh sách này.</p>

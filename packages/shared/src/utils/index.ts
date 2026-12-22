@@ -11,3 +11,4 @@ export * from "./chu-web";
 export * from "./chong-spam";
 export * from "./website";
 export * from "./chu-chay";
+export * from "./ban-ghi";

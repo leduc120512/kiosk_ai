@@ -6,8 +6,9 @@ import { hoanTacChu, luuChu } from "@/features/content/actions";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
 import { coDinhDang, SoiChu } from "@/components/common/SoiChu";
 import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
-import { useGhiChuaLuu } from "@/components/common/chua-luu";
+import { useGhiChuaLuu, useGhiLoi } from "@/components/common/chua-luu";
 import { NhanLuu } from "@/components/common/ThanhLuu";
+import { NUT_CONG_CU_NHO } from "@/components/common/ui";
 import { ghiGoDo, xoaGoDo } from "@/features/content/go-do";
 import { baoVaoO, useBaoChu } from "@/features/content/kho-sua";
 import { goiAnToan } from "@/lib/goi-an-toan";
@@ -63,26 +64,33 @@ export function DongChu({ o, an = false }: { o: DuLieuOChu; an?: boolean }) {
   const [gt, datGt] = useState(dangHien);
   const [nen, datNen] = useState(dangHien);
   const [loiMay, datLoiMay] = useState<string | null>(null);
+  /** Ô vừa được sửa ở nơi khác: ngừng tự lưu, chờ người dùng chọn giữ chữ nào. */
+  const [trung, datTrung] = useState(false);
   const [dang, batDau] = useTransition();
   // Máy chủ trả chữ mới (vừa lưu, hoàn tác, người khác sửa): ô đang yên thì theo, ô đang gõ tiếp thì giữ chữ đang gõ.
   if (nen !== dangHien) {
     datNen(dangHien);
     if (gt === nen) datGt(dangHien);
   }
-  const loi = loiChuWeb(o.goc, gt) ?? loiMay;
+  const loi = loiChuWeb(o.goc, gt, { nhan: o.nhanKe, dangChay: o.giaTri }) ?? loiMay;
   const daSua = o.banNhap !== null;
   const nhieuDong = o.goc.includes("\n") || dangHien.includes("\n");
   const seo = kiemSeo(o.nhanKe, o.goc, gt);
   const chuaLuu = gt !== dangHien;
 
   const moiNhat = useRef(gt);
+  // Chữ lúc bắt đầu sửa: gửi kèm khi lưu để backend biết ô có bị sửa ở nơi khác trong lúc đang gõ không.
+  const luc = useRef(dangHien);
   useEffect(() => {
     moiNhat.current = gt;
+    if (!chuaLuu) luc.current = dangHien;
   });
+  if (trung && !chuaLuu) datTrung(false);
   // Rời ô, Ctrl+S và nút ở đầu trang có thể tới cùng lúc: dùng chung một lượt lưu, gõ thêm trong lúc lưu thì lưu tiếp.
   const dangChay = useRef<Promise<KetQua> | null>(null);
-  const luu = (): Promise<KetQua> => {
+  const luu = (daChon = false): Promise<KetQua> => {
     if (dangChay.current) return dangChay.current;
+    if (trung && !daChon) return Promise.resolve({ ok: false, loi: `${o.nhan}: vừa được sửa ở nơi khác, chọn giữ chữ nào rồi lưu.` });
     if (moiNhat.current === dangHien) return Promise.resolve({ ok: true });
     const p = new Promise<KetQua>((xong) =>
       batDau(async () => {
@@ -90,11 +98,14 @@ export function DongChu({ o, an = false }: { o: DuLieuOChu; an?: boolean }) {
         let daGui = dangHien;
         while (kq.ok && moiNhat.current !== daGui) {
           const chu = moiNhat.current;
-          const sai = loiChuWeb(o.goc, chu);
+          const sai = loiChuWeb(o.goc, chu, { nhan: o.nhanKe, dangChay: o.giaTri });
           if (sai) kq = { ok: false, loi: `${o.nhan}: ${sai}` };
           else {
-            kq = await goiAnToan(() => luuChu(o.id, chu));
-            datLoiMay(kq.ok ? null : kq.loi);
+            kq = await goiAnToan(() => luuChu(o.id, chu, luc.current));
+            if (kq.ok) luc.current = chu;
+            const biTrung = !kq.ok && !!kq.trung;
+            datTrung(biTrung);
+            datLoiMay(kq.ok || biTrung ? null : kq.loi);
           }
           daGui = chu;
         }
@@ -105,11 +116,12 @@ export function DongChu({ o, an = false }: { o: DuLieuOChu; an?: boolean }) {
     dangChay.current = p;
     return p;
   };
-  useGhiChuaLuu(`chu-${o.id}`, chuaLuu, luu);
+  useGhiChuaLuu(`chu-${o.id}`, chuaLuu, () => luu());
+  useGhiLoi(`chu-${o.id}`, !!loi || trung);
   useBaoChu(o.id, gt, chuaLuu);
   const daGhi = useRef(false);
   useEffect(() => {
-    if (chuaLuu) ghiGoDo(o.id, gt);
+    if (chuaLuu) ghiGoDo(o.id, gt, luc.current);
     else if (daGhi.current) xoaGoDo(o.id);
     daGhi.current = chuaLuu;
   }, [o.id, gt, chuaLuu]);
@@ -160,7 +172,7 @@ export function DongChu({ o, an = false }: { o: DuLieuOChu; an?: boolean }) {
             e.preventDefault();
             sangOSau(e.currentTarget);
           }}
-          aria-invalid={loi ? true : undefined}
+          aria-invalid={loi || trung ? true : undefined}
           aria-describedby={loi ? `loi-${o.id}` : undefined}
           className={`${O_NHAP_CHU} [field-sizing:content] ${loi ? "border-loi" : ""}`}
         />
@@ -171,6 +183,28 @@ export function DongChu({ o, an = false }: { o: DuLieuOChu; an?: boolean }) {
         <p id={`loi-${o.id}`} role="alert" className="pt-1 text-xs text-loi">
           {loi}
         </p>
+      ) : null}
+      {trung ? (
+        <div role="alert" className="mt-1.5 rounded-lg bg-warn-nhat px-3 py-2 text-xs text-warn">
+          <p>Ô này vừa được sửa ở nơi khác trong lúc bạn đang gõ, nên chưa lưu. Bản ở nơi khác:</p>
+          <p className="mt-0.5 font-medium break-words">“{dangHien}”</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" className={NUT_CONG_CU_NHO} onClick={() => datGt(dangHien)}>
+              Lấy bản đó
+            </button>
+            <button
+              type="button"
+              className={NUT_CONG_CU_NHO}
+              onClick={() => {
+                luc.current = dangHien;
+                datTrung(false);
+                void luu(true);
+              }}
+            >
+              Giữ chữ của tôi
+            </button>
+          </div>
+        </div>
       ) : null}
       {goiY ? <p className="pt-1 text-xs text-ink-3">{goiY}</p> : null}
       {coDinhDang(gt) ? (

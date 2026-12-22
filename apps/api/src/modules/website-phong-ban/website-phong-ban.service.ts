@@ -2,6 +2,7 @@ import type { PhongBanLuu } from "@kiosk-ai/shared/types";
 import { bang } from "../website-chung/bang.js";
 import { badRequest, notFound } from "../../lib/http.js";
 import { coKhoaMaHoa, maHoa } from "../website-chung/ma-hoa.js";
+import { conNguyen, kiemNen, suaNoiKhac } from "../website-chung/sua-noi-khac.js";
 import { ghiNhatKy } from "../website-chung/nhat-ky.js";
 
 /** Phòng ban trả ra giao diện: không bao giờ có mật khẩu SMTP (chỉ biết đã lưu hay chưa qua smtp.coMatKhau). */
@@ -34,6 +35,7 @@ export interface PhongBanGui {
   smtp: { may: string; cong: number; baoMat: "ssl" | "starttls"; taiKhoan: string } | null;
   /** Rỗng là giữ mật khẩu cũ (mật khẩu chỉ ghi, không bao giờ trả lại). */
   matKhauMoi: string;
+  nen?: string | undefined;
 }
 
 const CONG_SMTP = [25, 465, 587, 2525];
@@ -42,6 +44,7 @@ export async function luuPhongBan(id: string, g: PhongBanGui, ai: string): Promi
   const b = bang();
   const cu = await b.phongBan.findOne({ _id: id });
   if (!cu) throw notFound("Không thấy phòng ban này.");
+  kiemNen(`Phòng “${cu.ten}”`, cu, g.nen);
   const ten = g.ten.trim();
   if (!ten) throw badRequest("Cần tên phòng ban.");
   const email = g.email.trim().toLowerCase();
@@ -52,7 +55,7 @@ export async function luuPhongBan(id: string, g: PhongBanGui, ai: string): Promi
   if (thanhVien.some((n) => n.length > 80)) throw badRequest("Tên thành viên dài quá 80 ký tự.");
   if (thanhVien.length > 100) throw badRequest("Mỗi phòng tối đa 100 thành viên.");
 
-  const set: Partial<PhongBanLuu> = { ten, email, thanhVien };
+  const set: Partial<PhongBanLuu> = { ten, email, thanhVien, suaBoi: ai, suaLuc: new Date() };
   const viec: string[] = [];
   const truocTv = cu.thanhVien ?? [];
   const them = thanhVien.filter((n) => !truocTv.includes(n));
@@ -87,7 +90,8 @@ export async function luuPhongBan(id: string, g: PhongBanGui, ai: string): Promi
   }
 
   // Cấu hình (không phải dữ liệu nghiệp vụ của khách): bỏ SMTP là gỡ hẳn tài khoản, mật khẩu cũ không giữ lại.
-  await b.phongBan.updateOne({ _id: id }, !g.smtp ? { $set: set, $unset: { smtp: "", smtpMatKhau: "" } } : boMatKhauCu ? { $set: set, $unset: { smtpMatKhau: "" } } : { $set: set });
+  const kq = await b.phongBan.updateOne({ _id: id, ...conNguyen(cu) }, !g.smtp ? { $set: set, $unset: { smtp: "", smtpMatKhau: "" } } : boMatKhauCu ? { $set: set, $unset: { smtpMatKhau: "" } } : { $set: set });
+  if (!kq.matchedCount) throw suaNoiKhac(`Phòng “${cu.ten}”`, undefined);
   await ghiNhatKy(ai, `sửa phòng ban “${ten}”${viec.length ? ` (${viec.join("; ")})` : ""}`);
   return "Đã lưu phòng ban.";
 }

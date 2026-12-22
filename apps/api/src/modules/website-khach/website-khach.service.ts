@@ -4,8 +4,9 @@ import { bang } from "../website-chung/bang.js";
 import { demChan } from "../website-chung/chong-spam.js";
 import { cheSo } from "../website-chung/du-lieu-ca-nhan.js";
 import { badRequest, notFound } from "../../lib/http.js";
+import { conNguyen, kiemNen, suaNoiKhac } from "../website-chung/sua-noi-khac.js";
 import { ghiNhatKy } from "../website-chung/nhat-ky.js";
-import { thoatRegex } from "../website-chung/truy-van.js";
+import { mauTim } from "../website-chung/truy-van.js";
 import { nguoiNhanViec } from "../website-phong-ban/website-phong-ban.service.js";
 
 /*
@@ -34,7 +35,7 @@ export async function dsYeuCau(loc: { tt: TrangThaiYeuCau | undefined; q: string
   const dk: Record<string, unknown> = {};
   if (loc.tt) dk.trangThai = loc.tt;
   const t = boDau(loc.q);
-  if (t) dk.timKiem = { $regex: thoatRegex(t) };
+  if (t) dk.timKiem = { $regex: mauTim(t) };
   const [ds, tong] = await Promise.all([
     b.yeuCau
       .find(dk, { projection: { lichSu: 0, ghiChu: 0, moTa: 0, timKiem: 0 } })
@@ -72,12 +73,14 @@ export interface XuLyYeuCau {
   trangThai: TrangThaiYeuCau;
   phuTrach: string;
   ghiChu: string;
+  nen?: string | undefined;
 }
 
 export async function luuYeuCau(ma: string, moi: XuLyYeuCau, ai: string): Promise<string> {
   const b = bang();
-  const y = await b.yeuCau.findOne({ _id: ma }, { projection: { trangThai: 1, phuTrach: 1, ghiChu: 1 } });
+  const y = await b.yeuCau.findOne({ _id: ma }, { projection: { trangThai: 1, phuTrach: 1, ghiChu: 1, suaLuc: 1, suaBoi: 1 } });
   if (!y) throw notFound("Không còn yêu cầu này.");
+  kiemNen("Yêu cầu này", y, moi.nen);
   const phuTrach = moi.phuTrach.trim();
   // Người phụ trách phải là thành viên một phòng ban; giữ nguyên người cũ thì vẫn cho (dù đã rời phòng).
   if (phuTrach && phuTrach !== y.phuTrach && !(await nguoiNhanViec()).includes(phuTrach))
@@ -99,7 +102,8 @@ export async function luuYeuCau(ma: string, moi: XuLyYeuCau, ai: string): Promis
     doi.push("ghi chú");
   }
   if (!doi.length) return "Không có thay đổi.";
-  await b.yeuCau.updateOne({ _id: ma }, { $set: { trangThai: moi.trangThai, phuTrach, ghiChu }, $push: { lichSu: { $each: lichSu } } });
+  const kq = await b.yeuCau.updateOne({ _id: ma, ...conNguyen(y) }, { $set: { trangThai: moi.trangThai, phuTrach, ghiChu, suaBoi: ai, suaLuc: luc }, $push: { lichSu: { $each: lichSu } } });
+  if (!kq.matchedCount) throw suaNoiKhac("Yêu cầu này", undefined);
   await ghiNhatKy(ai, `sửa yêu cầu ${ma}: ${doi.join(", ")}`);
   return `Đã lưu ${doi.join(", ")}.`;
 }

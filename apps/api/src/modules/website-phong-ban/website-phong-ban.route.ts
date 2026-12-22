@@ -3,6 +3,7 @@ import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 import { paginated } from "../../lib/http.js";
 import { trangQuery } from "../website-chung/truy-van.js";
+import { nenSchema } from "../website-chung/sua-noi-khac.js";
 import { tenNguoi } from "../website-chung/nguoi-thao-tac.js";
 import { dsPhongBan, luuPhongBan, nguoiNhanViec, trangThaiMaHoa } from "./website-phong-ban.service.js";
 
@@ -21,6 +22,7 @@ const luuSchema = z.object({
     })
     .nullable(),
   matKhauMoi: z.string().max(500).default(""),
+  nen: nenSchema,
 });
 
 /** Phòng ban nhận yêu cầu, thành viên (người nhận việc), tài khoản gửi thư SMTP (mật khẩu chỉ ghi). */

@@ -1,7 +1,7 @@
-import { OTimCongCu } from "@/components/layout/Bang";
 import { DauTrang, ThanTrang } from "@/components/layout/DauTrang";
 import { LoiKetNoi, loiCua } from "@/components/common/LoiKetNoi";
 import { DanhSachTrang } from "@/features/content/components/DanhSachTrang";
+import { TimTrenWeb } from "@/features/content/components/TimTrenWeb";
 import { ThanhXuatBan } from "@/features/content/components/ThanhXuatBan";
 import { dsTrang, type TrangTomTat } from "@/features/content/queries";
 
@@ -21,7 +21,7 @@ export default async function KhungNoiDung({ children }: { children: React.React
       <ThanTrang>
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 sm:grid-cols-[16rem_minmax(0,1fr)]">
           <aside className="space-y-3 sm:sticky sm:top-20">
-            <OTimCongCu action="/noi-dung" giaTri="" goiY="Tìm chữ trên toàn web" rong="" />
+            <TimTrenWeb />
             <div className="overflow-hidden rounded-xl bg-the shadow-the">
               <p className="border-b border-line px-4 py-3 text-[0.6875rem] font-semibold tracking-wide text-ink-3 uppercase">Trang trên web</p>
               {ds.length ? <DanhSachTrang ds={ds} /> : <p className="p-4 text-sm text-ink-3">Chưa có dữ liệu. Vào Bảng tin để nạp.</p>}

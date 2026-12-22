@@ -17,6 +17,7 @@ import { VaoDauTrang } from "@/components/layout/VaoDauTrang";
 import { ThanhLuu } from "@/components/common/ThanhLuu";
 import { NHAN_O, NUT_CHINH, O_NHAP, THE } from "@/components/common/ui";
 import { XemGoogle } from "@/components/common/XemGoogle";
+import { useTranhDe } from "@/components/common/tranh-de";
 import { goiAnToan } from "@/lib/goi-an-toan";
 
 /** Tiêu đề nhóm nhỏ trong cột thông tin. */
@@ -108,6 +109,7 @@ export function SuaBai({
   trangThai,
   ngayDang,
   suaLuc,
+  nen,
   dsAnh,
   urlWeb,
 }: {
@@ -116,6 +118,8 @@ export function SuaBai({
   trangThai: TrangThaiBai;
   ngayDang: string;
   suaLuc: string;
+  /** Mốc lần sửa cuối (mocSua). */
+  nen: string;
   dsAnh: AnhChon[];
   urlWeb: string;
 }) {
@@ -128,13 +132,18 @@ export function SuaBai({
   const doi = JSON.stringify(b) !== JSON.stringify(dau);
   const dat = <K extends keyof BaiGui>(k: K, v: BaiGui[K]) => datB((x) => ({ ...x, [k]: v, ...(k === "tieuDe" && tuSlug ? { slug: taoSlug(String(v)) } : {}) }));
 
+  const { tranh, hop } = useTranhDe();
   const luu = (dangBai: boolean) =>
     batDau(async () => {
-      const kq = await goiAnToan(() => luuBai(slugCu, b, dangBai));
-      if (!kq.ok) return baoNoi(kq.loi, true);
-      baoNoi(kq.thongBao);
-      if (kq.id !== slugCu) r.replace(`/bai-viet/${kq.id}`);
-      else r.refresh();
+      const kq = await tranh(async (luuDe) => {
+        const x = await luuBai(slugCu, b, dangBai, luuDe ? undefined : nen);
+        if (!x.ok) return x;
+        if (x.id !== slugCu) r.replace(`/bai-viet/${x.id}`);
+        else r.refresh();
+        return { ok: true, thongBao: x.thongBao };
+      });
+      if (!kq.ok) baoNoi(kq.loi, true);
+      else if (kq.thongBao) baoNoi(kq.thongBao);
     });
   const khoiPhuc = () =>
     batDau(async () => {
@@ -156,6 +165,7 @@ export function SuaBai({
   return (
     <div className="space-y-4">
       <CanhBaoRoi khi={doi && !daXoa && !dang} />
+      {hop}
       {daXoa ? (
         <VaoDauTrang>
           <button type="button" className={NUT_CHINH} disabled={dang} onClick={khoiPhuc}>
@@ -184,7 +194,8 @@ export function SuaBai({
         </HopXacNhan>
       ) : null}
 
-      <fieldset disabled={daXoa} className="grid min-w-0 items-start gap-4 sm:grid-cols-[minmax(0,1fr)_20rem]">
+      {/* Khoá trong lúc lưu: lưu xong form dựng lại theo bản mới, chữ gõ xen vào sẽ mất. */}
+      <fieldset disabled={daXoa || dang} className="grid min-w-0 items-start gap-4 sm:grid-cols-[minmax(0,1fr)_20rem]">
         {/* Trái: phần soạn */}
         <div className="min-w-0 space-y-4">
           <section className={`${THE} space-y-4 p-5`}>

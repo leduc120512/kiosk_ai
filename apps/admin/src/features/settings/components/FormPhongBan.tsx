@@ -6,6 +6,7 @@ import { CongTac } from "@/features/records/components/TruongDuLieu";
 import { NHAN, oDai, oNhap } from "@/features/records/o-sua";
 import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
 import { luuHetChuaLuu, useGhiChuaLuu, useSoChuaLuu } from "@/components/common/chua-luu";
+import { useTranhDe } from "@/components/common/tranh-de";
 import { TabDangMo } from "@/components/common/tab-dang-mo";
 import { NhanLuu, ThanhLuu } from "@/components/common/ThanhLuu";
 import { DongThongBao, useHanhDong } from "@/components/common/ThongBao";
@@ -26,6 +27,8 @@ interface PhongBan {
   thanhVien: string[];
   smtp: Smtp | null;
   coMatKhau: boolean;
+  /** Mốc lần sửa cuối (mocSua). */
+  nen: string;
 }
 
 /** Các phòng ban, một nút Lưu chung ở đầu trang (lưu mọi phòng đang sửa). Dữ liệu nội bộ, không hiện trên web nên không có bản nháp. */
@@ -37,9 +40,12 @@ export function DsPhongBan({ ds, coKhoa }: { ds: PhongBan[]; coKhoa: boolean }) 
     <div className="space-y-4">
       <CanhBaoRoi khi={soSua > 0 && !dang} />
       {dangMo ? <ThanhLuu tt={soSua ? "chua-luu" : null} dang={dang} luu={{ lam: () => chay(() => luuHetChuaLuu("Đã lưu phòng ban.")), tat: !soSua }} /> : null}
-      {ds.map((p) => (
-        <FormPhongBan key={JSON.stringify(p)} {...p} coKhoa={coKhoa} />
-      ))}
+      {/* Khoá trong lúc lưu: lưu xong form dựng lại theo bản mới, chữ gõ xen vào sẽ mất. */}
+      <fieldset disabled={dang} className="min-w-0 space-y-4">
+        {ds.map((p) => (
+          <FormPhongBan key={JSON.stringify(p)} {...p} coKhoa={coKhoa} />
+        ))}
+      </fieldset>
     </div>
   );
 }
@@ -56,6 +62,7 @@ function FormPhongBan({
   thanhVien,
   smtp,
   coMatKhau,
+  nen,
   coKhoa,
 }: PhongBan & { coKhoa: boolean }) {
   const [v, datV] = useState({ ten, email, thanhVien: thanhVien.join("\n") });
@@ -64,8 +71,9 @@ function FormPhongBan({
   const [loi, datLoi] = useState("");
   const soNguoi = v.thanhVien.split("\n").filter((x) => x.trim()).length;
   const doi = v.ten !== ten || v.email !== email || v.thanhVien !== thanhVien.join("\n") || JSON.stringify(s) !== JSON.stringify(smtp) || mk !== "";
+  const { tranh, hop } = useTranhDe();
   const luu = async (): Promise<KetQua> => {
-    const kq = await luuPhongBan({ id, ten: v.ten, email: v.email, thanhVien: v.thanhVien.split("\n"), smtp: s, matKhauMoi: mk });
+    const kq = await tranh((luuDe) => luuPhongBan({ id, ten: v.ten, email: v.email, thanhVien: v.thanhVien.split("\n"), smtp: s, matKhauMoi: mk, nen: luuDe ? undefined : nen }));
     datLoi(kq.ok ? "" : kq.loi);
     if (kq.ok) datMk("");
     return kq;
@@ -74,6 +82,7 @@ function FormPhongBan({
   const o = oNhap(false);
   return (
     <section className={`overflow-hidden ${THE}`}>
+      {hop}
       <header className="flex flex-wrap items-center gap-3 border-b border-line px-5 py-4">
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold text-ink">{v.ten || "Phòng ban chưa đặt tên"}</h3>

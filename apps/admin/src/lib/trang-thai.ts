@@ -67,9 +67,4 @@ export const TT_BAI: Record<TrangThaiBai, NhanTrangThai> = {
 // Hằng số, hàm dùng chung với backend: ở gói shared.
 export { CHU_DE_BAI, chuTim, KHOA_BIEU_TUONG, MAU_BIA, PHONG_BAN_THEO_NHU_CAU, taoSlug } from "@kiosk-ai/shared/utils";
 
-/** Tên tiếng Việt của biểu tượng trong ô chọn (khoá trong dữ liệu là chữ không dấu). */
-export const TEN_BIEU_TUONG: Record<(typeof KHOA_BIEU_TUONG)[number], string> = {
-  benhvien: "Bệnh viện", nganhang: "Ngân hàng", hanhchinh: "Hành chính", banle: "Bán lẻ", giaoduc: "Giáo dục", sanxuat: "Sản xuất", chat: "Trò chuyện", kenh: "Kênh",
-  kiosk: "Kiosk", chungtu: "Chứng từ", agent: "Trợ lý AI", dulieu: "Dữ liệu", khien: "Khiên bảo vệ", bieudo: "Biểu đồ", mat: "Con mắt", lop: "Lớp xếp chồng", ma: "Mã lập trình", nguoi: "Người",
-  tainghe: "Tai nghe", sach: "Sách", vi: "Ví tiền", dongho: "Đồng hồ", tim: "Trái tim", tenlua: "Tên lửa", vong: "Mũi tên vòng", phichcam: "Phích cắm", lich: "Lịch", sao: "Ngôi sao", khoa: "Khoá", danhsach: "Danh sách", qua: "Hộp quà",
-};
+export { TEN_BIEU_TUONG } from "@kiosk-ai/shared/utils";

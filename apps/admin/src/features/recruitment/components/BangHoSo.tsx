@@ -3,6 +3,7 @@ import { ngayGio } from "@/lib/dinh-dang";
 import type { DongHoSo } from "@/features/recruitment/queries";
 import { ngayPhongVan, TT_HO_SO } from "@/lib/trang-thai";
 import { NhanTrangThai } from "@/components/common/NhanTrangThai";
+import { VienCham } from "./ChiTiet";
 import { Bang, COT_PHU, DONG, TD } from "@/components/layout/Bang";
 
 /**
@@ -25,6 +26,11 @@ export function BangHoSo({ ds, tenViTri, trong }: { ds: DongHoSo[]; tenViTri?: M
                 <span className="tabular-nums">{h._id}</span>
                 <span className="hidden sm:inline"> · {h.email}</span>
               </p>
+              {h.soTrung ? (
+                <p className="mt-1" title="Cùng số điện thoại hoặc email, cùng vị trí">
+                  <VienCham chu={`Nộp ${h.soTrung + 1} lần`} mau="warn" />
+                </p>
+              ) : null}
               <p className="mt-1 text-xs text-ink-2 sm:hidden">
                 {viTri ? `${viTri} · ` : ""}
                 <span className="tabular-nums">{ngayGio(h.luc)}</span>

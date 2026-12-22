@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { TheBang, TieuDeThe } from "@/components/layout/Bang";
 import { DongChu } from "@/features/content/components/OChu";
 import { dsTrang, timChu } from "@/features/content/queries";
-import { oChoClient } from "@/features/content/sang-client";
+import { nhanKhongTrung, oChoClient } from "@/features/content/sang-client";
 import { qt } from "@/lib/duong-goc";
 
 export const metadata = { title: "Trang" };
@@ -27,8 +27,8 @@ export default async function NoiDung({ searchParams }: { searchParams: Promise<
               {k.tenTrang} <span className="text-ink-3">›</span> <b className="font-semibold text-ink">{k.tenSection}</b>
             </a>
           </h3>
-          {k.o.map((o) => (
-            <DongChu key={o._id} o={oChoClient(o, o.thuTu + 1)} />
+          {nhanKhongTrung(k.o.map((o) => oChoClient(o, o.thuTu + 1))).map((o) => (
+            <DongChu key={o.id} o={o} />
           ))}
         </section>
       ))}

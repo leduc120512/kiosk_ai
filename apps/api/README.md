@@ -163,7 +163,7 @@ Web làm mới mọi trang ngay, không chờ hết nhịp ISR. Máy dev bỏ tr
 | `web_kho_cv` | mã hồ sơ `HS-...` | Tệp CV (`du`, nhị phân), `duoi`, `luc`. Không có đường công khai |
 | `web_phong_ban` | id | Tên, email nhận thư báo, `thanhVien` (người nhận việc), `smtp` (không có mật khẩu), `smtpMatKhau` (AES-256-GCM, không bao giờ trả ra API) |
 | `web_luot_gui`, `web_chan_spam`, `web_bo_dem` | | Đếm lượt gửi (tự xoá 24 giờ), lần bị chặn (tự xoá 30 ngày), bộ đếm mã theo ngày |
-| `web_nhat_ky` | | `ai`, `viec`, `luc` |
+| `web_nhat_ky` | | `ai`, `viec`, `luc`, `chiTiet` (xuất bản ở mục Trang: từng chỗ đã đổi, chữ cũ, chữ mới), `banCu` (xuất bản giải pháp, chính sách, thông tin chung: cả bản trước đó) |
 | `web_nguoi_dung` | mã ngẫu nhiên | `taiKhoan` (duy nhất trong tài khoản chưa xoá), `hoTen`, `matKhauBam` (scrypt, không bao giờ trả ra API), `trangThai` (hoat-dong, da-khoa), `phaiDoiMatKhau`, `dangNhapLuc`, `daXoa`, `xoaLuc` |
 | `web_phien` | mã phiên (claim `sid`) | `nguoiDungId`, `taoLuc`, `hetHan` (tự xoá khi hết hạn) |
 

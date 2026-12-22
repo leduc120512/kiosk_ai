@@ -3,6 +3,7 @@ import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 import { paginated } from "../../lib/http.js";
 import { chuTimQuery, trangQuery } from "../website-chung/truy-van.js";
+import { nenSchema } from "../website-chung/sua-noi-khac.js";
 import { tenNguoi } from "../website-chung/nguoi-thao-tac.js";
 import { demLienHe, dsNhanTin, dsYeuCau, huyNhanTin, layEmailNhanTin, laySoYeuCau, luuYeuCau, motYeuCau, thongKeChan, TT_YEU_CAU } from "./website-khach.service.js";
 
@@ -12,6 +13,7 @@ const xuLySchema = z.object({
   trangThai: z.enum(TT_YEU_CAU, { error: "Trạng thái không đúng." }),
   phuTrach: z.string().max(120),
   ghiChu: z.string().max(1000, "Ghi chú tối đa 1000 ký tự."),
+  nen: nenSchema,
 });
 
 /** Khách liên hệ: yêu cầu tư vấn, đăng ký nhận tin, thống kê chặn spam. Mọi đường cần đăng nhập. */

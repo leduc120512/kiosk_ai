@@ -30,7 +30,7 @@ export default async function TrangNoiDung({ params, searchParams }: Props) {
       chan={
         <p className="text-xs leading-relaxed text-ink-3">
           Cách viết: <b className="text-ink-2">**chữ**</b> là phần tô màu trên web · <b className="text-ink-2">{"{…}"}</b> là chỗ web tự điền số liệu (giữ nguyên) ·{" "}
-          <b className="text-ink-2">[[chữ]]</b> là số liệu tạm chờ chốt. Rời ô là tự lưu nháp (hoặc Ctrl + S), Enter sang ô kế tiếp; bấm <b className="text-ink-2">Xuất bản</b> thì mọi trang có chỗ sửa mới lên web.
+          <b className="text-ink-2">[[chữ]]</b> là số liệu tạm chờ chốt. Rời ô là tự lưu nháp (hoặc Ctrl + S), Enter sang ô kế tiếp; bấm <b className="text-ink-2">Xuất bản</b> để xem lại các chỗ sửa rồi mới đưa lên web.
         </p>
       }
     >

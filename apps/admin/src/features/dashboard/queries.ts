@@ -1,5 +1,5 @@
 import { cache } from "react";
-import type { BaiVietLuu, NhatKy, YeuCauLuu } from "@/lib/kieu";
+import type { BaiVietLuu, DongNhatKy, YeuCauLuu } from "@/lib/kieu";
 import { api, apiTrang } from "@/lib/api";
 
 /** Đọc số liệu Bảng tin, thẻ trạng thái website, nhật ký qua backend (chỉ chạy ở máy chủ Next). */
@@ -34,12 +34,12 @@ export async function thongTinWeb(): Promise<{ tenMien: string; urlWeb: string }
 }
 
 /** Vài dòng nhật ký mới nhất. */
-export async function nhatKy(soDong: number): Promise<NhatKy[]> {
-  return api<NhatKy[]>("/website/nhat-ky", { query: { limit: soDong } });
+export async function nhatKy(soDong: number): Promise<DongNhatKy[]> {
+  return api<DongNhatKy[]>("/website/nhat-ky", { query: { limit: soDong } });
 }
 
 export async function nhatKyTrang(trang: number) {
-  return apiTrang<NhatKy>("/website/nhat-ky", trang);
+  return apiTrang<DongNhatKy>("/website/nhat-ky", trang);
 }
 
 export interface DongNhap {
@@ -67,7 +67,7 @@ interface TongQuanApi {
     hoSoTheoViTri: { ten: string; n: number }[];
     hoSoTheoTrangThai: Dem;
   };
-  nhatKy: NhatKy[];
+  nhatKy: DongNhatKy[];
 }
 
 /**

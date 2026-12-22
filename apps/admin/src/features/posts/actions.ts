@@ -2,8 +2,7 @@
 
 import type { Video } from "@kiosk-ai/shared/types";
 import { revalidatePath } from "next/cache";
-import { unstable_rethrow } from "next/navigation";
-import { api, hanhDong, LoiApi, maDuong } from "@/lib/api";
+import { api, hanhDong, layVe, maDuong, type Loi } from "@/lib/api";
 import type { KetQua } from "@/lib/kieu";
 
 /*
@@ -30,17 +29,14 @@ export interface BaiGui {
   tacGia: string;
 }
 
-/** Lưu bài. `idBai` null là bài mới (id giữ cố định, đổi đường dẫn chỉ đổi trường slug, không xoá bản ghi). `dang`: true là đăng (hoặc cập nhật bài đang đăng), false là lưu nháp. */
-export async function luuBai(idBai: string | null, g: BaiGui, dang: boolean): Promise<{ ok: true; id: string; thongBao: string } | { ok: false; loi: string }> {
-  try {
-    const than = { bai: g, dang };
+/** Lưu bài. `idBai` null là bài mới (id giữ cố định, đổi đường dẫn chỉ đổi trường slug, không xoá bản ghi). `dang`: true là đăng (hoặc cập nhật bài đang đăng), false là lưu nháp. `nen`: mốc lần sửa cuối của bản đang mở (mocSua), bỏ trống là lưu đè. */
+export async function luuBai(idBai: string | null, g: BaiGui, dang: boolean, nen?: string): Promise<{ ok: true; id: string; thongBao: string } | Loi> {
+  return layVe(async () => {
+    const than = { bai: g, dang, nen };
     const { id } = idBai ? await api<{ id: string }>(`/website/bai-viet/${maDuong(idBai)}`, { method: "PUT", body: than }) : await api<{ id: string }>("/website/bai-viet", { body: than });
     revalidatePath("/", "layout");
-    return { ok: true, id, thongBao: dang ? "Đã xuất bản, web đã cập nhật." : "Đã lưu nháp." };
-  } catch (e) {
-    unstable_rethrow(e);
-    return { ok: false, loi: e instanceof LoiApi ? e.message : "Có lỗi, thử lại sau." };
-  }
+    return { id, thongBao: dang ? "Đã xuất bản, web đã cập nhật." : "Đã lưu nháp." };
+  });
 }
 
 export type ViecBai = "dang" | "an" | "xoa" | "khoi-phuc";

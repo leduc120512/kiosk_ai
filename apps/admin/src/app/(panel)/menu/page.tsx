@@ -1,3 +1,4 @@
+import { mocSua } from "@/lib/moc-sua";
 import Link from "next/link";
 import type { GiaTri } from "@/features/records/components/TruongDuLieu";
 import { SuaBanGhi, type NhomTruong } from "@/features/records/components/SuaBanGhi";
@@ -54,7 +55,7 @@ export default async function Menu() {
               </Link>
               .
             </MoTaTrang>
-            <SuaBanGhi loai="cau-hinh" slug="site" giaTri={ch.giaTri as unknown as GiaTri} banNhap={ch.banNhap as unknown as GiaTri | null} nhom={NHOM} boCuc="tab" />
+            <SuaBanGhi loai="cau-hinh" slug="site" giaTri={ch.giaTri as unknown as GiaTri} banNhap={ch.banNhap as unknown as GiaTri | null} nen={mocSua(ch.suaLuc)} nhom={NHOM} boCuc="tab" />
           </>
         ) : (
           <p className="text-sm text-ink-3">Chưa có dữ liệu. Vào Bảng tin để nạp.</p>

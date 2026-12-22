@@ -1,3 +1,4 @@
+import { mocSua } from "@/lib/moc-sua";
 import Link from "next/link";
 import type { GiaTri } from "@/features/records/components/TruongDuLieu";
 import { SuaBanGhi, type NhomTruong } from "@/features/records/components/SuaBanGhi";
@@ -49,6 +50,7 @@ export default async function ThongTin() {
           thanhVien: p.thanhVien,
           smtp: p.smtp ? { may: p.smtp.may, cong: p.smtp.cong, baoMat: p.smtp.baoMat, taiKhoan: p.smtp.taiKhoan } : null,
           coMatKhau: p.smtp?.coMatKhau ?? false,
+          nen: mocSua(p.suaLuc),
         }))}
       />
     </div>
@@ -76,6 +78,7 @@ export default async function ThongTin() {
               slug="site"
               giaTri={ch.giaTri as unknown as GiaTri}
               banNhap={ch.banNhap as unknown as GiaTri | null}
+              nen={mocSua(ch.suaLuc)}
               nhom={NHOM}
               boCuc="tab"
               tabThem={[

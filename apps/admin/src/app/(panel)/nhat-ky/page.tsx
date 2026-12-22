@@ -2,6 +2,7 @@ import { AnhChu } from "@/components/common/AnhChu";
 import { Bang, ChanBang, COT_PHU, DONG, TD, TheBang } from "@/components/layout/Bang";
 import { DauTrang, ThanTrang } from "@/components/layout/DauTrang";
 import { LoiKetNoi, loiCua } from "@/components/common/LoiKetNoi";
+import { ChiTietNhatKy } from "@/features/dashboard/components/ChiTietNhatKy";
 import { nhatKyTrang } from "@/features/dashboard/queries";
 import { MOI_TRANG, trangSo } from "@/lib/phan-trang";
 import { ngayGio, tenNguoiLam } from "@/lib/dinh-dang";
@@ -24,8 +25,8 @@ export default async function TrangNhatKy({ searchParams }: { searchParams: Prom
       <ThanTrang>
         <TheBang chan={<ChanBang tong={kq.tong} trang={kq.trang} moiTrang={MOI_TRANG} donVi="hoạt động" href={(t) => (t > 1 ? `/nhat-ky?trang=${t}` : "/nhat-ky")} />}>
           <Bang cot={["Thời gian", "Người làm", "Việc"]} anMobile={[0, 1]} trong={!log.length ? "Chưa có hoạt động." : undefined}>
-            {log.map((l, i) => (
-              <tr key={i} className={DONG}>
+            {log.map((l) => (
+              <tr key={l.id} className={DONG}>
                 <td className={`${TD} ${COT_PHU} w-0.25 whitespace-nowrap text-ink-2 tabular-nums`}>{ngayGio(l.luc)}</td>
                 <td className={`${TD} ${COT_PHU} w-0.25 whitespace-nowrap`}>
                   <span className="flex items-center gap-2.5">
@@ -35,6 +36,7 @@ export default async function TrangNhatKy({ searchParams }: { searchParams: Prom
                 </td>
                 <td className={`${TD} text-ink`}>
                   <span className="block break-words first-letter:uppercase">{l.viec}</span>
+                  {l.soChiTiet ? <ChiTietNhatKy id={l.id} so={l.soChiTiet} /> : null}
                   <span className="mt-0.5 block text-xs text-ink-3 sm:hidden">
                     {tenNguoiLam(l.ai)} · <span className="tabular-nums">{ngayGio(l.luc)}</span>
                   </span>

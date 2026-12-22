@@ -24,7 +24,7 @@ export default async function websiteBaiVietRoutes(app: FastifyInstance) {
   }));
 
   r.put("/website/bai-viet/:id", { ...can, schema: { params: thamIdBai, body: luuBaiSchema }, bodyLimit: 300_000 }, async (req) => ({
-    data: await luuBai(req.params.id, req.body.bai, req.body.dang, tenNguoi(req)),
+    data: await luuBai(req.params.id, req.body.bai, req.body.dang, tenNguoi(req), req.body.nen),
   }));
 
   r.post("/website/bai-viet/trang-thai", { ...can, schema: { body: doiTrangThaiSchema } }, async (req) => ({
