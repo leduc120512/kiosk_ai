@@ -16,8 +16,8 @@ import { duLieu } from "@/lib/du-lieu";
 import { napChung } from "@/lib/du-lieu-chung";
 import { taoMetadata } from "@/lib/seo";
 
-/** ISR 1 ngày (LAM_MOI.GIAI_PHAP). */
-export const revalidate = 86400;
+/** ISR 1 giờ (LAM_MOI.GIAI_PHAP). */
+export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
   await napChung();

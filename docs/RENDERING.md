@@ -18,11 +18,11 @@
 |---|---|---|
 | `/` trang chủ | ISR 1 giờ | Cần SEO tốt nhất, nội dung đổi ít |
 | `/ve-chung-toi` | ISR 10 phút | Giới thiệu cố định, có khối tin tức theo bài mới |
-| `/giai-phap`, `/giai-phap/[slug]` | ISR 1 ngày | Trang bán hàng, đổi ít; slug mới tự dựng khi có người vào (`dynamicParams = true`) |
+| `/giai-phap`, `/giai-phap/[slug]` | ISR 1 giờ | Trang bán hàng, đổi ít (trước 1 ngày, hạ 22/12/2026 để menu tuyển dụng không lệch lâu); slug mới tự dựng khi có người vào (`dynamicParams = true`) |
 | `/tin-tuc`, `/tin-tuc/[slug]` | ISR 10 phút | Bài mới lên mà không phải build lại; ô lọc và số trang ở `/tin-tuc` (`?q=`, `?chuDe=`, `?thang=`, `?trang=`) đọc ở trình duyệt |
 | `/tuyen-dung` | ISR 10 phút | Trước là SSR, bấm menu phải chờ server dựng (đổi 17/12/2026). Vị trí quá hạn nộp tự ẩn trong vòng 10 phút; ô lọc trên link (`?q=`, `?nganh=`, `?kinhNghiem=`, `?luong=`, `?trang=`) đọc ở trình duyệt |
 | `/tuyen-dung/[slug]` | ISR, 10 phút | Chi tiết một vị trí, slug là `id` của vị trí; quá hạn thì 404 trong vòng 10 phút |
-| `/[chinhSach]` (7 trang chính sách, vd `/dieu-khoan-dich-vu`) | ISR 1 ngày | Nội dung đổi rất ít. `dynamicParams = false`: đoạn động nằm ngay ở gốc, đường dẫn lạ phải ra 404 luôn. Thêm chính sách mới thì build lại |
+| `/[chinhSach]` (7 trang chính sách, vd `/dieu-khoan-dich-vu`) | ISR 1 giờ | Nội dung đổi rất ít. `dynamicParams = false`: đoạn động nằm ngay ở gốc, đường dẫn lạ phải ra 404 luôn. Thêm chính sách mới thì build lại |
 | `/tim-kiem` | SSR | Kết quả theo từ khoá của từng người (`?q=`, `?muc=`, `?trang=`), không cho Google lập chỉ mục |
 | `sitemap.xml` | ISR 10 phút | Theo nhịp tin tức |
 | Bộ ước tính, form liên hệ, hộp đăng nhập, menu mobile | CSR (khối trong trang) | Tương tác thuần ở trình duyệt; trang chứa chúng vẫn ISR nên SEO không mất |

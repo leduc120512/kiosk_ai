@@ -31,10 +31,10 @@ kiosk-ai/
    │     │  ├─ (site)/          # nhóm trang công khai: header, footer
    │     │  │  ├─ page.tsx                 # trang chủ   ISR 1h
    │     │  │  ├─ ve-chung-toi/            # ISR 10 phút
-   │     │  │  ├─ giai-phap/[slug]/        # ISR 1 ngày
+   │     │  │  ├─ giai-phap/[slug]/        # ISR 1 giờ
    │     │  │  ├─ tin-tuc/[slug]/          # ISR 10 phút
    │     │  │  ├─ tuyen-dung/              # ISR, [slug] cũng ISR
-   │     │  │  └─ [chinhSach]/             # 7 trang chính sách ở footer, ISR 1 ngày; đường dẫn lạ ra 404
+   │     │  │  └─ [chinhSach]/             # 7 trang chính sách ở footer, ISR 1 giờ; đường dẫn lạ ra 404
    │     │  ├─ api/lam-moi/     # backend gọi sau mỗi lần sửa ở quản trị để dựng lại trang
    │     │  ├─ sitemap.ts, robots.ts, manifest.ts
    │     │  └─ not-found.tsx, error.tsx

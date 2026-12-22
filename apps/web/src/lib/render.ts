@@ -6,10 +6,10 @@
 export const LAM_MOI = {
   /** Trang chủ: ISR 1 giờ. */
   TRANG_CHU: 3600,
-  /** Giải pháp: ISR 1 ngày. */
-  GIAI_PHAP: 86400,
-  /** Trang chính sách, điều khoản: ISR 1 ngày. */
-  CHINH_SACH: 86400,
+  /** Giải pháp: ISR 1 giờ. */
+  GIAI_PHAP: 3600,
+  /** Trang chính sách, điều khoản: ISR 1 giờ. */
+  CHINH_SACH: 3600,
   /** Tin tức: ISR 10 phút. */
   TIN_TUC: 600,
   /** Tuyển dụng: ISR 10 phút. */

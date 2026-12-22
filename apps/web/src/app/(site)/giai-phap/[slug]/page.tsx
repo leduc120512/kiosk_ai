@@ -17,7 +17,7 @@ import { napChung } from "@/lib/du-lieu-chung";
 import { taoMetadata } from "@/lib/seo";
 
 /** ISR theo slug: build sẵn các slug đã biết; slug mới (sau này có backend) dựng lần đầu khi có người vào. */
-export const revalidate = 86400;
+export const revalidate = 3600;
 export const dynamicParams = true;
 
 /** Ảnh nền khi giải pháp chưa có `anhNen` (vd giải pháp mới từ API). Chữ mô tả ảnh gọi chu() lúc dựng. */

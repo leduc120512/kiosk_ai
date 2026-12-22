@@ -14,10 +14,10 @@ import { taoMetadata } from "@/lib/seo";
 
 /**
  * Các trang chính sách, điều khoản ở footer, mỗi chính sách một đường dẫn ngay dưới gốc (vd /dieu-khoan-dich-vu).
- * ISR 1 ngày (LAM_MOI.CHINH_SACH). dynamicParams = false: đoạn [chinhSach] nằm ở gốc nên mọi đường dẫn lạ đều rơi vào đây,
+ * ISR 1 giờ (LAM_MOI.CHINH_SACH). dynamicParams = false: đoạn [chinhSach] nằm ở gốc nên mọi đường dẫn lạ đều rơi vào đây,
  * chỉ nhận slug có trong dữ liệu, còn lại ra 404 luôn, không dựng trang.
  */
-export const revalidate = 86400;
+export const revalidate = 3600;
 export const dynamicParams = false;
 
 interface ThamSoTrang {
