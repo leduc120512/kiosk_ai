@@ -36,7 +36,7 @@ Mô hình (học WordPress ở giao diện, cấu trúc theo ERP Long Đỗ), b�
 
 ## Đang có
 
-Thanh bên chia nhóm Nội dung web, Khách hàng, Tuyển dụng, Hệ thống (chốt 22/12/2026); số cạnh mục chỉ hiện khi có việc cần làm. Icon thanh bên: Phosphor duotone (`components/layout/icon-thanh-ben.tsx`). Font Google Sans như web khách. Còn lại theo màn Đề xuất của ERP Long Đỗ (màu, bảng, tab có số).
+Thanh bên chia nhóm Nội dung web, Khách & ứng viên, Hệ thống (chốt 22/12/2026); số cạnh mục chỉ hiện khi có việc cần làm. Icon thanh bên: Phosphor duotone (`components/layout/icon-thanh-ben.tsx`). Font Google Sans như web khách. Còn lại theo màn Đề xuất của ERP Long Đỗ (màu, bảng, tab có số).
 Đầu trang: đường dẫn, tiêu đề, nút thao tác, chuông yêu cầu mới, sáng tối. Nút thu cột ở đầu trang, sáng tối nhớ trong trình duyệt. Đường dẫn dưới đây tính sau `/quan-tri`.
 
 | Thanh bên | Đường dẫn | Làm gì |

@@ -17,7 +17,7 @@ Không chép của WordPress: trang dựng từ khối tự do, theme, plugin. T
 
 ### Thanh bên, đường dẫn, thư mục code, module, bảng
 
-Thanh bên chia nhóm Nội dung web, Khách hàng, Tuyển dụng, Hệ thống (chốt 22/12/2026). Có chỗ tên khác đường dẫn (Thư viện ảnh là `/thu-vien`, Trang là `/noi-dung`).
+Thanh bên chia nhóm Nội dung web, Khách & ứng viên, Hệ thống (chốt 22/12/2026). Có chỗ tên khác đường dẫn (Thư viện ảnh là `/thu-vien`, Trang là `/noi-dung`).
 Đường dẫn giữ theo loại dữ liệu, không đổi theo tên hiển thị. Code giao diện của mỗi khu nằm ở `apps/admin/src/features/<thư mục>`
 (tên tiếng Anh, chốt 21/12/2026); module backend đặt theo loại dữ liệu, khớp tên bảng.
 
@@ -30,8 +30,8 @@ Thanh bên chia nhóm Nội dung web, Khách hàng, Tuyển dụng, Hệ thống
 | | Chính sách | `/chinh-sach`, `/chinh-sach/<slug>` | `records` | `website-ban-ghi` | `web_chinh_sach` |
 | | Menu & Footer | `/menu` | `records` | `website-ban-ghi` | `web_cau_hinh` |
 | | Thư viện ảnh | `/thu-vien` | `media` | `website-anh` | `web_anh`, `web_kho_anh` (tệp ảnh tải lên) |
-| Khách hàng | Liên hệ (Yêu cầu tư vấn, Đăng ký nhận tin) | `/lien-he`, `/lien-he/<mã>`, `/lien-he?tab=nhan-tin` | `contacts` | `website-khach` | `web_yeu_cau`, `web_nhan_tin`, `web_chan_spam` |
-| Tuyển dụng | Vị trí, Hồ sơ ứng tuyển, Lịch phỏng vấn | `/tuyen-dung[?tab=ho-so\|lich]`, `/tuyen-dung/<id>`, `/tuyen-dung/ho-so/<mã>` | `recruitment` | `website-tuyen-dung` | `web_vi_tri`, `web_ho_so` |
+| Khách & ứng viên | Liên hệ (Yêu cầu tư vấn, Đăng ký nhận tin) | `/lien-he`, `/lien-he/<mã>`, `/lien-he?tab=nhan-tin` | `contacts` | `website-khach` | `web_yeu_cau`, `web_nhan_tin`, `web_chan_spam` |
+| | Tuyển dụng (Vị trí tuyển dụng, Hồ sơ ứng tuyển, Lịch phỏng vấn) | `/tuyen-dung[?tab=ho-so\|lich]`, `/tuyen-dung/<id>`, `/tuyen-dung/ho-so/<mã>` | `recruitment` | `website-tuyen-dung` | `web_vi_tri`, `web_ho_so` |
 | Hệ thống | Thông tin & SEO, Tài khoản, Nhật ký | `/thong-tin`, `/tai-khoan`, `/nhat-ky` | `settings`, `records`, `accounts`, `dashboard` | `website-ban-ghi`, `website-phong-ban`, `website-auth`, `website-tong-quan` | `web_cau_hinh`, `web_phong_ban`, `web_nguoi_dung`, `web_nhat_ky` |
 
 Cổng công khai cho web khách: `website-cong-doc` (đọc bản đã xuất bản), `website-cong-gui` (form gửi về). Đăng nhập, tài khoản quản trị,

@@ -9,8 +9,8 @@ import { BieuTuong } from "./bieu-tuong";
 import { IconThanhBen, type TenIcon } from "./icon-thanh-ben";
 
 /*
- * THANH BÊN chia nhóm theo việc: Nội dung web | Khách hàng | Tuyển dụng | Hệ thống.
- * - Mỗi mục bấm một lần là tới; chỉ mục có mục con thật (Liên hệ) mới có mũi tên xổ.
+ * THANH BÊN chia nhóm theo việc: Nội dung web | Khách & ứng viên | Hệ thống.
+ * - Mỗi mục bấm một lần là tới; chỉ mục có mục con thật (Liên hệ, Tuyển dụng) mới có mũi tên xổ.
  * - Số cạnh mục chỉ hiện khi có việc cần làm (yêu cầu mới, hồ sơ mới, nháp chưa xuất bản), không ghi tổng số bản ghi.
  * - Nút tạo mới (viết bài, thêm vị trí) nằm trong trang danh sách, không nằm ở đây.
  */
@@ -49,7 +49,7 @@ const NHOM: { ten: string; muc: Muc[] }[] = [
     ],
   },
   {
-    ten: "Khách hàng",
+    ten: "Khách & ứng viên",
     muc: [
       {
         ten: "Liên hệ",
@@ -62,25 +62,22 @@ const NHOM: { ten: string; muc: Muc[] }[] = [
           { ten: "Đăng ký nhận tin", href: "/lien-he?tab=nhan-tin", khop: (d, sp) => d === "/lien-he" && tab(sp) === "nhan-tin" },
         ],
       },
-    ],
-  },
-  {
-    ten: "Tuyển dụng",
-    muc: [
       {
-        ten: "Vị trí tuyển dụng",
+        ten: "Tuyển dụng",
         href: "/tuyen-dung",
         ic: "vi-tri",
-        khop: (d, sp) => trong("/tuyen-dung")(d) && !trong("/tuyen-dung/ho-so")(d) && !["ho-so", "lich"].includes(tab(sp)),
-      },
-      {
-        ten: "Hồ sơ ứng tuyển",
-        href: "/tuyen-dung?tab=ho-so",
-        ic: "ho-so",
-        khop: (d, sp) => (d === "/tuyen-dung" && tab(sp) === "ho-so") || trong("/tuyen-dung/ho-so")(d),
+        khop: trong("/tuyen-dung"),
         dem: (s) => moi(s.hoSoMoi, "hồ sơ mới chưa xem"),
+        con: [
+          {
+            ten: "Vị trí tuyển dụng",
+            href: "/tuyen-dung",
+            khop: (d, sp) => trong("/tuyen-dung")(d) && !trong("/tuyen-dung/ho-so")(d) && !["ho-so", "lich"].includes(tab(sp)),
+          },
+          { ten: "Hồ sơ ứng tuyển", href: "/tuyen-dung?tab=ho-so", khop: (d, sp) => (d === "/tuyen-dung" && tab(sp) === "ho-so") || trong("/tuyen-dung/ho-so")(d) },
+          { ten: "Lịch phỏng vấn", href: "/tuyen-dung?tab=lich", khop: (d, sp) => d === "/tuyen-dung" && tab(sp) === "lich" },
+        ],
       },
-      { ten: "Lịch phỏng vấn", href: "/tuyen-dung?tab=lich", ic: "lich", khop: (d, sp) => d === "/tuyen-dung" && tab(sp) === "lich" },
     ],
   },
   {
