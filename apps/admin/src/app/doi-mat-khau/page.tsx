@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { dangXuat } from "@/features/auth/actions";
 import { FormDoiMatKhau } from "@/features/auth/components/FormDoiMatKhau";
+import { NutDangXuat } from "@/features/auth/components/NutDangXuat";
 import { toi } from "@/features/auth/queries";
 import { THE } from "@/components/common/ui";
 
@@ -28,11 +28,7 @@ export default async function DoiMatKhau() {
         <FormDoiMatKhau taiKhoan={nd.taiKhoan} />
         <div className="flex items-center justify-between border-t border-line pt-4 text-sm">
           {nd.phaiDoiMatKhau ? <span /> : <Link href="/" className="text-ink-2 hover:text-ink">← Về Bảng tin</Link>}
-          <form action={dangXuat}>
-            <button type="submit" className="text-ink-3 hover:text-ink">
-              Đăng xuất
-            </button>
-          </form>
+          <NutDangXuat />
         </div>
       </div>
     </main>

@@ -20,6 +20,8 @@ Mô hình (học WordPress ở giao diện, cấu trúc theo ERP Long Đỗ), b�
   route này gọi `POST /website/auth/dang-nhap`, nhận JWT, giữ trong cookie `kiosk_qt_phien` (httpOnly, sameSite lax, secure ở bản thật, path
   `/quan-tri`; có "Ghi nhớ đăng nhập" thì hết hạn cùng phiên ở backend, không thì mất khi đóng trình duyệt), trả `{ doiMatKhau }` để hộp chuyển
   vào Bảng tin hay `/doi-mat-khau`. Đăng xuất gọi backend xoá phiên, xoá cookie rồi về trang chủ web.
+  Kèm cookie đánh dấu `kiosk_qt_co=1` (path `/`, JS đọc được, không dùng để xác thực): header web thấy dấu thì đổi nút Đăng nhập thành
+  **Quản trị** và nút tài khoản, rồi hỏi `GET /quan-tri/phien` để xác nhận (hết phiên thì xoá dấu). `DELETE /quan-tri/phien` là đăng xuất, dùng chung cho header web và quản trị.
 - `src/proxy.ts`: không có cookie thì về `/dang-nhap?ve=<trang đang mở>`. Backend trả 401 (hết hạn, đã đăng xuất, tài khoản bị khoá) thì `api.ts`
   chuyển về `/dang-nhap`; 403 `PHAI_DOI_MAT_KHAU` (mật khẩu tạm do người khác đặt) thì chuyển về `/doi-mat-khau`.
   `/dang-nhap` chỉ chuyển trình duyệt sang `/?dang-nhap=<ve>` của web: trang chủ mở sẵn hộp đăng nhập, xong quay lại đúng trang `ve`.

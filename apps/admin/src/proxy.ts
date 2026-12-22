@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 const COOKIE_PHIEN = "kiosk_qt_phien";
+const COOKIE_DAU = "kiosk_qt_co";
 
 /**
  * Cửa vào trang quản trị: chưa có phiên thì về /dang-nhap (trang này chuyển sang hộp đăng nhập ở trang chủ web, kèm đường đang mở
@@ -18,7 +19,10 @@ export function proxy(request: NextRequest) {
     if (duong !== "/") dich.searchParams.set("ve", `${request.nextUrl.basePath}${duong}${request.nextUrl.search}`);
     return NextResponse.redirect(dich);
   }
-  return NextResponse.next();
+  const res = NextResponse.next();
+  // Phiên mở từ trước khi có dấu (hoặc dấu bị xoá): đặt lại để header web hiện nút Quản trị.
+  if (!request.cookies.has(COOKIE_DAU)) res.cookies.set(COOKIE_DAU, "1", { sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/" });
+  return res;
 }
 
 export const config = {

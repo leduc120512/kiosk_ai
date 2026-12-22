@@ -12,6 +12,7 @@ import { khiBamLinkLoc } from "@/lib/ghi-link";
 import type { MucHeader } from "@/lib/menu";
 import { taiHopDangNhap, taiHopLienHe } from "./CacHopTaiSau";
 import { taiTruoc } from "./HeaderNut";
+import { useDangXuat } from "./NutTaiKhoan";
 
 /** Menu ngang trên desktop không có mục này, ở mobile thêm cho dễ tới. Hàm, gọi lúc dựng. */
 const layBangGia = (): MucHeader => ({ nhan: chu("Bảng giá"), duongDan: "/#goi" });
@@ -63,6 +64,8 @@ export function MenuMobile({ menu }: { menu: MucHeader[] }) {
   const datMo = useGiaoDienStore((s) => s.datMenuMobile);
   const batDangNhap = useGiaoDienStore((s) => s.batDangNhap);
   const batLienHe = useGiaoDienStore((s) => s.batLienHe);
+  const quanTri = useGiaoDienStore((s) => s.quanTri);
+  const dangXuat = useDangXuat();
   const duongDan = usePathname();
   const vo = useRef<HTMLDivElement>(null);
   const [mucMo, datMucMo] = useState<string | null>(null);
@@ -179,9 +182,20 @@ export function MenuMobile({ menu }: { menu: MucHeader[] }) {
               </div>
             );
           })}
-          <button type="button" className="min-h-14 text-left font-medium text-txt" onClick={batDangNhap} aria-haspopup="dialog" {...taiTruoc(taiHopDangNhap)}>
-            {chu("Đăng nhập")}
-          </button>
+          {quanTri ? (
+            <div className="flex items-center justify-between gap-4">
+              <a href="/quan-tri" className="flex min-h-14 items-center font-medium text-brand">
+                {chu("Vào trang quản trị")}
+              </a>
+              <button type="button" className="min-h-14 text-txt" onClick={dangXuat}>
+                {chu("Đăng xuất")}
+              </button>
+            </div>
+          ) : (
+            <button type="button" className="min-h-14 text-left font-medium text-txt" onClick={batDangNhap} aria-haspopup="dialog" {...taiTruoc(taiHopDangNhap)}>
+              {chu("Đăng nhập")}
+            </button>
+          )}
         </div>
         <div className="khung mt-auto grid gap-2.5 pt-6 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           <NutBam className="min-h-13 w-full text-base" onClick={batLienHe} aria-haspopup="dialog" {...taiTruoc(taiHopLienHe)}>

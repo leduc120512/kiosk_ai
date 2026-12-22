@@ -4,7 +4,7 @@ import { AnhChu } from "@/components/common/AnhChu";
 import type { NguoiDangNhap } from "@/features/auth/queries";
 import type { SoDem } from "@/features/dashboard/queries";
 import { ngayGio } from "@/lib/dinh-dang";
-import { dangXuat } from "@/features/auth/actions";
+import { NutDangXuat } from "@/features/auth/components/NutDangXuat";
 import { IconThanhBen } from "./icon-thanh-ben";
 import { NavQuanLy } from "./NavQuanLy";
 
@@ -15,10 +15,12 @@ interface Props {
   xuatBanCuoi: Date | null;
   /** Người đang đăng nhập (null khi backend không trả lời). */
   nguoi: NguoiDangNhap | null;
+  /** Đang chờ số liệu: hiện đủ mục, chưa báo mất kết nối. */
+  dangTai?: boolean;
 }
 
 /** Cột "Quản lý website" bên trái: logo (bấm về Bảng tin), ô tìm, các nhóm mục, chân cột mở website và người đang đăng nhập. */
-export function CotQuanLy({ so, tenMien, urlWeb, xuatBanCuoi, nguoi }: Props) {
+export function CotQuanLy({ so, tenMien, urlWeb, xuatBanCuoi, nguoi, dangTai = false }: Props) {
   return (
     <aside data-cot-quan-ly className="hidden w-64 shrink-0 flex-col border-r border-line bg-the sm:flex">
       {/* Logo là ảnh của web khách (cùng địa chỉ). Tệp logo nền sáng có sẵn lề trắng quanh hình, tệp nền tối thì không, nên cỡ khác nhau. */}
@@ -35,8 +37,8 @@ export function CotQuanLy({ so, tenMien, urlWeb, xuatBanCuoi, nguoi }: Props) {
           <span className="min-w-0 flex-1">
             <span className="block font-medium text-ink">Mở website</span>
             <span className="flex items-center gap-1.5 text-xs text-ink-3">
-              <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${so ? "bg-ok-cham" : "bg-loi"}`} />
-              <span className="truncate">{so ? tenMien : "Chưa kết nối dữ liệu"}</span>
+              <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${so ? "bg-ok-cham" : dangTai ? "bg-line" : "bg-loi"}`} />
+              <span className="truncate">{so ? tenMien : dangTai ? "Đang tải" : "Chưa kết nối dữ liệu"}</span>
             </span>
           </span>
           <span className="sr-only">(tab mới)</span>
@@ -56,11 +58,7 @@ export function CotQuanLy({ so, tenMien, urlWeb, xuatBanCuoi, nguoi }: Props) {
               <Link href="/doi-mat-khau" className="text-ink-3 transition hover:text-ink">
                 Đổi mật khẩu
               </Link>
-              <form action={dangXuat}>
-                <button type="submit" className="text-ink-3 transition hover:text-ink">
-                  Đăng xuất
-                </button>
-              </form>
+              <NutDangXuat />
             </span>
           </span>
         </div>

@@ -1,22 +1,9 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { redirect, unstable_rethrow } from "next/navigation";
-import { api, COOKIE_PHIEN, LoiApi } from "@/lib/api";
-import { DUONG_GOC } from "@/lib/duong-goc";
+import { api, LoiApi } from "@/lib/api";
 
-// Đăng nhập không phải server action: hộp "Đăng nhập" ở web khách gửi tới route POST /quan-tri/phien (app/phien/route.ts).
-
-/** Đăng xuất: backend xoá phiên (token cũ hết dùng được ngay), rồi xoá cookie, về trang chủ web. Backend lỗi vẫn xoá cookie. */
-export async function dangXuat(): Promise<void> {
-  try {
-    await api("/website/auth/dang-xuat", { method: "POST", khongChuyen: true });
-  } catch {
-    // Phiên đã hết hay backend không trả lời: vẫn xoá cookie ở dưới.
-  }
-  (await cookies()).delete({ name: COOKIE_PHIEN, path: DUONG_GOC });
-  redirect("/dang-nhap?thoat=1");
-}
+// Đăng nhập, đăng xuất không phải server action: gọi route /quan-tri/phien (app/phien/route.ts).
 
 /** Tự đổi mật khẩu. Xong thì về Bảng tin; các máy khác đang đăng nhập tài khoản này bị đăng xuất. */
 export async function doiMatKhau(_truoc: string | null, form: FormData): Promise<string | null> {

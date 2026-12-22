@@ -60,10 +60,12 @@ export async function dangNhap(taiKhoanGo: string, matKhau: string, ip: string):
     throw unauthorized("Sai tài khoản hoặc mật khẩu.");
   }
   if (nd.trangThai !== "hoat-dong") throw forbidden("Tài khoản này đã bị khoá. Nhờ một quản trị viên khác mở lại.");
-  await xoaDangNhapSai(tk);
-  const { sid, hetHan } = await moPhien(nd._id);
-  await bang().nguoiDung.updateOne({ _id: nd._id }, { $set: { dangNhapLuc: new Date() } });
-  await ghiNhatKy(nd.hoTen, "đăng nhập trang quản trị");
+  const [{ sid, hetHan }] = await Promise.all([
+    moPhien(nd._id),
+    xoaDangNhapSai(tk),
+    bang().nguoiDung.updateOne({ _id: nd._id }, { $set: { dangNhapLuc: new Date() } }),
+    ghiNhatKy(nd.hoTen, "đăng nhập trang quản trị"),
+  ]);
   return { nd, sid, hetHan };
 }
 
@@ -74,9 +76,9 @@ export async function dangNhap(taiKhoanGo: string, matKhau: string, ip: string):
 export async function kiemPhien(sid: string | undefined, nguoiDungId: string): Promise<NguoiDungLuu> {
   if (!sid) throw unauthorized();
   const b = bang();
-  const phien = await b.phien.findOne({ _id: sid });
+  // Hỏi song song: hàm này chạy ở mọi lời gọi của trang quản trị.
+  const [phien, nd] = await Promise.all([b.phien.findOne({ _id: sid }), b.nguoiDung.findOne({ _id: nguoiDungId, daXoa: false })]);
   if (!phien || phien.nguoiDungId !== nguoiDungId || phien.hetHan.getTime() <= Date.now()) throw unauthorized();
-  const nd = await b.nguoiDung.findOne({ _id: nguoiDungId, daXoa: false });
   if (!nd || nd.trangThai !== "hoat-dong") throw unauthorized();
   return nd;
 }

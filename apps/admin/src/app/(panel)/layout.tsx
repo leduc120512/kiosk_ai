@@ -4,8 +4,8 @@ import { NavQuanLy } from "@/components/layout/NavQuanLy";
 import { toi, type NguoiDangNhap } from "@/features/auth/queries";
 import { soDem, thongTinWeb, xuatBanCuoi, type SoDem } from "@/features/dashboard/queries";
 
-/** Khung các trang quản trị: cột "Quản lý website" bên trái, nội dung bên phải. */
-export default async function KhungQuanTri({ children }: { children: React.ReactNode }) {
+/** Cột trái kèm số liệu (số việc chờ, tên người, địa chỉ web) lấy từ backend. */
+async function CotCoSo() {
   // Backend chưa chạy thì vẫn vẽ khung, trang con tự báo lỗi.
   let so: SoDem | null = null;
   let web = { tenMien: "kioskai.vn", urlWeb: "http://localhost:3050" };
@@ -18,13 +18,20 @@ export default async function KhungQuanTri({ children }: { children: React.React
     unstable_rethrow(e);
     so = null;
   }
+  return <CotQuanLy so={so} tenMien={web.tenMien} urlWeb={web.urlWeb} xuatBanCuoi={cuoi} nguoi={nguoi} />;
+}
+
+/** Khung các trang quản trị: cột "Quản lý website" bên trái, nội dung bên phải. Khung hiện ngay, số đếm và tên người tới sau. */
+export default function KhungQuanTri({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex h-dvh overflow-hidden">
-      <CotQuanLy so={so} tenMien={web.tenMien} urlWeb={web.urlWeb} xuatBanCuoi={cuoi} nguoi={nguoi} />
+      <Suspense fallback={<CotQuanLy so={null} tenMien="" urlWeb="/" xuatBanCuoi={null} nguoi={null} dangTai />}>
+        <CotCoSo />
+      </Suspense>
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="border-b border-line bg-the sm:hidden">
           <Suspense fallback={null}>
-            <NavQuanLy so={so} ngang />
+            <NavQuanLy so={null} ngang />
           </Suspense>
         </div>
         <main id="noi-dung-chinh" className="cuon-manh min-h-0 flex-1 overflow-y-auto">

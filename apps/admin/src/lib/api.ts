@@ -11,6 +11,8 @@ import { MOI_TRANG, type Trang } from "./phan-trang";
 
 export const BACKEND_URL = (process.env.BACKEND_URL || "http://localhost:3070").replace(/\/$/, "");
 export const COOKIE_PHIEN = "kiosk_qt_phien";
+/** Dấu "đang có phiên" cho header web khách đổi nút Đăng nhập thành Quản trị: giá trị "1", JS đọc được, không dùng để xác thực. */
+export const COOKIE_DAU = "kiosk_qt_co";
 
 /** Lỗi backend trả về (đã có câu tiếng Việt để hiện cho người dùng). */
 export class LoiApi extends Error {

@@ -12,7 +12,8 @@ const LOP_KIEU: Record<KieuNut, string> = {
   "vien-toi": "border border-white/30 text-white hover:bg-white/10",
 };
 
-const lopNut = (kieu: KieuNut, className?: string) =>
+/** Class của nút, cho chỗ phải dùng <a> thường (link sang trang quản trị là app khác). */
+export const lopNut = (kieu: KieuNut, className?: string) =>
   cn(
     // active:scale: chạm trên điện thoại thì nút lún nhẹ (hover chỉ chạy ở máy có chuột).
     "inline-flex min-h-11 items-center justify-center rounded-full px-5 font-tieu-de text-sm font-medium transition hover:-translate-y-0.25 hover:shadow-md active:scale-[0.97]",

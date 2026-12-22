@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { useGiaoDienStore } from "@/stores";
 import { laySite } from "@kiosk-ai/shared/utils";
 import { NutBam } from "@/components/ui/NutBam";
 import { chu, chuNoi } from "@/lib/chu";
+import { danhThucMayChu } from "@/lib/phien-quan-tri";
 
 /**
  * Hộp đăng nhập trang quản trị (CSR), cửa đăng nhập duy nhất: quản trị không có màn đăng nhập riêng.
@@ -19,6 +20,8 @@ export function HopDangNhap() {
   const tat = useGiaoDienStore((s) => s.tatDangNhap);
   const ve = useGiaoDienStore((s) => s.veDangNhap);
   const hop = useRef<HTMLDialogElement>(null);
+  const oTaiKhoan = useRef<HTMLInputElement>(null);
+  const oMatKhau = useRef<HTMLInputElement>(null);
   const [loi, setLoi] = useState("");
   const [tin, setTin] = useState("");
   const [hienMatKhau, setHienMatKhau] = useState(false);
@@ -27,9 +30,21 @@ export function HopDangNhap() {
   useEffect(() => {
     const d = hop.current;
     if (!d) return;
-    if (mo && !d.open) d.showModal();
+    if (mo && !d.open) {
+      d.showModal();
+      // Mặc định trình duyệt chọn nút Đóng (nút đầu tiên trong hộp): đưa con trỏ vào ô tên để gõ được ngay.
+      oTaiKhoan.current?.focus();
+      danhThucMayChu();
+    }
     if (!mo && d.open) d.close();
   }, [mo]);
+
+  /** Enter ở ô tên: chưa có mật khẩu thì xuống ô mật khẩu, có rồi (trình duyệt tự điền) thì gửi luôn. */
+  function enterOTen(e: KeyboardEvent<HTMLInputElement>) {
+    if (e.key !== "Enter" || e.nativeEvent.isComposing || oMatKhau.current?.value) return;
+    e.preventDefault();
+    oMatKhau.current?.focus();
+  }
 
   async function gui(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -38,8 +53,14 @@ export function HopDangNhap() {
     const taiKhoan = String(f.get("taiKhoan") ?? "").trim();
     const matKhau = String(f.get("matKhau") ?? "");
     setTin("");
-    if (!taiKhoan) return setLoi(chu("Bạn nhập tên đăng nhập."));
-    if (!matKhau) return setLoi(chu("Bạn nhập mật khẩu."));
+    if (!taiKhoan) {
+      oTaiKhoan.current?.focus();
+      return setLoi(chu("Bạn nhập tên đăng nhập."));
+    }
+    if (!matKhau) {
+      oMatKhau.current?.focus();
+      return setLoi(chu("Bạn nhập mật khẩu."));
+    }
     setLoi("");
     setDangGui(true);
     try {
@@ -53,6 +74,7 @@ export function HopDangNhap() {
       if (!res.ok) {
         setLoi(kq.loi || chu("Chưa đăng nhập được, thử lại sau."));
         setDangGui(false);
+        oMatKhau.current?.select();
         return;
       }
       // Giữ nút ở trạng thái đang vào tới khi trang quản trị mở.
@@ -72,6 +94,7 @@ export function HopDangNhap() {
         setLoi("");
         setTin("");
         setHienMatKhau(false);
+        setDangGui(false);
       }}
       onClick={(e) => e.target === hop.current && tat()}
       className="hop-hien m-auto max-h-[calc(100svh-2rem)] w-[min(30rem,calc(100%-2rem))] overflow-auto rounded-3xl p-0 shadow-2xl backdrop:bg-ink/50 sm:w-[min(55rem,calc(100%-2rem))]"
@@ -119,7 +142,10 @@ export function HopDangNhap() {
           <label className="grid gap-1.5 text-sm font-medium text-txt">
             {chu("Tên đăng nhập")}
             <input
+              ref={oTaiKhoan}
               name="taiKhoan"
+              onKeyDown={enterOTen}
+              enterKeyHint="next"
               autoComplete="username"
               autoCapitalize="none"
               spellCheck={false}
@@ -132,7 +158,9 @@ export function HopDangNhap() {
             {chu("Mật khẩu")}
             <span className="relative">
               <input
+                ref={oMatKhau}
                 name="matKhau"
+                enterKeyHint="go"
                 type={hienMatKhau ? "text" : "password"}
                 autoComplete="current-password"
                 maxLength={200}
