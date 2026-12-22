@@ -33,9 +33,11 @@ export function ChonAnh({ ds, giaTri, doi }: { ds: AnhChon[]; giaTri: string; do
       {giaTri ? (
         <div className="flex gap-2">
           <button type="button" className={`${NUT_PHU} flex-1`} onClick={() => datMo(true)}>
+            <BieuTuong ten="pen" />
             Đổi ảnh
           </button>
           <button type="button" className={NUT_PHU} onClick={() => doi("", "")}>
+            <BieuTuong ten="trash" />
             Bỏ ảnh
           </button>
         </div>

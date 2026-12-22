@@ -11,8 +11,9 @@ import { layAnhChon } from "@/features/media/actions";
 import type { AnhChon } from "@/features/media/components/ChonAnh";
 import { canhBaoDiaChiWeb } from "@/features/records/kiem-dia-chi";
 import { KHOA_BIEU_TUONG, TEN_BIEU_TUONG } from "@/lib/trang-thai";
-import { NHAN_VANG } from "@/components/common/ui";
+import { NHAN_VANG, NUT_CONG_CU_NHO } from "@/components/common/ui";
 import {
+  anhXoaDuoc,
   chiemCaHang,
   chuDai,
   giongNhau,
@@ -62,30 +63,51 @@ function XemTrenWeb({ v }: { v: string }) {
 
 const HopChonAnh = dynamic(() => import("@/features/media/components/HopChonAnh").then((m) => m.HopChonAnh), { ssr: false });
 
-/** Ảnh nhỏ cạnh ô đường dẫn, bấm để chọn ảnh khác trong thư viện (danh sách ảnh chỉ lấy khi mở). */
-function NutChonAnh({ v, doi }: { v: string; doi: (m: string) => void }) {
+/** Ô ảnh: ảnh nhỏ có dấu bút, tên tệp, nút Đổi ảnh và Xoá. Danh sách ảnh của thư viện chỉ lấy khi mở. */
+function OAnh({ id, v, sua, xoaDuoc, nhan, doi }: { id?: string; v: string; sua: boolean; xoaDuoc: boolean; nhan: string; doi: (m: string) => void }) {
   const [ds, datDs] = useState<AnhChon[] | null>(null);
   const [dang, batDau] = useTransition();
+  const mo = () =>
+    batDau(async () => {
+      const kq = await goiAnToan(layAnhChon);
+      if (kq.ok) datDs(kq.ds);
+      else baoNoi(kq.loi, true);
+    });
+  const viec = v ? "Đổi ảnh" : "Chọn ảnh";
   return (
-    <>
+    <div className={`flex items-center gap-3 rounded-lg border p-2 ${sua ? "border-warn-vien bg-warn-nhat" : "border-line bg-the"}`}>
       <button
         type="button"
         disabled={dang}
-        title="Chọn ảnh từ thư viện"
-        aria-label="Chọn ảnh từ thư viện"
-        className="relative h-9 w-14 shrink-0 overflow-hidden rounded-md bg-soft ring-1 ring-line transition hover:ring-2 hover:ring-brand"
-        onClick={() =>
-          batDau(async () => {
-            const kq = await goiAnToan(layAnhChon);
-            if (kq.ok) datDs(kq.ds);
-            else baoNoi(kq.loi, true);
-          })
-        }
+        title={viec}
+        aria-label={`${viec}: ${nhan}`}
+        onClick={mo}
+        className="relative grid h-16 w-24 shrink-0 place-items-center overflow-hidden rounded-md bg-soft text-ink-3 ring-1 ring-line transition hover:ring-2 hover:ring-brand"
       >
-        <img src={anhXem(v)} alt="" className={`h-full w-full object-cover ${dang ? "opacity-40" : ""}`} />
+        {v ? <img src={anhXem(v)} alt="" className={`h-full w-full object-cover ${dang ? "opacity-40" : ""}`} /> : <BieuTuong ten="anh" className="h-6 w-6" />}
+        <span className="absolute right-1 bottom-1 grid h-6 w-6 place-items-center rounded-full bg-the text-brand-chu shadow-the ring-1 ring-line">
+          <BieuTuong ten={v ? "pen" : "plus"} className="h-3.5 w-3.5" />
+        </span>
       </button>
+      <div className="min-w-0 flex-1">
+        <p className="mb-1.5 truncate text-xs text-ink-2" title={v}>
+          {v ? v.split("/").pop() : "Chưa có ảnh"}
+        </p>
+        <div className="flex flex-wrap gap-1.5">
+          <button id={id} type="button" className={NUT_CONG_CU_NHO} disabled={dang} onClick={mo}>
+            <BieuTuong ten={v ? "pen" : "plus"} className="h-3.5 w-3.5" />
+            {dang ? "Đang mở..." : viec}
+          </button>
+          {v && xoaDuoc ? (
+            <button type="button" className={`${NUT_CONG_CU_NHO} text-loi`} onClick={() => doi("")} aria-label={`Xoá ảnh: ${nhan}`}>
+              <BieuTuong ten="trash" className="h-3.5 w-3.5" />
+              Xoá
+            </button>
+          ) : null}
+        </div>
+      </div>
       {ds ? <HopChonAnh ds={ds} giaTri={v} chon={(a) => doi(a.duong)} dong={() => datDs(null)} /> : null}
-    </>
+    </div>
   );
 }
 
@@ -104,18 +126,13 @@ function OChu({ id, khoa, v, goc, doi, nhan, dongToiThieu = 2, moiDong, luonDai 
         ))}
       </select>
     );
+  if (laAnh(khoa)) return <OAnh id={id} v={v} sua={sua} xoaDuoc={anhXoaDuoc(khoa)} nhan={nhan} doi={doi} />;
   const o = (luonDai ?? chuDai(khoa, v)) ? (
     <textarea id={id} rows={soDong(v, dongToiThieu, moiDong)} className={oDai(sua)} value={v} onChange={(e) => doi(e.target.value)} aria-label={id ? undefined : nhan} />
   ) : (
     <input id={id} className={oNhap(sua)} value={v} onChange={(e) => doi(e.target.value)} aria-label={id ? undefined : nhan} />
   );
-  if (!laAnh(khoa, v)) return o;
-  return (
-    <span className="flex items-center gap-2">
-      <NutChonAnh v={v} doi={doi} />
-      <span className="min-w-0 flex-1">{o}</span>
-    </span>
-  );
+  return o;
 }
 
 interface Props {

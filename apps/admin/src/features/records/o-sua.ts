@@ -33,7 +33,10 @@ export const nhanCot = (khoa: string) => NHAN_COT[khoa] ?? nhanCua(khoa);
 
 /** Chữ dài thì dùng ô nhiều dòng. */
 export const chuDai = (khoa: string, v: string) => KHOA_DAI.test(khoa) || v.length > 55;
-export const laAnh = (khoa: string, v: string) => /^anh/.test(khoa) && /\.webp$/.test(v);
+/** Ô ảnh (anh, anhNen, anhNho...), kể cả khi đang trống. */
+export const laAnh = (khoa: string) => /^anh/.test(khoa);
+/** Ảnh bỏ trống được: web tự dùng ảnh thay hoặc nền tối. Ảnh nhỏ của ô chọn nhanh, ảnh chờ video thì chỉ đổi, không xoá. */
+export const anhXoaDuoc = (khoa: string) => /^anh(Nen|NenMobile)?$/.test(khoa);
 
 /** Ô chiếm cả hàng trong lưới 2 cột: chữ dài, danh sách, nhóm con. */
 export function chiemCaHang(khoa: string, v: GiaTri): boolean {

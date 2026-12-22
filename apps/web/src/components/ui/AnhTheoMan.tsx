@@ -1,7 +1,7 @@
 import Image, { getImageProps } from "next/image";
 
 interface AnhTheoManProps {
-  /** Ảnh web (từ 640px), .webp trong public/images. */
+  /** Ảnh web (từ 640px), .webp trong public/images. Trống thì không vẽ ảnh. */
   anh: string;
   /** Ảnh riêng cho mobile (dưới 640px). Thiếu thì mobile dùng `anh` (cắt giữa ảnh). */
   anhMobile?: string;
@@ -20,6 +20,8 @@ interface AnhTheoManProps {
  * Lưu ý: đang Ctrl + zoom rất to trên máy tính (data-phong, trang còn dưới 640px) thì bố cục vẫn desktop nhưng ảnh là ảnh mobile.
  */
 export function AnhTheoMan({ anh, anhMobile, alt, sizesWeb, uuTien = false, className }: AnhTheoManProps) {
+  // Quản trị xoá ảnh: khung chỉ còn nền tối.
+  if (!anh) return null;
   if (!anhMobile) {
     return <Image src={anh} alt={alt} fill preload={uuTien} sizes={`(min-width: 40rem) ${sizesWeb}, 100vw`} className={className} />;
   }

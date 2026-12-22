@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: ThamSoTrang): Promise<Metadat
   await napChung();
   const g = await duLieu.layGiaiPhap((await params).slug);
   if (!g) return taoMetadata({ tieuDe: chu("Không tìm thấy giải pháp"), moTa: "", duongDan: "/giai-phap", khongIndex: true });
-  return taoMetadata({ tieuDe: g.tieuDe, moTa: g.moTaNgan, duongDan: `/giai-phap/${g.slug}`, anh: g.anh });
+  return taoMetadata({ tieuDe: g.tieuDe, moTa: g.moTaNgan, duongDan: `/giai-phap/${g.slug}`, anh: g.anh || undefined });
 }
 
 export default async function ChiTietGiaiPhap({ params }: ThamSoTrang) {
@@ -49,8 +49,8 @@ export default async function ChiTietGiaiPhap({ params }: ThamSoTrang) {
       {/* Banner ảnh nền riêng của từng giải pháp (anhNen), cùng kiểu banner tối của trang Giải pháp. Hình minh hoạ là thẻ trắng bên phải. */}
       <section className={LOP_BANNER}>
         <NoiDungBanner
-          anh={g.anhNen ?? ANH_NEN_MAC_DINH}
-          anhMobile={g.anhNen ? g.anhNenMobile : undefined}
+          anh={g.anhNen || ANH_NEN_MAC_DINH}
+          anhMobile={g.anhNen ? g.anhNenMobile || undefined : undefined}
           moTaAnh={g.anhNen ? (g.moTaAnhNen ?? "") : chu("Văn phòng tầng cao với dãy cửa kính lớn")}
           duongDan={[
             { nhan: chu("Giải pháp dịch vụ"), duongDan: "/giai-phap" },
