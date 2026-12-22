@@ -57,6 +57,10 @@ const datXem = (v: boolean) => {
   ngheXem.forEach((f) => f());
 };
 
+/** Ghi phần đang làm lên địa chỉ, để tải lại hay gửi link vẫn đúng chỗ. */
+const ghiDiaChi = (id: string | null) =>
+  window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}${id ? `#sec-${id}` : ""}`);
+
 /** Đo đầu trang dính ở trên (điện thoại xuống hai hàng) để đầu phần dính ngay dưới nó. */
 function useCaoDauTrang(khung: React.RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
@@ -69,9 +73,9 @@ function useCaoDauTrang(khung: React.RefObject<HTMLElement | null>) {
 }
 
 /**
- * Chữ của một trang. Mặc định mọi phần đóng, nhìn một lượt thấy trang có gì. Bấm phần nào thì mở phần đó (phần đang mở tự đóng),
- * đầu phần dính ở trên khi cuộn, bên phải là khung xem trước đúng phần ấy. Phần đang mở ghi trên địa chỉ (#sec-...) nên tải lại
- * hay gửi link vẫn đúng chỗ. `locDau`: bộ lọc theo địa chỉ (?loc=da-sua).
+ * Chữ của một trang. Mặc định mọi phần đóng, nhìn một lượt thấy trang có gì. Bấm phần nào thì mở phần đó, mở mấy phần cùng lúc
+ * cũng được, chỉ đóng khi người dùng bấm đóng. Đầu phần dính ở trên khi cuộn, bên phải là khung xem trước theo phần vừa mở hoặc
+ * đang sửa. Phần đó ghi trên địa chỉ (#sec-...) nên tải lại hay gửi link vẫn đúng chỗ. `locDau`: bộ lọc theo địa chỉ (?loc=da-sua).
  */
 export function BangTheoPhan({ tieuDe, ds, url, locDau }: { tieuDe: React.ReactNode; ds: DuLieuSection[]; url: string | null; locDau: boolean }) {
   const vung = useRef<HTMLDivElement>(null);
@@ -95,7 +99,7 @@ export function BangTheoPhan({ tieuDe, ds, url, locDau }: { tieuDe: React.ReactN
   );
   const maDanhSach = useMemo(() => new Set(ds.flatMap((s) => (s.ds ? [s.ds.id] : []))), [ds]);
 
-  /* Giữ dòng vừa bấm đứng yên dưới con trỏ: phần phía trên đóng lại thì cuộn bù đúng khoảng đó. */
+  /* Đóng phần lúc đầu phần đang dính ở trên: cuộn bù để dòng vừa bấm vẫn nằm dưới con trỏ. */
   const giu = useRef<{ id: string; tren: number } | null>(null);
   useLayoutEffect(() => {
     const g = giu.current;
@@ -105,24 +109,24 @@ export function BangTheoPhan({ tieuDe, ds, url, locDau }: { tieuDe: React.ReactN
     if (g && el && cuon) cuon.scrollTop += el.getBoundingClientRect().top - g.tren;
   }, [mo]);
 
-  const ghiDiaChi = (id: string | null) => window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}${id ? `#sec-${id}` : ""}`);
   const doiMo = (id: string) => {
     const dau = document.getElementById(`dau-${id}`);
     if (dau) giu.current = { id, tren: dau.getBoundingClientRect().top };
     if (mo.has(id)) {
       const con = new Set(mo);
       con.delete(id);
+      const conLai = [...con].at(-1) ?? null;
       datMo(con);
-      ghiDiaChi(null);
-      if (xemPhan === id) datXemPhan([...con].at(-1) ?? null);
+      ghiDiaChi(conLai);
+      if (xemPhan === id) datXemPhan(conLai);
       return;
     }
-    datMo(mo.size > 1 ? new Set(mo).add(id) : new Set([id]));
+    datMo(new Set(mo).add(id));
     datXemPhan(id);
     ghiDiaChi(id);
   };
   const toiPhan = useCallback((id: string) => {
-    datMo((c) => (c.has(id) ? c : new Set([id])));
+    datMo((c) => (c.has(id) ? c : new Set(c).add(id)));
     datXemPhan(id);
     // Chờ phần mở ra rồi mới cuộn cho đúng chỗ.
     requestAnimationFrame(() => document.getElementById(`sec-${id}`)?.scrollIntoView({ block: "start" }));
@@ -142,11 +146,16 @@ export function BangTheoPhan({ tieuDe, ds, url, locDau }: { tieuDe: React.ReactN
     if (locDau) datXemPhan(ds.find(demSua)?.id ?? null);
     // Chỉ lúc mở trang; sau đó đi theo chỗ người dùng bấm.
   }, []);
-  // Sửa ô ở phần nào (khi mở nhiều phần) thì khung xem trước theo phần đó.
+  // Đang mở nhiều phần: sửa ô ở phần nào thì khung xem trước theo phần đó.
   useEffect(() => {
     const phanCua = new Map(cho.map((c) => [c.id, c.phan]));
-    return theoDoiO((id) => datXemPhan((c) => phanCua.get(id) ?? c));
-  }, [cho]);
+    return theoDoiO((id) => {
+      const p = phanCua.get(id);
+      if (!p) return;
+      datXemPhan(p);
+      if (!loc) ghiDiaChi(p);
+    });
+  }, [cho, loc]);
 
   // Bấm vào chữ trong khung xem trước: mở phần chứa nó rồi đưa con trỏ vào đúng ô.
   const chonTuKhung = useCallback(
@@ -155,7 +164,7 @@ export function BangTheoPhan({ tieuDe, ds, url, locDau }: { tieuDe: React.ReactN
       if (!phan) return;
       datPhuMan(false);
       datLoc(false);
-      datMo((c) => (c.has(phan) ? c : new Set([phan])));
+      datMo((c) => (c.has(phan) ? c : new Set(c).add(phan)));
       datXemPhan(phan);
       datCanToi(id);
     },
@@ -171,6 +180,13 @@ export function BangTheoPhan({ tieuDe, ds, url, locDau }: { tieuDe: React.ReactN
     baoVaoO(canToi);
     datCanToi(null);
   }, [canToi, mo]);
+
+  /** Nút "Xem trước" ở từng phần. Máy tính: chuyển khung bên phải sang phần đó; điện thoại: mở khung phủ màn. */
+  const xemTruoc = (id: string) => {
+    datXemPhan(id);
+    if (!loc) ghiDiaChi(id);
+    if (window.innerWidth < 640) datPhuMan(true);
+  };
 
   const doiLoc = (v: boolean) => {
     datLoc(v);
@@ -224,7 +240,7 @@ export function BangTheoPhan({ tieuDe, ds, url, locDau }: { tieuDe: React.ReactN
       <div className={chia ? "sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]" : ""}>
         <div className="min-w-0">
           {ds.map((s, i) => (
-            <NhomSection key={s.id} s={s} so={i + 1} mo={loc || mo.has(s.id)} dangXem={chia && xemPhan === s.id} loc={loc} hep={chia} canToi={canToi} doiMo={() => doiMo(s.id)} xemTruoc={url ? () => (datXemPhan(s.id), datPhuMan(true)) : undefined} />
+            <NhomSection key={s.id} s={s} so={i + 1} mo={loc || mo.has(s.id)} dangXem={chia && xemPhan === s.id} loc={loc} hep={chia} canToi={canToi} doiMo={() => doiMo(s.id)} xemTruoc={url ? () => xemTruoc(s.id) : undefined} />
           ))}
         </div>
         {coKhung ? (
@@ -260,7 +276,7 @@ interface PropsNhom {
   /** Ô cần đưa con trỏ tới (bấm từ khung xem trước). */
   canToi: string | null;
   doiMo: () => void;
-  /** Điện thoại: mở khung xem trước phủ màn. */
+  /** Đưa khung xem trước tới phần này. */
   xemTruoc?: () => void;
 }
 
@@ -309,7 +325,7 @@ function NhomSection({ s, so, mo, dangXem, loc, hep, canToi, doiMo, xemTruoc }: 
               <div className={`flex items-start gap-3 px-5 pt-1 pb-2 ${hep ? "" : "sm:hidden"}`}>
                 <p className="min-w-0 flex-1 text-xs leading-relaxed text-ink-3">{s.mo}</p>
                 {xemTruoc ? (
-                  <button type="button" className={`${NUT_CONG_CU_NHO} shrink-0 sm:hidden`} onClick={xemTruoc}>
+                  <button type="button" className={`${NUT_CONG_CU_NHO} shrink-0 ${dangXem || !hep ? "sm:hidden" : ""}`} onClick={xemTruoc}>
                     <BieuTuong ten="eye" className="h-3.5 w-3.5" />
                     Xem trước
                   </button>
