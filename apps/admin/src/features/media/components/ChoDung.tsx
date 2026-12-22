@@ -3,66 +3,92 @@
 import Link from "next/link";
 import { useState } from "react";
 import { HopThoai } from "@/components/common/HopThoai";
-import { BieuTuong } from "@/components/layout/bieu-tuong";
+import { BieuTuong, type TenBieuTuong } from "@/components/layout/bieu-tuong";
 import type { ChoDungAnh } from "@/lib/kieu";
 
-const LINK = "inline-flex items-center gap-1 font-medium text-brand-chu hover:underline";
+type Loai = "xem" | "sua";
+const VIEC: Record<Loai, { nut: string; hop: string; icon: TenBieuTuong }> = {
+  xem: { nut: "Xem trên web", hop: "Xem ảnh ở trang nào?", icon: "mo-ngoai" },
+  sua: { nut: "Tới chỗ sửa", hop: "Sửa ảnh ở chỗ nào?", icon: "pen" },
+};
+const NUT = "flex h-8 w-full items-center justify-center gap-1.5 rounded-md border px-2 text-xs font-medium whitespace-nowrap transition";
+const NUT_BAT = `${NUT} border-brand-vien bg-brand-nhat text-brand-chu hover:border-brand`;
 
 /**
- * Hai link của một chỗ dùng ảnh. "Xem trên web" là thẻ <a> thường với đường dẫn không có tên miền, vì web khách và quản trị
- * mở chung một host; "Sửa" dùng <Link> để tự thêm "/quan-tri".
+ * Link tới một chỗ dùng ảnh. Đường dẫn không có tên miền: web khách và quản trị mở chung một host.
+ * Trang web là thẻ <a> thường (tab mới); màn sửa dùng <Link> để tự thêm "/quan-tri".
  */
-function HaiLink({ d }: { d: ChoDungAnh }) {
-  return (
-    <span className="flex flex-wrap gap-x-3 gap-y-1">
-      {d.xem ? (
-        <a href={d.xem} target="_blank" rel="noreferrer" className={LINK} aria-label={`Xem trên web: ${d.ten}`}>
-          Xem trên web
-          <BieuTuong ten="mo-ngoai" className="h-3 w-3" />
-        </a>
-      ) : null}
-      {d.sua ? (
-        <Link href={d.sua} className={LINK} aria-label={`Tới chỗ sửa: ${d.ten}`}>
-          Tới chỗ sửa
-          <BieuTuong ten="pen" className="h-3 w-3" />
-        </Link>
-      ) : null}
-    </span>
+function LinkCho({ loai, duong, className, nhan, children }: { loai: Loai; duong: string; className: string; nhan?: string; children: React.ReactNode }) {
+  return loai === "xem" ? (
+    <a href={duong} target="_blank" rel="noreferrer" className={className} aria-label={nhan}>
+      {children}
+    </a>
+  ) : (
+    <Link href={duong} className={className} aria-label={nhan}>
+      {children}
+    </Link>
   );
 }
 
-/** Ảnh đang dùng ở đâu: một chỗ thì hiện link ngay trên thẻ ảnh, nhiều chỗ thì bấm ra hộp chọn. */
-export function ChoDung({ ten, dung }: { ten: string; dung: ChoDungAnh[] }) {
+/** Một nút: có đúng một chỗ thì chuyển thẳng, nhiều chỗ thì hiện danh sách để chọn, không có chỗ nào thì mờ đi. */
+function NutCho({ loai, ten, dung }: { loai: Loai; ten: string; dung: ChoDungAnh[] }) {
   const [mo, datMo] = useState(false);
-  const mot = dung[0];
-  if (!mot) return <span className="text-ink-3">Chưa dùng ở đâu</span>;
-  if (dung.length === 1)
+  const v = VIEC[loai];
+  const cho = dung.flatMap((d) => (d[loai] ? [{ ten: d.ten, duong: d[loai] }] : []));
+  const mot = cho[0];
+  const icon = <BieuTuong ten={v.icon} className="h-3.5 w-3.5 shrink-0" />;
+  if (!mot)
     return (
-      <div className="w-full min-w-0 space-y-1">
-        <p className="truncate text-ink-2" title={mot.ten}>
-          {mot.ten}
-        </p>
-        <HaiLink d={mot} />
-      </div>
+      <span className={`${NUT} border-line text-ink-3`} title={loai === "sua" ? "Ảnh nằm trong code của web, chưa đổi được ở quản trị" : "Chưa hiện trên web"}>
+        {loai === "sua" ? "Ảnh trong code" : "Chưa lên web"}
+      </span>
+    );
+  if (cho.length === 1)
+    return (
+      <LinkCho loai={loai} duong={mot.duong} className={NUT_BAT} nhan={`${v.nut}: ${mot.ten}`}>
+        {icon}
+        {v.nut}
+      </LinkCho>
     );
   return (
     <>
-      <button type="button" aria-haspopup="dialog" className="inline-flex items-center gap-1 text-ink-2 hover:text-ink hover:underline" onClick={() => datMo(true)}>
-        Đang dùng ở {dung.length} chỗ
-        <BieuTuong ten="down" className="h-3 w-3" />
+      <button type="button" aria-haspopup="dialog" className={NUT_BAT} onClick={() => datMo(true)} aria-label={`${v.nut}, ${cho.length} chỗ dùng ảnh ${ten}`}>
+        {icon}
+        {v.nut} ({cho.length})
       </button>
       {mo ? (
-        <HopThoai tieuDe={`Đang dùng ở ${dung.length} chỗ`} mo={<span className="break-all">{ten}</span>} dong={() => datMo(false)} rong="max-w-lg">
-          <ul className="divide-y divide-line-nhat">
-            {dung.map((d) => (
-              <li key={`${d.ten}|${d.sua}`} className="space-y-1 py-2.5 text-sm">
-                <p className="text-ink">{d.ten}</p>
-                <HaiLink d={d} />
+        <HopThoai tieuDe={v.hop} mo={<span className="break-all">{ten}</span>} dong={() => datMo(false)} rong="max-w-lg">
+          <ul>
+            {cho.map((c) => (
+              <li key={`${c.ten}|${c.duong}`}>
+                <LinkCho loai={loai} duong={c.duong} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition hover:bg-soft">
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-ink">{c.ten}</span>
+                    <span className="block truncate font-mono text-xs text-ink-3">{c.duong}</span>
+                  </span>
+                  <BieuTuong ten={v.icon} className="h-4 w-4 shrink-0 text-brand-chu" />
+                </LinkCho>
               </li>
             ))}
           </ul>
         </HopThoai>
       ) : null}
     </>
+  );
+}
+
+/** Ảnh đang dùng ở đâu, kèm hai nút chuyển tới trang trên web và tới màn sửa. */
+export function ChoDung({ ten, dung }: { ten: string; dung: ChoDungAnh[] }) {
+  const mot = dung[0];
+  if (!mot) return <p className="text-ink-3">Chưa dùng ở đâu</p>;
+  const chu = dung.length > 1 ? `Đang dùng ở ${dung.length} chỗ` : mot.ten;
+  return (
+    <div className="w-full min-w-0 space-y-1.5">
+      <p className="truncate text-ink-2" title={dung.map((d) => d.ten).join("\n")}>
+        {chu}
+      </p>
+      <NutCho loai="sua" ten={ten} dung={dung} />
+      <NutCho loai="xem" ten={ten} dung={dung} />
+    </div>
   );
 }
