@@ -33,8 +33,3 @@ export async function dsAnhTrang({ thuMuc, q, thieuMoTa, trang }: LocAnh): Promi
   ]);
   return { ...kq, tatCa: dem.tong, soThieuMoTa: dem.thieuMoTa, thuMucDs: dem.thuMuc.map((x) => ({ _id: x.ten, n: x.so })) };
 }
-
-/** Ảnh trên địa chỉ (?anh=..., từ "Thêm vào..." ở Thư viện ảnh). Chỉ nhận ảnh có thật trong thư viện. */
-export async function anhThem(duong: string | undefined): Promise<AnhLuu | undefined> {
-  return duong ? (await dsAnh()).find((a) => a.duong === duong) : undefined;
-}

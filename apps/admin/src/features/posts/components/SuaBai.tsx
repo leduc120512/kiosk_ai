@@ -7,7 +7,6 @@ import { doiTrangThaiBai, luuBai, type BaiGui } from "@/features/posts/actions";
 import { CHU_DE_BAI, KHOA_BIEU_TUONG, MAU_BIA, taoSlug, TEN_BIEU_TUONG, TT_BAI } from "@/lib/trang-thai";
 import type { TrangThaiBai } from "@/lib/kieu";
 import { ChonAnh, type AnhChon } from "@/features/media/components/ChonAnh";
-import { useAnhDatSan } from "@/features/media/components/useAnhDatSan";
 import { baoNoi } from "@/components/common/BaoNoi";
 import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
 import { HopXacNhan } from "@/components/common/HopThoai";
@@ -110,7 +109,6 @@ export function SuaBai({
   ngayDang,
   suaLuc,
   dsAnh,
-  anhSan,
   urlWeb,
 }: {
   slugCu: string | null;
@@ -119,13 +117,10 @@ export function SuaBai({
   ngayDang: string;
   suaLuc: string;
   dsAnh: AnhChon[];
-  /** Ảnh chọn từ Thư viện ảnh, đặt sẵn làm ảnh đại diện (chưa lưu). */
-  anhSan?: AnhChon;
   urlWeb: string;
 }) {
   const r = useRouter();
-  const [b, datB] = useState(() => (anhSan && trangThai !== "da-xoa" ? { ...dau, anh: anhSan.duong, moTaAnh: anhSan.alt || dau.moTaAnh } : dau));
-  useAnhDatSan(!!anhSan && trangThai !== "da-xoa");
+  const [b, datB] = useState(dau);
   const [tuSlug, datTuSlug] = useState(!slugCu);
   const [dang, batDau] = useTransition();
   const [hoi, datHoi] = useState<"an" | "xoa" | null>(null);

@@ -7,7 +7,6 @@ import { DauTrang, ThanTrang } from "@/components/layout/DauTrang";
 import { NHAN_VANG, NHAN_XANH } from "@/components/common/ui";
 import type { GiaTri } from "@/features/records/components/TruongDuLieu";
 import { motChinhSach } from "@/features/records/queries";
-import { anhThem } from "@/features/media/queries";
 import { thongTinWeb } from "@/features/dashboard/queries";
 import { ngayGio } from "@/lib/dinh-dang";
 import { ngayPhongVan } from "@/lib/trang-thai";
@@ -15,16 +14,16 @@ import { TEN_KIEU_KHOI } from "@/features/records/nhan-khoa";
 
 export const dynamic = "force-dynamic";
 
-type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ anh?: string }> };
+type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const bg = await motChinhSach((await params).slug).catch(() => null);
   return { title: bg ? `${bg.giaTri.ten} · Chính sách` : "Chính sách" };
 }
 
-export default async function SuaChinhSach({ params, searchParams }: Props) {
-  const [{ slug }, sp] = await Promise.all([params, searchParams]);
-  const [bg, web, anhMoi] = await Promise.all([motChinhSach(slug), thongTinWeb().catch(() => null), anhThem(sp.anh)]);
+export default async function SuaChinhSach({ params }: Props) {
+  const { slug } = await params;
+  const [bg, web] = await Promise.all([motChinhSach(slug), thongTinWeb().catch(() => null)]);
   if (!bg) notFound();
   const c = bg.banNhap ?? bg.giaTri;
   const n = demChoChot(c);
@@ -51,7 +50,6 @@ export default async function SuaChinhSach({ params, searchParams }: Props) {
           giaTri={bg.giaTri as unknown as GiaTri}
           banNhap={bg.banNhap as unknown as GiaTri | null}
           nhom={nhom}
-          datSan={anhMoi ? { anh: anhMoi.duong, ...(anhMoi.alt ? { moTaAnh: anhMoi.alt } : {}) } : undefined}
           boCuc="cot"
           tomTat={
             <TomTatBanGhi

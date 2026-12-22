@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useState } from "react";
 import { suaAlt, xoaAnh } from "@/features/media/actions";
 import { anhXem } from "@/lib/duong-anh";
@@ -10,12 +9,9 @@ import { DongThongBao, useHanhDong } from "@/components/common/ThongBao";
 import type { ChoDungAnh } from "@/lib/kieu";
 import { ChoDung } from "./ChoDung";
 
-const HopThemAnh = dynamic(() => import("./HopThemAnh").then((m) => m.HopThemAnh), { ssr: false });
-
-/** Một ảnh trong thư viện: xem, chép đường dẫn, sửa alt, mở chỗ đang dùng, đưa vào bài viết, xoá (mềm) khi không còn dùng. */
+/** Một ảnh trong thư viện: xem, chép đường dẫn, sửa alt, mở chỗ đang dùng, xoá (mềm) khi không còn dùng. */
 export function TheAnh({ duong, ten, rong, cao, kb, alt, dung }: { duong: string; ten: string; rong: number; cao: number; kb: number; alt: string; dung: ChoDungAnh[] }) {
   const [v, datV] = useState(alt);
-  const [moThem, datMoThem] = useState(false);
   const [hoiXoa, datHoiXoa] = useState(false);
   const { dang, tb, chay } = useHanhDong();
   // Logo, dải ngang, ảnh đứng: hiện trọn ảnh, không cắt mép.
@@ -56,19 +52,13 @@ export function TheAnh({ duong, ten, rong, cao, kb, alt, dung }: { duong: string
         </div>
         <div className="mt-auto flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
           <ChoDung ten={ten} dung={dung} />
-          <span className="flex shrink-0 gap-2.5">
-            <button type="button" className="font-medium text-brand-chu hover:underline" onClick={() => datMoThem(true)} aria-label={`Thêm ảnh ${ten} vào bài viết, trang`}>
-              Thêm vào...
+          {!dung.length ? (
+            <button type="button" className="shrink-0 text-loi hover:underline" onClick={() => datHoiXoa(true)} aria-label={`Xoá ảnh ${ten} khỏi thư viện`}>
+              Xoá
             </button>
-            {!dung.length ? (
-              <button type="button" className="text-loi hover:underline" onClick={() => datHoiXoa(true)} aria-label={`Xoá ảnh ${ten} khỏi thư viện`}>
-                Xoá
-              </button>
-            ) : null}
-          </span>
+          ) : null}
         </div>
         <DongThongBao tb={tb} />
-        {moThem ? <HopThemAnh duong={duong} ten={ten} dong={() => datMoThem(false)} /> : null}
         {hoiXoa ? (
           <HopXacNhan tieuDe="Xoá ảnh khỏi thư viện?" nut="Xoá ảnh" nguy lam={() => xoaAnh(duong)} dong={() => datHoiXoa(false)}>
             <p>

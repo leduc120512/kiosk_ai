@@ -43,7 +43,7 @@ Thanh bên chia nhóm Nội dung web, Khách & ứng viên, Hệ thống (chốt
 |---|---|---|
 | Bảng tin | `/` | 4 thẻ số (3 thẻ đầu là việc cần xử lý); yêu cầu mới, chờ xuất bản, hoạt động gần đây; rồi tới biểu đồ (chưa có số liệu thì thu thành ô một dòng). Cơ sở dữ liệu trống thì hiện nút nạp lần đầu |
 | Bài viết | `/bai-viet[/<id>\|moi]` | Lọc trạng thái, chuyên mục, tìm; chọn nhiều để xuất bản, ẩn, xoá (mềm), khôi phục; ghim Nổi bật; soạn bài (đoạn cách dòng trống), ảnh từ thư viện, alt bắt buộc, video (YouTube hoặc tệp mp4), Ẩn khỏi Google, xem trước Google |
-| Thư viện ảnh | `/thu-vien` | Ảnh .webp của web: lọc thư mục, lọc "Thiếu mô tả ảnh", tìm, sửa alt, mở chỗ đang dùng (trên web, màn sửa), "Thêm vào..." bài viết, giải pháp, chính sách, tải nhiều ảnh một lần (.webp, mỗi ảnh dưới 1 MB), xoá mềm khi không còn dùng |
+| Thư viện ảnh | `/thu-vien` | Ảnh .webp của web: lọc thư mục, lọc "Thiếu mô tả ảnh", tìm, sửa alt, mở chỗ đang dùng (trên web, màn sửa), tải nhiều ảnh một lần (.webp, mỗi ảnh dưới 1 MB), xoá mềm khi không còn dùng |
 | Trang | `/noi-dung/<trang>` | Mọi chữ trên web theo trang > phần. Phần nào cũng đóng sẵn, mở mấy phần cùng lúc cũng được; khung xem trước bên cạnh theo phần vừa mở hoặc đang sửa (`#sec-<phần>` trên địa chỉ). Rời ô là lưu nháp, Xuất bản (ở đầu trang) mới lên web. Lọc "Đã sửa, chưa xuất bản" (`?loc=da-sua`), tìm chữ toàn web. Nhãn ô: `features/content/nhan-theo-cho.ts` |
 | Giải pháp | `/giai-phap[/<slug>]` | Đổi thứ tự; sửa theo nhóm; nháp, xuất bản, phiên bản |
 | Chính sách | `/chinh-sach[/<slug>]` | Sửa từng mục, từng khối; đếm chỗ chờ chốt `[[...]]`; mỗi lần xuất bản tăng phiên bản |
