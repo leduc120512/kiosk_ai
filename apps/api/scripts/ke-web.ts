@@ -1,7 +1,7 @@
 /*
  * Kê chữ và ảnh của web Kiosk AI, ghi ra apps/api/data (backend nạp vào MongoDB bằng db:seed, không đọc thư mục web lúc chạy):
  * - data/noi-dung-web.json: mọi chữ bọc chu()/chuNoi() theo trang > section > ô chữ.
- * - data/anh-web.json: ảnh giao diện trong apps/web/public/images (cỡ, dung lượng) và ảnh nào code đang dùng thẳng.
+ * - data/anh-web.json: ảnh giao diện trong apps/web/public/images (cỡ, dung lượng), ảnh nào code dùng thẳng và ở trang nào.
  * Chạy lại khi chữ hay ảnh trong code đổi:  pnpm --filter @kiosk-ai/api ke-web  rồi  db:seed.
  *
  * Chỉ quét chữ viết thẳng trong code. Danh sách lặp (tính năng, gói giá...) và câu trả lời trợ lý lấy thẳng từ dữ liệu gốc
@@ -374,6 +374,56 @@ const duyet = (d: string, loc: (ten: string) => boolean): string[] =>
       })
     : [];
 
+interface ChoCode {
+  ten: string;
+  /** Đường dẫn trang, có thể còn "[slug]" (backend thay bằng một mục đang hiện). Trống khi không rõ trang. */
+  url: string;
+}
+
+/** Mọi tệp code một trang kéo theo (import thường và import động), gồm chính nó. */
+function tepKeoTheo(tep: string, da = new Set<string>()): Set<string> {
+  if (da.has(tep)) return da;
+  da.add(tep);
+  for (const m of boChuThich(doc(tep)).matchAll(/(?:from\s*|import\(\s*)"((?:@\/|\.)[^"]*)"/g)) {
+    const duong = m[1] ?? "";
+    const f = timDuoi(duong.startsWith("@/") ? `${GOC}/${duong.slice(2)}` : ghep(tep, duong));
+    if (f) tepKeoTheo(f, da);
+  }
+  return da;
+}
+
+/** Trang có gọi component mà không truyền `anh`, tức là dùng ảnh mặc định của component. */
+const dungAnhMacDinh = (ten: string, tep: Set<string>): boolean =>
+  [...tep].some((f) => [...doc(f).matchAll(new RegExp(`<${ten}\\b[\\s\\S]*?\\n\\s*/?>`, "g"))].some((m) => !/\sanh=/.test(m[0])));
+
+/**
+ * Ảnh viết thẳng trong code hiện ở trang nào. Không tính dữ liệu gốc của giải pháp, chính sách, bài viết: bản thật ở MongoDB,
+ * backend tự dò. Riêng ảnh ba bước ở trang chủ vẫn lấy từ dữ liệu gốc (quản trị chỉ sửa chữ).
+ */
+function keChoDungAnh(): Record<string, ChoCode[]> {
+  const toanWeb: ChoCode = { ten: "Toàn web", url: "/" };
+  const chung = new Set([`${GOC}/app/layout.tsx`, `${APP}/layout.tsx`].filter((f) => existsSync(f)).flatMap((f) => [...tepKeoTheo(f)]));
+  const trang = TRANG.map(([p, ten, url]) => ({ ten, url, tep: tepKeoTheo(APP + p) }));
+  const ra = new Map<string, ChoCode[]>();
+  const them = (duong: string, cho: ChoCode[]) => {
+    const cu = ra.get(duong) ?? [];
+    ra.set(duong, [...cu, ...cho.filter((c) => !cu.some((x) => x.ten === c.ten))]);
+  };
+  for (const f of duyet(GOC, (t) => /\.(tsx?|css)$/.test(t))) {
+    const s = boChuThich(doc(f));
+    for (const m of s.matchAll(RE_ANH)) {
+      const macDinh = /[{,]\s*anh = "$/.test(s.slice(0, m.index)) && f.endsWith(".tsx");
+      const o = trang.filter((t) => t.tep.has(f) && (!macDinh || dungAnhMacDinh(path.posix.basename(f, ".tsx"), t.tep)));
+      const khap = chung.has(f) || o.length === trang.length;
+      them(m[0], khap ? [toanWeb] : o.length ? o.map(({ ten, url }) => ({ ten, url })) : [{ ten: "Code web", url: "" }]);
+    }
+  }
+  const trangChu = `${REPO}/apps/api/src/modules/website-chung/du-lieu-goc/trang-chu.ts`;
+  for (const m of boChuThich(doc(trangChu)).matchAll(RE_ANH)) them(m[0], [{ ten: "Trang chủ", url: "/" }]);
+  // Đã hiện ở mọi trang thì không kể lại từng trang.
+  return Object.fromEntries([...ra].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, v.includes(toanWeb) ? [toanWeb] : v]));
+}
+
 function keAnh(): { anh: number; dung: number } {
   const goc = `${REPO}/apps/web/public`;
   const anh = duyet(`${goc}/images`, (t) => t.endsWith(".webp"))
@@ -384,13 +434,9 @@ function keAnh(): { anh: number; dung: number } {
       return { duong, ten: path.posix.basename(p), thuMuc: thuMuc === "." ? "chung" : thuMuc, ...kichThuocWebp(b), kb: Math.round(b.length / 1024) };
     })
     .sort((a, c) => a.duong.localeCompare(c.duong));
-  // Code dùng ảnh thẳng: code web, gói dùng chung, dữ liệu gốc ở backend (phần không phải chữ của danh sách lặp trang chủ).
-  const thuMucCode = [`${REPO}/apps/web/src`, `${REPO}/packages/shared/src`, `${REPO}/apps/api/src`];
-  const dung = new Set<string>();
-  for (const d of thuMucCode) for (const p of duyet(d, (t) => /\.(tsx?|css)$/.test(t))) for (const m of readFileSync(p, "utf8").matchAll(RE_ANH)) dung.add(m[0]);
-  const dungTrongCode = [...dung].sort();
-  writeFileSync(RA_ANH, `${JSON.stringify({ anh, dungTrongCode }, null, 1)}\n`);
-  return { anh: anh.length, dung: dungTrongCode.length };
+  const trongCode = keChoDungAnh();
+  writeFileSync(RA_ANH, `${JSON.stringify({ anh, trongCode }, null, 1)}\n`);
+  return { anh: anh.length, dung: Object.keys(trongCode).length };
 }
 
 const tongChu = keChu();

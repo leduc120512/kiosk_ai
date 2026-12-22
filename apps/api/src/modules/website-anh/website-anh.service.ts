@@ -1,5 +1,5 @@
 import type { Filter } from "mongodb";
-import type { AnhLuu } from "@kiosk-ai/shared/types";
+import type { AnhLuu, ChoDungAnh } from "@kiosk-ai/shared/types";
 import { taoSlug, TIEN_TO_KHO_ANH } from "@kiosk-ai/shared/utils";
 import { bang } from "../website-chung/bang.js";
 import { ANH_TRONG_CODE, docTepKhoAnh, ghiTepAnh, laDuongKhoAnh } from "../website-chung/kho-anh.js";
@@ -15,40 +15,77 @@ const thoatRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** Đường dẫn ảnh trong dữ liệu: ảnh giao diện /images/... hoặc ảnh tải lên /kho-anh/... */
 const RE_ANH = /\/(?:images|kho-anh)\/[\w/-]+\.webp/g;
 
+/** Phần của màn sửa giải pháp, chính sách có chứa trường này (mã tab ở trang quản trị). */
+const TAB_GIAI_PHAP = (khoa: string) => (khoa === "video" ? "video" : "banner");
+const TAB_CHINH_SACH = (khoa: string, i: number) => (khoa === "muc" ? `muc-${i + 1}` : "dau-trang");
+
 /** Mỗi ảnh đang được dùng ở đâu: dữ liệu web (chữ, danh sách, giải pháp, chính sách, bài viết) và code web. */
-export async function noiDungAnh(): Promise<Map<string, string[]>> {
+export async function noiDungAnh(): Promise<Map<string, ChoDungAnh[]>> {
   const b = bang();
-  const [chu, ds, gp, cs, bv, trang] = await Promise.all([
-    b.chuWeb.find({ $or: [{ giaTri: { $regex: "/(images|kho-anh)/" } }, { banNhap: { $regex: "/(images|kho-anh)/" } }] }, { projection: { trang: 1, giaTri: 1, banNhap: 1 } }).toArray(),
-    b.danhSachWeb.find({}, { projection: { trang: 1, giaTri: 1, banNhap: 1 } }).toArray(),
-    b.giaiPhap.find({}, { projection: { giaTri: 1, banNhap: 1 } }).toArray(),
-    b.chinhSach.find({}, { projection: { giaTri: 1, banNhap: 1 } }).toArray(),
-    b.baiViet.find({ trangThai: { $ne: "da-xoa" } }, { projection: { anh: 1, tieuDe: 1, "video.anhBia": 1 } }).toArray(),
-    b.trangWeb.find({}, { projection: { ten: 1 } }).toArray(),
+  const [chu, ds, gp, cs, bv, trang, viTri] = await Promise.all([
+    b.chuWeb
+      .find({ $or: [{ giaTri: { $regex: "/(images|kho-anh)/" } }, { banNhap: { $regex: "/(images|kho-anh)/" } }] }, { projection: { trang: 1, section: 1, giaTri: 1, banNhap: 1 } })
+      .toArray(),
+    b.danhSachWeb.find({}, { projection: { trang: 1, section: 1, giaTri: 1, banNhap: 1 } }).toArray(),
+    b.giaiPhap.find({}, { projection: { giaTri: 1, banNhap: 1 } }).sort({ thuTu: 1 }).toArray(),
+    b.chinhSach.find({}, { projection: { giaTri: 1, banNhap: 1 } }).sort({ thuTu: 1 }).toArray(),
+    b.baiViet.find({ trangThai: { $ne: "da-xoa" } }, { projection: { anh: 1, tieuDe: 1, slug: 1, trangThai: 1, "video.anhBia": 1 } }).toArray(),
+    b.trangWeb.find({}, { projection: { ten: 1, url: 1 } }).toArray(),
+    b.viTri.findOne({ trangThai: "dang-tuyen" }, { projection: { _id: 1 } }),
   ]);
-  const tenTrang = new Map(trang.map((t) => [t._id, t.ten]));
-  const m = new Map<string, Set<string>>();
-  const ghi = (chuoi: string, noi: string) => {
-    for (const x of chuoi.match(RE_ANH) ?? []) {
-      if (!m.has(x)) m.set(x, new Set());
-      m.get(x)?.add(noi);
+  // Trang dạng [slug]: lấy một mục đang hiện làm ví dụ, không có mục nào thì không có link xem.
+  const mau: Record<string, string | undefined> = {
+    "/giai-phap/[slug]": gp[0]?._id,
+    "/tin-tuc/[slug]": bv.find((x) => x.trangThai === "da-dang")?.slug,
+    "/tuyen-dung/[slug]": viTri?._id,
+    "/[chinh-sach]": cs[0]?._id,
+  };
+  const duongXem = (url: string): string | null => {
+    if (!url.includes("[")) return url || null;
+    const slug = mau[url];
+    return slug ? url.replace(/\[[^\]]+\]/, slug) : null;
+  };
+  const tenTrang = new Map(trang.map((t) => [t._id, t]));
+  const m = new Map<string, ChoDungAnh[]>();
+  const ghi = (chuoi: string, cho: ChoDungAnh) => {
+    for (const x of new Set(chuoi.match(RE_ANH) ?? [])) {
+      const cu = m.get(x) ?? [];
+      if (!cu.some((c) => c.ten === cho.ten && c.sua === cho.sua)) m.set(x, [...cu, cho]);
     }
   };
-  for (const c of chu) ghi(`${c.giaTri} ${c.banNhap ?? ""}`, `Trang › ${tenTrang.get(c.trang) ?? c.trang}`);
-  for (const d of ds) ghi(JSON.stringify([d.giaTri, d.banNhap]), `Trang › ${tenTrang.get(d.trang) ?? d.trang}`);
-  for (const g of gp) ghi(JSON.stringify([g.giaTri, g.banNhap]), `Giải pháp › ${g.giaTri.ten}`);
-  for (const c of cs) ghi(JSON.stringify([c.giaTri, c.banNhap]), `Chính sách › ${c.giaTri.ten}`);
-  // Ảnh bìa và ảnh chờ video của bài.
-  for (const x of bv) ghi(`${x.anh} ${x.video?.anhBia ?? ""}`, `Bài viết › ${x.tieuDe}`);
-  // Ảnh code web dùng thẳng: kê sẵn trong data/anh-web.json (ke-web), backend không đọc thư mục code web.
-  for (const x of ANH_TRONG_CODE) {
-    if (!m.has(x)) m.set(x, new Set());
-    m.get(x)?.add("Code web (sửa trong code)");
+  /** Bản đang chạy, rồi bản nháp (chỉ ảnh mới có ở bản nháp: web chưa hiện nên không có link xem). */
+  const ghiHaiBan = (chay: unknown, nhap: unknown, cho: ChoDungAnh) => {
+    const dangChay = JSON.stringify(chay) ?? "";
+    ghi(dangChay, cho);
+    const co = new Set(dangChay.match(RE_ANH) ?? []);
+    const moi = ((nhap ? JSON.stringify(nhap) : "").match(RE_ANH) ?? []).filter((x) => !co.has(x));
+    ghi(moi.join(" "), { ...cho, ten: `${cho.ten} (bản nháp)`, xem: null });
+  };
+  for (const c of [...chu, ...ds]) {
+    const t = tenTrang.get(c.trang);
+    ghiHaiBan(c.giaTri, c.banNhap, { ten: `Trang › ${t?.ten ?? c.trang}`, xem: duongXem(t?.url || "/"), sua: `/noi-dung/${c.trang}#sec-${c.section}` });
   }
-  return new Map([...m].map(([k, v]) => [k, [...v]]));
+  /** Bản ghi có nháp: dò từng trường để link sửa mở đúng phần. */
+  const ghiBanGhi = (chay: object, nhap: object | null, cho: ChoDungAnh, tab: (khoa: string, i: number) => string) => {
+    const n = nhap as Record<string, unknown> | null;
+    const c = chay as Record<string, unknown>;
+    for (const k of new Set([...Object.keys(c), ...Object.keys(n ?? {})])) {
+      const v = c[k];
+      const vn = n?.[k];
+      const so = Math.max(Array.isArray(v) ? v.length : 1, Array.isArray(vn) ? vn.length : 1);
+      for (let i = 0; i < so; i++) ghiHaiBan(Array.isArray(v) ? v[i] : v, Array.isArray(vn) ? vn[i] : vn, { ...cho, sua: `${cho.sua}#${tab(k, i)}` });
+    }
+  };
+  for (const g of gp) ghiBanGhi(g.giaTri, g.banNhap, { ten: `Giải pháp › ${g.giaTri.ten}`, xem: `/giai-phap/${g._id}`, sua: `/giai-phap/${g._id}` }, TAB_GIAI_PHAP);
+  for (const c of cs) ghiBanGhi(c.giaTri, c.banNhap, { ten: `Chính sách › ${c.giaTri.ten}`, xem: `/${c._id}`, sua: `/chinh-sach/${c._id}` }, TAB_CHINH_SACH);
+  // Ảnh bìa và ảnh chờ video của bài.
+  for (const x of bv) ghi(`${x.anh} ${x.video?.anhBia ?? ""}`, { ten: `Bài viết › ${x.tieuDe}`, xem: x.trangThai === "da-dang" ? `/tin-tuc/${x.slug}` : null, sua: `/bai-viet/${x._id}` });
+  // Ảnh code web dùng thẳng: kê sẵn trong data/anh-web.json (ke-web), backend không đọc thư mục code web.
+  for (const [x, cho] of ANH_TRONG_CODE) for (const c of cho) ghi(x, { ten: `${c.ten} (trong code)`, xem: duongXem(c.url), sua: null });
+  return m;
 }
 
-export type AnhKemNoiDung = AnhLuu & { dung: string[] };
+export type AnhKemNoiDung = AnhLuu & { dung: ChoDungAnh[] };
 
 /** Ảnh chưa có mô tả: alt trống, chỉ có dấu cách, hoặc bản ghi cũ không có trường này. */
 const THIEU_MO_TA = { $not: /\S/ };
@@ -140,7 +177,7 @@ export async function taiAnh(t: AnhTaiLen, ai: string): Promise<{ duong: string 
 /** Xoá mềm ảnh khỏi thư viện (tệp giữ nguyên). Ảnh đang dùng thì không cho xoá. */
 export async function xoaAnh(duong: string, ai: string): Promise<void> {
   const dung = (await noiDungAnh()).get(duong) ?? [];
-  if (dung.length) throw conflict(`Ảnh đang dùng ở ${dung.length} chỗ (${dung.slice(0, 2).join("; ")}). Thay ảnh ở đó trước.`);
+  if (dung.length) throw conflict(`Ảnh đang dùng ở ${dung.length} chỗ (${dung.slice(0, 2).map((d) => d.ten).join("; ")}). Thay ảnh ở đó trước.`);
   const r = await bang().anh.updateOne({ _id: duong, xoaLuc: { $exists: false } }, { $set: { xoaLuc: new Date() } });
   if (!r.matchedCount) throw notFound("Không còn ảnh này.");
   await ghiNhatKy(ai, `xoá ảnh ${duong} khỏi thư viện (xoá mềm, tệp vẫn giữ)`);

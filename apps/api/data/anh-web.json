@@ -321,41 +321,172 @@
    "kb": 27
   }
  ],
- "dungTrongCode": [
-  "/images/banner-giai-phap.webp",
-  "/images/banner-tin-tuc-mobile.webp",
-  "/images/banner-tin-tuc.webp",
-  "/images/banner-tuyen-dung.webp",
-  "/images/cuahang.webp",
-  "/images/demo/ban-lam-viec.webp",
-  "/images/demo/bieu-do-giay.webp",
-  "/images/demo/chatbot.webp",
-  "/images/demo/dien-thoai.webp",
-  "/images/demo/gap-mat.webp",
-  "/images/demo/ghi-tai-lieu.webp",
-  "/images/demo/go-may.webp",
-  "/images/demo/ho-tro.webp",
-  "/images/demo/huan-luyen.webp",
-  "/images/demo/khao-sat.webp",
-  "/images/demo/ky-su-ai.webp",
-  "/images/demo/ky-su-phan-mem.webp",
-  "/images/demo/ma-nguon.webp",
-  "/images/demo/man-cham.webp",
-  "/images/demo/phong-hop.webp",
-  "/images/demo/phong-kinh.webp",
-  "/images/demo/so-do-bang.webp",
-  "/images/demo/so-tay.webp",
-  "/images/demo/trao-doi.webp",
-  "/images/demo/tu-van.webp",
-  "/images/demo/van-hanh.webp",
-  "/images/demo/van-phong-sang.webp",
-  "/images/demo/vi-mach.webp",
-  "/images/giai-phap/tro-ly.webp",
-  "/images/logo-k.webp",
-  "/images/logo-nen-toi.webp",
-  "/images/logo.webp",
-  "/images/nhom.webp",
-  "/images/og-mac-dinh.webp",
-  "/images/vanphong.webp"
- ]
+ "trongCode": {
+  "/images/banner-giai-phap.webp": [
+   {
+    "ten": "Trang chi tiết giải pháp",
+    "url": "/giai-phap/[slug]"
+   }
+  ],
+  "/images/banner-tin-tuc.webp": [
+   {
+    "ten": "Tin tức",
+    "url": "/tin-tuc"
+   }
+  ],
+  "/images/banner-tuyen-dung.webp": [
+   {
+    "ten": "Tuyển dụng",
+    "url": "/tuyen-dung"
+   },
+   {
+    "ten": "Trang chi tiết vị trí",
+    "url": "/tuyen-dung/[slug]"
+   }
+  ],
+  "/images/demo/gap-mat.webp": [
+   {
+    "ten": "Giới thiệu",
+    "url": "/ve-chung-toi"
+   },
+   {
+    "ten": "Trang chủ",
+    "url": "/"
+   }
+  ],
+  "/images/demo/ghi-tai-lieu.webp": [
+   {
+    "ten": "Tin tức",
+    "url": "/tin-tuc"
+   }
+  ],
+  "/images/demo/ho-tro.webp": [
+   {
+    "ten": "Giới thiệu",
+    "url": "/ve-chung-toi"
+   }
+  ],
+  "/images/demo/huan-luyen.webp": [
+   {
+    "ten": "Giới thiệu",
+    "url": "/ve-chung-toi"
+   },
+   {
+    "ten": "Trang chủ",
+    "url": "/"
+   }
+  ],
+  "/images/demo/khao-sat.webp": [
+   {
+    "ten": "Giới thiệu",
+    "url": "/ve-chung-toi"
+   },
+   {
+    "ten": "Trang chủ",
+    "url": "/"
+   }
+  ],
+  "/images/demo/ky-su-ai.webp": [
+   {
+    "ten": "Giới thiệu",
+    "url": "/ve-chung-toi"
+   }
+  ],
+  "/images/demo/ky-su-phan-mem.webp": [
+   {
+    "ten": "Giới thiệu",
+    "url": "/ve-chung-toi"
+   }
+  ],
+  "/images/demo/phong-kinh.webp": [
+   {
+    "ten": "Giải pháp dịch vụ",
+    "url": "/giai-phap"
+   }
+  ],
+  "/images/demo/trao-doi.webp": [
+   {
+    "ten": "Tuyển dụng",
+    "url": "/tuyen-dung"
+   },
+   {
+    "ten": "Giới thiệu",
+    "url": "/ve-chung-toi"
+   }
+  ],
+  "/images/demo/tu-van.webp": [
+   {
+    "ten": "Giới thiệu",
+    "url": "/ve-chung-toi"
+   }
+  ],
+  "/images/demo/van-hanh.webp": [
+   {
+    "ten": "Giới thiệu",
+    "url": "/ve-chung-toi"
+   },
+   {
+    "ten": "Trang chủ",
+    "url": "/"
+   }
+  ],
+  "/images/demo/van-phong-sang.webp": [
+   {
+    "ten": "Giải pháp dịch vụ",
+    "url": "/giai-phap"
+   },
+   {
+    "ten": "Trang chi tiết giải pháp",
+    "url": "/giai-phap/[slug]"
+   }
+  ],
+  "/images/logo-k.webp": [
+   {
+    "ten": "Toàn web",
+    "url": "/"
+   }
+  ],
+  "/images/logo-nen-toi.webp": [
+   {
+    "ten": "Toàn web",
+    "url": "/"
+   }
+  ],
+  "/images/logo.webp": [
+   {
+    "ten": "Toàn web",
+    "url": "/"
+   }
+  ],
+  "/images/nhom.webp": [
+   {
+    "ten": "Giới thiệu",
+    "url": "/ve-chung-toi"
+   },
+   {
+    "ten": "Tuyển dụng",
+    "url": "/tuyen-dung"
+   },
+   {
+    "ten": "Trang chi tiết vị trí",
+    "url": "/tuyen-dung/[slug]"
+   },
+   {
+    "ten": "Trang chủ",
+    "url": "/"
+   }
+  ],
+  "/images/og-mac-dinh.webp": [
+   {
+    "ten": "Toàn web",
+    "url": "/"
+   }
+  ],
+  "/images/vanphong.webp": [
+   {
+    "ten": "Giới thiệu",
+    "url": "/ve-chung-toi"
+   }
+  ]
+ }
 }

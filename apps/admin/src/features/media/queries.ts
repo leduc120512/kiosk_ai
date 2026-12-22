@@ -1,4 +1,4 @@
-import type { AnhLuu } from "@/lib/kieu";
+import type { AnhLuu, ChoDungAnh } from "@/lib/kieu";
 import { api, apiTrang } from "@/lib/api";
 import type { Trang } from "@/lib/phan-trang";
 
@@ -16,7 +16,7 @@ export async function dsAnh(): Promise<AnhLuu[]> {
 }
 
 /** Ảnh kèm các chỗ đang dùng (dữ liệu web và code web), backend tính sẵn. */
-export type AnhKemNoiDung = AnhLuu & { dung: string[] };
+export type AnhKemNoiDung = AnhLuu & { dung: ChoDungAnh[] };
 
 interface LocAnh {
   thuMuc: string;
@@ -32,4 +32,9 @@ export async function dsAnhTrang({ thuMuc, q, thieuMoTa, trang }: LocAnh): Promi
     api<{ tong: number; thieuMoTa: number; thuMuc: { ten: string; so: number }[] }>("/website/anh/thu-muc"),
   ]);
   return { ...kq, tatCa: dem.tong, soThieuMoTa: dem.thieuMoTa, thuMucDs: dem.thuMuc.map((x) => ({ _id: x.ten, n: x.so })) };
+}
+
+/** Ảnh trên địa chỉ (?anh=..., từ "Thêm vào..." ở Thư viện ảnh). Chỉ nhận ảnh có thật trong thư viện. */
+export async function anhThem(duong: string | undefined): Promise<AnhLuu | undefined> {
+  return duong ? (await dsAnh()).find((a) => a.duong === duong) : undefined;
 }

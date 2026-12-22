@@ -219,6 +219,17 @@ export interface AnhLuu {
   xoaLuc?: Date;
 }
 
+/**
+ * Một chỗ đang dùng ảnh. Đường dẫn luôn bắt đầu bằng "/", không kèm tên miền: mở theo đúng host người dùng đang đứng.
+ */
+export interface ChoDungAnh {
+  ten: string;
+  /** Trang trên web khách, vd "/tin-tuc/abc". null khi chưa hiện trên web (bản nháp, bài đang ẩn). */
+  xem: string | null;
+  /** Màn sửa trong quản trị, chưa gồm "/quan-tri", vd "/bai-viet/abc". null khi ảnh nằm trong code. */
+  sua: string | null;
+}
+
 /** Phòng ban nhận yêu cầu, tài khoản SMTP gửi thư (mật khẩu chỉ ghi, không trả ra giao diện). */
 export interface PhongBanLuu {
   _id: string;

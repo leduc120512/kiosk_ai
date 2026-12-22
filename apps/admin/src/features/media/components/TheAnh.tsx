@@ -1,15 +1,21 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { suaAlt, xoaAnh } from "@/features/media/actions";
 import { anhXem } from "@/lib/duong-anh";
 import { HopXacNhan } from "@/components/common/HopThoai";
 import { NutChep } from "@/components/common/NutChep";
 import { DongThongBao, useHanhDong } from "@/components/common/ThongBao";
+import type { ChoDungAnh } from "@/lib/kieu";
+import { ChoDung } from "./ChoDung";
 
-/** Một ảnh trong thư viện: xem, chép đường dẫn, sửa alt, xem chỗ đang dùng, xoá (mềm) khi không còn dùng. */
-export function TheAnh({ duong, ten, rong, cao, kb, alt, dung }: { duong: string; ten: string; rong: number; cao: number; kb: number; alt: string; dung: string[] }) {
+const HopThemAnh = dynamic(() => import("./HopThemAnh").then((m) => m.HopThemAnh), { ssr: false });
+
+/** Một ảnh trong thư viện: xem, chép đường dẫn, sửa alt, mở chỗ đang dùng, đưa vào bài viết, xoá (mềm) khi không còn dùng. */
+export function TheAnh({ duong, ten, rong, cao, kb, alt, dung }: { duong: string; ten: string; rong: number; cao: number; kb: number; alt: string; dung: ChoDungAnh[] }) {
   const [v, datV] = useState(alt);
+  const [moThem, datMoThem] = useState(false);
   const [hoiXoa, datHoiXoa] = useState(false);
   const { dang, tb, chay } = useHanhDong();
   // Logo, dải ngang, ảnh đứng: hiện trọn ảnh, không cắt mép.
@@ -49,21 +55,20 @@ export function TheAnh({ duong, ten, rong, cao, kb, alt, dung }: { duong: string
           ) : null}
         </div>
         <div className="mt-auto flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
-          <details className="min-w-0 flex-1">
-            <summary className="cursor-pointer text-ink-2 hover:text-ink">{dung.length ? `Đang dùng ở ${dung.length} chỗ` : "Chưa dùng ở đâu"}</summary>
-            <ul className="mt-1 list-disc space-y-0.5 pl-4 text-ink-2">
-              {dung.map((d) => (
-                <li key={d}>{d}</li>
-              ))}
-            </ul>
-          </details>
-          {!dung.length ? (
-            <button type="button" className="shrink-0 text-loi hover:underline" onClick={() => datHoiXoa(true)} aria-label={`Xoá ảnh ${ten} khỏi thư viện`}>
-              Xoá
+          <ChoDung ten={ten} dung={dung} />
+          <span className="flex shrink-0 gap-2.5">
+            <button type="button" className="font-medium text-brand-chu hover:underline" onClick={() => datMoThem(true)} aria-label={`Thêm ảnh ${ten} vào bài viết, trang`}>
+              Thêm vào...
             </button>
-          ) : null}
+            {!dung.length ? (
+              <button type="button" className="text-loi hover:underline" onClick={() => datHoiXoa(true)} aria-label={`Xoá ảnh ${ten} khỏi thư viện`}>
+                Xoá
+              </button>
+            ) : null}
+          </span>
         </div>
         <DongThongBao tb={tb} />
+        {moThem ? <HopThemAnh duong={duong} ten={ten} dong={() => datMoThem(false)} /> : null}
         {hoiXoa ? (
           <HopXacNhan tieuDe="Xoá ảnh khỏi thư viện?" nut="Xoá ảnh" nguy lam={() => xoaAnh(duong)} dong={() => datHoiXoa(false)}>
             <p>

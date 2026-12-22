@@ -11,8 +11,8 @@ import { nguoiDung } from "@/lib/nguoi-dung";
 export const metadata = { title: "Sửa bài viết" };
 export const dynamic = "force-dynamic";
 
-export default async function SuaBaiViet({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export default async function SuaBaiViet({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ anh?: string }> }) {
+  const [{ slug }, { anh: anhThem }] = await Promise.all([params, searchParams]);
   const moi = slug === "moi";
   let du;
   try {
@@ -22,6 +22,7 @@ export default async function SuaBaiViet({ params }: { params: Promise<{ slug: s
   }
   const [b, anh, web, ai] = du;
   if (!moi && !b) notFound();
+  const dsChon = anh.map((a) => ({ duong: a.duong, ten: a.ten, thuMuc: a.thuMuc, alt: a.alt }));
   return (
     <>
       <DauTrang
@@ -38,7 +39,8 @@ export default async function SuaBaiViet({ params }: { params: Promise<{ slug: s
           ngayDang={b?.ngayDang ? ngayGio(new Date(b.ngayDang)) : ""}
           suaLuc={b?.suaLuc ? ngayGio(b.suaLuc) : ""}
           urlWeb={web.urlWeb}
-          dsAnh={anh.map((a) => ({ duong: a.duong, ten: a.ten, thuMuc: a.thuMuc, alt: a.alt }))}
+          dsAnh={dsChon}
+          anhSan={dsChon.find((a) => a.duong === anhThem)}
           dau={{
             tieuDe: b?.tieuDe ?? "",
             slug: b?.slug ?? "",

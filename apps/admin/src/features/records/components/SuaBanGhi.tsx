@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { boBanNhap, luuBanNhap, xuatBan } from "@/features/records/actions";
 import type { CauHinhSite, ChinhSach, GiaiPhap } from "@kiosk-ai/shared/types";
+import { useAnhDatSan } from "@/features/media/components/useAnhDatSan";
 import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
 import { HopXacNhan } from "@/components/common/HopThoai";
 import { useHanhDong } from "@/components/common/ThongBao";
@@ -51,6 +52,8 @@ interface Props {
   tomTat?: React.ReactNode;
   /** Tab thêm sau các nhóm (bố cục "tab"). */
   tabThem?: TabThem[];
+  /** Ô đặt sẵn khi mở từ Thư viện ảnh (chưa lưu): đường dẫn khoá và giá trị. */
+  datSan?: Record<string, string>;
 }
 
 /** Khoá hiện trong một nhóm: nhóm chỉ có một đối tượng (vd "muc.2", "lienHe.mangXaHoi") thì mở ra từng ô con. */
@@ -70,9 +73,10 @@ const idNhom = (n: NhomTruong, i: number) => n.id ?? `phan-${i + 1}`;
  * Sửa một giải pháp, chính sách hoặc thông tin chung theo nhóm: Lưu nháp, Xuất bản, Bỏ thay đổi ở đầu trang.
  * Còn chỗ chưa lưu mà bấm Xuất bản thì lưu nháp trước rồi xuất bản luôn.
  */
-export function SuaBanGhi({ loai, slug, giaTri, banNhap, nhom, boCuc = "xep", tomTat, tabThem = [] }: Props) {
+export function SuaBanGhi({ loai, slug, giaTri, banNhap, nhom, boCuc = "xep", tomTat, tabThem = [], datSan }: Props) {
   const dangHien = banNhap ?? giaTri;
-  const [ban, datBan] = useState<GiaTri>(dangHien);
+  const [ban, datBan] = useState<GiaTri>(() => Object.entries(datSan ?? {}).reduce<GiaTri>((b, [k, v]) => datP(b, k, v), dangHien));
+  useAnhDatSan(!!datSan);
   const [hoiBo, datHoiBo] = useState(false);
   const { dang, tb, datTb, chay } = useHanhDong();
   // Máy chủ đổi bản ghi (lưu, xuất bản tự ghi ngày cập nhật, bỏ nháp): lấy bản mới nếu người dùng chưa gõ gì thêm.

@@ -59,5 +59,5 @@ export interface TepAnhGiaoDien {
 /** Ảnh giao diện trong code web (lúc chạy ke-web gần nhất). */
 export const ANH_GIAO_DIEN: TepAnhGiaoDien[] = anhWeb.anh;
 
-/** Đường dẫn ảnh code web dùng thẳng (không sửa được ở quản trị, không cho xoá). */
-export const ANH_TRONG_CODE: ReadonlySet<string> = new Set(anhWeb.dungTrongCode);
+/** Ảnh code web dùng thẳng và các trang có nó (không sửa được ở quản trị, không cho xoá). `url` có thể còn "[slug]". */
+export const ANH_TRONG_CODE: ReadonlyMap<string, { ten: string; url: string }[]> = new Map(Object.entries(anhWeb.trongCode));
