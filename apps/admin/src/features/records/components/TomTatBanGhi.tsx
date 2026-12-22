@@ -18,7 +18,7 @@ export function TomTatBanGhi({ tieuDe, dong, xemTrenWeb, them }: { tieuDe: strin
         {tieuDe}
       </h2>
       <dl className="space-y-2.5 px-5 py-4 text-sm">
-        {dong.map((d) => (
+        {dong.filter((d) => d.giaTri !== "" && d.giaTri != null).map((d) => (
           <div key={d.nhan} className="flex items-start justify-between gap-3">
             <dt className="shrink-0 text-ink-2">{d.nhan}</dt>
             <dd className="min-w-0 text-right font-medium break-words text-ink">{d.giaTri}</dd>

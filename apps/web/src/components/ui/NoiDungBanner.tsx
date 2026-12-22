@@ -42,7 +42,7 @@ export function NoiDungBanner({ anh, anhMobile, moTaAnh, lopAnh, anhBenPhai = fa
     <VaoLanLuot className={cn("grid gap-4 sm:gap-5", ben ? "content-center" : "my-auto pt-6")}>
       {nhan ? <div className="justify-self-start">{nhan}</div> : null}
       <TieuDeTrang className={cn(lopTieuDe, "leading-[1.15] text-balance sm:leading-[1.15]")}>{tieuDe}</TieuDeTrang>
-      <p className="max-w-[54ch] text-[0.9375rem] leading-relaxed text-pretty text-white/85 sm:text-lg">{moTa}</p>
+      {moTa ? <p className="max-w-[54ch] text-[0.9375rem] leading-relaxed text-pretty text-white/85 sm:text-lg">{moTa}</p> : null}
       {nut ? <div className="mt-1.5 flex flex-wrap gap-2 sm:mt-2 sm:gap-2.5">{nut}</div> : null}
     </VaoLanLuot>
   );

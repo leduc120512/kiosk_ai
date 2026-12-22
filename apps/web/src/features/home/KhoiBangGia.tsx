@@ -15,6 +15,7 @@ import { cn } from "@/lib/cn";
  * Dòng giá nói CÁCH TÍNH GIÁ ("Theo mức sử dụng"), không ghi "Liên hệ": nút ngay dưới đã là lời mời liên hệ.
  */
 export function KhoiBangGia({ ds }: { ds: GoiDichVu[] }) {
+  if (ds.length === 0) return null;
   return (
     <Khoi id="goi">
       <TieuDeKhoi
@@ -65,23 +66,27 @@ export function KhoiBangGia({ ds }: { ds: GoiDichVu[] }) {
                   </NutLienKet>
                 </div>
 
-                <p className="relative mt-8 hidden border-t border-line pt-6 text-xs font-semibold tracking-[0.12em] text-mute uppercase sm:block">
-                  {chu("Bao gồm")}
-                </p>
-                <ul className="relative mt-4 grid gap-2 border-t border-line pt-4 text-sm text-txt sm:gap-3 sm:border-0 sm:pt-0 sm:text-[0.9375rem]">
-                  {g.quyenLoi.map((q) => (
-                    <li key={q} className="flex items-start gap-2.5 sm:gap-3">
-                      <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                        className="mt-0.5 size-4.5 flex-none fill-none stroke-brand stroke-[2.2] [stroke-linecap:round] [stroke-linejoin:round]"
-                      >
-                        <path d="M5 12.5l4.5 4.5L19 7.5" />
-                      </svg>
-                      {q}
-                    </li>
-                  ))}
-                </ul>
+                {g.quyenLoi.length > 0 ? (
+                  <>
+                    <p className="relative mt-8 hidden border-t border-line pt-6 text-xs font-semibold tracking-[0.12em] text-mute uppercase sm:block">
+                      {chu("Bao gồm")}
+                    </p>
+                    <ul className="relative mt-4 grid gap-2 border-t border-line pt-4 text-sm text-txt sm:gap-3 sm:border-0 sm:pt-0 sm:text-[0.9375rem]">
+                      {g.quyenLoi.map((q) => (
+                        <li key={q} className="flex items-start gap-2.5 sm:gap-3">
+                          <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                            className="mt-0.5 size-4.5 flex-none fill-none stroke-brand stroke-[2.2] [stroke-linecap:round] [stroke-linejoin:round]"
+                          >
+                            <path d="M5 12.5l4.5 4.5L19 7.5" />
+                          </svg>
+                          {q}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : null}
               </TheDoChu>
             </article>
           ))}

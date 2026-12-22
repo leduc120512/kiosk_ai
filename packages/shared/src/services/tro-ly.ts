@@ -61,7 +61,7 @@ function taoKienThuc(dsGiaiPhap: GiaiPhap[], trangChu: DuLieuTrangChu, site: Cau
     traLoi: {
       doan: MAU.lienHe.doan,
       danhSach: [
-        dien(MAU.lienHe.vanPhong, { diaChi: lienHe.diaChi }),
+        ...(lienHe.diaChi.trim() ? [dien(MAU.lienHe.vanPhong, { diaChi: lienHe.diaChi })] : []),
         ...(coSo(lienHe.hotline) ? [dien(MAU.lienHe.hotline, { hotline: lienHe.hotline })] : []),
         ...(coEmail(lienHe.email) ? [dien(MAU.lienHe.email, { email: lienHe.email })] : []),
         ...lienHe.gioLamViec.map((g) => dien(MAU.lienHe.gioLam, { gio: thuongDau(g) })),

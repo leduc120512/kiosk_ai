@@ -17,43 +17,51 @@ export function KhoiTaiKhoan({ b }: { b: KhoiKieu<"tai-khoan"> }) {
           <Image src="/images/logo-nen-toi.webp" alt="Kiosk AI" width={151} height={40} className="h-9 w-auto" />
           <span className="rounded-full bg-white/15 px-3 py-1 text-[0.8125rem]">{chu("Tài khoản công ty")}</span>
         </div>
-        <div>
-          <p className="text-sm text-white/70">{chu("Số tài khoản")}</p>
-          <div className="mt-1 flex items-center justify-between gap-3">
-            <p className="text-2xl font-semibold tracking-wide sm:text-[1.75rem]">
-              <ChuChinhSach chu={b.soTaiKhoan} toi />
-            </p>
-            {b.soTaiKhoan.includes("[[") ? null : <NutChep chu={b.soTaiKhoan} nhan={chu("Chép số tài khoản")} />}
-          </div>
-        </div>
-        <dl className="grid grid-cols-2 gap-4 text-sm">
+        {b.soTaiKhoan ? (
           <div>
-            <dt className="text-white/70">{chu("Chủ tài khoản")}</dt>
-            <dd className="mt-0.5 font-medium">
-              <ChuChinhSach chu={b.chuTaiKhoan} toi />
-            </dd>
-          </div>
-          <div>
-            <dt className="text-white/70">{chu("Ngân hàng")}</dt>
-            <dd className="mt-0.5 font-medium">
-              <ChuChinhSach chu={b.nganHang} toi />
-            </dd>
-          </div>
-        </dl>
-      </div>
-      <div className="flex flex-col justify-center rounded-3xl bg-soft p-5.5 sm:p-7">
-        <h3 className="text-lg text-ink">{chu("Nội dung chuyển khoản")}</h3>
-        <p className="mt-1.5 sm:text-base">{chu("Ghi theo thứ tự này để chúng tôi nhận ra khoản tiền ngay.")}</p>
-        <dl className="mt-4 grid max-w-96 grid-cols-3 gap-2">
-          {b.noiDung.map((n) => (
-            <div key={n.ma} className="flex flex-col-reverse justify-end rounded-2xl border border-line bg-white px-2.5 py-2.5">
-              <dt className="text-xs leading-snug text-mute sm:text-[0.8125rem]">{n.nhan}</dt>
-              <dd className="font-semibold tracking-wide text-ink">{n.ma}</dd>
+            <p className="text-sm text-white/70">{chu("Số tài khoản")}</p>
+            <div className="mt-1 flex items-center justify-between gap-3">
+              <p className="text-2xl font-semibold tracking-wide sm:text-[1.75rem]">
+                <ChuChinhSach chu={b.soTaiKhoan} toi />
+              </p>
+              {b.soTaiKhoan.includes("[[") ? null : <NutChep chu={b.soTaiKhoan} nhan={chu("Chép số tài khoản")} />}
             </div>
-          ))}
+          </div>
+        ) : null}
+        <dl className="grid grid-cols-2 gap-4 text-sm">
+          {b.chuTaiKhoan ? (
+            <div>
+              <dt className="text-white/70">{chu("Chủ tài khoản")}</dt>
+              <dd className="mt-0.5 font-medium">
+                <ChuChinhSach chu={b.chuTaiKhoan} toi />
+              </dd>
+            </div>
+          ) : null}
+          {b.nganHang ? (
+            <div>
+              <dt className="text-white/70">{chu("Ngân hàng")}</dt>
+              <dd className="mt-0.5 font-medium">
+                <ChuChinhSach chu={b.nganHang} toi />
+              </dd>
+            </div>
+          ) : null}
         </dl>
-        <p className="mt-3.5 text-sm text-mute">{b.viDu}</p>
       </div>
+      {b.noiDung.length > 0 ? (
+        <div className="flex flex-col justify-center rounded-3xl bg-soft p-5.5 sm:p-7">
+          <h3 className="text-lg text-ink">{chu("Nội dung chuyển khoản")}</h3>
+          <p className="mt-1.5 sm:text-base">{chu("Ghi theo thứ tự này để chúng tôi nhận ra khoản tiền ngay.")}</p>
+          <dl className="mt-4 grid max-w-96 grid-cols-3 gap-2">
+            {b.noiDung.map((n) => (
+              <div key={n.ma} className="flex flex-col-reverse justify-end rounded-2xl border border-line bg-white px-2.5 py-2.5">
+                <dt className="text-xs leading-snug text-mute sm:text-[0.8125rem]">{n.nhan}</dt>
+                <dd className="font-semibold tracking-wide text-ink">{n.ma}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3.5 text-sm text-mute">{b.viDu}</p>
+        </div>
+      ) : null}
     </div>
   );
 }

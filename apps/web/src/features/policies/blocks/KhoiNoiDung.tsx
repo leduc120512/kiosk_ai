@@ -62,16 +62,18 @@ export function KhoiNoiDung({ b }: { b: KhoiChinhSach }) {
               <ChuChinhSach chu={b.chucDanh} />
             </p>
           </div>
-          <ul className="grid gap-2 sm:max-w-[20rem] sm:text-base">
-            {b.lienHe.map((m) => (
-              <li key={m.hinh} className="flex gap-2.5">
-                <HinhHaiLop khoa={m.hinh} className="size-6 text-brand" />
-                <span>
-                  <ChuChinhSach chu={m.chu} />
-                </span>
-              </li>
-            ))}
-          </ul>
+          {b.lienHe.length > 0 ? (
+            <ul className="grid gap-2 sm:max-w-[20rem] sm:text-base">
+              {b.lienHe.map((m) => (
+                <li key={m.hinh} className="flex gap-2.5">
+                  <HinhHaiLop khoa={m.hinh} className="size-6 text-brand" />
+                  <span>
+                    <ChuChinhSach chu={m.chu} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       );
     case "gio-lam-viec":

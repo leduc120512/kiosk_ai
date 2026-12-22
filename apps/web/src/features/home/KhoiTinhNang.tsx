@@ -17,6 +17,7 @@ const MUI_TEN = "M5 12h14M13 6l6 6-6 6";
  * Cả thẻ là link (link ở tiêu đề phủ ra): bấm chỗ nào cũng sang trang, không phải chờ dòng "Xem giải pháp" hiện ra.
  */
 export function KhoiTinhNang({ ds }: { ds: TinhNang[] }) {
+  if (ds.length === 0) return null;
   return (
     <Khoi id="tinh-nang">
       <TieuDeKhoi

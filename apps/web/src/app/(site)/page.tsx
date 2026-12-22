@@ -33,18 +33,20 @@ export default async function TrangChu() {
       <KhoiHero nganhNghe={d.nganhNghe} />
       <KhoiTinhNang ds={d.tinhNang} />
       {/* Mobile cùng nền với khối ngay trên: bỏ đệm trên để không cộng dồn thành khoảng trống gấp đôi. */}
-      <Khoi id="demo" className="pt-0">
-        <TieuDeKhoi
-          tieuDe={chuNoi("Xem AI **làm việc** ra sao")}
-          moTa={
-            <>
-              {chu("Ba ví dụ từ những bài toán khách hàng hay mang đến.")}
-              <small className="mt-2 hidden text-sm text-mute sm:block">{chu("Hoạt cảnh minh hoạ, dữ liệu mẫu.")}</small>
-            </>
-          }
-        />
-        <KhoiGiaiPhap ds={d.giaiPhapNoiBat} />
-      </Khoi>
+      {d.giaiPhapNoiBat.length > 0 ? (
+        <Khoi id="demo" className="pt-0">
+          <TieuDeKhoi
+            tieuDe={chuNoi("Xem AI **làm việc** ra sao")}
+            moTa={
+              <>
+                {chu("Ba ví dụ từ những bài toán khách hàng hay mang đến.")}
+                <small className="mt-2 hidden text-sm text-mute sm:block">{chu("Hoạt cảnh minh hoạ, dữ liệu mẫu.")}</small>
+              </>
+            }
+          />
+          <KhoiGiaiPhap ds={d.giaiPhapNoiBat} />
+        </Khoi>
+      ) : null}
       <KhoiCacBuoc ds={d.buocTrienKhai} />
       <KhoiBangGia ds={d.goiDichVu} />
       <KhoiCauHoi ds={d.cauHoi} />

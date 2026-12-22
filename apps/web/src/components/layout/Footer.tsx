@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import type { MangXaHoi, MucMenu } from "@kiosk-ai/shared/types";
-import { laySite } from "@kiosk-ai/shared/utils";
+import { coSoGoi, laEmail, laySite } from "@kiosk-ai/shared/utils";
 import { NutLienKet } from "@/components/ui/NutBam";
 import { chu, chuNoi } from "@/lib/chu";
 import { LienKetFooter } from "./LienKetFooter";
@@ -67,6 +67,10 @@ export function Footer() {
   const site = laySite();
   const { lienHe, chinhSach } = site;
   const banDo = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lienHe.diaChi)}`;
+  const coHotline = coSoGoi(lienHe.hotline);
+  const coEmail = laEmail(lienHe.email);
+  const coGio = lienHe.gioLamViec.length > 0;
+  const coLienHe = Boolean(lienHe.diaChi) || coHotline || coEmail || coGio;
   const mxh = (Object.keys(NET_MXH) as (keyof MangXaHoi)[]).filter((k) => lienHe.mangXaHoi[k]);
 
   return (
@@ -100,7 +104,7 @@ export function Footer() {
             />
             <p className="font-semibold text-white">{lienHe.tenPhapLy || site.tenDayDu}</p>
             {lienHe.maSoDoanhNghiep ? <p className="-mt-2 text-sm">{lienHe.maSoDoanhNghiep}</p> : null}
-            <p className="max-w-[38ch] leading-relaxed">{site.moTa}</p>
+            {site.moTa ? <p className="max-w-[38ch] leading-relaxed">{site.moTa}</p> : null}
             {mxh.length > 0 ? (
               <ul className="mt-1 flex gap-2.5">
                 {mxh.map((k) => (
@@ -134,73 +138,85 @@ export function Footer() {
             </Nhom>
           </nav>
 
-          <nav aria-label={chu("Chính sách và điều khoản")}>
-            <Nhom tieuDe={chu("Chính sách và điều khoản")}>
-              <ul className="grid gap-1">
-                {chinhSach.map((m) => (
-                  <li key={m.duongDan}>
-                    <LienKetFooter muc={m} className={lopLink} />
-                  </li>
-                ))}
-              </ul>
-            </Nhom>
-          </nav>
+          {chinhSach.length > 0 ? (
+            <nav aria-label={chu("Chính sách và điều khoản")}>
+              <Nhom tieuDe={chu("Chính sách và điều khoản")}>
+                <ul className="grid gap-1">
+                  {chinhSach.map((m) => (
+                    <li key={m.duongDan}>
+                      <LienKetFooter muc={m} className={lopLink} />
+                    </li>
+                  ))}
+                </ul>
+              </Nhom>
+            </nav>
+          ) : null}
 
-          <div className="col-span-2 sm:col-span-1">
-            <Nhom tieuDe={chu("Thông tin liên hệ")}>
-              <address className="grid gap-4 not-italic">
-                <p className="flex gap-3">
-                  <BieuTuongDong>
-                    <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
-                    <circle cx="12" cy="9.5" r="2.5" />
-                  </BieuTuongDong>
-                  <span>
-                    {lienHe.diaChi}
-                    <a
-                      href={banDo}
-                      target="_blank"
-                      rel="noopener"
-                      className="ml-1.5 font-medium whitespace-nowrap text-brand-vien hover:text-white"
-                    >
-                      {chu("(Chỉ đường)")}
-                    </a>
-                  </span>
-                </p>
-                <p className="flex gap-3">
-                  <BieuTuongDong>
-                    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
-                  </BieuTuongDong>
-                  <span>
-                    {chuNoi("Hotline tư vấn: {hotline}", { hotline: <b className="font-semibold text-white">{lienHe.hotline}</b> })}
-                  </span>
-                </p>
-                <p className="flex gap-3">
-                  <BieuTuongDong>
-                    <rect x="3" y="5" width="18" height="14" rx="2" />
-                    <path d="m3 7 9 6 9-6" />
-                  </BieuTuongDong>
-                  <span>
-                    {chuNoi("Email: {email}", { email: <b className="font-semibold text-white">{lienHe.email}</b> })}
-                  </span>
-                </p>
-                <div className="flex gap-3">
-                  <BieuTuongDong>
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M12 7v5l3 2" />
-                  </BieuTuongDong>
-                  <div>
-                    <p className="font-medium text-white">{chu("Giờ làm việc")}</p>
-                    {lienHe.gioLamViec.map((g) => (
-                      <p key={g} className="mt-0.5">
-                        {g}
-                      </p>
-                    ))}
-                    <p className="mt-2 text-sm text-white/50">{chu("Ngoài giờ, bạn để lại thông tin, chúng tôi gọi lại sớm nhất.")}</p>
-                  </div>
-                </div>
-              </address>
-            </Nhom>
-          </div>
+          {coLienHe ? (
+            <div className="col-span-2 sm:col-span-1">
+              <Nhom tieuDe={chu("Thông tin liên hệ")}>
+                <address className="grid gap-4 not-italic">
+                  {lienHe.diaChi ? (
+                    <p className="flex gap-3">
+                      <BieuTuongDong>
+                        <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+                        <circle cx="12" cy="9.5" r="2.5" />
+                      </BieuTuongDong>
+                      <span>
+                        {lienHe.diaChi}
+                        <a
+                          href={banDo}
+                          target="_blank"
+                          rel="noopener"
+                          className="ml-1.5 font-medium whitespace-nowrap text-brand-vien hover:text-white"
+                        >
+                          {chu("(Chỉ đường)")}
+                        </a>
+                      </span>
+                    </p>
+                  ) : null}
+                  {coHotline ? (
+                    <p className="flex gap-3">
+                      <BieuTuongDong>
+                        <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+                      </BieuTuongDong>
+                      <span>
+                        {chuNoi("Hotline tư vấn: {hotline}", { hotline: <b className="font-semibold text-white">{lienHe.hotline}</b> })}
+                      </span>
+                    </p>
+                  ) : null}
+                  {coEmail ? (
+                    <p className="flex gap-3">
+                      <BieuTuongDong>
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                        <path d="m3 7 9 6 9-6" />
+                      </BieuTuongDong>
+                      <span>
+                        {chuNoi("Email: {email}", { email: <b className="font-semibold text-white">{lienHe.email}</b> })}
+                      </span>
+                    </p>
+                  ) : null}
+                  {coGio ? (
+                    <div className="flex gap-3">
+                      <BieuTuongDong>
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                      </BieuTuongDong>
+                      <div>
+                        <p className="font-medium text-white">{chu("Giờ làm việc")}</p>
+                        {lienHe.gioLamViec.map((g) => (
+                          <p key={g} className="mt-0.5">
+                            {g}
+                          </p>
+                        ))}
+                        <p className="mt-2 text-sm text-white/50">{chu("Ngoài giờ, bạn để lại thông tin, chúng tôi gọi lại sớm nhất.")}</p>
+                      </div>
+                    </div>
+                  ) : null}
+                </address>
+              </Nhom>
+            </div>
+          ) : null}
         </div>
 
         <div className="flex flex-col justify-between gap-2 border-t border-white/10 pt-5 pb-24 text-xs text-white/45 sm:py-6 sm:text-sm sm:flex-row">

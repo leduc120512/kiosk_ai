@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { conChoChot } from "@kiosk-ai/shared/utils";
+import { mucCoNoiDung } from "@/features/policies/bo-trong";
 import { DauChinhSach } from "@/features/policies/DauChinhSach";
 import { idMuc } from "@/features/policies/id-muc";
 import { KhoiBaiLienQuan } from "@/features/policies/KhoiBaiLienQuan";
@@ -42,27 +43,30 @@ export default async function TrangChinhSach({ params }: ThamSoTrang) {
   const [t, dsBai] = await Promise.all([duLieu.layChinhSach(chinhSach), duLieu.layDanhSachBaiViet()]);
   if (!t) notFound();
   const bai = t.baiLienQuan.flatMap((slug) => dsBai.find((b) => b.slug === slug) ?? []);
+  const dsMuc = mucCoNoiDung(t.muc);
   return (
     // Cả trang dùng Google Sans. `trang-chinh-sach`: kiểu bản in ở globals.css.
     <div className="trang-chinh-sach bg-white font-tieu-de">
       <DauChinhSach t={t} />
-      <KhungMucLuc ds={t.muc.map((m) => m.ten)}>
-        <article className="grid grid-cols-1 gap-10 leading-relaxed text-txt sm:gap-15 sm:text-lg print:gap-7">
-          {t.muc.map((m, i) => (
-            // scroll-mt: chừa chỗ cho thanh mục lục (mobile) khi mở link có sẵn #muc-n.
-            <section key={m.ten} id={idMuc(i)} className="scroll-mt-18 sm:scroll-mt-5">
-              <h2 className="text-[1.375rem] leading-tight text-balance text-ink sm:text-[1.75rem]">
-                {i + 1}. {m.ten}
-              </h2>
-              <div className="mt-3.5 grid grid-cols-1 gap-4 sm:mt-5 sm:gap-5.5">
-                {m.khoi.map((b, j) => (
-                  <KhoiNoiDung key={j} b={b} />
-                ))}
-              </div>
-            </section>
-          ))}
-        </article>
-      </KhungMucLuc>
+      {dsMuc.length > 0 ? (
+        <KhungMucLuc ds={dsMuc.map((m) => m.ten)}>
+          <article className="grid grid-cols-1 gap-10 leading-relaxed text-txt sm:gap-15 sm:text-lg print:gap-7">
+            {dsMuc.map((m, i) => (
+              // scroll-mt: chừa chỗ cho thanh mục lục (mobile) khi mở link có sẵn #muc-n.
+              <section key={m.ten} id={idMuc(i)} className="scroll-mt-18 sm:scroll-mt-5">
+                <h2 className="text-[1.375rem] leading-tight text-balance text-ink sm:text-[1.75rem]">
+                  {i + 1}. {m.ten}
+                </h2>
+                <div className="mt-3.5 grid grid-cols-1 gap-4 sm:mt-5 sm:gap-5.5">
+                  {m.khoi.map((b, j) => (
+                    <KhoiNoiDung key={j} b={b} />
+                  ))}
+                </div>
+              </section>
+            ))}
+          </article>
+        </KhungMucLuc>
+      ) : null}
       <div className="bg-soft print:hidden">
         <KhoiLienHe />
       </div>

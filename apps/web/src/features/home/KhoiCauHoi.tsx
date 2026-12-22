@@ -22,6 +22,7 @@ function HoiChuyenVien({ className }: { className: string }) {
  * có hiệu ứng trượt). Cố ý tiết chế, không chấm bi, quầng sáng, thẻ đổ bóng. JSON-LD FAQPage cho Google.
  */
 export function KhoiCauHoi({ ds }: { ds: CauHoi[] }) {
+  if (ds.length === 0) return null;
   return (
     <section id="cau-hoi" className="xen-ke pb-10 sm:py-20">
       <div className="khung grid gap-5 sm:gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">

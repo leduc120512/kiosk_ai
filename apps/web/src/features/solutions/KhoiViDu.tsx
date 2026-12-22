@@ -37,14 +37,18 @@ export function KhoiViDu({ ds }: { ds?: ViDuGiaiPhap[] }) {
               <h3 className="text-[1.0625rem] sm:text-lg">{v.nganh}</h3>
               <span className="rounded-full border border-line px-2.5 py-0.5 text-xs text-mute">{CHU.ghiChu}</span>
             </div>
-            <div className="grid gap-1.5">
-              <p className="font-tieu-de text-[0.8125rem] font-semibold text-mute">{CHU.dangGap}</p>
-              <p className="leading-relaxed text-txt">{v.tinhHuong}</p>
-            </div>
-            <div className="grid gap-1.5 rounded-2xl bg-brand-nhat p-4 sm:p-5">
-              <p className="font-tieu-de text-[0.8125rem] font-semibold text-brand">{CHU.aiLam}</p>
-              <p className="leading-relaxed text-ink">{v.aiLam}</p>
-            </div>
+            {v.tinhHuong ? (
+              <div className="grid gap-1.5">
+                <p className="font-tieu-de text-[0.8125rem] font-semibold text-mute">{CHU.dangGap}</p>
+                <p className="leading-relaxed text-txt">{v.tinhHuong}</p>
+              </div>
+            ) : null}
+            {v.aiLam ? (
+              <div className="grid gap-1.5 rounded-2xl bg-brand-nhat p-4 sm:p-5">
+                <p className="font-tieu-de text-[0.8125rem] font-semibold text-brand">{CHU.aiLam}</p>
+                <p className="leading-relaxed text-ink">{v.aiLam}</p>
+              </div>
+            ) : null}
           </article>
         ))}
       </div>

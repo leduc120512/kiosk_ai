@@ -44,6 +44,7 @@ export default async function ChiTietGiaiPhap({ params }: ThamSoTrang) {
   const { slug } = await params;
   const [g, ds] = await Promise.all([duLieu.layGiaiPhap(slug), duLieu.layDanhSachGiaiPhap()]);
   if (!g) notFound();
+  const khac = ds.filter((k) => k.slug !== g.slug);
   return (
     <>
       {/* Banner ảnh nền riêng của từng giải pháp (anhNen), cùng kiểu banner tối của trang Giải pháp. Hình minh hoạ là thẻ trắng bên phải. */}
@@ -56,7 +57,7 @@ export default async function ChiTietGiaiPhap({ params }: ThamSoTrang) {
             { nhan: chu("Giải pháp dịch vụ"), duongDan: "/giai-phap" },
             { nhan: g.ten, duongDan: `/giai-phap/${g.slug}` },
           ]}
-          nhan={<Nhan>{g.nhan}</Nhan>}
+          nhan={g.nhan ? <Nhan>{g.nhan}</Nhan> : null}
           tieuDe={g.tieuDe}
           lopTieuDe="text-[1.75rem] sm:text-[2.5rem]"
           moTa={g.gioiThieu}
@@ -94,10 +95,12 @@ export default async function ChiTietGiaiPhap({ params }: ThamSoTrang) {
 
       <KhoiViDu ds={g.viDu} />
 
-      <Khoi>
-        <TieuDeKhoi tieuDe={chu("Giải pháp khác")} moTa={chu("Các giải pháp dùng chung được một nguồn dữ liệu, kết hợp với nhau khi cần.")} />
-        <LuoiGiaiPhap ds={ds.filter((k) => k.slug !== g.slug)} toi="trang" className="sm:grid-cols-[repeat(auto-fit,minmax(15rem,1fr))]" />
-      </Khoi>
+      {khac.length > 0 ? (
+        <Khoi>
+          <TieuDeKhoi tieuDe={chu("Giải pháp khác")} moTa={chu("Các giải pháp dùng chung được một nguồn dữ liệu, kết hợp với nhau khi cần.")} />
+          <LuoiGiaiPhap ds={khac} toi="trang" className="sm:grid-cols-[repeat(auto-fit,minmax(15rem,1fr))]" />
+        </Khoi>
+      ) : null}
 
       <Khoi>
         <KhoiKeuGoi

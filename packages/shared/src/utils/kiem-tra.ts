@@ -4,6 +4,8 @@ const MAU_SDT = /^(\+?84|0)\d{8,10}$/;
 const MAU_EMAIL = /^\S+@\S+\.\S+$/;
 
 export const laSoDienThoai = (v: string): boolean => MAU_SDT.test(v.replace(/\s/g, ""));
+/** Hotline đã điền số thật; còn trống hoặc ghi chữ tạm (vd "Điền sau") thì không hiện ra web. */
+export const coSoGoi = (v: string): boolean => /\d/.test(v);
 export const laEmail = (v: string): boolean => MAU_EMAIL.test(v.trim());
 
 /** Số điện thoại nằm lẫn trong câu chữ (vd khách gõ thẳng vào khung chat), cho phép cách bằng dấu cách, chấm, gạch. */

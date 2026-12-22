@@ -120,36 +120,40 @@ export function KhoiDotThanhToan({ b }: { b: KhoiKieu<"dot-thanh-toan"> }) {
 /** Lời giải thích đi kèm một đoạn chat mẫu. */
 export function KhoiHoiDap({ b }: { b: KhoiKieu<"hoi-dap"> }) {
   return (
-    <div className="grid items-start gap-5 sm:grid-cols-2 sm:gap-10">
-      <div className="grid gap-3 sm:gap-4">
-        {b.doan.map((d) => (
-          <p key={d} className="text-pretty">
-            <ChuChinhSach chu={d} />
-          </p>
-        ))}
-      </div>
-      <figure className="rounded-3xl bg-nen-demo p-4 sm:p-5">
-        <KhiHien tuongTac nhan={chu("Đoạn chat mẫu")} className="grid gap-2.5 text-[0.9375rem] leading-normal">
-          {b.tin.map((t, i) =>
-            t.cua === "khach" ? (
-              <p key={t.chu} style={thuTu(i)} className="hien-lan max-w-[85%] justify-self-end rounded-2xl bg-ink px-4 py-2.5 text-white">
-                {t.chu}
-              </p>
-            ) : (
-              <div key={t.chu} style={thuTu(i)} className="hien-lan max-w-[92%] justify-self-start rounded-2xl bg-white px-4 py-3 text-ink shadow-sm">
-                <p>{t.chu}</p>
-                {t.ghiChu ? (
-                  <p className="mt-2 flex items-center gap-1.5 text-[0.8125rem] font-medium text-brand">
-                    <HinhHaiLop khoa={t.ghiChu.hinh} />
-                    {t.ghiChu.chu}
-                  </p>
-                ) : null}
-              </div>
-            ),
-          )}
-        </KhiHien>
-        <figcaption className="mt-3.5 text-center text-[0.8125rem] text-mute">{chu("Ví dụ minh hoạ")}</figcaption>
-      </figure>
+    <div className={cn("grid items-start gap-5 sm:gap-10", b.doan.length > 0 && b.tin.length > 0 && "sm:grid-cols-2")}>
+      {b.doan.length > 0 ? (
+        <div className="grid gap-3 sm:gap-4">
+          {b.doan.map((d) => (
+            <p key={d} className="text-pretty">
+              <ChuChinhSach chu={d} />
+            </p>
+          ))}
+        </div>
+      ) : null}
+      {b.tin.length > 0 ? (
+        <figure className="rounded-3xl bg-nen-demo p-4 sm:p-5">
+          <KhiHien tuongTac nhan={chu("Đoạn chat mẫu")} className="grid gap-2.5 text-[0.9375rem] leading-normal">
+            {b.tin.map((t, i) =>
+              t.cua === "khach" ? (
+                <p key={t.chu} style={thuTu(i)} className="hien-lan max-w-[85%] justify-self-end rounded-2xl bg-ink px-4 py-2.5 text-white">
+                  {t.chu}
+                </p>
+              ) : (
+                <div key={t.chu} style={thuTu(i)} className="hien-lan max-w-[92%] justify-self-start rounded-2xl bg-white px-4 py-3 text-ink shadow-sm">
+                  <p>{t.chu}</p>
+                  {t.ghiChu ? (
+                    <p className="mt-2 flex items-center gap-1.5 text-[0.8125rem] font-medium text-brand">
+                      <HinhHaiLop khoa={t.ghiChu.hinh} />
+                      {t.ghiChu.chu}
+                    </p>
+                  ) : null}
+                </div>
+              ),
+            )}
+          </KhiHien>
+          <figcaption className="mt-3.5 text-center text-[0.8125rem] text-mute">{chu("Ví dụ minh hoạ")}</figcaption>
+        </figure>
+      ) : null}
     </div>
   );
 }

@@ -13,6 +13,7 @@ import { TienTrinhBuoc } from "./TienTrinhBuoc";
  * KHÔNG được có overflow-hidden ở mobile; khoảng trống cuối khối chính là quãng cuộn lúc ghim.
  */
 export function KhoiCacBuoc({ ds }: { ds: BuocTrienKhai[] }) {
+  if (ds.length === 0) return null;
   return (
     <section id="cach-lam" data-ghim className="xen-ke relative bg-soft sm:overflow-hidden">
       {/* Chữ nền kiểu "PROCESS" của mẫu tham khảo: chỉ nét viền, nằm sát đáy khối, không đè tiêu đề. */}

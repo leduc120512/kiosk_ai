@@ -1,4 +1,4 @@
-import { laEmail, laySite } from "@kiosk-ai/shared/utils";
+import { coSoGoi, laEmail, laySite } from "@kiosk-ai/shared/utils";
 import { chu, chuNoi } from "@/lib/chu";
 import { FormLienHe } from "./FormLienHe";
 
@@ -19,7 +19,7 @@ function Net({ khoa, className }: { khoa: keyof typeof NET; className: string })
 
 /**
  * Khối liên hệ: web là danh sách thông tin cạnh form; mobile là 3 nút gọi, email, chỉ đường rồi tới form.
- * Chưa có số, email thật (laySite().lienHe) thì nút gọi, email trượt xuống form ngay dưới.
+ * Chưa có số, email thật (laySite().lienHe) thì nút gọi, email trượt xuống form ngay dưới; dòng thông tin (biểu tượng, nhãn) thì ẩn.
  */
 export function KhoiLienHe() {
   const { lienHe } = laySite();
@@ -27,13 +27,15 @@ export function KhoiLienHe() {
   const nut = [
     { khoa: "hotline", nhan: chu("Gọi hotline"), href: soHotline ? `tel:${soHotline}` : "#form-lien-he" },
     { khoa: "email", nhan: chu("Gửi email"), href: laEmail(lienHe.email) ? `mailto:${lienHe.email}` : "#form-lien-he" },
-    { khoa: "diaChi", nhan: chu("Chỉ đường"), href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lienHe.diaChi)}` },
+    ...(lienHe.diaChi ? [{ khoa: "diaChi", nhan: chu("Chỉ đường"), href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lienHe.diaChi)}` } as const] : []),
   ] as const;
-  const ds = [
-    { khoa: "hotline", nhan: chu("Hotline"), giaTri: lienHe.hotline },
-    { khoa: "email", nhan: chu("Email"), giaTri: lienHe.email },
-    { khoa: "diaChi", nhan: chu("Văn phòng"), giaTri: lienHe.diaChi },
-  ] as const;
+  const ds = (
+    [
+      { khoa: "hotline", nhan: chu("Hotline"), giaTri: lienHe.hotline, co: coSoGoi(lienHe.hotline) },
+      { khoa: "email", nhan: chu("Email"), giaTri: lienHe.email, co: laEmail(lienHe.email) },
+      { khoa: "diaChi", nhan: chu("Văn phòng"), giaTri: lienHe.diaChi, co: lienHe.diaChi !== "" },
+    ] as const
+  ).filter((m) => m.co);
 
   return (
     <section id="lien-he" className="xen-ke relative py-10 sm:py-20">
@@ -41,7 +43,7 @@ export function KhoiLienHe() {
         <div className="grid content-center gap-2.5 sm:gap-4.5" data-aos="fade-up">
           <h2 className="text-2xl leading-tight sm:text-3xl">{chuNoi("Liên hệ để được tư\u00a0vấn giải pháp AI")}</h2>
           <p className="text-[0.9375rem] text-txt sm:hidden">{chu("Chuyên viên gọi lại trong ngày làm việc. Tư vấn hoàn toàn miễn phí.")}</p>
-          <ul className="mt-2 grid grid-cols-3 gap-2 sm:hidden">
+          <ul className="mt-2 grid auto-cols-fr grid-flow-col gap-2 sm:hidden">
             {nut.map((n) => (
               <li key={n.khoa}>
                 <a
@@ -57,10 +59,12 @@ export function KhoiLienHe() {
               </li>
             ))}
           </ul>
-          <p className="flex gap-2 text-[0.8125rem] text-txt sm:hidden">
-            <Net khoa="diaChi" className="mt-0.5 size-4" />
-            {lienHe.diaChi}
-          </p>
+          {lienHe.diaChi ? (
+            <p className="flex gap-2 text-[0.8125rem] text-txt sm:hidden">
+              <Net khoa="diaChi" className="mt-0.5 size-4" />
+              {lienHe.diaChi}
+            </p>
+          ) : null}
 
           <p className="hidden text-txt sm:block">
             {chu(

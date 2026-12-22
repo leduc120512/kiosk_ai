@@ -38,6 +38,14 @@ export const laAnh = (khoa: string) => /^anh/.test(khoa);
 /** Ảnh bỏ trống được: web tự dùng ảnh thay hoặc nền tối. Ảnh nhỏ của ô chọn nhanh, ảnh chờ video thì chỉ đổi, không xoá. */
 export const anhXoaDuoc = (khoa: string) => /^anh(Nen|NenMobile)?$/.test(khoa);
 
+/** Ô chỉ có nghĩa khi ảnh chính đã có: mô tả (alt), bản cho điện thoại. */
+const THEO_ANH: Record<string, string> = { moTaAnh: "anh", moTaAnhNen: "anhNen", anhNenMobile: "anhNen" };
+/** Ẩn ô đi kèm khi ảnh chính đang trống. `cha`: đối tượng chứa ô đó. Chỉ ẩn trên form, giá trị cũ vẫn giữ trong bản ghi. */
+export function anTheoAnh(khoa: string, cha: GiaTri | undefined): boolean {
+  const anh = THEO_ANH[khoa];
+  return anh !== undefined && !(laDoiTuong(cha) && cha[anh]);
+}
+
 /** Ô chiếm cả hàng trong lưới 2 cột: chữ dài, danh sách, nhóm con. */
 export function chiemCaHang(khoa: string, v: GiaTri): boolean {
   if (typeof v === "string") return chuDai(khoa, v);

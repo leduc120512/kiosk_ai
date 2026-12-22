@@ -15,6 +15,7 @@ import { ONgay } from "@/components/common/ONgay";
 import { NHAN_VANG, NUT_CONG_CU_NHO } from "@/components/common/ui";
 import {
   anhXoaDuoc,
+  anTheoAnh,
   chiemCaHang,
   chuDai,
   giongNhau,
@@ -257,7 +258,7 @@ export function LuoiTruong({ v, goc, doi }: { v: DoiTuong; goc: GiaTri | undefin
   return (
     <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
       {Object.entries(v).map(([k, x]) =>
-        k === "kieu" ? null : <TruongDuLieu key={k} khoa={k} v={x} goc={gocDt[k]} doi={(m) => doi({ ...v, [k]: m })} tenCot={k === "hang" ? cotBang : undefined} />,
+        k === "kieu" || anTheoAnh(k, v) ? null : <TruongDuLieu key={k} khoa={k} v={x} goc={gocDt[k]} doi={(m) => doi({ ...v, [k]: m })} tenCot={k === "hang" ? cotBang : undefined} />,
       )}
     </div>
   );

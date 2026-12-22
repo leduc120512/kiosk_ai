@@ -10,7 +10,7 @@ import { TieuDeThe } from "@/components/layout/Bang";
 import { TabDangMo } from "@/components/common/tab-dang-mo";
 import { ThanhLuu } from "@/components/common/ThanhLuu";
 import { NHAN_VANG, THE } from "@/components/common/ui";
-import { datP, giongNhau, laDoiTuong, layP, nhanCua, type GiaTri } from "@/features/records/o-sua";
+import { anTheoAnh, datP, giongNhau, laDoiTuong, layP, nhanCua, type GiaTri } from "@/features/records/o-sua";
 import { BangLap, TruongDuLieu } from "./TruongDuLieu";
 
 export interface NhomTruong {
@@ -53,15 +53,21 @@ interface Props {
   tabThem?: TabThem[];
 }
 
+/** Ô đi kèm ảnh (alt, ảnh cho điện thoại) mà ảnh chính đang trống. */
+function anKhoa(k: string, ban: GiaTri): boolean {
+  const cat = k.lastIndexOf(".");
+  return anTheoAnh(k.slice(cat + 1), cat < 0 ? ban : layP(ban, k.slice(0, cat)));
+}
+
 /** Khoá hiện trong một nhóm: nhóm chỉ có một đối tượng (vd "muc.2", "lienHe.mangXaHoi") thì mở ra từng ô con. */
 function khoaHien(n: NhomTruong, ban: GiaTri): string[] {
   const co = n.khoa.filter((k) => layP(ban, k) !== undefined);
   const dau = co[0];
   if (co.length === 1 && dau) {
     const v = layP(ban, dau);
-    if (laDoiTuong(v)) return Object.keys(v).map((k) => `${dau}.${k}`);
+    if (laDoiTuong(v)) return Object.keys(v).map((k) => `${dau}.${k}`).filter((k) => !anKhoa(k, ban));
   }
-  return co;
+  return co.filter((k) => !anKhoa(k, ban));
 }
 
 const idNhom = (n: NhomTruong, i: number) => n.id ?? `phan-${i + 1}`;

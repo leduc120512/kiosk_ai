@@ -54,7 +54,7 @@ const HINH: Record<KhoaThongTin, ReactNode> = {
   ),
 };
 
-/** Các dòng thông tin của một vị trí, theo thứ tự `khoa` truyền vào. */
+/** Các dòng thông tin của một vị trí, theo thứ tự `khoa` truyền vào; dòng chưa có giá trị thì bỏ. */
 export function thongTinViTri(v: ViTriTuyenDung, khoa: KhoaThongTin[]) {
   const tatCa: Record<KhoaThongTin, { nhan: string; giaTri: string }> = {
     luong: { nhan: chu("Thu nhập"), giaTri: dinhDangLuong(v.luong) },
@@ -64,7 +64,7 @@ export function thongTinViTri(v: ViTriTuyenDung, khoa: KhoaThongTin[]) {
     nganh: { nhan: chu("Ngành nghề"), giaTri: v.phongBan },
     hanNop: { nhan: chu("Hạn nộp"), giaTri: dinhDangNgay(v.hanNop) },
   };
-  return khoa.map((k) => ({ khoa: k, ...tatCa[k] }));
+  return khoa.map((k) => ({ khoa: k, ...tatCa[k] })).filter((t) => t.giaTri);
 }
 
 interface DsThongTinProps {

@@ -10,7 +10,7 @@ export function TheViTri({ v }: { v: ViTriTuyenDung }) {
     { nhan: chu("Địa điểm"), giaTri: v.diaDiem },
     { nhan: chu("Mức lương"), giaTri: dinhDangLuong(v.luong) },
     { nhan: chu("Kinh nghiệm"), giaTri: v.kinhNghiem },
-  ];
+  ].filter((t) => t.giaTri);
   return (
     <article className="group relative isolate flex h-full w-full flex-col items-start rounded-2xl bg-white p-5 shadow-lg shadow-ink/5 transition duration-300 active:scale-[0.98] hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-brand/12 sm:p-7">
       <NhanTuyen gap={v.tuyenGap} />

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useGiaoDienStore } from "@/stores";
-import { laySite } from "@kiosk-ai/shared/utils";
+import { coSoGoi, laySite } from "@kiosk-ai/shared/utils";
 import { chu, chuNoi } from "@/lib/chu";
 import { FormLienHe } from "./FormLienHe";
 
@@ -47,10 +47,12 @@ export function HopLienHe() {
         </button>
         <FormLienHe trongHop />
       </div>
-      <div className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-line bg-soft px-6 py-4 text-sm text-txt sm:px-9">
-        <span>{chuNoi("Cần gấp? Gọi {hotline}", { hotline: <b className="font-semibold text-ink">{hotline}</b> })}</span>
-        <span className="text-mute">{gioLamViec[0]}</span>
-      </div>
+      {coSoGoi(hotline) || gioLamViec[0] ? (
+        <div className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-line bg-soft px-6 py-4 text-sm text-txt sm:px-9">
+          {coSoGoi(hotline) ? <span>{chuNoi("Cần gấp? Gọi {hotline}", { hotline: <b className="font-semibold text-ink">{hotline}</b> })}</span> : null}
+          {gioLamViec[0] ? <span className="text-mute">{gioLamViec[0]}</span> : null}
+        </div>
+      ) : null}
     </dialog>
   );
 }
