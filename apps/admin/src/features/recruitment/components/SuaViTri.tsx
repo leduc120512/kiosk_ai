@@ -8,6 +8,7 @@ import { KHOA_BIEU_TUONG, TEN_BIEU_TUONG, TT_VI_TRI } from "@/lib/trang-thai";
 import { baoNoi } from "@/components/common/BaoNoi";
 import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
 import { ThanhLuu } from "@/components/common/ThanhLuu";
+import { ONgay } from "@/components/common/ONgay";
 import { NHAN_O, O_NHAP } from "@/components/common/ui";
 import { DsThongTin, HINH_THUC, TheMuc } from "./ChiTiet";
 import { goiAnToan } from "@/lib/goi-an-toan";
@@ -132,7 +133,7 @@ export function SuaViTri({
                 <label htmlFor="vt-han" className={NHAN_O}>
                   Hạn nộp
                 </label>
-                <input id="vt-han" type="date" className={O_NHAP} value={v.hanNop.slice(0, 10)} onChange={(e) => dat("hanNop", e.target.value)} />
+                <ONgay id="vt-han" className={O_NHAP} value={v.hanNop.slice(0, 10)} onChange={(e) => dat("hanNop", e.target.value)} />
               </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">

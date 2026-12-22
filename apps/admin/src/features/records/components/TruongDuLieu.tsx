@@ -10,7 +10,8 @@ import { baoNoi } from "@/components/common/BaoNoi";
 import { layAnhChon } from "@/features/media/actions";
 import type { AnhChon } from "@/features/media/components/ChonAnh";
 import { canhBaoDiaChiWeb } from "@/features/records/kiem-dia-chi";
-import { KHOA_BIEU_TUONG, TEN_BIEU_TUONG } from "@/lib/trang-thai";
+import { KHOA_BIEU_TUONG, ngayPhongVan, TEN_BIEU_TUONG } from "@/lib/trang-thai";
+import { ONgay } from "@/components/common/ONgay";
 import { NHAN_VANG, NUT_CONG_CU_NHO } from "@/components/common/ui";
 import {
   anhXoaDuoc,
@@ -135,6 +136,29 @@ function OChu({ id, khoa, v, goc, doi, nhan, dongToiThieu = 2, moiDong, luonDai 
   return o;
 }
 
+/** "[[01/01/2027]]" hoặc "01/01/2027" thành ngày của ô chọn; chữ khác (vd "khi ký hợp đồng") thì null. */
+function docNgay(v: string): { iso: string; choChot: boolean } | null {
+  const m = /^(\[\[)?(\d{2})\/(\d{2})\/(\d{4})(\]\])?$/.exec(v.trim());
+  return m && !!m[1] === !!m[5] ? { iso: `${m[4]}-${m[3]}-${m[2]}`, choChot: !!m[1] } : null;
+}
+
+/** Ngày áp dụng: chọn trên lịch, ô tích "Chờ chốt" thay cho việc gõ cặp [[ ]] (còn chờ chốt thì web tô vàng, Google chưa lập chỉ mục). */
+function ONgayApDung({ id, ngay, sua, doi }: { id: string; ngay: { iso: string; choChot: boolean }; sua: boolean; doi: (m: string) => void }) {
+  const ghi = (iso: string, choChot: boolean) => {
+    const chu = iso.split("-").reverse().join("/");
+    doi(choChot ? `[[${chu}]]` : chu);
+  };
+  return (
+    <div className="flex items-center gap-3">
+      <ONgay id={id} required className={oNhap(sua)} value={ngay.iso} onChange={(e) => (e.target.value ? ghi(e.target.value, ngay.choChot) : undefined)} />
+      <label className="flex shrink-0 cursor-pointer items-center gap-1.5 text-sm text-ink-2">
+        <input type="checkbox" className="h-4 w-4 accent-brand" checked={ngay.choChot} onChange={(e) => ghi(ngay.iso, e.target.checked)} />
+        Chờ chốt
+      </label>
+    </div>
+  );
+}
+
 interface Props {
   /** Tên cột cho danh sách dạng lưới (vd khối Bảng: lấy từ "Tiêu đề cột"). */
   tenCot?: string[];
@@ -154,6 +178,7 @@ export function TruongDuLieu({ khoa, v, goc, doi, tenCot }: Props) {
   const hang = chiemCaHang(khoa, v) ? "sm:col-span-2" : "";
 
   if (typeof v === "string") {
+    const ngayApDung = khoa === "apDungTu" ? docNgay(v) : null;
     const canhBao = khoa === "urlGoc" ? canhBaoDiaChiWeb(v) : null;
     return (
       <div className={`min-w-0 ${hang}`}>
@@ -161,7 +186,18 @@ export function TruongDuLieu({ khoa, v, goc, doi, tenCot }: Props) {
           {nhan}
           {v.includes("[[") ? <span className={NHAN_VANG}>chờ chốt</span> : null}
         </label>
-        <OChu id={id} khoa={khoa} v={v} goc={goc} doi={doi} nhan={nhan} />
+        {khoa === "capNhat" ? (
+          <>
+            <output id={id} className="flex h-9 items-center rounded-lg bg-soft px-3 text-sm text-ink-2 tabular-nums">
+              {ngayPhongVan(v)}
+            </output>
+            <span className="mt-1 block text-xs text-ink-3">Tự ghi ngày hôm đó khi bấm Xuất bản</span>
+          </>
+        ) : ngayApDung ? (
+          <ONgayApDung id={id} ngay={ngayApDung} sua={v !== goc} doi={doi} />
+        ) : (
+          <OChu id={id} khoa={khoa} v={v} goc={goc} doi={doi} nhan={nhan} />
+        )}
         <XemTrenWeb v={v} />
         {canhBao ? (
           <p role="alert" className="mt-1.5 flex gap-1.5 rounded-lg bg-warn-nhat px-3 py-2 text-xs text-warn">

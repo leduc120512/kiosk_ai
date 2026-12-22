@@ -7,6 +7,7 @@ import { TT_HO_SO } from "@/lib/trang-thai";
 import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
 import { DongThongBao, useHanhDong } from "@/components/common/ThongBao";
 import { ThanhLuu } from "@/components/common/ThanhLuu";
+import { ONgay } from "@/components/common/ONgay";
 import { NHAN_O, O_NHAP } from "@/components/common/ui";
 
 const LY_DO = ["Chưa có kinh nghiệm phù hợp", "Bài kiểm tra kỹ thuật chưa đạt yêu cầu", "Mức lương mong muốn vượt khung", "Ứng viên không đến phỏng vấn, không liên lạc được"];
@@ -55,13 +56,13 @@ export function FormHoSo({ ma, dau, moi, nguoi }: { ma: string; dau: Dau; moi: b
               <label htmlFor="pv-ngay" className={NHAN_O}>
                 Ngày
               </label>
-              <input id="pv-ngay" type="date" className={O_NHAP} value={pv.ngay} onChange={(e) => datV({ ...v, phongVan: { ...pv, ngay: e.target.value } })} />
+              <ONgay id="pv-ngay" className={O_NHAP} value={pv.ngay} onChange={(e) => datV({ ...v, phongVan: { ...pv, ngay: e.target.value } })} />
             </div>
             <div>
               <label htmlFor="pv-gio" className={NHAN_O}>
                 Giờ
               </label>
-              <input id="pv-gio" type="time" className={O_NHAP} value={pv.gio} onChange={(e) => datV({ ...v, phongVan: { ...pv, gio: e.target.value } })} />
+              <ONgay id="pv-gio" kieu="time" className={O_NHAP} value={pv.gio} onChange={(e) => datV({ ...v, phongVan: { ...pv, gio: e.target.value } })} />
             </div>
             <div className="col-span-2">
               <label htmlFor="pv-dd" className={NHAN_O}>
