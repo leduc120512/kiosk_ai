@@ -1,12 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { tenPhan, TEN_MUC } from "@/features/content/ten-phan";
+import { baoVaoO, maDong, theoDoiO } from "@/features/content/kho-sua";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
 import { NHAN_TIM, NUT_CONG_CU_NHO } from "@/components/common/ui";
-import { BANG_CHU, DauBangChu, DONG_CHU, DongChu, NHOM_CHU, O_CHU, type DuLieuOChu } from "./OChu";
+import type { ChoXem } from "./KhungXemTruoc";
+import { NhacGoDo } from "./NhacGoDo";
+import { DongChu, type DuLieuOChu } from "./OChu";
 import { SuaDanhSach, type DuLieuDanhSach } from "./SuaDanhSach";
+
+// Khung xem trước chỉ tải khi mở phần đầu tiên.
+const KhungXemTruoc = lazy(() => import("./KhungXemTruoc").then((m) => ({ default: m.KhungXemTruoc })));
 
 export interface DuLieuSection {
   id: string;
@@ -23,47 +29,166 @@ const TOI_DA = 40;
 
 const demSua = (s: DuLieuSection) => s.o.filter((o) => o.banNhap !== null).length + (s.ds?.banNhap ? 1 : 0);
 
-/** Mở sẵn: phần có chỗ sửa; chưa sửa gì thì phần đầu (và phần ngay sau nếu đầu là SEO). Mở hết thì trang dài hàng nghìn dòng. */
-function moSan(ds: DuLieuSection[]): Set<string> {
-  const sua = ds.filter(demSua);
-  return new Set((sua.length ? sua : ds.slice(0, ds[0]?.id === "seo" ? 2 : 1)).map((s) => s.id));
+/** Mọi chỗ có chữ của trang, cho khung xem trước: từng ô chữ và từng ô của danh sách lặp. */
+const choXem = (ds: DuLieuSection[]): ChoXem[] =>
+  ds.flatMap((s) => [
+    ...s.o.map((o) => ({ id: o.id, phan: s.id, cu: o.giaTri, nhap: o.banNhap ?? o.giaTri })),
+    ...(s.ds?.giaTri ?? []).flatMap((r, i) => Object.entries(r).map(([k, cu]) => ({ id: maDong(s.ds?.id ?? "", i, k), phan: s.id, cu, nhap: s.ds?.banNhap?.[i]?.[k] ?? cu, rieng: true }))),
+  ]);
+
+/** Chỗ của phần theo link "xem": mã neo có sẵn; "" là đầu trang; null là chưa biết ("#:~:text=" là câu chữ, không phải mã). */
+const neoCua = (xem: string | null) => {
+  if (!xem) return null;
+  const neo = xem.split("#")[1] ?? "";
+  return neo.startsWith(":") ? null : neo;
+};
+
+/* ---------- Bật, tắt khung xem trước: nhớ trên máy này ---------- */
+
+const KHOA_XEM = "kiosk-xem-truoc";
+const ngheXem = new Set<() => void>();
+const theoDoiXem = (f: () => void) => {
+  ngheXem.add(f);
+  return () => void ngheXem.delete(f);
+};
+const dangXem = () => localStorage.getItem(KHOA_XEM) !== "an";
+const datXem = (v: boolean) => {
+  localStorage.setItem(KHOA_XEM, v ? "hien" : "an");
+  ngheXem.forEach((f) => f());
+};
+
+/** Đo đầu trang dính ở trên (điện thoại xuống hai hàng) để đầu phần dính ngay dưới nó. */
+function useCaoDauTrang(khung: React.RefObject<HTMLElement | null>) {
+  useLayoutEffect(() => {
+    const dau = document.querySelector<HTMLElement>("#noi-dung-chinh > header");
+    if (!dau) return;
+    const ro = new ResizeObserver(() => khung.current?.style.setProperty("--cao-dau", `${dau.offsetHeight}px`));
+    ro.observe(dau);
+    return () => ro.disconnect();
+  }, [khung]);
 }
 
 /**
- * Chữ của một trang: đầu bảng có lọc "Đã sửa, chưa xuất bản", mở, thu mọi phần, hàng nhảy tới phần;
- * dưới là bảng, mỗi phần một nhóm dòng thu gọn được. `locDau`: bộ lọc theo địa chỉ (?loc=da-sua).
+ * Chữ của một trang. Mặc định mọi phần đóng, nhìn một lượt thấy trang có gì. Bấm phần nào thì mở phần đó (phần đang mở tự đóng),
+ * đầu phần dính ở trên khi cuộn, bên phải là khung xem trước đúng phần ấy. Phần đang mở ghi trên địa chỉ (#sec-...) nên tải lại
+ * hay gửi link vẫn đúng chỗ. `locDau`: bộ lọc theo địa chỉ (?loc=da-sua).
  */
-export function BangTheoPhan({ ds, locDau }: { ds: DuLieuSection[]; locDau: boolean }) {
-  const [mo, datMo] = useState(() => moSan(ds));
+export function BangTheoPhan({ tieuDe, ds, url, locDau }: { tieuDe: React.ReactNode; ds: DuLieuSection[]; url: string | null; locDau: boolean }) {
+  const vung = useRef<HTMLDivElement>(null);
+  const [mo, datMo] = useState<ReadonlySet<string>>(new Set());
   const [loc, datLoc] = useState(locDau);
+  /** Phần đang xem trước: phần vừa mở hoặc vừa sửa. */
+  const [xemPhan, datXemPhan] = useState<string | null>(null);
+  const [canToi, datCanToi] = useState<string | null>(null);
+  const hienXem = useSyncExternalStore(theoDoiXem, dangXem, () => true);
+  const [phuMan, datPhuMan] = useState(false);
+  useCaoDauTrang(vung);
+
   const soSua = ds.reduce((t, s) => t + demSua(s), 0);
   const hien = loc ? ds.filter(demSua) : ds;
-  const moHet = ds.every((s) => mo.has(s.id));
+  const moHet = ds.length > 1 && ds.every((s) => mo.has(s.id));
+  const cho = useMemo(() => choXem(ds), [ds]);
+  const neo = useMemo(() => Object.fromEntries(ds.map((s) => [s.id, neoCua(s.xem)])), [ds]);
+  const dangCo = useMemo(
+    () => new Map([...ds.flatMap((s) => s.o.map((o) => [o.id, o.banNhap ?? o.giaTri] as const)), ...ds.flatMap((s) => (s.ds ? [[s.ds.id, JSON.stringify(s.ds.banNhap ?? s.ds.giaTri)] as const] : []))]),
+    [ds],
+  );
+  const maDanhSach = useMemo(() => new Set(ds.flatMap((s) => (s.ds ? [s.ds.id] : []))), [ds]);
 
+  /* Giữ dòng vừa bấm đứng yên dưới con trỏ: phần phía trên đóng lại thì cuộn bù đúng khoảng đó. */
+  const giu = useRef<{ id: string; tren: number } | null>(null);
+  useLayoutEffect(() => {
+    const g = giu.current;
+    giu.current = null;
+    const el = g ? document.getElementById(`sec-${g.id}`) : null;
+    const cuon = document.getElementById("noi-dung-chinh");
+    if (g && el && cuon) cuon.scrollTop += el.getBoundingClientRect().top - g.tren;
+  }, [mo]);
+
+  const ghiDiaChi = (id: string | null) => window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}${id ? `#sec-${id}` : ""}`);
+  const doiMo = (id: string) => {
+    const dau = document.getElementById(`dau-${id}`);
+    if (dau) giu.current = { id, tren: dau.getBoundingClientRect().top };
+    if (mo.has(id)) {
+      const con = new Set(mo);
+      con.delete(id);
+      datMo(con);
+      ghiDiaChi(null);
+      if (xemPhan === id) datXemPhan([...con].at(-1) ?? null);
+      return;
+    }
+    datMo(mo.size > 1 ? new Set(mo).add(id) : new Set([id]));
+    datXemPhan(id);
+    ghiDiaChi(id);
+  };
   const toiPhan = useCallback((id: string) => {
-    datMo((c) => new Set(c).add(id));
+    datMo((c) => (c.has(id) ? c : new Set([id])));
+    datXemPhan(id);
     // Chờ phần mở ra rồi mới cuộn cho đúng chỗ.
     requestAnimationFrame(() => document.getElementById(`sec-${id}`)?.scrollIntoView({ block: "start" }));
   }, []);
-  // Vào từ link có #sec-<phần> (Bảng tin, kết quả tìm).
+  // Vào từ link có #sec-<phần> (Bảng tin, kết quả tìm, tải lại trang).
   useEffect(() => {
     const theoDiaChi = () => {
       const id = decodeURIComponent(window.location.hash).replace(/^#sec-/, "");
-      if (window.location.hash.startsWith("#sec-") && id) toiPhan(id);
+      if (window.location.hash.startsWith("#sec-") && document.getElementById(`sec-${id}`)) toiPhan(id);
     };
     theoDiaChi();
     window.addEventListener("hashchange", theoDiaChi);
     return () => window.removeEventListener("hashchange", theoDiaChi);
   }, [toiPhan]);
+  // Vào thẳng bộ lọc: xem trước phần đầu tiên có chỗ sửa.
+  useEffect(() => {
+    if (locDau) datXemPhan(ds.find(demSua)?.id ?? null);
+    // Chỉ lúc mở trang; sau đó đi theo chỗ người dùng bấm.
+  }, []);
+  // Sửa ô ở phần nào (khi mở nhiều phần) thì khung xem trước theo phần đó.
+  useEffect(() => {
+    const phanCua = new Map(cho.map((c) => [c.id, c.phan]));
+    return theoDoiO((id) => datXemPhan((c) => phanCua.get(id) ?? c));
+  }, [cho]);
+
+  // Bấm vào chữ trong khung xem trước: mở phần chứa nó rồi đưa con trỏ vào đúng ô.
+  const chonTuKhung = useCallback(
+    (id: string) => {
+      const phan = cho.find((c) => c.id === id)?.phan;
+      if (!phan) return;
+      datPhuMan(false);
+      datLoc(false);
+      datMo((c) => (c.has(phan) ? c : new Set([phan])));
+      datXemPhan(phan);
+      datCanToi(id);
+    },
+    [cho],
+  );
+  useEffect(() => {
+    if (!canToi) return;
+    const o = document.getElementById(`o-${canToi}`);
+    if (!o) return;
+    o.scrollIntoView({ block: "center" });
+    o.focus({ preventScroll: true });
+    // Đang đứng sẵn ở ô đó thì trình duyệt không báo vào ô lần nữa.
+    baoVaoO(canToi);
+    datCanToi(null);
+  }, [canToi, mo]);
+
   const doiLoc = (v: boolean) => {
     datLoc(v);
+    if (v) datXemPhan(ds.find(demSua)?.id ?? null);
+    else datXemPhan([...mo].at(-1) ?? null);
     window.history.replaceState(null, "", `${window.location.pathname}${v ? "?loc=da-sua" : ""}`);
   };
   const VIEN = "inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition";
+  const phan = ds.find((s) => s.id === xemPhan) ?? null;
+  const coKhung = url !== null && phan !== null;
+  const chia = coKhung && hienXem;
+  const seo = ds.find((s) => s.id === "seo");
+  const oSeo = (nhan: string) => cho.find((c) => c.id === seo?.o.find((o) => o.nhanKe === nhan)?.id);
 
   return (
-    <>
-      <div className="flex flex-wrap items-center gap-2 border-b border-line px-5 py-3">
+    <div ref={vung} className="[--cao-dau:4rem]">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-3 border-b border-line px-5 py-3.5">
+        <div className="min-w-0 basis-full sm:flex-1 sm:basis-auto">{tieuDe}</div>
         <div role="group" aria-label="Lọc ô chữ" className="flex gap-1.5">
           {[false, true].map((v) => (
             <button key={String(v)} type="button" aria-pressed={loc === v} onClick={() => doiLoc(v)} className={`${VIEN} ${loc === v ? "border-brand-vien bg-brand-nhat text-brand-chu" : "border-line bg-the text-ink hover:bg-soft"}`}>
@@ -72,148 +197,160 @@ export function BangTheoPhan({ ds, locDau }: { ds: DuLieuSection[]; locDau: bool
             </button>
           ))}
         </div>
-        {loc ? null : (
-          <button type="button" className={`${NUT_CONG_CU_NHO} ml-auto`} onClick={() => datMo(moHet ? new Set() : new Set(ds.map((s) => s.id)))}>
-            {moHet ? "Thu gọn tất cả" : "Mở tất cả"}
-          </button>
-        )}
-        {loc ? null : (
-          <nav aria-label="Nhảy tới phần" className="cuon-manh flex basis-full gap-1.5 overflow-x-auto sm:flex-wrap">
-            {ds.map((s, i) => (
-              <a
-                key={s.id}
-                href={`#sec-${s.id}`}
-                onClick={() => toiPhan(s.id)}
-                className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg border border-line bg-the px-2.5 text-xs text-ink-2 transition hover:border-brand-vien hover:text-brand-chu"
-              >
-                <b className="text-ink-3 tabular-nums">{i + 1}</b>
-                {s.ten}
-              </a>
-            ))}
-          </nav>
-        )}
+        <div className="flex gap-1.5">
+          {coKhung && !hienXem ? (
+            <button type="button" className={`${NUT_CONG_CU_NHO} hidden sm:inline-flex`} onClick={() => datXem(true)}>
+              <BieuTuong ten="eye" className="h-3.5 w-3.5" />
+              Hiện xem trước
+            </button>
+          ) : null}
+          {loc ? null : (
+            <button
+              type="button"
+              className={NUT_CONG_CU_NHO}
+              onClick={() => {
+                datMo(moHet ? new Set() : new Set(ds.map((s) => s.id)));
+                datXemPhan(moHet ? null : (xemPhan ?? ds[0]?.id ?? null));
+                ghiDiaChi(null);
+              }}
+            >
+              {moHet ? "Thu gọn tất cả" : "Mở tất cả"}
+            </button>
+          )}
+        </div>
       </div>
+      <NhacGoDo dangCo={dangCo} danhSach={maDanhSach} />
       {loc && !hien.length ? <p className="px-5 py-14 text-center text-sm text-ink-3">Trang này không có chỗ nào đang chờ xuất bản. Trang có chỗ sửa mang số ở danh sách trang.</p> : null}
-      <table className={BANG_CHU} hidden={!hien.length}>
-        <DauBangChu />
-        {ds.map((s, i) => (
-          <NhomSection
-            key={s.id}
-            s={s}
-            so={i + 1}
-            mo={loc || mo.has(s.id)}
-            loc={loc}
-            doiMo={() =>
-              datMo((c) => {
-                const m = new Set(c);
-                if (!m.delete(s.id)) m.add(s.id);
-                return m;
-              })
-            }
-          />
-        ))}
-      </table>
-    </>
+      <div className={chia ? "sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]" : ""}>
+        <div className="min-w-0">
+          {ds.map((s, i) => (
+            <NhomSection key={s.id} s={s} so={i + 1} mo={loc || mo.has(s.id)} dangXem={chia && xemPhan === s.id} loc={loc} hep={chia} canToi={canToi} doiMo={() => doiMo(s.id)} xemTruoc={url ? () => (datXemPhan(s.id), datPhuMan(true)) : undefined} />
+          ))}
+        </div>
+        {coKhung ? (
+          <div className={`${phuMan ? "fixed inset-0 z-40" : "hidden"} ${hienXem ? "sm:sticky sm:top-(--cao-dau) sm:z-auto sm:block sm:h-[calc(100dvh-var(--cao-dau))] sm:self-start sm:border-l sm:border-line" : "sm:hidden"}`}>
+            <Suspense fallback={<p className="grid h-full animate-pulse place-items-center bg-the text-sm text-ink-3">Đang mở xem trước...</p>}>
+              <KhungXemTruoc
+                url={url}
+                cho={cho}
+                neo={neo}
+                phan={phan}
+                seo={{ tieuDe: oSeo("Tiêu đề trên Google"), moTa: oSeo("Mô tả trên Google") }}
+                doiSoMuc={phan.ds?.banNhap ? phan.ds.banNhap.length !== phan.ds.giaTri.length : false}
+                chon={chonTuKhung}
+                dong={() => (phuMan ? datPhuMan(false) : datXem(false))}
+              />
+            </Suspense>
+          </div>
+        ) : null}
+      </div>
+    </div>
   );
 }
 
+interface PropsNhom {
+  s: DuLieuSection;
+  so: number;
+  mo: boolean;
+  /** Khung xem trước đang ở phần này. */
+  dangXem: boolean;
+  loc: boolean;
+  /** Đang chia đôi với khung xem trước. */
+  hep: boolean;
+  /** Ô cần đưa con trỏ tới (bấm từ khung xem trước). */
+  canToi: string | null;
+  doiMo: () => void;
+  /** Điện thoại: mở khung xem trước phủ màn. */
+  xemTruoc?: () => void;
+}
+
 /**
- * Một phần của trang: dòng đầu nhóm bấm để mở, thu gọn, bên phải có link mở web đúng phần này; rồi tới các ô chữ,
- * chia nhỏ theo khối (banner, form...) nếu có nhiều khối, danh sách lặp ở cuối.
- * Phần đã mở một lần thì khi thu gọn chỉ ẩn đi, không gỡ ra, để không mất chỗ đang gõ.
+ * Một phần của trang: dòng đầu bấm để mở, đóng, dính ở trên khi cuộn trong phần; rồi tới các ô chữ, chia nhỏ theo khối
+ * (banner, form...) nếu có nhiều khối, danh sách lặp ở cuối.
+ * Phần đã mở một lần thì khi đóng chỉ ẩn đi, không gỡ ra, để không mất chỗ đang gõ.
  */
-function NhomSection({ s, so, mo, loc, doiMo }: { s: DuLieuSection; so: number; mo: boolean; loc: boolean; doiMo: () => void }) {
+function NhomSection({ s, so, mo, dangXem, loc, hep, canToi, doiMo, xemTruoc }: PropsNhom) {
   const [hetCa, datHetCa] = useState(false);
   const [daMo, datDaMo] = useState(mo);
   if (mo && !daMo) datDaMo(true);
+  if (canToi && !hetCa && s.o.findIndex((o) => o.id === canToi) >= TOI_DA) datHetCa(true);
   const soSua = demSua(s);
   const hien = hetCa || loc ? s.o : s.o.slice(0, TOI_DA);
   const nhieuPhan = !loc && new Set(s.o.map((o) => o.tep)).size > 1;
-  const an = loc && !soSua;
 
   return (
-    <>
-    <tbody id={`sec-${s.id}`} hidden={an} className={`${NHOM_CHU} scroll-mt-20`}>
-      <tr className={`${DONG_CHU} border-y border-line bg-soft/70`}>
-        <td colSpan={4} className={`${O_CHU} p-0`}>
-          <div className="flex items-stretch">
-            <button type="button" aria-expanded={mo} disabled={loc} onClick={doiMo} className={`flex min-w-0 flex-1 items-center gap-3 py-2.5 pl-5 text-left transition enabled:hover:bg-soft ${s.xem ? "pr-2" : "pr-5"}`}>
-              <BieuTuong ten="down" className={`h-3.5 w-3.5 shrink-0 text-ink-2 transition-transform ${mo ? "" : "-rotate-90"}`} />
-              <span className="grid h-6 min-w-6 place-items-center rounded-md bg-brand-nhat px-1 text-xs font-bold text-brand-chu tabular-nums">{so}</span>
-              <span className="min-w-0 flex-1">
-                <span className="font-semibold text-ink">{s.ten}</span>
-                <span className="ml-2 hidden text-xs text-ink-3 sm:inline">{s.mo}</span>
-              </span>
-              {soSua ? <span className={`${NHAN_TIM} whitespace-nowrap`}>{soSua} chỗ sửa</span> : null}
-              <span className="shrink-0 text-xs text-ink-3 tabular-nums">
-                {s.o.length} ô chữ{s.ds ? ` · ${(s.ds.banNhap ?? s.ds.giaTri).length} mục` : ""}
-              </span>
-            </button>
-            {s.xem ? (
-              <a
-                href={s.xem}
-                target="_blank"
-                rel="noopener"
-                title={`Mở phần “${s.ten}” trên web (bản đang chạy, chưa gồm chỗ sửa ở bản nháp)`}
-                aria-label={`Xem phần ${s.ten} trên web`}
-                className="flex shrink-0 items-center gap-1.5 px-4 text-xs font-medium text-brand-chu transition hover:bg-soft"
-              >
-                <BieuTuong ten="mo-ngoai" className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Xem trên web</span>
-              </a>
+    <section id={`sec-${s.id}`} hidden={loc && !soSua} aria-labelledby={`dau-${s.id}`} className="scroll-mt-(--cao-dau) border-b border-line last:border-b-0">
+      <h3 className={`text-sm font-normal ${mo ? "sticky top-(--cao-dau) z-10 border-b border-line bg-soft" : "bg-the"}`}>
+        <button
+          id={`dau-${s.id}`}
+          type="button"
+          aria-expanded={mo}
+          aria-controls={`than-${s.id}`}
+          disabled={loc}
+          onClick={doiMo}
+          className={`flex w-full items-center gap-3 px-5 text-left transition enabled:hover:bg-soft focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none focus-visible:ring-inset ${mo ? "py-2.5" : "py-3.5"}`}
+        >
+          <span className={`grid h-6 min-w-6 shrink-0 place-items-center rounded-md px-1 text-xs font-bold tabular-nums ${dangXem ? "bg-brand text-tren-brand" : "bg-brand-nhat text-brand-chu"}`}>{so}</span>
+          <span className="min-w-0 flex-1">
+            <span className="font-semibold text-ink">{s.ten}</span>
+            {hep ? null : <span className="mt-0.5 hidden text-xs text-ink-3 sm:block">{s.mo}</span>}
+          </span>
+          {soSua ? <span className={`${NHAN_TIM} whitespace-nowrap`}>{soSua} chỗ sửa</span> : null}
+          <span className="shrink-0 text-xs text-ink-3 tabular-nums">
+            {s.o.length} ô{s.ds ? ` · ${(s.ds.banNhap ?? s.ds.giaTri).length} mục` : ""}
+          </span>
+          <BieuTuong ten="down" className={`h-4 w-4 shrink-0 text-ink-3 transition-transform ${mo ? "rotate-180" : ""}`} />
+        </button>
+      </h3>
+      <div id={`than-${s.id}`} hidden={!mo} className="pt-2 pb-4">
+        {daMo ? (
+          <>
+            {hep || xemTruoc ? (
+              <div className={`flex items-start gap-3 px-5 pt-1 pb-2 ${hep ? "" : "sm:hidden"}`}>
+                <p className="min-w-0 flex-1 text-xs leading-relaxed text-ink-3">{s.mo}</p>
+                {xemTruoc ? (
+                  <button type="button" className={`${NUT_CONG_CU_NHO} shrink-0 sm:hidden`} onClick={xemTruoc}>
+                    <BieuTuong ten="eye" className="h-3.5 w-3.5" />
+                    Xem trước
+                  </button>
+                ) : null}
+              </div>
             ) : null}
-          </div>
-        </td>
-      </tr>
-    </tbody>
-    <tbody hidden={an || !mo} className={NHOM_CHU}>
-      {daMo ? (
-        <>
-          {s.muc && !loc ? (
-            <tr className={DONG_CHU}>
-              <td colSpan={4} className="block sm:table-cell px-5 pt-3 pb-1">
-                <p className="rounded-lg bg-brand-nhat px-3 py-2 text-xs text-brand-chu">
-                  Nội dung từng mục sửa ở{" "}
-                  <Link href={`/${s.muc}`} className="font-semibold underline">
-                    {TEN_MUC[s.muc] ?? s.muc}
-                  </Link>
-                  . Ở đây chỉ là chữ của khung ngoài.
-                </p>
-              </td>
-            </tr>
-          ) : null}
-          {hien.map((o, i) => {
-            const phan = nhieuPhan && (i === 0 || hien[i - 1]?.tep !== o.tep) ? tenPhan(o.tep, s.id) : null;
-            return [
-              phan ? (
-                <tr key={`p-${o.id}`} className={DONG_CHU}>
-                  <td colSpan={4} className="block sm:table-cell px-5 pt-3 pb-1 text-[0.6875rem] font-semibold tracking-wide text-ink-3 uppercase">
+            {s.muc && !loc ? (
+              <p className="mx-5 mb-2 rounded-lg bg-brand-nhat px-3 py-2 text-xs text-brand-chu">
+                Nội dung từng mục sửa ở{" "}
+                <Link href={`/${s.muc}`} className="font-semibold underline">
+                  {TEN_MUC[s.muc] ?? s.muc}
+                </Link>
+                . Ở đây chỉ là chữ của khung ngoài.
+              </p>
+            ) : null}
+            {hien.map((o, i) => {
+              const phan = nhieuPhan && (i === 0 || hien[i - 1]?.tep !== o.tep) ? tenPhan(o.tep, s.id) : null;
+              return [
+                phan ? (
+                  <h4 key={`p-${o.id}`} className={`px-5 pb-1 text-[0.6875rem] font-semibold tracking-wide text-ink-3 uppercase ${i ? "mt-3 border-t border-line-nhat pt-4" : "pt-1"}`}>
                     {phan}
-                  </td>
-                </tr>
-              ) : null,
-              <DongChu key={`${o.id}:${o.banNhap ?? o.giaTri}`} o={o} stt={i + 1} an={loc && o.banNhap === null} />,
-            ];
-          })}
-          {s.o.length > hien.length ? (
-            <tr className={DONG_CHU}>
-              <td colSpan={4} className="block sm:table-cell px-5 py-2">
+                  </h4>
+                ) : null,
+                <DongChu key={o.id} o={o} an={loc && o.banNhap === null} />,
+              ];
+            })}
+            {s.o.length > hien.length ? (
+              <div className="px-5 py-2">
                 <button type="button" onClick={() => datHetCa(true)} className="h-9 w-full rounded-lg border border-dashed border-line text-sm text-ink-2 transition hover:bg-soft">
                   Hiện thêm {s.o.length - hien.length} ô chữ
                 </button>
-              </td>
-            </tr>
-          ) : null}
-          {s.ds ? (
-            <tr hidden={loc && !s.ds.banNhap} className={DONG_CHU}>
-              <td colSpan={4} className="block sm:table-cell px-5 pt-2 pb-4">
-                <SuaDanhSach key={JSON.stringify(s.ds.banNhap ?? s.ds.giaTri)} ds={s.ds} />
-              </td>
-            </tr>
-          ) : null}
-        </>
-      ) : null}
-    </tbody>
-    </>
+              </div>
+            ) : null}
+            {s.ds ? (
+              <div hidden={loc && !s.ds.banNhap} className="px-5 pt-2">
+                <SuaDanhSach ds={s.ds} />
+              </div>
+            ) : null}
+          </>
+        ) : null}
+      </div>
+    </section>
   );
 }

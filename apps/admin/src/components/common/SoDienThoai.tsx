@@ -5,6 +5,7 @@ import { layVaGhiSo } from "@/lib/so-dien-thoai";
 import { soDep } from "@/lib/trang-thai";
 import { NutChep } from "./NutChep";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
+import { goiAnToan } from "@/lib/goi-an-toan";
 
 /**
  * Số điện thoại của khách, ứng viên (dữ liệu cá nhân): mặc định hiện số đã che.
@@ -26,7 +27,7 @@ export function SoDienThoai({ loai, ma, soChe }: { loai: "yeu-cau" | "ho-so"; ma
           className={NUT}
           onClick={() =>
             batDau(async () => {
-              const kq = await layVaGhiSo(loai, ma);
+              const kq = await goiAnToan(() => layVaGhiSo(loai, ma));
               if (!kq.ok) return datChu(kq.loi);
               datChu("");
               datSo(kq.so);

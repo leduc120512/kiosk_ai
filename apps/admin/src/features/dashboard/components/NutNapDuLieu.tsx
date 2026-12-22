@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { napDuLieu } from "@/features/dashboard/actions";
 import { NUT_CHINH } from "@/components/common/ui";
+import { goiAnToan } from "@/lib/goi-an-toan";
 
 /**
  * Nạp lần đầu (cơ sở dữ liệu trống), như bước cài đặt của WordPress. Chỉ hiện ở Bảng tin khi chưa có dữ liệu.
@@ -19,7 +20,7 @@ export function NutNapDuLieu() {
         disabled={dang}
         onClick={() =>
           batDau(async () => {
-            const kq = await napDuLieu();
+            const kq = await goiAnToan(napDuLieu);
             datTb(kq.ok ? { loi: false, chu: kq.thongBao ?? "Xong." } : { loi: true, chu: kq.loi });
           })
         }

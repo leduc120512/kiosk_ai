@@ -39,6 +39,7 @@ export const useSoChuaLuu = () => useSyncExternalStore(dangKy, () => so.size, ()
 
 /** Lưu lần lượt mọi chỗ trong sổ; chỗ nào lỗi thì dừng và trả lỗi đó. */
 export async function luuHetChuaLuu(thongBao: string): Promise<KetQua> {
+  if (!so.size) return { ok: true };
   for (const luu of [...so.values()]) {
     const kq = await luu();
     if (!kq.ok) return kq;

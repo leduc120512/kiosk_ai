@@ -44,7 +44,7 @@ Thanh bên chia nhóm Nội dung web, Khách & ứng viên, Hệ thống (chốt
 | Bảng tin | `/` | 4 thẻ số (3 thẻ đầu là việc cần xử lý); yêu cầu mới, chờ xuất bản, hoạt động gần đây; rồi tới biểu đồ (chưa có số liệu thì thu thành ô một dòng). Cơ sở dữ liệu trống thì hiện nút nạp lần đầu |
 | Bài viết | `/bai-viet[/<id>\|moi]` | Lọc trạng thái, chuyên mục, tìm; chọn nhiều để xuất bản, ẩn, xoá (mềm), khôi phục; ghim Nổi bật; soạn bài (đoạn cách dòng trống), ảnh từ thư viện, alt bắt buộc, video (YouTube hoặc tệp mp4), Ẩn khỏi Google, xem trước Google |
 | Thư viện ảnh | `/thu-vien` | Ảnh .webp của web: lọc thư mục, lọc "Thiếu mô tả ảnh", tìm, sửa alt, xem chỗ đang dùng, tải lên (.webp dưới 1 MB), xoá mềm khi không còn dùng |
-| Trang | `/noi-dung/<trang>` | Mọi chữ trên web theo trang > phần (thu gọn được). Rời ô là lưu nháp, Xuất bản (ở đầu trang) mới lên web. Lọc "Đã sửa, chưa xuất bản" (`?loc=da-sua`), "Xem trên web" mở bản đang chạy đúng phần đó (không xem được bản nháp), tìm chữ toàn web. Nhãn ô: `features/content/nhan-theo-cho.ts` |
+| Trang | `/noi-dung/<trang>` | Mọi chữ trên web theo trang > phần. Phần nào cũng đóng sẵn, mở phần nào thì khung xem trước bên cạnh tới đúng phần đó (`#sec-<phần>` trên địa chỉ). Rời ô là lưu nháp, Xuất bản (ở đầu trang) mới lên web. Lọc "Đã sửa, chưa xuất bản" (`?loc=da-sua`), tìm chữ toàn web. Nhãn ô: `features/content/nhan-theo-cho.ts` |
 | Giải pháp | `/giai-phap[/<slug>]` | Đổi thứ tự; sửa theo nhóm; nháp, xuất bản, phiên bản |
 | Chính sách | `/chinh-sach[/<slug>]` | Sửa từng mục, từng khối; đếm chỗ chờ chốt `[[...]]`; mỗi lần xuất bản tăng phiên bản |
 | Liên hệ | `/lien-he[/<mã>]`, `?tab=nhan-tin` | Yêu cầu tư vấn (lọc, tìm, số che bớt, chép số có ghi nhật ký, giao người, ghi chú); đăng ký nhận tin (chép email BCC, huỷ thay khách); thống kê chống spam |
@@ -59,6 +59,12 @@ Người phụ trách yêu cầu, người phỏng vấn chọn từ thành viê
 
 **Lưu dữ liệu**: mọi màn sửa dùng chung `components/common/ThanhLuu.tsx` ở góc trên bên phải, nhãn trạng thái Chưa lưu, Bản nháp, Đã xuất bản; nút Bỏ thay đổi, Lưu nháp, Xuất bản.
 Dữ liệu nội bộ (yêu cầu, hồ sơ, phòng ban) chỉ có nút Lưu. Chỗ không có bản nháp mà web đổi ngay (bài đã xuất bản, vị trí tuyển dụng) thì ghi rõ cạnh nút. Rời trang khi còn chỗ chưa lưu thì hỏi lại (`CanhBaoRoi`).
+
+**Xem trước** (`features/content/ban-xem-truoc.ts`, `components/KhungXemTruoc.tsx`): khung mở trang web đang chạy rồi thay chữ nháp ngay trên trình duyệt người sửa, nên khách không thấy bản nháp. Chỉ chạy khi mở quản trị qua `<web>/quan-tri` (cùng địa chỉ với web); mở thẳng cổng admin thì khung chỉ hiện bản đang chạy. Thêm, bớt, đổi thứ tự mục của danh sách thì xuất bản xong mới thấy. Popup, trợ lý, video: bấm nút ngay trong khung để mở ra xem.
+
+**Không mất chữ**: gọi server action ở trình duyệt thì bọc `lib/goi-an-toan.ts` (mất mạng trả lỗi, không sập trang). Màn Trang giữ chữ chưa lưu trong localStorage 7 ngày (`features/content/go-do.ts`), có mạng lại thì tự lưu nháp, mở lại trang thì mời lấy lại. Lỗi khi dựng trang: `app/(panel)/error.tsx`.
+
+**Phím tắt**: Ctrl/Cmd+S lưu ở mọi màn sửa (không bao giờ tự xuất bản); Enter ở ô chữ sang ô kế tiếp.
 
 ## Chưa làm
 

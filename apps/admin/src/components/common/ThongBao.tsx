@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { goiAnToan } from "@/lib/goi-an-toan";
 import type { KetQua } from "@/lib/kieu";
 import { baoNoi } from "./BaoNoi";
 
@@ -15,7 +16,7 @@ export function useHanhDong({ loiNoi = false }: { loiNoi?: boolean } = {}) {
   const chay = (fn: () => Promise<KetQua>, sau?: () => void) => {
     datTb(null);
     batDau(async () => {
-      const kq = await fn();
+      const kq = await goiAnToan(fn);
       if (kq.ok) {
         if (kq.thongBao) baoNoi(kq.thongBao);
         sau?.();

@@ -6,6 +6,7 @@ import { baoNoi } from "@/components/common/BaoNoi";
 import { HopXacNhan } from "@/components/common/HopThoai";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
 import { NUT_PHU } from "@/components/common/ui";
+import { goiAnToan } from "@/lib/goi-an-toan";
 
 /** Sao chép mọi email đang nhận tin (dán vào ô BCC). */
 export function NutChepEmail({ so }: { so: number }) {
@@ -17,7 +18,7 @@ export function NutChepEmail({ so }: { so: number }) {
       disabled={dang || !so}
       onClick={() =>
         batDau(async () => {
-          const kq = await layEmailNhanTin();
+          const kq = await goiAnToan(layEmailNhanTin);
           if (!kq.ok) return baoNoi(kq.loi, true);
           try {
             await navigator.clipboard.writeText(kq.ds.join(", "));

@@ -10,6 +10,7 @@ import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
 import { ThanhLuu } from "@/components/common/ThanhLuu";
 import { NHAN_O, O_NHAP } from "@/components/common/ui";
 import { DsThongTin, HINH_THUC, TheMuc } from "./ChiTiet";
+import { goiAnToan } from "@/lib/goi-an-toan";
 
 /**
  * Sửa một vị trí: đúng các trường trang Tuyển dụng trên web đang dùng, cộng trạng thái, số người cần.
@@ -44,7 +45,7 @@ export function SuaViTri({
   const doi = JSON.stringify(v) !== JSON.stringify(dau) || tt.trangThai !== trangThai || tt.soLuong !== soLuong || tt.lyDo !== lyDo;
   const luu = () =>
     batDau(async () => {
-      const kq = await luuViTri(idCu, { giaTri: v, ...tt });
+      const kq = await goiAnToan(() => luuViTri(idCu, { giaTri: v, ...tt }));
       if (!kq.ok) return baoNoi(kq.loi, true);
       baoNoi(kq.thongBao);
       if (kq.id !== idCu) r.replace(`/tuyen-dung/${kq.id}`);

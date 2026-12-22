@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { TheBang, TieuDeThe } from "@/components/layout/Bang";
-import { BANG_CHU, DauBangChu, DONG_CHU, DongChu, NHOM_CHU, O_CHU } from "@/features/content/components/OChu";
+import { DongChu } from "@/features/content/components/OChu";
 import { dsTrang, timChu } from "@/features/content/queries";
 import { oChoClient } from "@/features/content/sang-client";
 import { qt } from "@/lib/duong-goc";
@@ -8,7 +8,7 @@ import { qt } from "@/lib/duong-goc";
 export const metadata = { title: "Trang" };
 export const dynamic = "force-dynamic";
 
-/** Không có từ khoá: mở trang đầu tiên. Có từ khoá (?q=): tìm chữ trên toàn web, sửa ngay trong bảng kết quả. */
+/** Không có từ khoá: mở trang đầu tiên. Có từ khoá (?q=): tìm chữ trên toàn web, sửa ngay trong kết quả. */
 export default async function NoiDung({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const q = ((await searchParams).q ?? "").trim();
   if (!q) {
@@ -19,26 +19,19 @@ export default async function NoiDung({ searchParams }: { searchParams: Promise<
   }
   const { ds, tong } = await timChu(q);
   return (
-    <TheBang dau={<TieuDeThe ten={<>Tìm “{q}”</>} mo={tong ? `Thấy ${tong}${tong >= 80 ? "+" : ""} ô chữ. Sửa ngay trong bảng.` : "Không thấy ô chữ nào. Thử từ khác, bỏ dấu cũng được."} />}>
-      {ds.length ? (
-        <table className={BANG_CHU}>
-          <DauBangChu />
-          {ds.map((k) => (
-            <tbody key={`${k.trang}|${k.section}`} className={NHOM_CHU}>
-              <tr className={`${DONG_CHU} border-y border-line bg-soft/70`}>
-                <td colSpan={4} className={`${O_CHU} px-5 py-2.5 text-sm`}>
-                  <a href={qt(`/noi-dung/${k.trang}#sec-${k.section}`)} className="text-ink-2 hover:text-brand-chu">
-                    {k.tenTrang} <span className="text-ink-3">›</span> <b className="font-semibold text-ink">{k.tenSection}</b>
-                  </a>
-                </td>
-              </tr>
-              {k.o.map((o, i) => (
-                <DongChu key={`${o._id}:${o.banNhap ?? o.giaTri}`} o={oChoClient(o, o.thuTu + 1)} stt={i + 1} />
-              ))}
-            </tbody>
+    <TheBang dau={<TieuDeThe ten={<>Tìm “{q}”</>} mo={tong ? `Thấy ${tong}${tong >= 80 ? "+" : ""} ô chữ. Sửa ngay tại đây.` : "Không thấy ô chữ nào. Thử từ khác, bỏ dấu cũng được."} />}>
+      {ds.map((k) => (
+        <section key={`${k.trang}|${k.section}`} className="pb-3">
+          <h3 className="mb-1 border-y border-line bg-soft px-5 py-2.5 text-sm font-normal">
+            <a href={qt(`/noi-dung/${k.trang}#sec-${k.section}`)} className="text-ink-2 hover:text-brand-chu">
+              {k.tenTrang} <span className="text-ink-3">›</span> <b className="font-semibold text-ink">{k.tenSection}</b>
+            </a>
+          </h3>
+          {k.o.map((o) => (
+            <DongChu key={o._id} o={oChoClient(o, o.thuTu + 1)} />
           ))}
-        </table>
-      ) : null}
+        </section>
+      ))}
     </TheBang>
   );
 }

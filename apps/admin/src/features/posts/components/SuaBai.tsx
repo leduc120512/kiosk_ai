@@ -16,6 +16,8 @@ import { BieuTuong } from "@/components/layout/bieu-tuong";
 import { VaoDauTrang } from "@/components/layout/VaoDauTrang";
 import { ThanhLuu } from "@/components/common/ThanhLuu";
 import { NHAN_O, NUT_CHINH, O_NHAP, THE } from "@/components/common/ui";
+import { XemGoogle } from "@/components/common/XemGoogle";
+import { goiAnToan } from "@/lib/goi-an-toan";
 
 /** Tiêu đề nhóm nhỏ trong cột thông tin. */
 const NHOM = "text-[0.6875rem] font-semibold tracking-wide text-ink-3 uppercase";
@@ -128,7 +130,7 @@ export function SuaBai({
 
   const luu = (dangBai: boolean) =>
     batDau(async () => {
-      const kq = await luuBai(slugCu, b, dangBai);
+      const kq = await goiAnToan(() => luuBai(slugCu, b, dangBai));
       if (!kq.ok) return baoNoi(kq.loi, true);
       baoNoi(kq.thongBao);
       if (kq.id !== slugCu) r.replace(`/bai-viet/${kq.id}`);
@@ -137,7 +139,7 @@ export function SuaBai({
   const khoiPhuc = () =>
     batDau(async () => {
       if (!slugCu) return;
-      const kq = await doiTrangThaiBai([slugCu], "khoi-phuc");
+      const kq = await goiAnToan(() => doiTrangThaiBai([slugCu], "khoi-phuc"));
       if (!kq.ok) return baoNoi(kq.loi, true);
       baoNoi(kq.thongBao ?? "Đã khôi phục.");
       r.refresh();
@@ -220,13 +222,7 @@ export function SuaBai({
             </div>
             <div>
               <p className={`${NHOM} mb-1.5`}>Xem trước trên Google</p>
-              <div className="rounded-lg border border-line-nhat bg-soft/60 px-4 py-3">
-                <p className="truncate text-xs text-ink-2">
-                  {urlWeb.replace(/^https?:\/\//, "")} › tin-tuc › {b.slug || "..."}
-                </p>
-                <p className="truncate text-[0.9375rem] text-brand-chu">{tieuDeSeo} | Kiosk AI</p>
-                <p className="line-clamp-2 text-xs text-ink-2">{b.tomTat || "Mô tả sẽ hiện ở đây..."}</p>
-              </div>
+              <XemGoogle diaChi={`${urlWeb.replace(/^https?:\/\//, "")} › tin-tuc › ${b.slug || "..."}`} tieuDe={`${tieuDeSeo} | Kiosk AI`} moTa={b.tomTat} />
             </div>
           </section>
           <section className={`${THE} space-y-2 p-5`}>

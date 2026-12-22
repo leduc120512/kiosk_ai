@@ -31,6 +31,7 @@ import {
   type DoiTuong,
   type GiaTri,
 } from "@/features/records/o-sua";
+import { goiAnToan } from "@/lib/goi-an-toan";
 
 export { rongTheoMau, type GiaTri } from "@/features/records/o-sua";
 
@@ -75,7 +76,7 @@ function NutChonAnh({ v, doi }: { v: string; doi: (m: string) => void }) {
         className="relative h-9 w-14 shrink-0 overflow-hidden rounded-md bg-soft ring-1 ring-line transition hover:ring-2 hover:ring-brand"
         onClick={() =>
           batDau(async () => {
-            const kq = await layAnhChon();
+            const kq = await goiAnToan(layAnhChon);
             if (kq.ok) datDs(kq.ds);
             else baoNoi(kq.loi, true);
           })

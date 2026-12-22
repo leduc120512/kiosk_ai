@@ -55,12 +55,12 @@ export function OTimCongCu({ ten = "q", giaTri, goiY, giu, action, rong = "sm:w-
   );
 }
 
-/** Thẻ chứa bảng. `dau`: đầu thẻ (tiêu đề, ô tìm, nút); `chan`: chân thẻ (tổng, phân trang). */
-export function TheBang({ dau, chan, children }: { dau?: React.ReactNode; chan?: React.ReactNode; children: React.ReactNode }) {
+/** Thẻ chứa bảng. `dau`: đầu thẻ (tiêu đề, ô tìm, nút); `chan`: chân thẻ (tổng, phân trang). `dinh`: trong thẻ có phần dính khi cuộn (không kéo ngang được nữa). */
+export function TheBang({ dau, chan, dinh = false, children }: { dau?: React.ReactNode; chan?: React.ReactNode; dinh?: boolean; children: React.ReactNode }) {
   return (
-    <div className="overflow-hidden rounded-xl bg-the shadow-the">
+    <div className={`${dinh ? "overflow-clip" : "overflow-hidden"} rounded-xl bg-the shadow-the`}>
       {dau ? <div className="flex flex-wrap items-center gap-3 border-b border-line px-5 py-4">{dau}</div> : null}
-      <div className="cuon-manh overflow-x-auto">{children}</div>
+      {dinh ? children : <div className="cuon-manh overflow-x-auto">{children}</div>}
       {chan ? <div className="flex flex-wrap items-center gap-3 border-t border-line px-5 py-3 text-sm text-ink-2">{chan}</div> : null}
     </div>
   );

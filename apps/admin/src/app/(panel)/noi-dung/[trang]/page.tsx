@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: du ? `${du.trang.ten} · Trang` : "Trang" };
 }
 
-/** Chữ của một trang: một thẻ bảng, mỗi phần là một nhóm dòng theo đúng thứ tự trên web. */
+/** Chữ của một trang: một thẻ, mỗi phần một nhóm theo đúng thứ tự trên web, mở phần nào thì xem trước phần đó. */
 export default async function TrangNoiDung({ params, searchParams }: Props) {
   const [{ trang }, { loc }] = await Promise.all([params, searchParams]);
   const du = await trangDayDu(trang);
@@ -26,24 +26,30 @@ export default async function TrangNoiDung({ params, searchParams }: Props) {
   const ds = t.section.map((s) => sectionChoClient(s, chu, danhSach, t._id, urlTrang));
   return (
     <TheBang
-      dau={
+      dinh
+      chan={
+        <p className="text-xs leading-relaxed text-ink-3">
+          Cách viết: <b className="text-ink-2">**chữ**</b> là phần tô màu trên web · <b className="text-ink-2">{"{…}"}</b> là chỗ web tự điền số liệu (giữ nguyên) ·{" "}
+          <b className="text-ink-2">[[chữ]]</b> là số liệu tạm chờ chốt. Rời ô là tự lưu nháp (hoặc Ctrl + S), Enter sang ô kế tiếp; bấm <b className="text-ink-2">Xuất bản</b> thì mọi trang có chỗ sửa mới lên web.
+        </p>
+      }
+    >
+      <BangTheoPhan
+        key={t._id}
+        tieuDe={
           <TieuDeThe
             ten={t.ten}
             mo={
               <>
-                {t.url ? <span className="font-mono">{t.url}</span> : "Hiện ở mọi trang"} · {t.section.length} phần · {chu.length} ô chữ, xếp đúng thứ tự như trên web
+                {t.url ? <span className="font-mono">{t.url}</span> : "Hiện ở mọi trang"} · {t.section.length} phần · {chu.length} ô chữ
               </>
             }
           />
-      }
-      chan={
-        <p className="text-xs leading-relaxed text-ink-3">
-          Cách viết: <b className="text-ink-2">**chữ**</b> là phần tô màu trên web · <b className="text-ink-2">{"{…}"}</b> là chỗ web tự điền số liệu (giữ nguyên) ·{" "}
-          <b className="text-ink-2">[[chữ]]</b> là số liệu tạm chờ chốt. Rời ô là tự lưu nháp; bấm <b className="text-ink-2">Xuất bản</b> thì mọi trang có chỗ sửa mới lên web. <b className="text-ink-2">Xem trên web</b> mở bản đang chạy.
-        </p>
-      }
-    >
-      <BangTheoPhan key={t._id} ds={ds} locDau={loc === "da-sua"} />
+        }
+        ds={ds}
+        url={urlTrang}
+        locDau={loc === "da-sua"}
+      />
     </TheBang>
   );
 }

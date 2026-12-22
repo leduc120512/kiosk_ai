@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { hoanTacDanhSach, luuDanhSach } from "@/features/content/actions";
+import { ghiGoDo, xoaGoDo } from "@/features/content/go-do";
+import { baoVaoO, maDong, useBaoDanhSach } from "@/features/content/kho-sua";
 import type { CotDanhSach, DongDanhSach, KetQua } from "@/lib/kieu";
 import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
 import { HopXacNhan } from "@/components/common/HopThoai";
@@ -29,13 +31,28 @@ export function SuaDanhSach({ ds }: { ds: DuLieuDanhSach }) {
   const [dong, datDong] = useState<DongDanhSach[]>(dangHien);
   const [hoi, datHoi] = useState(false);
   const [loi, datLoi] = useState("");
-  const doi = JSON.stringify(dong) !== JSON.stringify(dangHien);
+  const chuCu = JSON.stringify(dangHien);
+  const chuMoi = JSON.stringify(dong);
+  const doi = chuMoi !== chuCu;
+  // Máy chủ trả bản mới (vừa lưu, hoàn tác): đang yên thì theo, đang sửa tiếp thì giữ.
+  const [nen, datNen] = useState(chuCu);
+  if (nen !== chuCu) {
+    datNen(chuCu);
+    if (chuMoi === nen) datDong(dangHien);
+  }
   const luu = async (): Promise<KetQua> => {
     const kq = await luuDanhSach(ds.id, dong);
     datLoi(kq.ok ? "" : kq.loi);
     return kq;
   };
   useGhiChuaLuu(`ds-${ds.id}`, doi, luu);
+  useBaoDanhSach(ds.id, dong, doi);
+  const daGhi = useRef(false);
+  useEffect(() => {
+    if (doi) ghiGoDo(ds.id, chuMoi);
+    else if (daGhi.current) xoaGoDo(ds.id);
+    daGhi.current = doi;
+  }, [ds.id, chuMoi, doi]);
   const dai = (k: string) => ds.cotNhieuDong.includes(k) || k === "dap" || k === "moTa";
 
   const sua = (i: number, k: string, v: string) => datDong(dong.map((r, j) => (j === i ? { ...r, [k]: v } : r)));
@@ -49,13 +66,14 @@ export function SuaDanhSach({ ds }: { ds: DuLieuDanhSach }) {
   const xoa = (i: number) => datDong(dong.filter((_, j) => j !== i));
 
   // Nhiều cột quá thì bảng phải kéo ngang: chuyển mỗi mục thành một khối có nhãn trên từng ô.
-  const theoThe = ds.cot.reduce((t, c) => t + (dai(c.k) ? 18 : 9), 0) > 42;
+  const theoThe = ds.cot.reduce((t, c) => t + (dai(c.k) ? 18 : 9), 0) > 20;
   const tenMuc = (r: DongDanhSach) => ds.cot.map((c) => r[c.k]?.trim()).find(Boolean) ?? "Mục mới";
+  const maO = (i: number, k: string) => ({ id: `o-${maDong(ds.id, i, k)}`, onFocus: () => baoVaoO(maDong(ds.id, i, k)) });
   const oNhap = (r: DongDanhSach, i: number, c: CotDanhSach) =>
     dai(c.k) ? (
-      <textarea aria-label={`${c.nhan}, mục ${i + 1}`} rows={2} className={`${O_BANG} max-h-60 [field-sizing:content]`} value={r[c.k] ?? ""} onChange={(e) => sua(i, c.k, e.target.value)} />
+      <textarea {...maO(i, c.k)} aria-label={`${c.nhan}, mục ${i + 1}`} rows={2} className={`${O_BANG} max-h-60 [field-sizing:content]`} value={r[c.k] ?? ""} onChange={(e) => sua(i, c.k, e.target.value)} />
     ) : (
-      <input aria-label={`${c.nhan}, mục ${i + 1}`} className={O_BANG} value={r[c.k] ?? ""} onChange={(e) => sua(i, c.k, e.target.value)} />
+      <input {...maO(i, c.k)} aria-label={`${c.nhan}, mục ${i + 1}`} className={O_BANG} value={r[c.k] ?? ""} onChange={(e) => sua(i, c.k, e.target.value)} />
     );
   const nutDong = (i: number) => (
     <span className="inline-flex shrink-0">
@@ -101,9 +119,9 @@ export function SuaDanhSach({ ds }: { ds: DuLieuDanhSach }) {
                 <span className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">{tenMuc(r)}</span>
                 {nutDong(i)}
               </div>
-              <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-x-4 gap-y-3">
                 {ds.cot.map((c) => (
-                  <div key={c.k} className={`min-w-0 ${dai(c.k) ? "sm:col-span-2" : ""}`}>
+                  <div key={c.k} className={`min-w-0 ${dai(c.k) ? "col-span-full" : ""}`}>
                     <span className="mb-1 block text-xs font-medium text-ink-2">{c.nhan}</span>
                     {oNhap(r, i, c)}
                   </div>
