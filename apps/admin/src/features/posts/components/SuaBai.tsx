@@ -4,16 +4,19 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import type { Video } from "@kiosk-ai/shared/types";
 import { doiTrangThaiBai, luuBai, type BaiGui } from "@/features/posts/actions";
-import { CHU_DE_BAI, KHOA_BIEU_TUONG, MAU_BIA, taoSlug, TT_BAI } from "@/lib/trang-thai";
+import { CHU_DE_BAI, KHOA_BIEU_TUONG, MAU_BIA, taoSlug, TEN_BIEU_TUONG, TT_BAI } from "@/lib/trang-thai";
 import type { TrangThaiBai } from "@/lib/kieu";
 import { ChonAnh, type AnhChon } from "@/features/media/components/ChonAnh";
+import { baoNoi } from "@/components/common/BaoNoi";
+import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
+import { HopXacNhan } from "@/components/common/HopThoai";
+import { MenuThaoTac, type MucThaoTac } from "@/components/common/MenuThaoTac";
 import { NhanTrangThai } from "@/components/common/NhanTrangThai";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
 import { VaoDauTrang } from "@/components/layout/VaoDauTrang";
-import { NHAN_O, NUT_CHINH, NUT_PHU, O_NHAP, THE } from "@/components/common/ui";
+import { ThanhLuu } from "@/components/common/ThanhLuu";
+import { NHAN_O, NUT_CHINH, O_NHAP, THE } from "@/components/common/ui";
 
-/** Nút viền đỏ ở đầu trang (như nút Xoá của ERP). */
-const NUT_XOA = "inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-loi/40 bg-the px-4 text-sm font-medium text-loi transition hover:bg-loi-nhat disabled:cursor-not-allowed disabled:opacity-40";
 /** Tiêu đề nhóm nhỏ trong cột thông tin. */
 const NHOM = "text-[0.6875rem] font-semibold tracking-wide text-ink-3 uppercase";
 
@@ -21,7 +24,7 @@ function Dem({ v, max }: { v: string; max: number }) {
   return <span className={`float-right font-normal tabular-nums ${v.length > max ? "text-loi" : "text-ink-3"}`}>{v.length}/{max}</span>;
 }
 
-/** Một dòng "nhãn: giá trị" trong cột thông tin. */
+/** Một dòng "nhãn: giá trị" trong cột thiết lập. */
 function Dong({ nhan, children }: { nhan: string; children: React.ReactNode }) {
   return (
     <div className="flex min-h-7 items-center justify-between gap-3 text-sm">
@@ -93,9 +96,9 @@ function SuaVideo({ v, dsAnh, doi }: { v: Video; dsAnh: AnhChon[]; doi: (v: Vide
 }
 
 /**
- * Soạn, sửa một bài viết theo bố cục màn chi tiết của ERP: cột trái là thẻ "Thông tin bài viết"
- * (trạng thái, ngày, lượt xem, chuyên mục, tác giả, ảnh đại diện, video), giữa là phần soạn.
- * Nút Lưu, Đăng, Ẩn, Xóa nằm ở đầu trang. Nội dung: mỗi đoạn cách nhau một dòng trống (web hiện từng đoạn).
+ * Soạn, sửa một bài viết: trái là phần soạn (tiêu đề, mô tả, nội dung), phải là thiết lập (chuyên mục, ảnh, video...).
+ * Nút Lưu nháp, Xuất bản ở đầu trang; việc ít dùng (xem, ẩn, xoá) trong nút ba chấm. Mobile: phần soạn trước, thiết lập sau.
+ * Nội dung: mỗi đoạn cách nhau một dòng trống (web hiện từng đoạn).
  */
 export function SuaBai({
   slugCu,
@@ -103,7 +106,6 @@ export function SuaBai({
   trangThai,
   ngayDang,
   suaLuc,
-  luotXem,
   dsAnh,
   urlWeb,
 }: {
@@ -112,7 +114,6 @@ export function SuaBai({
   trangThai: TrangThaiBai;
   ngayDang: string;
   suaLuc: string;
-  luotXem: number;
   dsAnh: AnhChon[];
   urlWeb: string;
 }) {
@@ -120,8 +121,7 @@ export function SuaBai({
   const [b, datB] = useState(dau);
   const [tuSlug, datTuSlug] = useState(!slugCu);
   const [dang, batDau] = useTransition();
-  const [tb, datTb] = useState<{ loi: boolean; chu: string } | null>(null);
-  const [hoiXoa, datHoiXoa] = useState(false);
+  const [hoi, datHoi] = useState<"an" | "xoa" | null>(null);
   const daXoa = trangThai === "da-xoa";
   const doi = JSON.stringify(b) !== JSON.stringify(dau);
   const dat = <K extends keyof BaiGui>(k: K, v: BaiGui[K]) => datB((x) => ({ ...x, [k]: v, ...(k === "tieuDe" && tuSlug ? { slug: taoSlug(String(v)) } : {}) }));
@@ -129,173 +129,61 @@ export function SuaBai({
   const luu = (dangBai: boolean) =>
     batDau(async () => {
       const kq = await luuBai(slugCu, b, dangBai);
-      if (!kq.ok) return datTb({ loi: true, chu: kq.loi });
-      datTb({ loi: false, chu: kq.thongBao });
+      if (!kq.ok) return baoNoi(kq.loi, true);
+      baoNoi(kq.thongBao);
       if (kq.id !== slugCu) r.replace(`/bai-viet/${kq.id}`);
       else r.refresh();
     });
-  const doiTT = (viec: "an" | "xoa" | "khoi-phuc") =>
+  const khoiPhuc = () =>
     batDau(async () => {
       if (!slugCu) return;
-      const kq = await doiTrangThaiBai([slugCu], viec);
-      datTb(kq.ok ? { loi: false, chu: kq.thongBao ?? "Xong." } : { loi: true, chu: kq.loi });
-      datHoiXoa(false);
+      const kq = await doiTrangThaiBai([slugCu], "khoi-phuc");
+      if (!kq.ok) return baoNoi(kq.loi, true);
+      baoNoi(kq.thongBao ?? "Đã khôi phục.");
       r.refresh();
     });
+  const viecKhac: MucThaoTac[] = [
+    ...(trangThai === "da-dang"
+      ? [{ ten: "Xem trên website", icon: "mo-ngoai", ngoai: `${urlWeb}/tin-tuc/${dau.slug}` } satisfies MucThaoTac, { ten: "Ẩn khỏi website", icon: "eyeOff", lam: () => datHoi("an") } satisfies MucThaoTac]
+      : []),
+    { ten: "Xoá bài", icon: "trash", nguy: true, lam: () => datHoi("xoa") },
+  ];
 
   const soDoan = b.noiDung.split(/\n\s*\n/).filter((d) => d.trim()).length;
   const tieuDeSeo = b.tieuDe || "Tiêu đề bài viết";
   return (
     <div className="space-y-4">
-      <VaoDauTrang>
-        {doi && !daXoa ? <span className="rounded-full bg-warn-nhat px-2.5 py-1 text-xs font-medium text-warn">Chưa lưu</span> : null}
-        {daXoa ? (
-          <button type="button" className={NUT_CHINH} disabled={dang} onClick={() => doiTT("khoi-phuc")}>
+      <CanhBaoRoi khi={doi && !daXoa && !dang} />
+      {daXoa ? (
+        <VaoDauTrang>
+          <button type="button" className={NUT_CHINH} disabled={dang} onClick={khoiPhuc}>
             <BieuTuong ten="hoan-tac" />
-            Khôi phục bài viết
+            Khôi phục
           </button>
-        ) : (
-          <>
-            {trangThai === "da-dang" ? (
-              <button type="button" className={NUT_PHU} disabled={dang} onClick={() => doiTT("an")} title="Gỡ bài khỏi website, giữ nguyên nội dung">
-                <BieuTuong ten="eye" />
-                Ẩn khỏi website
-              </button>
-            ) : null}
-            {slugCu ? (
-              <button type="button" className={NUT_XOA} disabled={dang} onClick={() => datHoiXoa(true)}>
-                <BieuTuong ten="trash" />
-                Xóa
-              </button>
-            ) : null}
-            {trangThai !== "da-dang" ? (
-              <button type="button" className={NUT_PHU} disabled={dang} onClick={() => luu(false)}>
-                Lưu nháp
-              </button>
-            ) : null}
-            <button type="button" className={NUT_CHINH} disabled={dang} onClick={() => luu(true)}>
-              {dang ? "Đang lưu..." : trangThai === "da-dang" ? "Cập nhật" : trangThai === "an" ? "Đăng lại" : "Đăng bài"}
-            </button>
-          </>
-        )}
-      </VaoDauTrang>
+        </VaoDauTrang>
+      ) : (
+        <ThanhLuu
+          webNgay={trangThai === "da-dang"}
+          tt={doi ? "chua-luu" : trangThai === "da-dang" ? "da-xuat-ban" : trangThai === "nhap" && slugCu ? "nhap" : null}
+          dang={dang}
+          luuNhap={trangThai === "da-dang" ? undefined : { lam: () => luu(false), tat: !doi }}
+          xuatBan={{ lam: () => luu(true), tat: trangThai === "da-dang" && !doi }}
+        >
+          {slugCu ? <MenuThaoTac nhan="Việc khác với bài này" muc={viecKhac} /> : null}
+        </ThanhLuu>
+      )}
 
-      {daXoa ? <p className="rounded-lg border border-loi/30 bg-loi-nhat px-4 py-2.5 text-sm text-loi">Bài này đã bị xóa và gỡ khỏi website. Chỉ xem được; khôi phục để sửa (bài về Nháp).</p> : null}
-      {trangThai === "an" ? <p className="rounded-lg border border-line bg-soft px-4 py-2.5 text-sm text-ink-2">Bài đang ẩn khỏi website. Bấm “Đăng lại” để hiện lại.</p> : null}
-      {hoiXoa && slugCu && !daXoa ? (
-        <div role="alertdialog" aria-label="Xác nhận xóa bài" className="flex flex-wrap items-center gap-3 rounded-lg border border-loi/30 bg-loi-nhat px-4 py-2.5 text-sm text-loi">
-          <span className="flex-1">Bài gỡ khỏi website, chuyển vào mục Đã xóa. Vẫn khôi phục được.</span>
-          <button type="button" className={`${NUT_XOA} h-8 px-3`} disabled={dang} onClick={() => doiTT("xoa")}>
-            Xóa bài
-          </button>
-          <button type="button" className={`${NUT_PHU} h-8 px-3`} onClick={() => datHoiXoa(false)}>
-            Thôi
-          </button>
-        </div>
-      ) : null}
-      {tb ? (
-        <p role="status" className={`rounded-lg px-4 py-2.5 text-sm ${tb.loi ? "bg-loi-nhat text-loi" : "bg-ok-nhat text-ok"}`}>
-          {tb.chu}
-        </p>
+      {daXoa ? <p className="rounded-lg border border-loi/30 bg-loi-nhat px-4 py-2.5 text-sm text-loi">Bài này đã bị xoá và gỡ khỏi website. Chỉ xem được; khôi phục để sửa (bài về Bản nháp).</p> : null}
+      {trangThai === "an" ? <p className="rounded-lg border border-line bg-soft px-4 py-2.5 text-sm text-ink-2">Bài đang ẩn khỏi website. Bấm “Xuất bản” để hiện lại.</p> : null}
+      {hoi && slugCu ? (
+        <HopXacNhan tieuDe={hoi === "an" ? "Ẩn bài khỏi website?" : "Xoá bài này?"} nut={hoi === "an" ? "Ẩn bài" : "Xoá bài"} nguy={hoi === "xoa"} lam={() => doiTrangThaiBai([slugCu], hoi)} dong={() => datHoi(null)} sau={() => r.refresh()}>
+          <p>{hoi === "an" ? "Bài gỡ khỏi website ngay và bỏ ghim Nổi bật. Nội dung giữ nguyên, xuất bản lại được." : "Bài gỡ khỏi website và chuyển sang mục Đã xoá. Vẫn khôi phục được."}</p>
+          {doi ? <p className="text-warn">Phần vừa sửa chưa lưu sẽ mất. Muốn giữ thì lưu trước.</p> : null}
+        </HopXacNhan>
       ) : null}
 
-      <fieldset disabled={daXoa} className="grid min-w-0 items-start gap-4 sm:grid-cols-[19rem_minmax(0,1fr)]">
-        {/* Cột trái: thông tin bài viết */}
-        <aside className={`${THE} overflow-hidden`}>
-          <h2 className="flex items-center gap-2 border-b border-line px-4 py-3 font-semibold text-ink">
-            <span className="text-brand-chu">
-              <BieuTuong ten="bai" />
-            </span>
-            Thông tin bài viết
-          </h2>
-          <div className="space-y-4 px-4 py-4">
-            <dl className="space-y-1.5">
-              <Dong nhan="Trạng thái">
-                <NhanTrangThai nhan={TT_BAI[trangThai]} />
-              </Dong>
-              <Dong nhan="Ngày đăng">{ngayDang ? <span className="tabular-nums">{ngayDang}</span> : <span className="font-normal text-ink-3">Chưa đăng</span>}</Dong>
-              <Dong nhan="Lượt xem">
-                <span className="tabular-nums">{luotXem.toLocaleString("vi-VN")}</span>
-              </Dong>
-            </dl>
-            <div className="space-y-3 border-t border-line-nhat pt-4">
-              <div>
-                <label htmlFor="b-cm" className={NHAN_O}>
-                  Chuyên mục
-                </label>
-                <select id="b-cm" className={O_NHAP} value={b.chuDe} onChange={(e) => dat("chuDe", e.target.value)}>
-                  {CHU_DE_BAI.map((c) => (
-                    <option key={c}>{c}</option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label htmlFor="b-tg" className={NHAN_O}>
-                  Tác giả
-                </label>
-                <input id="b-tg" className={O_NHAP} value={b.tacGia} onChange={(e) => dat("tacGia", e.target.value)} />
-              </div>
-              <Bat ten="Ghim Nổi bật ở trang Tin tức" bat={b.noiBat} doi={(v) => dat("noiBat", v)} />
-              <Bat ten="Ẩn khỏi Google" phu="Vẫn xem được trên web, không vào sitemap" bat={b.khongIndex} doi={(v) => dat("khongIndex", v)} />
-            </div>
-            <div className="space-y-2 border-t border-line-nhat pt-4">
-              <p className={NHOM}>Ảnh đại diện</p>
-              <ChonAnh ds={dsAnh} giaTri={b.anh} doi={(duong, alt) => datB((x) => ({ ...x, anh: duong, moTaAnh: duong ? x.moTaAnh || alt : "" }))} />
-              {b.anh ? (
-                <div>
-                  <label htmlFor="b-alt" className={NHAN_O}>
-                    Mô tả ảnh (alt) <span className="text-loi">*</span>
-                  </label>
-                  <input id="b-alt" className={O_NHAP} value={b.moTaAnh} onChange={(e) => dat("moTaAnh", e.target.value)} />
-                </div>
-              ) : (
-                <div className="grid grid-cols-2 gap-2">
-                  <div>
-                    <label htmlFor="b-bt" className={NHAN_O}>
-                      Biểu tượng bìa
-                    </label>
-                    <select id="b-bt" className={O_NHAP} value={b.bieuTuong} onChange={(e) => dat("bieuTuong", e.target.value)}>
-                      {KHOA_BIEU_TUONG.map((k) => (
-                        <option key={k}>{k}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label htmlFor="b-mb" className={NHAN_O}>
-                      Màu bìa
-                    </label>
-                    <select id="b-mb" className={O_NHAP} value={b.mauBia} onChange={(e) => dat("mauBia", e.target.value)}>
-                      {Object.entries(MAU_BIA).map(([k, t]) => (
-                        <option key={k} value={k}>
-                          {t}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <p className="col-span-2 text-xs text-ink-3">Chưa có ảnh thì web vẽ bìa bằng biểu tượng, màu này.</p>
-                </div>
-              )}
-            </div>
-            <div className="space-y-3 border-t border-line-nhat pt-4">
-              <Bat
-                ten="Video"
-                phu="Phát ngay tại ảnh bìa, trong bài và ở thẻ bài"
-                bat={!!b.video}
-                doi={(v) => dat("video", v ? { ten: b.tieuDe, tep: "", youtube: "", anhBia: b.anh, thoiLuong: 0, ghiChu: "" } : null)}
-              />
-              {b.video ? <SuaVideo v={b.video} dsAnh={dsAnh} doi={(v) => dat("video", v)} /> : null}
-            </div>
-          </div>
-          <div className="flex items-end justify-between gap-3 border-t border-line bg-soft/50 px-4 py-3">
-            <div className="min-w-0">
-              <p className={`truncate text-xs font-medium text-ink ${slugCu ? "font-mono" : ""}`}>{slugCu ? `/tin-tuc/${dau.slug}` : "Bài mới, chưa lưu"}</p>
-              <p className="text-xs text-ink-3">{b.chuDe}</p>
-            </div>
-            {suaLuc ? <p className="shrink-0 text-right text-xs text-ink-3 tabular-nums">Sửa {suaLuc}</p> : null}
-          </div>
-        </aside>
-
-        {/* Giữa: phần soạn */}
+      <fieldset disabled={daXoa} className="grid min-w-0 items-start gap-4 sm:grid-cols-[minmax(0,1fr)_20rem]">
+        {/* Trái: phần soạn */}
         <div className="min-w-0 space-y-4">
           <section className={`${THE} space-y-4 p-5`}>
             <div>
@@ -325,7 +213,7 @@ export function SuaBai({
             </div>
             <div>
               <label htmlFor="b-tt" className={NHAN_O}>
-                Mô tả ngắn (sapo)
+                Mô tả ngắn
                 <Dem v={b.tomTat} max={250} />
               </label>
               <textarea id="b-tt" rows={3} maxLength={250} className={O_NHAP} value={b.tomTat} onChange={(e) => dat("tomTat", e.target.value)} placeholder="Hiện ở danh sách tin và trên Google" />
@@ -347,9 +235,101 @@ export function SuaBai({
               <span className="text-xs font-normal text-ink-3">{soDoan} đoạn · cách đoạn bằng một dòng trống</span>
             </label>
             <textarea id="b-nd" rows={18} className={`${O_NHAP} leading-relaxed`} value={b.noiDung} onChange={(e) => dat("noiDung", e.target.value)} />
-            <p className="text-xs text-ink-3">Web hiện mỗi đoạn thành một khối chữ. Tiêu đề mục, danh sách, ảnh giữa bài làm khi web có trình đọc định dạng.</p>
+            <p className="text-xs text-ink-3">Web hiện mỗi đoạn thành một khối chữ. Chưa hỗ trợ tiêu đề mục, danh sách, ảnh giữa bài.</p>
           </section>
         </div>
+
+        {/* Phải: thiết lập */}
+        <aside className={`${THE} overflow-hidden`}>
+          <h2 className="flex items-center gap-2 border-b border-line px-4 py-3 font-semibold text-ink">
+            <span className="text-brand-chu">
+              <BieuTuong ten="cai" />
+            </span>
+            Thiết lập
+          </h2>
+          <div className="space-y-4 px-4 py-4">
+            <dl className="space-y-1.5">
+              <Dong nhan="Trạng thái">
+                <NhanTrangThai nhan={TT_BAI[trangThai]} />
+              </Dong>
+              <Dong nhan="Ngày đăng">{ngayDang ? <span className="tabular-nums">{ngayDang}</span> : <span className="font-normal text-ink-3">Chưa đăng</span>}</Dong>
+              {suaLuc ? (
+                <Dong nhan="Sửa lần cuối">
+                  <span className="tabular-nums">{suaLuc}</span>
+                </Dong>
+              ) : null}
+            </dl>
+            <div className="space-y-3 border-t border-line-nhat pt-4">
+              <div>
+                <label htmlFor="b-cm" className={NHAN_O}>
+                  Chuyên mục
+                </label>
+                <select id="b-cm" className={O_NHAP} value={b.chuDe} onChange={(e) => dat("chuDe", e.target.value)}>
+                  {CHU_DE_BAI.map((c) => (
+                    <option key={c}>{c}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="b-tg" className={NHAN_O}>
+                  Tác giả
+                </label>
+                <input id="b-tg" className={O_NHAP} value={b.tacGia} onChange={(e) => dat("tacGia", e.target.value)} />
+              </div>
+              <Bat ten="Ghim Nổi bật ở trang Tin tức" bat={b.noiBat} doi={(v) => dat("noiBat", v)} />
+              <Bat ten="Ẩn khỏi Google" phu="Vẫn xem được trên web" bat={b.khongIndex} doi={(v) => dat("khongIndex", v)} />
+            </div>
+            <div className="space-y-2 border-t border-line-nhat pt-4">
+              <p className={NHOM}>Ảnh đại diện</p>
+              <ChonAnh ds={dsAnh} giaTri={b.anh} doi={(duong, alt) => datB((x) => ({ ...x, anh: duong, moTaAnh: duong ? x.moTaAnh || alt : "" }))} />
+              {b.anh ? (
+                <div>
+                  <label htmlFor="b-alt" className={NHAN_O}>
+                    Mô tả ảnh <span className="text-loi">*</span>
+                  </label>
+                  <input id="b-alt" className={O_NHAP} value={b.moTaAnh} onChange={(e) => dat("moTaAnh", e.target.value)} />
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label htmlFor="b-bt" className={NHAN_O}>
+                      Biểu tượng bìa
+                    </label>
+                    <select id="b-bt" className={O_NHAP} value={b.bieuTuong} onChange={(e) => dat("bieuTuong", e.target.value)}>
+                      {KHOA_BIEU_TUONG.map((k) => (
+                        <option key={k} value={k}>
+                          {TEN_BIEU_TUONG[k]}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="b-mb" className={NHAN_O}>
+                      Màu bìa
+                    </label>
+                    <select id="b-mb" className={O_NHAP} value={b.mauBia} onChange={(e) => dat("mauBia", e.target.value)}>
+                      {Object.entries(MAU_BIA).map(([k, t]) => (
+                        <option key={k} value={k}>
+                          {t}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <p className="col-span-2 text-xs text-ink-3">Chưa có ảnh thì web vẽ bìa bằng biểu tượng, màu này.</p>
+                </div>
+              )}
+            </div>
+            <div className="space-y-3 border-t border-line-nhat pt-4">
+              <Bat
+                ten="Video"
+                phu="Phát ngay tại ảnh bìa, trong bài và ở thẻ bài"
+                bat={!!b.video}
+                doi={(v) => dat("video", v ? { ten: b.tieuDe, tep: "", youtube: "", anhBia: b.anh, thoiLuong: 0, ghiChu: "" } : null)}
+              />
+              {b.video ? <SuaVideo v={b.video} dsAnh={dsAnh} doi={(v) => dat("video", v)} /> : null}
+            </div>
+          </div>
+        </aside>
       </fieldset>
     </div>
   );

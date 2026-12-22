@@ -1,4 +1,4 @@
-import { boDau } from "@kiosk-ai/shared/utils";
+import type { KHOA_BIEU_TUONG } from "@kiosk-ai/shared/utils";
 import type { NguonYeuCau, TrangThaiBai, TrangThaiHoSo, TrangThaiNhanTin, TrangThaiViTri, TrangThaiYeuCau } from "./kieu";
 
 /** Tên, màu nhãn của từng trạng thái (giống bản xem trước, chỉ dùng token màu). */
@@ -58,11 +58,18 @@ export const soDep = (so: string) => so.replace(/^(\d{4})(\d{3})(\d+)$/, "$1 $2 
 export const laTrangThai = <K extends string>(bangTen: Record<K, unknown>, v: unknown): v is K => typeof v === "string" && Object.hasOwn(bangTen, v);
 
 export const TT_BAI: Record<TrangThaiBai, NhanTrangThai> = {
-  "da-dang": { ten: "Đã đăng", cls: XANH },
-  nhap: { ten: "Nháp", cls: TIM },
+  "da-dang": { ten: "Đã xuất bản", cls: XANH },
+  nhap: { ten: "Bản nháp", cls: TIM },
   an: { ten: "Đã ẩn", cls: XAM },
-  "da-xoa": { ten: "Đã xóa", cls: DO },
+  "da-xoa": { ten: "Đã xoá", cls: DO },
 };
 
 // Hằng số, hàm dùng chung với backend: ở gói shared.
 export { CHU_DE_BAI, chuTim, KHOA_BIEU_TUONG, MAU_BIA, PHONG_BAN_THEO_NHU_CAU, taoSlug } from "@kiosk-ai/shared/utils";
+
+/** Tên tiếng Việt của biểu tượng trong ô chọn (khoá trong dữ liệu là chữ không dấu). */
+export const TEN_BIEU_TUONG: Record<(typeof KHOA_BIEU_TUONG)[number], string> = {
+  benhvien: "Bệnh viện", nganhang: "Ngân hàng", hanhchinh: "Hành chính", banle: "Bán lẻ", giaoduc: "Giáo dục", sanxuat: "Sản xuất", chat: "Trò chuyện", kenh: "Kênh",
+  kiosk: "Kiosk", chungtu: "Chứng từ", agent: "Trợ lý AI", dulieu: "Dữ liệu", khien: "Khiên bảo vệ", bieudo: "Biểu đồ", mat: "Con mắt", lop: "Lớp xếp chồng", ma: "Mã lập trình", nguoi: "Người",
+  tainghe: "Tai nghe", sach: "Sách", vi: "Ví tiền", dongho: "Đồng hồ", tim: "Trái tim", tenlua: "Tên lửa", vong: "Mũi tên vòng", phichcam: "Phích cắm", lich: "Lịch", sao: "Ngôi sao", khoa: "Khoá", danhsach: "Danh sách", qua: "Hộp quà",
+};

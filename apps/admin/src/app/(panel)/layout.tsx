@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { KhungBaoNoi } from "@/components/common/BaoNoi";
 import { CotQuanLy } from "@/components/layout/CotQuanLy";
 import { NavQuanLy } from "@/components/layout/NavQuanLy";
 import { toi, type NguoiDangNhap } from "@/features/auth/queries";
@@ -38,6 +39,7 @@ export default function KhungQuanTri({ children }: { children: React.ReactNode }
           {children}
         </main>
       </div>
+      <KhungBaoNoi />
     </div>
   );
 }

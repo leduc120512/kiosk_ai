@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { SuaBanGhi, type NhomTruong } from "@/features/records/components/SuaBanGhi";
 import { TomTatBanGhi } from "@/features/records/components/TomTatBanGhi";
 import { DauTrang, ThanTrang } from "@/components/layout/DauTrang";
-import { NHAN_TIM, NHAN_XANH } from "@/components/common/ui";
 import type { GiaTri } from "@/features/records/components/TruongDuLieu";
 import { motGiaiPhap } from "@/features/records/queries";
 import { thongTinWeb } from "@/features/dashboard/queries";
@@ -43,7 +42,6 @@ export default async function SuaGiaiPhap({ params }: Props) {
           giaTri={bg.giaTri as unknown as GiaTri}
           banNhap={bg.banNhap as unknown as GiaTri | null}
           nhom={NHOM}
-          nutXuatBan="Xuất bản"
           boCuc="cot"
           tomTat={
             <TomTatBanGhi
@@ -51,8 +49,6 @@ export default async function SuaGiaiPhap({ params }: Props) {
               xemTrenWeb={web ? `${web.urlWeb}${duong}` : undefined}
               dong={[
                 { nhan: "Đường dẫn", giaTri: <span className="font-mono text-xs">{duong}</span> },
-                { nhan: "Phiên bản", giaTri: <span className="tabular-nums">{bg.phienBan}</span> },
-                { nhan: "Trạng thái", giaTri: bg.banNhap ? <span className={NHAN_TIM}>Có nháp</span> : <span className={NHAN_XANH}>Đã xuất bản</span> },
                 ...(bg.xuatBanLuc ? [{ nhan: "Xuất bản lúc", giaTri: ngayGio(bg.xuatBanLuc) }] : []),
                 ...(bg.xuatBanBoi ? [{ nhan: "Người xuất bản", giaTri: bg.xuatBanBoi }] : []),
                 ...(bg.banNhap && bg.suaLuc ? [{ nhan: "Sửa nháp lúc", giaTri: `${ngayGio(bg.suaLuc)}${bg.suaBoi ? ` · ${bg.suaBoi}` : ""}` }] : []),

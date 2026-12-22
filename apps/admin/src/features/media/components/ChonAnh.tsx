@@ -1,9 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { anhXem } from "@/lib/duong-anh";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
-import { NUT_PHU, O_NHAP } from "@/components/common/ui";
+import { NUT_PHU } from "@/components/common/ui";
+
+const HopChonAnh = dynamic(() => import("./HopChonAnh").then((m) => m.HopChonAnh), { ssr: false });
 
 export interface AnhChon {
   duong: string;
@@ -15,8 +18,6 @@ export interface AnhChon {
 /** Chọn một ảnh trong thư viện (ảnh .webp của web). Chọn xong thì gợi ý luôn alt đã có của ảnh. */
 export function ChonAnh({ ds, giaTri, doi }: { ds: AnhChon[]; giaTri: string; doi: (duong: string, alt: string) => void }) {
   const [mo, datMo] = useState(false);
-  const [q, datQ] = useState("");
-  const loc = ds.filter((a) => !q || a.duong.toLowerCase().includes(q.toLowerCase()) || a.alt.toLowerCase().includes(q.toLowerCase()));
   return (
     <div className="space-y-2">
       {giaTri ? (
@@ -31,7 +32,7 @@ export function ChonAnh({ ds, giaTri, doi }: { ds: AnhChon[]; giaTri: string; do
       )}
       {giaTri ? (
         <div className="flex gap-2">
-          <button type="button" className={`${NUT_PHU} flex-1`} onClick={() => datMo(!mo)}>
+          <button type="button" className={`${NUT_PHU} flex-1`} onClick={() => datMo(true)}>
             Đổi ảnh
           </button>
           <button type="button" className={NUT_PHU} onClick={() => doi("", "")}>
@@ -40,26 +41,7 @@ export function ChonAnh({ ds, giaTri, doi }: { ds: AnhChon[]; giaTri: string; do
         </div>
       ) : null}
       {mo ? (
-        <div className="space-y-2 rounded-xl border border-line p-2">
-          <input type="search" className={O_NHAP} placeholder="Tìm tên ảnh, mô tả" value={q} onChange={(e) => datQ(e.target.value)} aria-label="Tìm ảnh" />
-          <div className="cuon-manh grid max-h-72 grid-cols-3 gap-2 overflow-y-auto">
-            {loc.map((a) => (
-              <button
-                key={a.duong}
-                type="button"
-                title={a.duong}
-                onClick={() => {
-                  doi(a.duong, a.alt);
-                  datMo(false);
-                }}
-                className={`overflow-hidden rounded-lg border-2 ${a.duong === giaTri ? "border-brand" : "border-transparent hover:border-brand-vien"}`}
-              >
-                <img src={anhXem(a.duong)} alt={a.alt} loading="lazy" className="aspect-video w-full bg-soft object-cover" />
-              </button>
-            ))}
-          </div>
-          {!ds.length ? <p className="text-xs text-ink-3">Thư viện chưa có ảnh. Nạp dữ liệu ở Bảng tin.</p> : null}
-        </div>
+        <HopChonAnh ds={ds} giaTri={giaTri} chon={(a) => doi(a.duong, a.alt)} dong={() => datMo(false)} />
       ) : null}
     </div>
   );

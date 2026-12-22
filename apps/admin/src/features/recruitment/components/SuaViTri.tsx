@@ -4,20 +4,23 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import type { ViTriTuyenDung } from "@kiosk-ai/shared/types";
 import { luuViTri } from "@/features/recruitment/actions";
-import { KHOA_BIEU_TUONG, TT_VI_TRI } from "@/lib/trang-thai";
-import { VaoDauTrang } from "@/components/layout/VaoDauTrang";
-import { NHAN_O, NUT_CHINH, O_NHAP } from "@/components/common/ui";
+import { KHOA_BIEU_TUONG, TEN_BIEU_TUONG, TT_VI_TRI } from "@/lib/trang-thai";
+import { baoNoi } from "@/components/common/BaoNoi";
+import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
+import { ThanhLuu } from "@/components/common/ThanhLuu";
+import { NHAN_O, O_NHAP } from "@/components/common/ui";
 import { DsThongTin, HINH_THUC, TheMuc } from "./ChiTiet";
 
 /**
  * Sửa một vị trí: đúng các trường trang Tuyển dụng trên web đang dùng, cộng trạng thái, số người cần.
- * Bố cục theo màn chi tiết của ERP: cột trái là thẻ "Thiết lập tuyển" (trạng thái, số người, cờ) kèm `thongTin`
- * (dòng tóm tắt do trang máy chủ đưa vào), cột giữa là form tin tuyển dụng rồi tới `children` (bảng hồ sơ).
+ * Trái là tin tuyển dụng rồi tới `children` (bảng hồ sơ); phải là thẻ "Thiết lập" (trạng thái, số người, cờ)
+ * kèm `thongTin` (dòng tóm tắt do trang máy chủ đưa vào). Mobile: tin tuyển dụng trước, thiết lập, rồi bảng hồ sơ.
  */
 export function SuaViTri({
   idCu,
   dau,
   trangThai,
+  dangHien,
   soLuong,
   lyDo,
   thongTin,
@@ -26,6 +29,8 @@ export function SuaViTri({
   idCu: string | null;
   dau: ViTriTuyenDung;
   trangThai: string;
+  /** Đang hiện trên web: đang tuyển và chưa hết hạn nộp. */
+  dangHien: boolean;
   soLuong: number;
   lyDo: string;
   thongTin?: React.ReactNode;
@@ -35,14 +40,13 @@ export function SuaViTri({
   const [v, datV] = useState(dau);
   const [tt, datTt] = useState({ trangThai, soLuong, lyDo });
   const [dang, batDau] = useTransition();
-  const [tb, datTb] = useState<{ loi: boolean; chu: string } | null>(null);
   const dat = <K extends keyof ViTriTuyenDung>(k: K, x: ViTriTuyenDung[K]) => datV((c) => ({ ...c, [k]: x }));
   const doi = JSON.stringify(v) !== JSON.stringify(dau) || tt.trangThai !== trangThai || tt.soLuong !== soLuong || tt.lyDo !== lyDo;
   const luu = () =>
     batDau(async () => {
       const kq = await luuViTri(idCu, { giaTri: v, ...tt });
-      if (!kq.ok) return datTb({ loi: true, chu: kq.loi });
-      datTb({ loi: false, chu: kq.thongBao });
+      if (!kq.ok) return baoNoi(kq.loi, true);
+      baoNoi(kq.thongBao);
       if (kq.id !== idCu) r.replace(`/tuyen-dung/${kq.id}`);
       else r.refresh();
     });
@@ -56,20 +60,89 @@ export function SuaViTri({
   );
   return (
     <>
-      <VaoDauTrang>
-        {tb ? (
-          <span role="status" className={`text-sm ${tb.loi ? "text-loi" : "text-ok"}`}>
-            {tb.chu}
-          </span>
-        ) : doi ? (
-          <span className="text-xs font-medium text-warn">Có thay đổi chưa lưu</span>
-        ) : null}
-        <button type="button" className={NUT_CHINH} disabled={dang || !doi} onClick={luu}>
-          {dang ? "Đang lưu..." : idCu ? "Lưu vị trí" : "Thêm vị trí"}
-        </button>
-      </VaoDauTrang>
-      <div className="grid items-start gap-5 sm:grid-cols-[19rem_minmax(0,1fr)]">
-        <TheMuc icon="xu-ly" ten="Thiết lập tuyển" than="space-y-4 p-5">
+      <CanhBaoRoi khi={doi && !dang} />
+      <ThanhLuu webNgay={dangHien || tt.trangThai === "dang-tuyen"} tt={doi ? "chua-luu" : dangHien ? "da-xuat-ban" : null} dang={dang} luu={{ lam: luu, tat: !doi }} />
+      <div className="grid items-start gap-5 sm:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="min-w-0">
+          <TheMuc icon="tin" ten="Tin tuyển dụng trên web" than="space-y-4 p-5">
+            <div>
+              <label htmlFor="vt-ten" className={NHAN_O}>
+                Tên vị trí <span className="text-loi">*</span>
+              </label>
+              <input id="vt-ten" className={O_NHAP} value={v.ten} onChange={(e) => dat("ten", e.target.value)} />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div>
+                <label htmlFor="vt-pb" className={NHAN_O}>
+                  Ngành nghề
+                </label>
+                <input id="vt-pb" className={O_NHAP} value={v.phongBan} onChange={(e) => dat("phongBan", e.target.value)} />
+              </div>
+              <div>
+                <label htmlFor="vt-dd" className={NHAN_O}>
+                  Nơi làm việc
+                </label>
+                <input id="vt-dd" className={O_NHAP} value={v.diaDiem} onChange={(e) => dat("diaDiem", e.target.value)} />
+              </div>
+              <div>
+                <label htmlFor="vt-ht" className={NHAN_O}>
+                  Hình thức
+                </label>
+                <select id="vt-ht" className={O_NHAP} value={v.hinhThuc} onChange={(e) => dat("hinhThuc", e.target.value as ViTriTuyenDung["hinhThuc"])}>
+                  {Object.entries(HINH_THUC).map(([k, t]) => (
+                    <option key={k} value={k}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="vt-kn" className={NHAN_O}>
+                  Kinh nghiệm
+                </label>
+                <input id="vt-kn" className={O_NHAP} value={v.kinhNghiem} onChange={(e) => dat("kinhNghiem", e.target.value)} />
+              </div>
+              <div>
+                <span className={NHAN_O}>Lương (triệu/tháng)</span>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="number"
+                    min={0}
+                    aria-label="Lương từ"
+                    placeholder="Từ"
+                    className={O_NHAP}
+                    value={v.luong?.tu ?? ""}
+                    onChange={(e) => dat("luong", e.target.value ? { tu: Number(e.target.value), ...(v.luong?.den !== undefined ? { den: v.luong.den } : {}) } : undefined)}
+                  />
+                  <input
+                    type="number"
+                    min={0}
+                    aria-label="Lương đến"
+                    placeholder="Đến"
+                    className={O_NHAP}
+                    value={v.luong?.den ?? ""}
+                    disabled={!v.luong}
+                    onChange={(e) => v.luong && dat("luong", e.target.value ? { tu: v.luong.tu, den: Number(e.target.value) } : { tu: v.luong.tu })}
+                  />
+                </div>
+                <p className="mt-1 text-xs text-ink-3">Để trống là thoả thuận.</p>
+              </div>
+              <div>
+                <label htmlFor="vt-han" className={NHAN_O}>
+                  Hạn nộp
+                </label>
+                <input id="vt-han" type="date" className={O_NHAP} value={v.hanNop.slice(0, 10)} onChange={(e) => dat("hanNop", e.target.value)} />
+              </div>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {dong("viecLam", "Việc sẽ làm")}
+              {dong("yeuCau", "Yêu cầu")}
+            </div>
+            {dong("diemCong", "Điểm cộng")}
+          </TheMuc>
+        </div>
+        <div className="sm:row-span-2">
+        <TheMuc icon="xu-ly" ten="Thiết lập" than="space-y-4 p-5">
           <div>
             <label htmlFor="vt-tt" className={NHAN_O}>
               Trạng thái
@@ -104,7 +177,9 @@ export function SuaViTri({
               </label>
               <select id="vt-bt" className={O_NHAP} value={v.bieuTuong} onChange={(e) => dat("bieuTuong", e.target.value as ViTriTuyenDung["bieuTuong"])}>
                 {KHOA_BIEU_TUONG.map((k) => (
-                  <option key={k}>{k}</option>
+                  <option key={k} value={k}>
+                    {TEN_BIEU_TUONG[k]}
+                  </option>
                 ))}
               </select>
             </div>
@@ -115,96 +190,20 @@ export function SuaViTri({
                 Tuyển gấp
                 <span className="block text-xs text-ink-3">Nhãn đỏ, xếp lên đầu trên web</span>
               </span>
-              <input type="checkbox" className="h-4 w-4 accent-brand" checked={!!v.tuyenGap} onChange={(e) => dat("tuyenGap", e.target.checked)} />
+              <input type="checkbox" className="h-4 w-4 shrink-0 accent-brand" checked={!!v.tuyenGap} onChange={(e) => dat("tuyenGap", e.target.checked)} />
             </label>
             <label className="flex cursor-pointer items-center justify-between gap-3 px-3 py-2.5 text-sm text-ink">
               <span>
                 Ẩn khỏi Google
-                <span className="block text-xs text-ink-3">Vẫn xem được trên web, không vào sitemap</span>
+                <span className="block text-xs text-ink-3">Vẫn xem được trên web</span>
               </span>
-              <input type="checkbox" className="h-4 w-4 accent-brand" checked={!!v.khongIndex} onChange={(e) => dat("khongIndex", e.target.checked)} />
+              <input type="checkbox" className="h-4 w-4 shrink-0 accent-brand" checked={!!v.khongIndex} onChange={(e) => dat("khongIndex", e.target.checked)} />
             </label>
           </div>
           {thongTin ? <DsThongTin>{thongTin}</DsThongTin> : null}
         </TheMuc>
-
-        <div className="min-w-0 space-y-5">
-          <TheMuc icon="tin" ten="Tin tuyển dụng trên web" than="space-y-4 p-5">
-            <div>
-              <label htmlFor="vt-ten" className={NHAN_O}>
-                Tên vị trí <span className="text-loi">*</span>
-              </label>
-              <input id="vt-ten" className={O_NHAP} value={v.ten} onChange={(e) => dat("ten", e.target.value)} />
-            </div>
-            <div className="grid gap-4 sm:grid-cols-3">
-              <div>
-                <label htmlFor="vt-pb" className={NHAN_O}>
-                  Ngành nghề (ô lọc)
-                </label>
-                <input id="vt-pb" className={O_NHAP} value={v.phongBan} onChange={(e) => dat("phongBan", e.target.value)} />
-              </div>
-              <div>
-                <label htmlFor="vt-dd" className={NHAN_O}>
-                  Nơi làm việc
-                </label>
-                <input id="vt-dd" className={O_NHAP} value={v.diaDiem} onChange={(e) => dat("diaDiem", e.target.value)} />
-              </div>
-              <div>
-                <label htmlFor="vt-ht" className={NHAN_O}>
-                  Hình thức
-                </label>
-                <select id="vt-ht" className={O_NHAP} value={v.hinhThuc} onChange={(e) => dat("hinhThuc", e.target.value as ViTriTuyenDung["hinhThuc"])}>
-                  {Object.entries(HINH_THUC).map(([k, t]) => (
-                    <option key={k} value={k}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label htmlFor="vt-kn" className={NHAN_O}>
-                  Kinh nghiệm
-                </label>
-                <input id="vt-kn" className={O_NHAP} value={v.kinhNghiem} onChange={(e) => dat("kinhNghiem", e.target.value)} />
-              </div>
-              <div>
-                <span className={NHAN_O}>Lương (triệu/tháng, trống là thoả thuận)</span>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="number"
-                    min={0}
-                    aria-label="Lương từ"
-                    className={O_NHAP}
-                    value={v.luong?.tu ?? ""}
-                    onChange={(e) => dat("luong", e.target.value ? { tu: Number(e.target.value), ...(v.luong?.den !== undefined ? { den: v.luong.den } : {}) } : undefined)}
-                  />
-                  <span className="shrink-0 text-sm text-ink-3">đến</span>
-                  <input
-                    type="number"
-                    min={0}
-                    aria-label="Lương đến"
-                    className={O_NHAP}
-                    value={v.luong?.den ?? ""}
-                    disabled={!v.luong}
-                    onChange={(e) => v.luong && dat("luong", e.target.value ? { tu: v.luong.tu, den: Number(e.target.value) } : { tu: v.luong.tu })}
-                  />
-                </div>
-              </div>
-              <div>
-                <label htmlFor="vt-han" className={NHAN_O}>
-                  Hạn nộp
-                </label>
-                <input id="vt-han" type="date" className={O_NHAP} value={v.hanNop.slice(0, 10)} onChange={(e) => dat("hanNop", e.target.value)} />
-              </div>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {dong("viecLam", "Việc sẽ làm")}
-              {dong("yeuCau", "Yêu cầu")}
-            </div>
-            {dong("diemCong", "Điểm cộng")}
-          </TheMuc>
-          {children}
         </div>
+        {children ? <div className="min-w-0">{children}</div> : null}
       </div>
     </>
   );

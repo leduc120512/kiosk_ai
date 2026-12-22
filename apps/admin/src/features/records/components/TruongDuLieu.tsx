@@ -1,10 +1,16 @@
 "use client";
 
-import { useId } from "react";
+import dynamic from "next/dynamic";
+import { useId, useState, useTransition } from "react";
 import { anhXem } from "@/lib/duong-anh";
 import { coDinhDang, SoiChu } from "@/components/common/SoiChu";
 import { TD, TH } from "@/components/layout/Bang";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
+import { baoNoi } from "@/components/common/BaoNoi";
+import { layAnhChon } from "@/features/media/actions";
+import type { AnhChon } from "@/features/media/components/ChonAnh";
+import { canhBaoDiaChiWeb } from "@/features/records/kiem-dia-chi";
+import { KHOA_BIEU_TUONG, TEN_BIEU_TUONG } from "@/lib/trang-thai";
 import { NHAN_VANG } from "@/components/common/ui";
 import {
   chiemCaHang,
@@ -53,9 +59,50 @@ function XemTrenWeb({ v }: { v: string }) {
   ) : null;
 }
 
+const HopChonAnh = dynamic(() => import("@/features/media/components/HopChonAnh").then((m) => m.HopChonAnh), { ssr: false });
+
+/** Ảnh nhỏ cạnh ô đường dẫn, bấm để chọn ảnh khác trong thư viện (danh sách ảnh chỉ lấy khi mở). */
+function NutChonAnh({ v, doi }: { v: string; doi: (m: string) => void }) {
+  const [ds, datDs] = useState<AnhChon[] | null>(null);
+  const [dang, batDau] = useTransition();
+  return (
+    <>
+      <button
+        type="button"
+        disabled={dang}
+        title="Chọn ảnh từ thư viện"
+        aria-label="Chọn ảnh từ thư viện"
+        className="relative h-9 w-14 shrink-0 overflow-hidden rounded-md bg-soft ring-1 ring-line transition hover:ring-2 hover:ring-brand"
+        onClick={() =>
+          batDau(async () => {
+            const kq = await layAnhChon();
+            if (kq.ok) datDs(kq.ds);
+            else baoNoi(kq.loi, true);
+          })
+        }
+      >
+        <img src={anhXem(v)} alt="" className={`h-full w-full object-cover ${dang ? "opacity-40" : ""}`} />
+      </button>
+      {ds ? <HopChonAnh ds={ds} giaTri={v} chon={(a) => doi(a.duong)} dong={() => datDs(null)} /> : null}
+    </>
+  );
+}
+
+const laBieuTuong = (v: string): v is (typeof KHOA_BIEU_TUONG)[number] => KHOA_BIEU_TUONG.some((k) => k === v);
+
 /** Ô chữ không nhãn (dùng trong ô bảng và trong trường có nhãn). */
 function OChu({ id, khoa, v, goc, doi, nhan, dongToiThieu = 2, moiDong, luonDai }: { id?: string; khoa: string; v: string; goc: GiaTri | undefined; doi: (m: GiaTri) => void; nhan: string; dongToiThieu?: number; moiDong?: number; luonDai?: boolean }) {
   const sua = v !== goc;
+  if (khoa === "bieuTuong" && laBieuTuong(v))
+    return (
+      <select id={id} className={oNhap(sua)} value={v} onChange={(e) => doi(e.target.value)} aria-label={id ? undefined : nhan}>
+        {KHOA_BIEU_TUONG.map((k) => (
+          <option key={k} value={k}>
+            {TEN_BIEU_TUONG[k]}
+          </option>
+        ))}
+      </select>
+    );
   const o = (luonDai ?? chuDai(khoa, v)) ? (
     <textarea id={id} rows={soDong(v, dongToiThieu, moiDong)} className={oDai(sua)} value={v} onChange={(e) => doi(e.target.value)} aria-label={id ? undefined : nhan} />
   ) : (
@@ -64,7 +111,7 @@ function OChu({ id, khoa, v, goc, doi, nhan, dongToiThieu = 2, moiDong, luonDai 
   if (!laAnh(khoa, v)) return o;
   return (
     <span className="flex items-center gap-2">
-      <img src={anhXem(v)} alt="" className="h-9 w-14 shrink-0 rounded-md bg-soft object-cover ring-1 ring-line" />
+      <NutChonAnh v={v} doi={doi} />
       <span className="min-w-0 flex-1">{o}</span>
     </span>
   );
@@ -89,6 +136,7 @@ export function TruongDuLieu({ khoa, v, goc, doi, tenCot }: Props) {
   const hang = chiemCaHang(khoa, v) ? "sm:col-span-2" : "";
 
   if (typeof v === "string") {
+    const canhBao = khoa === "urlGoc" ? canhBaoDiaChiWeb(v) : null;
     return (
       <div className={`min-w-0 ${hang}`}>
         <label htmlFor={id} className={NHAN}>
@@ -97,6 +145,12 @@ export function TruongDuLieu({ khoa, v, goc, doi, tenCot }: Props) {
         </label>
         <OChu id={id} khoa={khoa} v={v} goc={goc} doi={doi} nhan={nhan} />
         <XemTrenWeb v={v} />
+        {canhBao ? (
+          <p role="alert" className="mt-1.5 flex gap-1.5 rounded-lg bg-warn-nhat px-3 py-2 text-xs text-warn">
+            <BieuTuong ten="warn" className="mt-px h-3.5 w-3.5 shrink-0" />
+            {canhBao}
+          </p>
+        ) : null}
       </div>
     );
   }
@@ -362,8 +416,9 @@ export function BangLap({ khoa, v, goc, doi, tran = false, tenCot: tenCotLuoi }:
 
   return (
     <div className="cuon-manh overflow-x-auto">
-      <table className="w-full text-sm">
-        <thead>
+      {/* Mobile: mỗi dòng xếp dọc, nhãn trên từng ô; desktop: bảng. */}
+      <table className="block w-full text-sm sm:table">
+        <thead className="hidden sm:table-header-group">
           <tr className="border-b border-line bg-soft/40">
             <th scope="col" className={`${TH} w-12 ${le}`}>
               #
@@ -378,15 +433,15 @@ export function BangLap({ khoa, v, goc, doi, tran = false, tenCot: tenCotLuoi }:
             </th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="block sm:table-row-group">
           {v.map((x, i) => {
             const g = gocMang[i];
             const moi = g === undefined;
             return (
-              <tr key={i} className={`border-b border-line-nhat align-top transition-colors hover:bg-soft/50 ${moi ? "bg-brand-nhat/40" : ""}`}>
-                <td className={`${TD} ${le} pt-4 text-xs font-medium text-ink-3 tabular-nums`}>{i + 1}</td>
+              <tr key={i} className={`flex flex-wrap items-end border-b border-line-nhat px-2 py-2 align-top transition-colors hover:bg-soft/50 sm:table-row sm:p-0 ${moi ? "bg-brand-nhat/40" : ""}`}>
+                <td className={`${TD} ${le} hidden pt-4 text-xs font-medium text-ink-3 tabular-nums sm:table-cell`}>{i + 1}</td>
                 {kieu.loai === "chu" ? (
-                  <td className="px-2 py-2">
+                  <td className="min-w-0 flex-1 px-2 py-2 sm:table-cell">
                     {typeof x === "string" ? (
                       <>
                         <OChu khoa={khoa} v={x} goc={g} doi={(m) => doiDong(i, m)} nhan={`${nhanCua(khoa)} dòng ${i + 1}`} dongToiThieu={1} moiDong={130} />
@@ -404,7 +459,8 @@ export function BangLap({ khoa, v, goc, doi, tran = false, tenCot: tenCotLuoi }:
                     const nhan = `${nhanCot(k)} dòng ${i + 1}`;
                     const doiO = (m: GiaTri) => doiDong(i, { ...dt, [k]: m });
                     return (
-                      <td key={k} className={`px-2 py-2 ${typeof o === "boolean" ? "text-center" : ""}`}>
+                      <td key={k} className={`px-2 py-2 sm:table-cell ${typeof o === "boolean" ? "sm:text-center" : "basis-full"}`}>
+                        <span className="mb-1 block text-xs font-medium text-ink-2 sm:hidden">{nhanCot(k)}</span>
                         {typeof o === "boolean" ? (
                           <span className="inline-flex h-9 items-center">
                             <CongTac bat={o} doi={doiO} nhan={nhan} sua={o !== og} />
@@ -421,7 +477,7 @@ export function BangLap({ khoa, v, goc, doi, tran = false, tenCot: tenCotLuoi }:
                     );
                   })
                 )}
-                <td className={`${TD} ${le} pt-3.5`}>{nut(i)}</td>
+                <td className={`${le} ml-auto px-2 py-2.5 align-middle sm:table-cell sm:px-4 sm:py-3 sm:pt-3.5`}>{nut(i)}</td>
               </tr>
             );
           })}
@@ -434,7 +490,7 @@ export function BangLap({ khoa, v, goc, doi, tran = false, tenCot: tenCotLuoi }:
           ) : null}
         </tbody>
         {them ? (
-          <tfoot>
+          <tfoot className="block sm:table-footer-group">
             <tr>
               <td colSpan={tenCot.length + 2} className={`py-2.5 ${tran ? "px-5" : "px-4"}`}>
                 <NutThem them={them} />

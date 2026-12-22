@@ -5,7 +5,7 @@ import { api, hanhDong, maDuong } from "@/lib/api";
 import type { DongDanhSach, KetQua } from "@/lib/kieu";
 
 /*
- * Thao tác ghi của Trang web: ô chữ, danh sách lặp, xuất bản, bỏ mọi nháp.
+ * Thao tác ghi của mục Trang: ô chữ, danh sách lặp, xuất bản, bỏ mọi nháp.
  * Mỗi action chỉ gọi backend: backend kiểm đăng nhập (token), kiểm dữ liệu, ghi MongoDB, ghi nhật ký.
  */
 

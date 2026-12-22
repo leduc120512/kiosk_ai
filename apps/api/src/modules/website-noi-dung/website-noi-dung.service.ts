@@ -124,7 +124,7 @@ export async function xuatBanNoiDung(ai: string): Promise<number> {
       chu.map((o) => ({ updateOne: { filter: { _id: o._id, banNhap: o.banNhap }, update: { $set: { giaTri: o.banNhap ?? o.giaTri, banNhap: null, timKiem: boDau(o.banNhap ?? o.giaTri), suaLuc: luc } } } })),
     );
   if (ds.length) await b.danhSachWeb.bulkWrite(ds.map((d) => ({ updateOne: { filter: { _id: d._id, banNhap: d.banNhap }, update: { $set: { giaTri: d.banNhap ?? d.giaTri, banNhap: null, suaLuc: luc } } } })));
-  await ghiNhatKy(ai, `xuất bản ${n} chỗ sửa ở Trang web`);
+  await ghiNhatKy(ai, `xuất bản ${n} chỗ sửa ở mục Trang`);
   return n;
 }
 
@@ -135,6 +135,6 @@ export async function boNhapNoiDung(ai: string): Promise<number> {
   if (chu.length) await b.chuWeb.bulkWrite(chu.map((o) => ({ updateOne: { filter: { _id: o._id }, update: { $set: { banNhap: null, timKiem: boDau(o.giaTri) } } } })));
   const ds = await b.danhSachWeb.updateMany({ banNhap: { $ne: null } }, { $set: { banNhap: null } });
   const n = chu.length + ds.modifiedCount;
-  await ghiNhatKy(ai, `bỏ ${n} chỗ sửa chưa xuất bản ở Trang web`);
+  await ghiNhatKy(ai, `bỏ ${n} chỗ sửa chưa xuất bản ở mục Trang`);
   return n;
 }

@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { danhDauDaXem, luuHoSo } from "@/features/recruitment/actions";
 import { TT_HO_SO } from "@/lib/trang-thai";
+import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
 import { DongThongBao, useHanhDong } from "@/components/common/ThongBao";
-import { VaoDauTrang } from "@/components/layout/VaoDauTrang";
-import { NHAN_O, NUT_CHINH, O_NHAP } from "@/components/common/ui";
+import { ThanhLuu } from "@/components/common/ThanhLuu";
+import { NHAN_O, O_NHAP } from "@/components/common/ui";
 
 const LY_DO = ["Chưa có kinh nghiệm phù hợp", "Bài kiểm tra kỹ thuật chưa đạt yêu cầu", "Mức lương mong muốn vượt khung", "Ứng viên không đến phỏng vấn, không liên lạc được"];
 
@@ -32,13 +33,9 @@ export function FormHoSo({ ma, dau, moi, nguoi }: { ma: string; dau: Dau; moi: b
   const chon = [...dau.phongVan.nguoi.filter((n) => !nguoi.includes(n)), ...nguoi];
   return (
     <div className="space-y-4">
-      <VaoDauTrang>
-        {doi ? <span className="text-xs font-medium text-warn">Có thay đổi chưa lưu</span> : null}
-        <button type="button" className={NUT_CHINH} disabled={dang || !doi} onClick={() => chay(() => luuHoSo(ma, { trangThai: v.trangThai, phongVan: coPv ? pv : null, ketQua: v.ketQua }))}>
-          {dang ? "Đang lưu..." : "Lưu hồ sơ"}
-        </button>
-      </VaoDauTrang>
-      <div className="sm:max-w-xs">
+      <CanhBaoRoi khi={doi} />
+      <ThanhLuu tt={doi ? "chua-luu" : null} dang={dang} luu={{ lam: () => chay(() => luuHoSo(ma, { trangThai: v.trangThai, phongVan: coPv ? pv : null, ketQua: v.ketQua })), tat: !doi }} />
+      <div>
         <label htmlFor="hs-tt" className={NHAN_O}>
           Trạng thái
         </label>
@@ -51,9 +48,9 @@ export function FormHoSo({ ma, dau, moi, nguoi }: { ma: string; dau: Dau; moi: b
         </select>
       </div>
       {coPv ? (
-        <fieldset className="space-y-3 rounded-lg border border-line p-4">
-          <legend className="px-1 text-sm font-semibold text-ink">Lịch phỏng vấn</legend>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-[10rem_8rem_minmax(0,1fr)]">
+        <fieldset className="space-y-3 border-t border-line-nhat pt-3">
+          <legend className="float-left mb-3 w-full text-sm font-semibold text-ink">Lịch phỏng vấn</legend>
+          <div className="clear-both grid grid-cols-2 gap-3">
             <div>
               <label htmlFor="pv-ngay" className={NHAN_O}>
                 Ngày
@@ -66,7 +63,7 @@ export function FormHoSo({ ma, dau, moi, nguoi }: { ma: string; dau: Dau; moi: b
               </label>
               <input id="pv-gio" type="time" className={O_NHAP} value={pv.gio} onChange={(e) => datV({ ...v, phongVan: { ...pv, gio: e.target.value } })} />
             </div>
-            <div className="col-span-2 sm:col-span-1">
+            <div className="col-span-2">
               <label htmlFor="pv-dd" className={NHAN_O}>
                 Địa điểm hoặc link họp
               </label>
@@ -79,17 +76,17 @@ export function FormHoSo({ ma, dau, moi, nguoi }: { ma: string; dau: Dau; moi: b
               <p className="text-xs text-ink-3">
                 Chưa có người để chọn. Thêm thành viên ở{" "}
                 <Link href="/thong-tin#phong-ban" className="text-brand-chu hover:underline">
-                  Hệ thống &gt; Thông tin &amp; SEO
+                  Thông tin &amp; SEO, tab Phòng ban
                 </Link>
                 .
               </p>
             ) : null}
-            <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-2">
               {chon.map((n) => (
                 <label key={n} className="flex items-center gap-2 text-sm text-ink">
                   <input
                     type="checkbox"
-                    className="accent-brand"
+                    className="h-4 w-4 shrink-0 accent-brand"
                     checked={pv.nguoi.includes(n)}
                     onChange={(e) => datV({ ...v, phongVan: { ...pv, nguoi: e.target.checked ? [...pv.nguoi, n] : pv.nguoi.filter((x) => x !== n) } })}
                   />
@@ -130,7 +127,7 @@ export function FormHoSo({ ma, dau, moi, nguoi }: { ma: string; dau: Dau; moi: b
         </div>
       ) : null}
       <DongThongBao tb={tb} />
-      <p className="border-t border-line-nhat pt-3 text-xs text-ink-3">Hệ thống chưa gửi thư cho ứng viên (chưa có chức năng gửi thư); báo lịch, kết quả qua điện thoại hoặc email riêng.</p>
+      <p className="border-t border-line-nhat pt-3 text-xs text-ink-3">Hệ thống chưa tự gửi thư cho ứng viên. Lịch hẹn, kết quả cần báo qua điện thoại hoặc email.</p>
     </div>
   );
 }

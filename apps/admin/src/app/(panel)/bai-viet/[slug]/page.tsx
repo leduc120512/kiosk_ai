@@ -28,8 +28,7 @@ export default async function SuaBaiViet({ params }: { params: Promise<{ slug: s
         muc="Bài viết"
         hrefMuc="/bai-viet"
         veLai="/bai-viet"
-        tieuDe={moi ? "Viết bài mới" : b?.trangThai === "da-xoa" ? "Bài viết đã xóa" : "Sửa bài viết"}
-        dem={b ? <span className="font-mono">{b.slug}</span> : undefined}
+        tieuDe={moi ? "Viết bài mới" : b?.trangThai === "da-xoa" ? "Bài viết đã xoá" : "Sửa bài viết"}
       />
       <ThanTrang>
         <SuaBai
@@ -38,7 +37,6 @@ export default async function SuaBaiViet({ params }: { params: Promise<{ slug: s
           trangThai={b?.trangThai ?? "nhap"}
           ngayDang={b?.ngayDang ? ngayGio(new Date(b.ngayDang)) : ""}
           suaLuc={b?.suaLuc ? ngayGio(b.suaLuc) : ""}
-          luotXem={b?.luotXem ?? 0}
           urlWeb={web.urlWeb}
           dsAnh={anh.map((a) => ({ duong: a.duong, ten: a.ten, thuMuc: a.thuMuc, alt: a.alt }))}
           dau={{

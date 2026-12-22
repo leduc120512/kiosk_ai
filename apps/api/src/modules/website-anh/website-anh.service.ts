@@ -34,8 +34,8 @@ export async function noiDungAnh(): Promise<Map<string, string[]>> {
       m.get(x)?.add(noi);
     }
   };
-  for (const c of chu) ghi(`${c.giaTri} ${c.banNhap ?? ""}`, `Trang web › ${tenTrang.get(c.trang) ?? c.trang}`);
-  for (const d of ds) ghi(JSON.stringify([d.giaTri, d.banNhap]), `Trang web › ${tenTrang.get(d.trang) ?? d.trang}`);
+  for (const c of chu) ghi(`${c.giaTri} ${c.banNhap ?? ""}`, `Trang › ${tenTrang.get(c.trang) ?? c.trang}`);
+  for (const d of ds) ghi(JSON.stringify([d.giaTri, d.banNhap]), `Trang › ${tenTrang.get(d.trang) ?? d.trang}`);
   for (const g of gp) ghi(JSON.stringify([g.giaTri, g.banNhap]), `Giải pháp › ${g.giaTri.ten}`);
   for (const c of cs) ghi(JSON.stringify([c.giaTri, c.banNhap]), `Chính sách › ${c.giaTri.ten}`);
   // Ảnh bìa và ảnh chờ video của bài.
@@ -50,11 +50,15 @@ export async function noiDungAnh(): Promise<Map<string, string[]>> {
 
 export type AnhKemNoiDung = AnhLuu & { dung: string[] };
 
+/** Ảnh chưa có mô tả: alt trống, chỉ có dấu cách, hoặc bản ghi cũ không có trường này. */
+const THIEU_MO_TA = { $not: /\S/ };
+
 /** Một trang ảnh trong thư viện (chưa xoá), mỗi ảnh kèm danh sách chỗ đang dùng. */
 export async function dsAnhTrang(loc: LocAnh): Promise<{ ds: AnhKemNoiDung[]; tong: number }> {
   const b = bang();
   const dk: Filter<AnhLuu> = { xoaLuc: { $exists: false } };
   if (loc.thuMuc) dk.thuMuc = loc.thuMuc;
+  if (loc.thieuMoTa) dk.alt = THIEU_MO_TA;
   const t = loc.q.trim();
   if (t) {
     const re = { $regex: thoatRegex(t), $options: "i" };
@@ -68,12 +72,14 @@ export async function dsAnhTrang(loc: LocAnh): Promise<{ ds: AnhKemNoiDung[]; to
   return { ds: ds.map((a) => ({ ...a, dung: dung.get(a.duong) ?? [] })), tong };
 }
 
-/** Số ảnh (chưa xoá) theo từng thư mục, cộng tổng. */
-export async function demThuMuc(): Promise<{ tong: number; thuMuc: { ten: string; so: number }[] }> {
-  const ds = await bang()
-    .anh.aggregate<{ _id: string; n: number }>([{ $match: { xoaLuc: { $exists: false } } }, { $group: { _id: "$thuMuc", n: { $sum: 1 } } }, { $sort: { _id: 1 } }])
-    .toArray();
-  return { tong: ds.reduce((a, x) => a + x.n, 0), thuMuc: ds.map((x) => ({ ten: x._id, so: x.n })) };
+/** Số ảnh (chưa xoá) theo từng thư mục, cộng tổng, số ảnh chưa có mô tả. */
+export async function demThuMuc(): Promise<{ tong: number; thieuMoTa: number; thuMuc: { ten: string; so: number }[] }> {
+  const b = bang();
+  const [ds, thieuMoTa] = await Promise.all([
+    b.anh.aggregate<{ _id: string; n: number }>([{ $match: { xoaLuc: { $exists: false } } }, { $group: { _id: "$thuMuc", n: { $sum: 1 } } }, { $sort: { _id: 1 } }]).toArray(),
+    b.anh.countDocuments({ xoaLuc: { $exists: false }, alt: THIEU_MO_TA }),
+  ]);
+  return { tong: ds.reduce((a, x) => a + x.n, 0), thieuMoTa, thuMuc: ds.map((x) => ({ ten: x._id, so: x.n })) };
 }
 
 /** Ảnh (chưa xoá) cho ô chọn ảnh, theo trang. */

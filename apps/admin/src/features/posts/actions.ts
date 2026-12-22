@@ -36,7 +36,7 @@ export async function luuBai(idBai: string | null, g: BaiGui, dang: boolean): Pr
     const than = { bai: g, dang };
     const { id } = idBai ? await api<{ id: string }>(`/website/bai-viet/${maDuong(idBai)}`, { method: "PUT", body: than }) : await api<{ id: string }>("/website/bai-viet", { body: than });
     revalidatePath("/", "layout");
-    return { ok: true, id, thongBao: dang ? "Đã đăng lên website." : "Đã lưu nháp." };
+    return { ok: true, id, thongBao: dang ? "Đã xuất bản, web đã cập nhật." : "Đã lưu nháp." };
   } catch (e) {
     unstable_rethrow(e);
     return { ok: false, loi: e instanceof LoiApi ? e.message : "Có lỗi, thử lại sau." };
@@ -45,7 +45,7 @@ export async function luuBai(idBai: string | null, g: BaiGui, dang: boolean): Pr
 
 export type ViecBai = "dang" | "an" | "xoa" | "khoi-phuc";
 
-const TEN_VIEC: Record<ViecBai, string> = { dang: "đăng", an: "ẩn", xoa: "xóa", "khoi-phuc": "khôi phục" };
+const TEN_VIEC: Record<ViecBai, string> = { dang: "xuất bản", an: "ẩn", xoa: "xoá", "khoi-phuc": "khôi phục" };
 
 /** Đổi trạng thái một hay nhiều bài. Bài không hợp lệ cho việc này thì bỏ qua. */
 export async function doiTrangThaiBai(dsId: string[], viec: ViecBai): Promise<KetQua> {
@@ -59,7 +59,8 @@ export async function doiTrangThaiBai(dsId: string[], viec: ViecBai): Promise<Ke
 /** Ghim, bỏ ghim Nổi bật (chỉ bài đang đăng). */
 export async function ghimBai(id: string): Promise<KetQua> {
   return hanhDong(async () => {
-    await api<{ noiBat: boolean }>(`/website/bai-viet/${maDuong(id)}/ghim`, { method: "POST" });
+    const { noiBat } = await api<{ noiBat: boolean }>(`/website/bai-viet/${maDuong(id)}/ghim`, { method: "POST" });
     revalidatePath("/bai-viet");
+    return `${noiBat ? "Đã ghim" : "Đã bỏ ghim"} Nổi bật, web đã cập nhật.`;
   });
 }

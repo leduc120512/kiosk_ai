@@ -7,7 +7,7 @@ export interface DongTomTat {
 }
 
 /**
- * Thẻ tóm tắt cột trái trang sửa (như "Thông tin đề xuất" ở màn Chi tiết của ERP):
+ * Thẻ tóm tắt cột trái trang sửa, dưới danh sách phần (như "Thông tin đề xuất" ở màn Chi tiết của ERP):
  * nhãn bên trái, giá trị bên phải; nút xem trang trên web ở cuối.
  */
 export function TomTatBanGhi({ tieuDe, dong, xemTrenWeb, them }: { tieuDe: string; dong: DongTomTat[]; xemTrenWeb?: string; them?: React.ReactNode }) {

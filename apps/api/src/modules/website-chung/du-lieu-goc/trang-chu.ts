@@ -4,7 +4,7 @@ import { DS_GIAI_PHAP } from "./giai-phap";
 /** Ba giải pháp có hoạt cảnh ở khối "Xem AI làm việc ra sao". */
 const SLUG_NOI_BAT = ["tro-ly-ai-trong-phan-mem", "kiosk-ai-tu-phuc-vu", "ai-doc-chung-tu"];
 
-/** Danh sách lặp trang chủ: chữ nạp lần đầu vào MongoDB (sửa ở quản trị, Trang > Trang web > Trang chủ); biểu tượng, ảnh từng thẻ theo code. */
+/** Danh sách lặp trang chủ: chữ nạp lần đầu vào MongoDB (sửa ở quản trị, Trang > Trang chủ); biểu tượng, ảnh từng thẻ theo code. */
 export const DU_LIEU_TRANG_CHU: DuLieuTrangChu = {
   nganhNghe: [
     { id: "benh-vien", bieuTuong: "benhvien", ten: "Bệnh viện, phòng khám" },

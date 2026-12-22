@@ -3,7 +3,7 @@ function Khoi({ lop }: { lop: string }) {
   return <div className={`animate-pulse rounded-lg bg-line motion-reduce:animate-none ${lop}`} />;
 }
 
-/** Phần thân đang tải (dùng riêng khi đầu trang đã có sẵn, như khung Trang web). */
+/** Phần thân đang tải (dùng riêng khi đầu trang đã có sẵn, như khung mục Trang). */
 export function ThanCho() {
   return (
     <div role="status" className="space-y-3 rounded-xl bg-the p-4 shadow-the sm:p-6">

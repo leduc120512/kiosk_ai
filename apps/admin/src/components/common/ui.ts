@@ -3,6 +3,11 @@ export const NUT_CHINH =
   "inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-brand px-4 text-sm font-medium text-tren-brand shadow-sm transition hover:bg-brand-dam disabled:cursor-not-allowed disabled:opacity-40";
 export const NUT_PHU =
   "inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-line bg-the px-4 text-sm font-medium text-ink transition hover:bg-soft disabled:cursor-not-allowed disabled:opacity-40";
+/** Nút nhỏ có viền trong đầu thẻ. */
+export const NUT_CONG_CU_NHO = "inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-the px-3 text-xs font-medium text-ink transition hover:bg-soft disabled:opacity-40";
+/** Nút của việc khó lấy lại (xoá, khoá) trong hộp xác nhận. */
+export const NUT_NGUY =
+  "inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-loi px-4 text-sm font-medium text-tren-brand shadow-sm transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40";
 export const NUT_NHO =
   "inline-grid h-8 w-8 shrink-0 place-items-center rounded-lg text-ink-3 transition hover:bg-soft hover:text-ink disabled:cursor-not-allowed disabled:opacity-30";
 export const O_NHAP =

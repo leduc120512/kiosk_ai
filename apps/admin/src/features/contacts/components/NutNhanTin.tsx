@@ -2,14 +2,14 @@
 
 import { useState, useTransition } from "react";
 import { huyNhanTin, layEmailNhanTin } from "@/features/contacts/actions";
-import { DongThongBao, useHanhDong } from "@/components/common/ThongBao";
+import { baoNoi } from "@/components/common/BaoNoi";
+import { HopXacNhan } from "@/components/common/HopThoai";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
 import { NUT_PHU } from "@/components/common/ui";
 
 /** Sao chép mọi email đang nhận tin (dán vào ô BCC). */
 export function NutChepEmail({ so }: { so: number }) {
   const [dang, batDau] = useTransition();
-  const [chu, datChu] = useState("");
   return (
     <button
       type="button"
@@ -18,41 +18,37 @@ export function NutChepEmail({ so }: { so: number }) {
       onClick={() =>
         batDau(async () => {
           const kq = await layEmailNhanTin();
-          if (!kq.ok) return datChu(kq.loi);
-          await navigator.clipboard.writeText(kq.ds.join(", ")).catch(() => undefined);
-          datChu(`Đã chép ${kq.ds.length} email`);
+          if (!kq.ok) return baoNoi(kq.loi, true);
+          try {
+            await navigator.clipboard.writeText(kq.ds.join(", "));
+            baoNoi(`Đã chép ${kq.ds.length} email.`);
+          } catch {
+            baoNoi("Trình duyệt không cho chép. Bấm lại lần nữa.", true);
+          }
         })
       }
     >
       <BieuTuong ten="copy" />
-      {chu || `Sao chép ${so} email đang nhận`}
+      {dang ? "Đang lấy..." : `Sao chép ${so} email`}
     </button>
   );
 }
 
-/** Huỷ nhận tin thay khách (khách yêu cầu qua điện thoại, email). Bấm hai lần để chắc. */
+/** Huỷ nhận tin thay khách (khách yêu cầu qua điện thoại, email). */
 export function NutHuyNhanTin({ email }: { email: string }) {
   const [hoi, datHoi] = useState(false);
-  const { dang, tb, chay } = useHanhDong();
-  if (tb && !tb.loi) return <DongThongBao tb={tb} />;
   return (
-    <span className="inline-flex flex-wrap items-center justify-end gap-2">
+    <>
+      <button type="button" className="rounded-md px-2 py-1 text-xs font-medium whitespace-nowrap text-ink-2 transition hover:bg-loi-nhat hover:text-loi" onClick={() => datHoi(true)}>
+        Huỷ nhận tin
+      </button>
       {hoi ? (
-        <>
-          <span className="text-xs text-ink-2">Khách sẽ không nhận bản tin nữa.</span>
-          <button type="button" disabled={dang} className="text-xs font-semibold text-loi hover:underline" onClick={() => chay(() => huyNhanTin(email))}>
-            Huỷ nhận tin
-          </button>
-          <button type="button" className="text-xs text-ink-2 hover:underline" onClick={() => datHoi(false)}>
-            Thôi
-          </button>
-        </>
-      ) : (
-        <button type="button" className="text-xs font-medium text-loi hover:underline" onClick={() => datHoi(true)}>
-          Huỷ thay khách
-        </button>
-      )}
-      <DongThongBao tb={tb} />
-    </span>
+        <HopXacNhan tieuDe="Huỷ nhận tin?" nut="Huỷ nhận tin" nguy lam={() => huyNhanTin(email)} dong={() => datHoi(false)}>
+          <p>
+            <b className="font-semibold break-all text-ink">{email}</b> sẽ không còn trong danh sách gửi bản tin. Dùng khi khách nhờ huỷ qua điện thoại, email.
+          </p>
+        </HopXacNhan>
+      ) : null}
+    </>
   );
 }

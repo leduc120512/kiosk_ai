@@ -89,7 +89,7 @@ export async function POST(req: NextRequest) {
     if (!(e instanceof LoiApi) || e.status >= 500) return loi(503, "Chưa kết nối được máy chủ, thử lại sau ít phút.");
     // Máy mới dựng chưa có tài khoản nào: nói cách tạo tài khoản đầu tiên thay cho câu sai mật khẩu.
     if (e.status === 401 && !(await coTaiKhoan().catch(() => true))) {
-      return loi(401, "Chưa có tài khoản quản trị nào. Người quản lý máy chủ tạo tài khoản đầu tiên bằng lệnh tai-khoan (xem README của repo).");
+      return loi(401, "Chưa có tài khoản quản trị nào. Nhờ người quản lý máy chủ tạo tài khoản đầu tiên.");
     }
     return loi(e.status, e.message);
   }

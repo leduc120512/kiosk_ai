@@ -1,11 +1,15 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState } from "react";
 import { boBanNhap, luuBanNhap, xuatBan } from "@/features/records/actions";
 import type { CauHinhSite, ChinhSach, GiaiPhap } from "@kiosk-ai/shared/types";
+import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
+import { HopXacNhan } from "@/components/common/HopThoai";
+import { useHanhDong } from "@/components/common/ThongBao";
 import { TieuDeThe } from "@/components/layout/Bang";
-import { VaoDauTrang } from "@/components/layout/VaoDauTrang";
-import { NHAN_TIM, NHAN_VANG, NHAN_XANH, NUT_CHINH, NUT_PHU, THE } from "@/components/common/ui";
+import { TabDangMo } from "@/components/common/tab-dang-mo";
+import { ThanhLuu } from "@/components/common/ThanhLuu";
+import { NHAN_VANG, THE } from "@/components/common/ui";
 import { datP, giongNhau, laDoiTuong, layP, nhanCua, type GiaTri } from "@/features/records/o-sua";
 import { BangLap, TruongDuLieu } from "./TruongDuLieu";
 
@@ -38,13 +42,12 @@ interface Props {
   giaTri: GiaTri;
   banNhap: GiaTri | null;
   nhom: NhomTruong[];
-  nutXuatBan: string;
   /**
    * Bố cục: "xep" xếp các thẻ chồng nhau; "tab" mỗi nhóm một tab ngang (như màn Thiết lập của ERP);
-   * "cot" cột trái là tóm tắt + danh sách phần, giữa là phần đang chọn (như màn Chi tiết của ERP).
+   * "cot" cột trái là danh sách phần + tóm tắt, bên phải là phần đang chọn (mobile: danh sách phần thành hàng vuốt ngang).
    */
   boCuc?: "xep" | "tab" | "cot";
-  /** Thẻ tóm tắt đầu cột trái (bố cục "cot"). */
+  /** Thẻ tóm tắt dưới danh sách phần (bố cục "cot"). */
   tomTat?: React.ReactNode;
   /** Tab thêm sau các nhóm (bố cục "tab"). */
   tabThem?: TabThem[];
@@ -63,12 +66,15 @@ function khoaHien(n: NhomTruong, ban: GiaTri): string[] {
 
 const idNhom = (n: NhomTruong, i: number) => n.id ?? `phan-${i + 1}`;
 
-/** Sửa một giải pháp, chính sách hoặc thông tin chung theo nhóm: Lưu nháp, Xuất bản, Bỏ thay đổi ở đầu trang. */
-export function SuaBanGhi({ loai, slug, giaTri, banNhap, nhom, nutXuatBan, boCuc = "xep", tomTat, tabThem = [] }: Props) {
+/**
+ * Sửa một giải pháp, chính sách hoặc thông tin chung theo nhóm: Lưu nháp, Xuất bản, Bỏ thay đổi ở đầu trang.
+ * Còn chỗ chưa lưu mà bấm Xuất bản thì lưu nháp trước rồi xuất bản luôn.
+ */
+export function SuaBanGhi({ loai, slug, giaTri, banNhap, nhom, boCuc = "xep", tomTat, tabThem = [] }: Props) {
   const dangHien = banNhap ?? giaTri;
   const [ban, datBan] = useState<GiaTri>(dangHien);
-  const [tb, datTb] = useState<{ loi: boolean; chu: string } | null>(null);
-  const [dang, batDau] = useTransition();
+  const [hoiBo, datHoiBo] = useState(false);
+  const { dang, tb, datTb, chay } = useHanhDong();
   // Máy chủ đổi bản ghi (lưu, xuất bản tự ghi ngày cập nhật, bỏ nháp): lấy bản mới nếu người dùng chưa gõ gì thêm.
   const khoaProp = JSON.stringify(dangHien);
   const [propTruoc, datPropTruoc] = useState(khoaProp);
@@ -90,16 +96,25 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nhom, nutXuatBan, boCuc
     window.addEventListener("hashchange", theoDiaChi);
     return () => window.removeEventListener("hashchange", theoDiaChi);
   }, []);
+  // Điện thoại: hàng tab vuốt ngang, tab đang chọn phải nằm trong tầm nhìn.
+  useEffect(() => {
+    document.getElementById(`tab-${chon}`)?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [chon]);
   const chonTab = (id: string) => {
     datChon(id);
     window.history.replaceState(null, "", `#${id}`);
   };
 
-  const chay = (viec: () => Promise<{ ok: true; thongBao?: string } | { ok: false; loi: string }>) =>
-    batDau(async () => {
-      const kq = await viec();
-      datTb(kq.ok ? { loi: false, chu: kq.thongBao ?? "Xong." } : { loi: true, chu: kq.loi });
-    });
+  const luuNhap = () => luuBanNhap(loai, slug, ban as unknown as GiaiPhap | ChinhSach | CauHinhSite);
+  // Lưu xong máy chủ có thể tự đổi vài ô (ngày cập nhật): coi bản vừa gửi là bản cũ để bản mới của máy chủ thay vào.
+  const theoMayChu = () => datPropTruoc(JSON.stringify(ban));
+  const luuRoiXuatBan = async () => {
+    if (chuaLuu) {
+      const kq = await luuNhap();
+      if (!kq.ok) return kq;
+    }
+    return xuatBan(loai, slug);
+  };
 
   const daSua = (n: NhomTruong) => n.khoa.some((k) => !giongNhau(layP(ban, k), layP(giaTri, k)));
   /** Nhóm chỉ là một danh sách thì đếm số dòng (hiện trên tab, nav, chân thẻ). */
@@ -159,33 +174,39 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nhom, nutXuatBan, boCuc
     );
   };
 
+  // Tab thêm (vd Phòng ban) lưu riêng trong tab, không dính tới bản nháp này nên không hiện nút Lưu nháp, Xuất bản.
+  const oTabThem = boCuc === "tab" && tabThem.some((t) => t.id === chon);
   const dauTrang = (
-    <VaoDauTrang>
-      {chuaLuu ? <span className={NHAN_VANG}>Có thay đổi chưa lưu</span> : banNhap ? <span className={NHAN_TIM}>Nháp chưa xuất bản</span> : <span className={NHAN_XANH}>Đã xuất bản</span>}
-      {banNhap || chuaLuu ? (
-        <button
-          type="button"
-          className={NUT_PHU}
-          disabled={dang}
-          onClick={() => {
-            datBan(giaTri);
-            if (banNhap) chay(() => boBanNhap(loai, slug));
-          }}
+    <>
+      <CanhBaoRoi khi={chuaLuu && !dang} />
+      {oTabThem ? null : (
+        <ThanhLuu
+          tt={chuaLuu ? "chua-luu" : banNhap ? "nhap" : "da-xuat-ban"}
+          dang={dang}
+          bo={banNhap || chuaLuu ? { lam: () => datHoiBo(true) } : undefined}
+          luuNhap={{ lam: () => chay(luuNhap, theoMayChu), tat: !chuaLuu }}
+          xuatBan={{ lam: () => chay(luuRoiXuatBan, theoMayChu), tat: !banNhap && !chuaLuu }}
+        />
+      )}
+      {hoiBo ? (
+        <HopXacNhan
+          tieuDe="Bỏ thay đổi?"
+          nut="Bỏ thay đổi"
+          nguy
+          lam={async () => (banNhap ? boBanNhap(loai, slug) : { ok: true, thongBao: "Đã bỏ thay đổi." })}
+          dong={() => datHoiBo(false)}
+          sau={() => datBan(giaTri)}
         >
-          Bỏ thay đổi
-        </button>
+          <p>Mọi chỗ đã sửa trở về như bản đang chạy trên web. Không lấy lại được.</p>
+          {loai === "cau-hinh" && banNhap ? <p>Thông tin &amp; SEO và Menu &amp; Footer dùng chung một bản nháp nên chỗ sửa ở cả hai trang đều bị bỏ.</p> : null}
+        </HopXacNhan>
       ) : null}
-      <button type="button" className={NUT_PHU} disabled={!chuaLuu || dang} onClick={() => chay(() => luuBanNhap(loai, slug, ban as unknown as GiaiPhap | ChinhSach | CauHinhSite))}>
-        {dang ? "Đang lưu..." : "Lưu nháp"}
-      </button>
-      <button type="button" className={NUT_CHINH} disabled={!banNhap || chuaLuu || dang} title={chuaLuu ? "Lưu nháp trước rồi xuất bản" : !banNhap ? "Chưa có nháp để xuất bản" : undefined} onClick={() => chay(() => xuatBan(loai, slug))}>
-        {nutXuatBan}
-      </button>
-    </VaoDauTrang>
+    </>
   );
 
+  // Xong thì báo nổi; lỗi (thường là ô nào sai) giữ ngay trên form tới khi bấm Đóng hoặc lưu lại.
   const thongBao = tb ? (
-    <p role="status" className={`flex items-start gap-3 rounded-lg px-4 py-2.5 text-sm ${tb.loi ? "bg-loi-nhat text-loi" : "bg-ok-nhat text-ok"}`}>
+    <p role="alert" className="flex items-start gap-3 rounded-lg bg-loi-nhat px-4 py-2.5 text-sm text-loi">
       <span className="min-w-0 flex-1">{tb.chu}</span>
       <button type="button" className="text-xs font-medium underline" onClick={() => datTb(null)}>
         Đóng
@@ -205,6 +226,7 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nhom, nutXuatBan, boCuc
             return (
               <button
                 key={t.id}
+                id={`tab-${t.id}`}
                 type="button"
                 role="tab"
                 aria-selected={bat}
@@ -215,7 +237,7 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nhom, nutXuatBan, boCuc
                 {t.so !== undefined ? (
                   <span className={`grid h-5 min-w-5 place-items-center rounded-full px-1.5 text-[0.6875rem] font-semibold tabular-nums ${bat ? "bg-brand text-tren-brand" : "bg-soft text-ink-2"}`}>{t.so}</span>
                 ) : null}
-                {t.sua ? <span className="h-2 w-2 rounded-full bg-warn-vien" title="Đã sửa, chưa lưu" /> : null}
+                {t.sua ? <span className="h-2 w-2 rounded-full bg-warn-vien" title="Có chỗ khác bản đang chạy" /> : null}
               </button>
             );
           })}
@@ -228,7 +250,7 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nhom, nutXuatBan, boCuc
         ))}
         {tabThem.map((t) => (
           <div key={t.id} role="tabpanel" hidden={t.id !== dangChon}>
-            {t.noiDung}
+            <TabDangMo value={t.id === dangChon}>{t.noiDung}</TabDangMo>
           </div>
         ))}
       </div>
@@ -239,12 +261,12 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nhom, nutXuatBan, boCuc
     const dangChon = nhomHien.some((x) => x.id === chon) ? chon : (nhomHien[0]?.id ?? "");
     const hien = nhomHien.find((x) => x.id === dangChon);
     return (
-      <div className="grid items-start gap-4 sm:grid-cols-[18rem_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 sm:grid-cols-[18rem_minmax(0,1fr)]">
         {dauTrang}
-        <aside className="space-y-4 sm:sticky sm:top-20">
-          {tomTat}
-          <nav aria-label="Các phần" className={`${THE} p-2`}>
-            <p className="px-3 pt-2 pb-1.5 text-[0.6875rem] font-semibold tracking-wide text-ink-3 uppercase">Các phần</p>
+        {/* Mobile: aside tan vào lưới (contents) để tóm tắt xuống dưới phần đang sửa. */}
+        <aside className="contents sm:sticky sm:top-20 sm:block sm:space-y-4">
+          <nav aria-label="Các phần" className={`${THE} cuon-manh flex min-w-0 gap-1 overflow-x-auto p-2 sm:block`}>
+            <p className="hidden px-3 pt-2 pb-1.5 text-[0.6875rem] font-semibold tracking-wide text-ink-3 uppercase sm:block">Các phần</p>
             {nhomHien.map((x) => {
               const bat = x.id === dangChon;
               const so = demNhom(x.khoa);
@@ -254,7 +276,7 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nhom, nutXuatBan, boCuc
                   type="button"
                   aria-current={bat ? "true" : undefined}
                   onClick={() => chonTab(x.id)}
-                  className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition ${bat ? "bg-brand-nhat font-medium text-brand-chu" : "text-ink-2 hover:bg-soft hover:text-ink"}`}
+                  className={`flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-left text-sm whitespace-nowrap transition sm:w-full ${bat ? "bg-brand-nhat font-medium text-brand-chu" : "text-ink-2 hover:bg-soft hover:text-ink"}`}
                 >
                   <span className="min-w-0 flex-1 truncate">{x.n.tab ?? x.n.ten}</span>
                   {daSua(x.n) ? <span className="h-2 w-2 shrink-0 rounded-full bg-warn-vien" title="Đã sửa" /> : null}
@@ -263,6 +285,7 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nhom, nutXuatBan, boCuc
               );
             })}
           </nav>
+          <div className="order-last sm:order-none">{tomTat}</div>
         </aside>
         <div className="min-w-0 space-y-4">
           {thongBao}

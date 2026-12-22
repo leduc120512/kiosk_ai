@@ -2,7 +2,7 @@ import Link from "next/link";
 import { NhanTrangThai } from "@/components/common/NhanTrangThai";
 import { HopChongSpam } from "@/features/contacts/components/HopChongSpam";
 import { NutChepEmail, NutHuyNhanTin } from "@/features/contacts/components/NutNhanTin";
-import { Bang, ChanBang, DONG, OTimCongCu, TabDem, TD, TheBang, ThanhCongCu, VienLoc } from "@/components/layout/Bang";
+import { Bang, ChanBang, COT_PHU, DONG, OTimCongCu, TabDem, TD, TheBang, ThanhCongCu, TieuDeThe, VienLoc } from "@/components/layout/Bang";
 import { DauTrang, ThanTrang } from "@/components/layout/DauTrang";
 import { LoiKetNoi, loiCua } from "@/components/common/LoiKetNoi";
 import { demChanSpam, demLienHe, dsNhanTin, dsYeuCau } from "@/features/contacts/queries";
@@ -45,7 +45,7 @@ export default async function KhachLienHe({ searchParams }: { searchParams: Tham
 
   return (
     <>
-      <DauTrang muc="Liên hệ" tieuDe="Liên hệ" dem={tab === "nhan-tin" ? `${dem.dangNhan} email đang nhận tin` : `${dem.tong} yêu cầu`} />
+      <DauTrang muc="Liên hệ" tieuDe={tab === "nhan-tin" ? "Đăng ký nhận tin" : "Yêu cầu tư vấn"} dem={tab === "nhan-tin" ? `${dem.dangNhan} email đang nhận` : `${dem.tong} yêu cầu`} />
       <ThanTrang>
         <TabDem
           nhan="Loại liên hệ"
@@ -78,33 +78,35 @@ export default async function KhachLienHe({ searchParams }: { searchParams: Tham
                   donVi="yêu cầu"
                   href={(t) => hrefYc({ tt, trang: t })}
                   them={
-                    <span className="text-xs text-ink-3">
-                      · {dem.troLy} khách để số qua trợ lý AI · Số điện thoại đã che, mở chi tiết bấm “Hiện số” (có ghi nhật ký)
-                    </span>
+                    <span className="text-xs text-ink-3">· Số điện thoại đã che, mở yêu cầu rồi bấm “Hiện số” để xem đủ</span>
                   }
                 />
               }
             >
               <Bang
-                cot={["Mã", "Thời điểm", "Khách", "Số điện thoại", "Cần tư vấn", "Nguồn", "Phụ trách", "Trạng thái"]}
+                cot={["Khách", "Số điện thoại", "Cần tư vấn", "Nguồn", "Phụ trách", "Gửi lúc", "Trạng thái"]}
+                anMobile={[1, 2, 3, 4, 5]}
                 trong={!yc.length ? (dem.tong ? "Không có yêu cầu phù hợp." : "Chưa có yêu cầu nào. Khách gửi form, popup, để số qua trợ lý trên web thì hiện ở đây.") : undefined}
               >
                 {yc.map((y) => (
                   <tr key={y._id} className={`relative ${DONG}`}>
-                    <td className={`${TD} whitespace-nowrap`}>
-                      <Link href={`/lien-he/${y._id}`} className="font-mono text-xs font-semibold text-brand-chu after:absolute after:inset-0 hover:underline">
-                        {y._id}
-                      </Link>
-                    </td>
-                    <td className={`${TD} whitespace-nowrap text-ink-2 tabular-nums`}>{ngayGio(y.luc)}</td>
                     <td className={TD}>
-                      <p className={`text-ink ${y.trangThai === "moi" ? "font-semibold" : "font-medium"}`}>{y.hoTen}</p>
-                      {y.congTy ? <p className="text-xs text-ink-3">{y.congTy}</p> : null}
+                      <Link href={`/lien-he/${y._id}`} className={`text-ink after:absolute after:inset-0 hover:text-brand-chu ${y.trangThai === "moi" ? "font-semibold" : "font-medium"}`}>
+                        {y.hoTen}
+                      </Link>
+                      <p className="text-xs text-ink-3">
+                        <span className="tabular-nums">{y._id}</span>
+                        {y.congTy ? ` · ${y.congTy}` : ""}
+                      </p>
+                      <p className="mt-1 text-xs text-ink-2 sm:hidden">
+                        {y.nhuCau} · <span className="tabular-nums">{ngayGio(y.luc)}</span>
+                      </p>
                     </td>
-                    <td className={`${TD} whitespace-nowrap text-ink tabular-nums`}>{y.soDienThoai}</td>
-                    <td className={`${TD} text-ink`}>{y.nhuCau}</td>
-                    <td className={`${TD} whitespace-nowrap text-ink-2`}>{NGUON_YEU_CAU[y.nguon]}</td>
-                    <td className={`${TD} whitespace-nowrap text-ink-2`}>{y.phuTrach || <span className="text-ink-3">Chưa giao</span>}</td>
+                    <td className={`${TD} ${COT_PHU} whitespace-nowrap text-ink tabular-nums`}>{y.soDienThoai}</td>
+                    <td className={`${TD} ${COT_PHU} text-ink`}>{y.nhuCau}</td>
+                    <td className={`${TD} ${COT_PHU} whitespace-nowrap text-ink-2`}>{NGUON_YEU_CAU[y.nguon]}</td>
+                    <td className={`${TD} ${COT_PHU} whitespace-nowrap text-ink-2`}>{y.phuTrach || <span className="text-ink-3">Chưa giao</span>}</td>
+                    <td className={`${TD} ${COT_PHU} whitespace-nowrap text-ink-2 tabular-nums`}>{ngayGio(y.luc)}</td>
                     <td className={TD}>
                       <NhanTrangThai nhan={TT_YEU_CAU[y.trangThai]} />
                     </td>
@@ -115,8 +117,13 @@ export default async function KhachLienHe({ searchParams }: { searchParams: Tham
           </>
         ) : (
           <>
-            <ThanhCongCu phai={<NutChepEmail so={dem.dangNhan} />} />
             <TheBang
+              dau={
+                <>
+                  <TieuDeThe ten="Người đăng ký nhận tin" mo="Khách tự để email trên web. Sao chép danh sách rồi dán vào ô BCC khi gửi bản tin." />
+                  <NutChepEmail so={dem.dangNhan} />
+                </>
+              }
               chan={
                 <ChanBang
                   tong={kqNt.tong}
@@ -124,17 +131,22 @@ export default async function KhachLienHe({ searchParams }: { searchParams: Tham
                   moiTrang={MOI_TRANG}
                   donVi="email"
                   href={(t) => `/lien-he?tab=nhan-tin&trang=${t}`}
-                  them={<span className="text-xs text-ink-3">· Chưa gửi thư xác nhận nên đăng ký mới vào thẳng “Đang nhận”; chỉ gửi bản tin cho người tự đăng ký</span>}
                 />
               }
             >
-              <Bang cot={["Email", "Đăng ký ở", "Lúc đăng ký", "Trạng thái", "Thao tác"]} canPhai={[4]} trong={!nt.length ? "Chưa có ai đăng ký nhận tin." : undefined}>
+              <Bang cot={["Email", "Đăng ký ở", "Lúc đăng ký", "Trạng thái", "Thao tác"]} canPhai={[4]} anMobile={[1, 2, 3]} trong={!nt.length ? "Chưa có ai đăng ký nhận tin." : undefined}>
                 {nt.map((n) => (
                   <tr key={n._id} className={DONG}>
-                    <td className={`${TD} font-medium text-ink`}>{n._id}</td>
-                    <td className={`${TD} text-ink-2`}>{n.nguon}</td>
-                    <td className={`${TD} whitespace-nowrap text-ink-2 tabular-nums`}>{ngayGio(n.luc)}</td>
-                    <td className={TD}>
+                    <td className={`${TD} font-medium break-all text-ink`}>
+                      {n._id}
+                      <span className="mt-1 flex items-center gap-2 text-xs font-normal text-ink-3 sm:hidden">
+                        <NhanTrangThai nhan={TT_NHAN_TIN[n.trangThai]} />
+                        <span className="tabular-nums">{ngayGio(n.luc)}</span>
+                      </span>
+                    </td>
+                    <td className={`${TD} ${COT_PHU} text-ink-2`}>{n.nguon}</td>
+                    <td className={`${TD} ${COT_PHU} whitespace-nowrap text-ink-2 tabular-nums`}>{ngayGio(n.luc)}</td>
+                    <td className={`${TD} ${COT_PHU}`}>
                       <NhanTrangThai nhan={TT_NHAN_TIN[n.trangThai]} />
                       {n.huyLuc ? <p className="mt-1 text-xs text-ink-3">Huỷ lúc {ngayGio(n.huyLuc)}</p> : null}
                     </td>

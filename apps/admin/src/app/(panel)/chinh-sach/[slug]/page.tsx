@@ -4,11 +4,12 @@ import { demChoChot } from "@kiosk-ai/shared/utils";
 import { SuaBanGhi, type NhomTruong } from "@/features/records/components/SuaBanGhi";
 import { TomTatBanGhi } from "@/features/records/components/TomTatBanGhi";
 import { DauTrang, ThanTrang } from "@/components/layout/DauTrang";
-import { NHAN_TIM, NHAN_VANG, NHAN_XANH } from "@/components/common/ui";
+import { NHAN_VANG, NHAN_XANH } from "@/components/common/ui";
 import type { GiaTri } from "@/features/records/components/TruongDuLieu";
 import { motChinhSach } from "@/features/records/queries";
 import { thongTinWeb } from "@/features/dashboard/queries";
 import { ngayGio } from "@/lib/dinh-dang";
+import { ngayPhongVan } from "@/lib/trang-thai";
 import { TEN_KIEU_KHOI } from "@/features/records/nhan-khoa";
 
 export const dynamic = "force-dynamic";
@@ -36,7 +37,7 @@ export default async function SuaChinhSach({ params }: Props) {
       mo: `${m.khoi.length} khối: ${m.khoi.map((k) => TEN_KIEU_KHOI[k.kieu] ?? k.kieu).join(", ")}`,
       khoa: [`muc.${i}`],
     })),
-    { id: "bai-lien-quan", tab: "Bài liên quan", ten: "Bài liên quan", mo: "Slug bài viết hiện ở cuối trang", khoa: ["baiLienQuan"], donVi: "bài" },
+    { id: "bai-lien-quan", tab: "Bài liên quan", ten: "Bài liên quan", mo: "Đường dẫn các bài viết hiện ở cuối trang", khoa: ["baiLienQuan"], donVi: "bài" },
   ];
   return (
     <>
@@ -49,7 +50,6 @@ export default async function SuaChinhSach({ params }: Props) {
           giaTri={bg.giaTri as unknown as GiaTri}
           banNhap={bg.banNhap as unknown as GiaTri | null}
           nhom={nhom}
-          nutXuatBan={`Xuất bản bản ${bg.phienBan + 1}`}
           boCuc="cot"
           tomTat={
             <TomTatBanGhi
@@ -57,9 +57,7 @@ export default async function SuaChinhSach({ params }: Props) {
               xemTrenWeb={web ? `${web.urlWeb}/${slug}` : undefined}
               dong={[
                 { nhan: "Đường dẫn", giaTri: <span className="font-mono text-xs">/{slug}</span> },
-                { nhan: "Phiên bản", giaTri: <span className="tabular-nums">{bg.phienBan}</span> },
-                { nhan: "Trạng thái", giaTri: bg.banNhap ? <span className={NHAN_TIM}>Có nháp</span> : <span className={NHAN_XANH}>Đã xuất bản</span> },
-                { nhan: "Cập nhật", giaTri: c.capNhat },
+                { nhan: "Cập nhật", giaTri: ngayPhongVan(c.capNhat) },
                 ...(bg.xuatBanLuc ? [{ nhan: "Xuất bản lúc", giaTri: ngayGio(bg.xuatBanLuc) }] : []),
                 ...(bg.xuatBanBoi ? [{ nhan: "Người xuất bản", giaTri: bg.xuatBanBoi }] : []),
                 { nhan: "Chờ chốt", giaTri: n ? <span className={NHAN_VANG}>{n} chỗ</span> : <span className={NHAN_XANH}>Không còn</span> },
@@ -67,7 +65,7 @@ export default async function SuaChinhSach({ params }: Props) {
               them={
                 n ? (
                   <p className="mx-5 mb-4 rounded-lg bg-warn-nhat px-3 py-2 text-xs leading-relaxed text-warn">
-                    Còn <b>{n}</b> chỗ chờ chốt (ô có nhãn “chờ chốt”). Viết link sang chính sách khác: <code>{"{slug|chữ hiện ra}"}</code>.
+                    Còn <b>{n}</b> chỗ chờ chốt (ô có nhãn “chờ chốt”). Muốn dẫn sang chính sách khác thì viết <code>{"{duong-dan|chữ hiện ra}"}</code>.
                   </p>
                 ) : null
               }

@@ -1,10 +1,10 @@
-import { Bang, ChanBang, TheBang } from "@/components/layout/Bang";
+import { Bang, ChanBang, TheBang, TieuDeThe } from "@/components/layout/Bang";
 import { DauTrang, ThanTrang } from "@/components/layout/DauTrang";
 import { LoiKetNoi, loiCua } from "@/components/common/LoiKetNoi";
 import { toi } from "@/features/auth/queries";
 import { dsTaiKhoan } from "@/features/accounts/queries";
-import { FormTaoTaiKhoan } from "@/features/accounts/components/FormTaoTaiKhoan";
 import { HangTaiKhoan } from "@/features/accounts/components/HangTaiKhoan";
+import { NutThemTaiKhoan } from "@/features/accounts/components/NutThemTaiKhoan";
 import { MOI_TRANG, trangSo } from "@/lib/phan-trang";
 
 export const metadata = { title: "Tài khoản" };
@@ -23,27 +23,21 @@ export default async function TrangTaiKhoan({ searchParams }: { searchParams: Pr
     <>
       <DauTrang muc="Tài khoản" tieuDe="Tài khoản" dem={`${kq.tong} tài khoản`} />
       <ThanTrang>
-        <div className="space-y-6">
-          <TheBang
-            chan={
-              <ChanBang
-                tong={kq.tong}
-                trang={kq.trang}
-                moiTrang={MOI_TRANG}
-                donVi="tài khoản"
-                href={(t) => (t > 1 ? `/tai-khoan?trang=${t}` : "/tai-khoan")}
-                them={<span className="text-xs text-ink-3">· Mọi tài khoản đều có toàn quyền quản trị website</span>}
-              />
-            }
-          >
-            <Bang cot={["Người dùng", "Trạng thái", "Đăng nhập gần nhất", "Tạo lúc", ""]} trong={!kq.ds.length ? "Chưa có tài khoản." : undefined}>
-              {kq.ds.map((tk) => (
-                <HangTaiKhoan key={tk.id} tk={tk} laToi={tk.id === toiId} />
-              ))}
-            </Bang>
-          </TheBang>
-          <FormTaoTaiKhoan />
-        </div>
+        <TheBang
+          dau={
+            <>
+              <TieuDeThe ten="Người vào được trang quản trị" mo="Mọi tài khoản đều có toàn quyền quản trị website." />
+              <NutThemTaiKhoan />
+            </>
+          }
+          chan={<ChanBang tong={kq.tong} trang={kq.trang} moiTrang={MOI_TRANG} donVi="tài khoản" href={(t) => (t > 1 ? `/tai-khoan?trang=${t}` : "/tai-khoan")} />}
+        >
+          <Bang cot={["Người dùng", "Trạng thái", "Đăng nhập gần nhất", "Tạo lúc", "Thao tác"]} canPhai={[4]} anMobile={[1, 2, 3]} trong={!kq.ds.length ? "Chưa có tài khoản." : undefined}>
+            {kq.ds.map((tk) => (
+              <HangTaiKhoan key={tk.id} tk={tk} laToi={tk.id === toiId} />
+            ))}
+          </Bang>
+        </TheBang>
       </ThanTrang>
     </>
   );

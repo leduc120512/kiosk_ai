@@ -1,6 +1,6 @@
 # Chữ trên web sửa được ở quản trị (`chu()`, `chuNoi()`)
 
-Mọi chữ khách thấy trên web (apps/web) phải sửa được ở trang quản trị, mục **Nội dung web**. Cách làm: chữ vẫn viết trong code
+Mọi chữ khách thấy trên web (apps/web) phải sửa được ở trang quản trị, mục **Trang** (nhóm Nội dung web). Cách làm: chữ vẫn viết trong code
 (bản gốc), nhưng bọc bằng `chu("...")` hoặc `chuNoi("...")` (`@/lib/chu`). Lúc chạy, hai hàm này tra bảng "chữ gốc → chữ đã sửa"
 lấy từ backend (`GET /website/cong/chung`, chỉ gồm ô đã sửa). Ô nào chưa sửa thì hiện chữ gốc.
 

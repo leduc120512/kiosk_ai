@@ -49,5 +49,6 @@ export async function doiThuTuGiaiPhap(slug: string, huong: -1 | 1): Promise<Ket
   return hanhDong(async () => {
     await api(`/website/ban-ghi/giai-phap/${maDuong(slug)}/thu-tu`, { body: { huong } });
     revalidatePath("/", "layout");
+    return "Đã đổi thứ tự, web đã cập nhật.";
   });
 }

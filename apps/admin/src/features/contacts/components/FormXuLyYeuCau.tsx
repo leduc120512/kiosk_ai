@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useState } from "react";
 import { luuYeuCau } from "@/features/contacts/actions";
 import { TT_YEU_CAU } from "@/lib/trang-thai";
+import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
 import { DongThongBao, useHanhDong } from "@/components/common/ThongBao";
-import { VaoDauTrang } from "@/components/layout/VaoDauTrang";
-import { NHAN_O, NUT_CHINH, O_NHAP } from "@/components/common/ui";
+import { ThanhLuu } from "@/components/common/ThanhLuu";
+import { NHAN_O, O_NHAP } from "@/components/common/ui";
 
 /**
  * Phần "Xử lý" của một yêu cầu: trạng thái, người phụ trách, ghi chú nội bộ. Nút lưu ở đầu trang.
@@ -19,11 +20,8 @@ export function FormXuLyYeuCau({ ma, trangThai, phuTrach, ghiChu, nguoi }: { ma:
   const doi = v.trangThai !== trangThai || v.phuTrach !== phuTrach || v.ghiChu !== ghiChu;
   return (
     <div className="space-y-4">
-      <VaoDauTrang>
-        <button type="button" className={NUT_CHINH} disabled={dang || !doi} onClick={() => chay(() => luuYeuCau(ma, v))}>
-          {dang ? "Đang lưu..." : "Lưu thay đổi"}
-        </button>
-      </VaoDauTrang>
+      <CanhBaoRoi khi={doi} />
+      <ThanhLuu tt={doi ? "chua-luu" : null} dang={dang} luu={{ lam: () => chay(() => luuYeuCau(ma, v)), tat: !doi }} />
       <div>
         <label htmlFor="yc-tt" className={NHAN_O}>
           Trạng thái
@@ -50,7 +48,7 @@ export function FormXuLyYeuCau({ ma, trangThai, phuTrach, ghiChu, nguoi }: { ma:
           <p className="mt-1 text-xs text-ink-3">
             Chưa có người để giao. Thêm thành viên ở{" "}
             <Link href="/thong-tin#phong-ban" className="text-brand-chu hover:underline">
-              Hệ thống &gt; Thông tin &amp; SEO
+              Thông tin &amp; SEO, tab Phòng ban
             </Link>
             .
           </p>
@@ -62,7 +60,6 @@ export function FormXuLyYeuCau({ ma, trangThai, phuTrach, ghiChu, nguoi }: { ma:
         </label>
         <textarea id="yc-gc" rows={4} maxLength={1000} className={O_NHAP} placeholder="Chỉ người trong công ty thấy" value={v.ghiChu} onChange={(e) => datV({ ...v, ghiChu: e.target.value })} />
       </div>
-      {doi ? <p className="text-xs text-warn">Có thay đổi chưa lưu.</p> : null}
       <DongThongBao tb={tb} />
     </div>
   );

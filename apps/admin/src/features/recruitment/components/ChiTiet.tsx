@@ -55,23 +55,13 @@ export function DsThongTin({ children }: { children: React.ReactNode }) {
   return <dl className="divide-y divide-line-nhat">{children}</dl>;
 }
 
-/** Một dòng thông tin: nhãn trái, giá trị phải (như cột "Thông tin đề xuất" ở ERP). */
-export function DongTT({ nhan, children }: { nhan: string; children: React.ReactNode }) {
+/** Một dòng thông tin. Thẻ hẹp: nhãn trái, giá trị sát phải. Thẻ rộng (`rong`): giá trị đứng ngay cạnh cột nhãn cho dễ đọc. */
+export function DongTT({ nhan, rong = false, children }: { nhan: string; rong?: boolean; children: React.ReactNode }) {
   return (
-    <div className="flex items-start justify-between gap-4 py-2.5 text-sm">
-      <dt className="shrink-0 text-ink-3">{nhan}</dt>
-      <dd className="min-w-0 text-right font-medium break-words text-ink">{children}</dd>
+    <div className={`text-sm ${rong ? "grid gap-1 py-3 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4" : "flex items-start justify-between gap-4 py-2.5"}`}>
+      <dt className="shrink-0 text-ink-2">{nhan}</dt>
+      <dd className={`min-w-0 break-words text-ink ${rong ? "" : "text-right font-medium"}`}>{children}</dd>
     </div>
-  );
-}
-
-/** Tiêu đề nhỏ trong một thẻ (như "Tài liệu đính kèm (0)" ở ERP). */
-export function TieuDeNho({ ten, dem }: { ten: string; dem?: number }) {
-  return (
-    <h3 className="text-sm font-semibold text-ink">
-      {ten}
-      {dem !== undefined ? <span className="ml-1 font-normal text-ink-3 tabular-nums">({dem})</span> : null}
-    </h3>
   );
 }
 

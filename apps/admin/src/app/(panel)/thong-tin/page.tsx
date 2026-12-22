@@ -5,7 +5,7 @@ import { MoTaTrang } from "@/components/layout/Bang";
 import { DauTrang, ThanTrang } from "@/components/layout/DauTrang";
 import { THE } from "@/components/common/ui";
 import { LoiKetNoi, loiCua } from "@/components/common/LoiKetNoi";
-import { FormPhongBan } from "@/features/settings/components/FormPhongBan";
+import { DsPhongBan } from "@/features/settings/components/FormPhongBan";
 import { cauHinhSite } from "@/features/records/queries";
 import { coKhoaMaHoa, dsPhongBan } from "@/features/settings/queries";
 
@@ -37,36 +37,39 @@ export default async function ThongTin() {
   const phongBan = (
     <div className="space-y-4">
       <div className={`${THE} px-5 py-4 text-sm text-ink-2`}>
-        <p>Thành viên các phòng là người được giao yêu cầu tư vấn, phỏng vấn ứng viên. Email, SMTP dùng khi hệ thống có chức năng gửi thư (chưa làm). Mỗi phòng lưu riêng bằng nút ở chân thẻ.</p>
-        {!coKhoa ? <p className="mt-2 rounded-lg bg-warn-nhat px-3 py-2 text-xs text-warn">Máy chủ chưa khai biến SMTP_KHOA nên chưa lưu được mật khẩu SMTP (không lưu mật khẩu dạng chữ trần).</p> : null}
+        <p>Thành viên ở đây là người được chọn khi giao yêu cầu tư vấn và khi hẹn phỏng vấn. Phòng ban chỉ dùng nội bộ, không hiện trên web. Hệ thống chưa tự gửi thư, email khai trước để dùng sau.</p>
+        {!coKhoa ? <p className="mt-2 rounded-lg bg-warn-nhat px-3 py-2 text-xs text-warn">Chưa lưu được mật khẩu gửi thư: người phụ trách kỹ thuật cần đặt khoá mã hoá (SMTP_KHOA) trên máy chủ trước.</p> : null}
       </div>
-      {pb.map((p) => (
-        <FormPhongBan
-          key={p._id}
-          id={p._id}
-          ten={p.ten}
-          email={p.email}
-          thanhVien={p.thanhVien}
-          smtp={p.smtp ? { may: p.smtp.may, cong: p.smtp.cong, baoMat: p.smtp.baoMat, taiKhoan: p.smtp.taiKhoan } : null}
-          coMatKhau={p.smtp?.coMatKhau ?? false}
-          coKhoa={coKhoa}
-        />
-      ))}
+      <DsPhongBan
+        coKhoa={coKhoa}
+        ds={pb.map((p) => ({
+          id: p._id,
+          ten: p.ten,
+          email: p.email,
+          thanhVien: p.thanhVien,
+          smtp: p.smtp ? { may: p.smtp.may, cong: p.smtp.cong, baoMat: p.smtp.baoMat, taiKhoan: p.smtp.taiKhoan } : null,
+          coMatKhau: p.smtp?.coMatKhau ?? false,
+        }))}
+      />
     </div>
   );
 
   return (
     <>
       <DauTrang muc="Thông tin & SEO" tieuDe="Thông tin & SEO" />
-      <ThanTrang rong="max-w-6xl">
+      <ThanTrang>
         {ch ? (
           <>
             <MoTaTrang>
-              Thông tin dùng chung cả web. Sửa xong bấm Lưu nháp rồi Xuất bản ở góc trên (Menu & Footer dùng chung bản nháp này). SEO riêng từng trang sửa ở{" "}
-              <Link href="/noi-dung" className="font-medium text-brand-chu hover:underline">
-                Trang › Trang web
+              Thông tin dùng chung cả web, chung bản nháp với{" "}
+              <Link href="/menu" className="font-medium text-brand-chu hover:underline">
+                Menu & Footer
               </Link>
-              , section “SEO của trang” đầu mỗi trang.
+              . SEO riêng từng trang sửa ở mục{" "}
+              <Link href="/noi-dung" className="font-medium text-brand-chu hover:underline">
+                Trang
+              </Link>
+              , phần “SEO của trang”.
             </MoTaTrang>
             <SuaBanGhi
               loai="cau-hinh"
@@ -74,15 +77,14 @@ export default async function ThongTin() {
               giaTri={ch.giaTri as unknown as GiaTri}
               banNhap={ch.banNhap as unknown as GiaTri | null}
               nhom={NHOM}
-              nutXuatBan="Xuất bản"
               boCuc="tab"
               tabThem={[
-                { id: "phong-ban", ten: "Phòng ban & thư", so: pb.length, noiDung: phongBan },
+                { id: "phong-ban", ten: "Phòng ban", so: pb.length, noiDung: phongBan },
               ]}
             />
           </>
         ) : (
-          <p className="text-sm text-ink-3">Chưa nạp dữ liệu. Vào Tổng quan để nạp.</p>
+          <p className="text-sm text-ink-3">Chưa có dữ liệu. Vào Bảng tin để nạp.</p>
         )}
       </ThanTrang>
     </>

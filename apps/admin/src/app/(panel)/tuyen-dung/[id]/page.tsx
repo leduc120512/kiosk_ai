@@ -29,7 +29,7 @@ const TRONG: ViTriTuyenDung = {
   diemCong: [],
 };
 
-/** Chi tiết một vị trí theo màn chi tiết Đề xuất của ERP: nút quay lại, cột trái thiết lập, giữa tin tuyển dụng và hồ sơ. */
+/** Chi tiết một vị trí: trái là tin tuyển dụng và hồ sơ đã nộp, phải là thiết lập. */
 export default async function ViTri({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ trang?: string }> }) {
   const { id } = await params;
   const moi = id === "moi";
@@ -41,6 +41,9 @@ export default async function ViTri({ params, searchParams }: { params: Promise<
   }
   const [v, hs] = du;
   if (!moi && !v) notFound();
+  // Cùng luật với web khách: đang tuyển và còn hạn nộp (tính theo ngày Việt Nam) thì mới hiện.
+  const conHan = !!v && v.giaTri.hanNop >= new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Ho_Chi_Minh" });
+  const dangHien = v?.trangThai === "dang-tuyen" && conHan;
   return (
     <>
       <DauTrang
@@ -49,7 +52,7 @@ export default async function ViTri({ params, searchParams }: { params: Promise<
         veLai="/tuyen-dung"
         tieuDe={v ? v.giaTri.ten : "Thêm vị trí"}
         dem={v ? v.giaTri.phongBan || undefined : undefined}
-        hanhDong={v ? <NhanTrangThai nhan={TT_VI_TRI[v.trangThai]} /> : null}
+        hanhDong={v && !dangHien ? <NhanTrangThai nhan={v.trangThai === "dang-tuyen" ? { ...TT_VI_TRI["tam-dung"], ten: "Hết hạn nộp" } : TT_VI_TRI[v.trangThai]} /> : null}
       />
       <ThanTrang>
         <SuaViTri
@@ -57,6 +60,7 @@ export default async function ViTri({ params, searchParams }: { params: Promise<
           idCu={v?._id ?? null}
           dau={v?.giaTri ?? TRONG}
           trangThai={v?.trangThai ?? "dang-tuyen"}
+          dangHien={dangHien}
           soLuong={v?.soLuong ?? 1}
           lyDo={v?.lyDo ?? ""}
           thongTin={
@@ -81,7 +85,7 @@ export default async function ViTri({ params, searchParams }: { params: Promise<
               dau={<TieuDeThe ten={`Hồ sơ ứng tuyển · ${hs.tong}`} mo="Ứng viên nộp vào vị trí này từ trang Tuyển dụng trên web." />}
               chan={<ChanBang tong={hs.tong} trang={hs.trang} moiTrang={MOI_TRANG} donVi="hồ sơ" href={(t) => `/tuyen-dung/${id}?trang=${t}`} />}
             >
-              <BangHoSo ds={hs.ds} batDau={(hs.trang - 1) * MOI_TRANG + 1} trong="Chưa có hồ sơ nộp vào vị trí này." />
+              <BangHoSo ds={hs.ds} trong="Chưa có hồ sơ nộp vào vị trí này." />
             </TheBang>
           ) : null}
         </SuaViTri>

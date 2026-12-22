@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { layVaGhiSo } from "@/lib/so-dien-thoai";
 import { soDep } from "@/lib/trang-thai";
+import { NutChep } from "./NutChep";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
 
 /**
@@ -42,17 +43,7 @@ export function SoDienThoai({ loai, ma, soChe }: { loai: "yeu-cau" | "ho-so"; ma
   return (
     <span className="inline-flex flex-wrap items-center gap-3">
       <span className="font-medium tabular-nums">{soDep(so)}</span>
-      <button
-        type="button"
-        className={NUT}
-        onClick={async () => {
-          await navigator.clipboard.writeText(so).catch(() => undefined);
-          datChu("Đã chép");
-        }}
-      >
-        <BieuTuong ten="copy" className="h-3.5 w-3.5" />
-        {chu || "Sao chép"}
-      </button>
+      <NutChep chu={so} ten="Sao chép" nhan="Sao chép số điện thoại" className={`${NUT} [&_svg]:h-3.5 [&_svg]:w-3.5`} />
       <a href={`tel:${so}`} className={NUT}>
         Gọi
       </a>

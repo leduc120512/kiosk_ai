@@ -72,7 +72,7 @@ export async function dsNhatKy(trang: { limit: number; offset: number }): Promis
 /** Một chỗ đang có nháp chưa xuất bản (gom theo section, giải pháp, chính sách). */
 export interface DongNhap {
   ten: string;
-  /** Nằm ở mục nào của quản trị, vd "Nội dung web › Trang chủ". */
+  /** Nằm ở mục nào của quản trị, vd "Trang › Trang chủ". */
   noi: string;
   href: string;
   ai?: string;
@@ -102,11 +102,11 @@ async function dsNhap(): Promise<DongNhap[]> {
   const ra: DongNhap[] = [];
   for (const c of chu) {
     const n = tenSec(c._id.trang, c._id.section);
-    ra.push({ ten: `${n.section} (${c.n} ô chữ)`, noi: `Trang web › ${n.trang}`, href: `/noi-dung/${c._id.trang}#sec-${c._id.section}`, ai: c.ai, luc: c.luc });
+    ra.push({ ten: `${n.section} (${c.n} ô chữ)`, noi: `Trang › ${n.trang}`, href: `/noi-dung/${c._id.trang}#sec-${c._id.section}`, ai: c.ai, luc: c.luc });
   }
   for (const d of ds) {
     const n = tenSec(d.trang, d.section);
-    ra.push({ ten: `${n.section} (danh sách)`, noi: `Trang web › ${n.trang}`, href: `/noi-dung/${d.trang}#sec-${d.section}`, ai: d.suaBoi, luc: d.suaLuc });
+    ra.push({ ten: `${n.section} (danh sách)`, noi: `Trang › ${n.trang}`, href: `/noi-dung/${d.trang}#sec-${d.section}`, ai: d.suaBoi, luc: d.suaLuc });
   }
   for (const g of gp) ra.push({ ten: g.giaTri.ten, noi: "Giải pháp", href: `/giai-phap/${g._id}`, ai: g.suaBoi, luc: g.suaLuc });
   for (const c of cs) ra.push({ ten: c.giaTri.ten, noi: "Chính sách", href: `/chinh-sach/${c._id}`, ai: c.suaBoi, luc: c.suaLuc });

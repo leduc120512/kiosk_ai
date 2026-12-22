@@ -41,22 +41,24 @@ Thanh bên chia nhóm Nội dung web, Khách & ứng viên, Hệ thống (chốt
 
 | Thanh bên | Đường dẫn | Làm gì |
 |---|---|---|
-| Bảng tin | `/` | 4 thẻ số; biểu đồ yêu cầu theo ngày, theo trạng thái, nguồn khách, hồ sơ theo bước và vị trí; chờ xuất bản; yêu cầu mới; hoạt động gần đây. Cơ sở dữ liệu trống thì hiện nút nạp lần đầu |
-| Bài viết | `/bai-viet[/<id>\|moi]` | Lọc trạng thái, chuyên mục, tìm; chọn nhiều để đăng, ẩn, xoá (mềm), khôi phục; ghim Nổi bật; soạn bài (đoạn cách dòng trống), ảnh từ thư viện, alt bắt buộc, video (YouTube hoặc tệp mp4), Ẩn khỏi Google, xem trước Google |
-| Thư viện ảnh | `/thu-vien` | Ảnh .webp của web: lọc thư mục, tìm, sửa alt, xem chỗ đang dùng, tải lên (.webp dưới 1 MB), xoá mềm khi không còn dùng |
-| Trang | `/noi-dung/<trang>` | Mọi chữ trên web theo trang > section. Rời ô là lưu nháp, Xuất bản (ở đầu trang) mới lên web. Tìm chữ toàn web |
+| Bảng tin | `/` | 4 thẻ số (3 thẻ đầu là việc cần xử lý); yêu cầu mới, chờ xuất bản, hoạt động gần đây; rồi tới biểu đồ (chưa có số liệu thì thu thành ô một dòng). Cơ sở dữ liệu trống thì hiện nút nạp lần đầu |
+| Bài viết | `/bai-viet[/<id>\|moi]` | Lọc trạng thái, chuyên mục, tìm; chọn nhiều để xuất bản, ẩn, xoá (mềm), khôi phục; ghim Nổi bật; soạn bài (đoạn cách dòng trống), ảnh từ thư viện, alt bắt buộc, video (YouTube hoặc tệp mp4), Ẩn khỏi Google, xem trước Google |
+| Thư viện ảnh | `/thu-vien` | Ảnh .webp của web: lọc thư mục, lọc "Thiếu mô tả ảnh", tìm, sửa alt, xem chỗ đang dùng, tải lên (.webp dưới 1 MB), xoá mềm khi không còn dùng |
+| Trang | `/noi-dung/<trang>` | Mọi chữ trên web theo trang > phần (thu gọn được). Rời ô là lưu nháp, Xuất bản (ở đầu trang) mới lên web. Lọc "Đã sửa, chưa xuất bản" (`?loc=da-sua`), "Xem trên web" mở bản đang chạy đúng phần đó (không xem được bản nháp), tìm chữ toàn web. Nhãn ô: `features/content/nhan-theo-cho.ts` |
 | Giải pháp | `/giai-phap[/<slug>]` | Đổi thứ tự; sửa theo nhóm; nháp, xuất bản, phiên bản |
 | Chính sách | `/chinh-sach[/<slug>]` | Sửa từng mục, từng khối; đếm chỗ chờ chốt `[[...]]`; mỗi lần xuất bản tăng phiên bản |
 | Liên hệ | `/lien-he[/<mã>]`, `?tab=nhan-tin` | Yêu cầu tư vấn (lọc, tìm, số che bớt, chép số có ghi nhật ký, giao người, ghi chú); đăng ký nhận tin (chép email BCC, huỷ thay khách); thống kê chống spam |
 | Tuyển dụng | `/tuyen-dung[/<id>\|moi]`, `/tuyen-dung/ho-so/<mã>` | Vị trí (đang tuyển, tạm dừng có lý do, đã đóng; hạn nộp, tuyển gấp, Ẩn khỏi Google); hồ sơ (mở là tự "Đã xem", hẹn phỏng vấn, kết quả); lịch phỏng vấn |
-| Menu & Footer | `/menu` | Menu chính (tối đa 8, bật "Chưa làm"), liên kết chân trang (giữ đủ 7 trang chính sách) |
-| Hệ thống > Thông tin & SEO | `/thong-tin` | Tên, mô tả, địa chỉ web, liên hệ, mạng xã hội, video giới thiệu; phòng ban (thành viên, email nhận thư báo, tài khoản SMTP: mật khẩu mã hoá, chỉ ghi) |
-| Hệ thống > Tài khoản | `/tai-khoan` | Tài khoản đăng nhập quản trị: thêm (mật khẩu tạm, nút Tạo sinh ngẫu nhiên), sửa họ tên, đặt lại mật khẩu, khoá, mở khoá, xoá. Dòng của mình chỉ sửa tên, đổi mật khẩu |
+| Menu & Footer | `/menu` | Menu chính (tối đa 8, bật "Đang phát triển"), liên kết chân trang (giữ đủ 7 trang chính sách) |
+| Hệ thống > Thông tin & SEO | `/thong-tin` | Tên, mô tả, địa chỉ web (cảnh báo khi là máy nội bộ, không phải https), liên hệ, mạng xã hội, video giới thiệu; phòng ban (thành viên, email nhận thư báo, tài khoản SMTP: mật khẩu mã hoá, chỉ ghi) |
+| Hệ thống > Tài khoản | `/tai-khoan` | Tài khoản đăng nhập quản trị: thêm ở ngăn kéo bên phải (mật khẩu tạm, nút Tạo ngẫu nhiên), sửa họ tên, đặt lại mật khẩu, khoá, mở khoá, xoá. Dòng của mình chỉ sửa tên, đổi mật khẩu |
 | Hệ thống > Nhật ký | `/nhat-ky` | Ai làm gì, lúc nào (phân trang) |
 | Chân thanh bên | `/doi-mat-khau` | Người đang đăng nhập, Đổi mật khẩu, Đăng xuất |
 
-Người phụ trách yêu cầu, người phỏng vấn chọn từ thành viên các phòng ban (Thông tin chung > Phòng ban). Số điện thoại khách, ứng viên luôn che; bấm “Hiện số” mới thấy đủ và được ghi nhật ký.
+Người phụ trách yêu cầu, người phỏng vấn chọn từ thành viên các phòng ban (Thông tin & SEO > Phòng ban). Số điện thoại khách, ứng viên luôn che; bấm “Hiện số” mới thấy đủ và được ghi nhật ký.
 
+**Lưu dữ liệu**: mọi màn sửa dùng chung `components/common/ThanhLuu.tsx` ở góc trên bên phải, nhãn trạng thái Chưa lưu, Bản nháp, Đã xuất bản; nút Bỏ thay đổi, Lưu nháp, Xuất bản.
+Dữ liệu nội bộ (yêu cầu, hồ sơ, phòng ban) chỉ có nút Lưu. Chỗ không có bản nháp mà web đổi ngay (bài đã xuất bản, vị trí tuyển dụng) thì ghi rõ cạnh nút. Rời trang khi còn chỗ chưa lưu thì hỏi lại (`CanhBaoRoi`).
 
 ## Chưa làm
 

@@ -18,10 +18,18 @@ export async function dsAnh(): Promise<AnhLuu[]> {
 /** Ảnh kèm các chỗ đang dùng (dữ liệu web và code web), backend tính sẵn. */
 export type AnhKemNoiDung = AnhLuu & { dung: string[] };
 
-export async function dsAnhTrang(thuMuc: string, q: string, trang: number): Promise<Trang<AnhKemNoiDung> & { thuMucDs: { _id: string; n: number }[] }> {
+interface LocAnh {
+  thuMuc: string;
+  q: string;
+  /** Chỉ ảnh chưa có mô tả. */
+  thieuMoTa: boolean;
+  trang: number;
+}
+
+export async function dsAnhTrang({ thuMuc, q, thieuMoTa, trang }: LocAnh): Promise<Trang<AnhKemNoiDung> & { tatCa: number; soThieuMoTa: number; thuMucDs: { _id: string; n: number }[] }> {
   const [kq, dem] = await Promise.all([
-    apiTrang<AnhKemNoiDung>("/website/anh", trang, { thuMuc, q: q.trim() }),
-    api<{ tong: number; thuMuc: { ten: string; so: number }[] }>("/website/anh/thu-muc"),
+    apiTrang<AnhKemNoiDung>("/website/anh", trang, { thuMuc, q: q.trim(), thieuMoTa: thieuMoTa ? "1" : "" }),
+    api<{ tong: number; thieuMoTa: number; thuMuc: { ten: string; so: number }[] }>("/website/anh/thu-muc"),
   ]);
-  return { ...kq, thuMucDs: dem.thuMuc.map((x) => ({ _id: x.ten, n: x.so })) };
+  return { ...kq, tatCa: dem.tong, soThieuMoTa: dem.thieuMoTa, thuMucDs: dem.thuMuc.map((x) => ({ _id: x.ten, n: x.so })) };
 }

@@ -1,7 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { api, hanhDong } from "@/lib/api";
+import { api, hanhDong, layVe, type Loi } from "@/lib/api";
+import { dsAnh } from "./queries";
 import type { KetQua } from "@/lib/kieu";
 
 /*
@@ -40,4 +41,9 @@ export async function xoaAnh(duong: string): Promise<KetQua> {
     revalidatePath("/", "layout");
     return "Đã xoá khỏi thư viện.";
   });
+}
+
+/** Danh sách ảnh để chọn trong form (lấy khi mở hộp chọn, không tải sẵn theo trang). */
+export async function layAnhChon(): Promise<{ ok: true; ds: { duong: string; ten: string; thuMuc: string; alt: string }[] } | Loi> {
+  return layVe(async () => ({ ds: (await dsAnh()).map((a) => ({ duong: a.duong, ten: a.ten, thuMuc: a.thuMuc, alt: a.alt })) }));
 }

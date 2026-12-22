@@ -14,6 +14,8 @@ import { qt } from "@/lib/duong-goc";
 export const TH = "px-4 py-3 text-left text-[0.6875rem] font-semibold tracking-wide whitespace-nowrap text-ink-3 uppercase";
 /** Ô dữ liệu. */
 export const TD = "px-4 py-3 align-middle";
+/** Cột phụ: ẩn ở điện thoại để bảng vừa màn, không phải kéo ngang (khai cùng số cột ở `anMobile` của Bang). */
+export const COT_PHU = "hidden sm:table-cell";
 /** Dòng bảng: kẻ ngang mờ, rê chuột hơi tối. */
 export const DONG = "border-b border-line-nhat last:border-0 transition-colors hover:bg-soft/70";
 /** Nút nhỏ có viền trong hàng công cụ (Báo cáo, Tải xuống...). */
@@ -67,21 +69,21 @@ export function TheBang({ dau, chan, children }: { dau?: React.ReactNode; chan?:
 /** Tiêu đề trong đầu thẻ (như "Loại đề xuất" + dòng mô tả ở ERP). */
 export function TieuDeThe({ ten, mo }: { ten: React.ReactNode; mo?: React.ReactNode }) {
   return (
-    <div className="min-w-0 flex-1">
+    <div className="min-w-0 grow basis-full sm:basis-0">
       <h2 className="font-semibold text-ink">{ten}</h2>
       {mo ? <p className="mt-0.5 text-xs text-ink-3">{mo}</p> : null}
     </div>
   );
 }
 
-/** Bảng: đầu cột từ danh sách tên; ô trống thì hiện câu báo ở giữa. */
-export function Bang({ cot, children, trong, canPhai = [] }: { cot: string[]; children: React.ReactNode; trong?: React.ReactNode; canPhai?: number[] }) {
+/** Bảng: đầu cột từ danh sách tên; ô trống thì hiện câu báo ở giữa. `anMobile`: số thứ tự các cột phụ ẩn ở điện thoại. */
+export function Bang({ cot, children, trong, canPhai = [], anMobile = [] }: { cot: string[]; children: React.ReactNode; trong?: React.ReactNode; canPhai?: number[]; anMobile?: number[] }) {
   return (
     <table className="w-full text-sm">
       <thead>
         <tr className="border-b border-line">
           {cot.map((c, i) => (
-            <th key={i} scope="col" className={`${TH} ${canPhai.includes(i) ? "text-right" : ""}`}>
+            <th key={i} scope="col" className={`${TH} ${canPhai.includes(i) ? "text-right" : ""} ${anMobile.includes(i) ? COT_PHU : ""}`}>
               {c}
             </th>
           ))}
@@ -119,7 +121,7 @@ export function TabDem({ ds, dangChon, nhan }: { ds: MucTab[]; dangChon: string;
             key={t.khoa || "tat-ca"}
             href={t.href}
             aria-current={bat ? "page" : undefined}
-            className={`-mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium whitespace-nowrap transition ${bat ? "border-brand text-brand-chu" : "border-transparent text-ink-2 hover:text-ink"}`}
+            className={`-mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium whitespace-nowrap transition ${bat ? "border-brand text-brand-chu [scroll-initial-target:nearest]" : "border-transparent text-ink-2 hover:text-ink"}`}
           >
             {t.ten}
             {t.so !== undefined ? (

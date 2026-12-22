@@ -7,13 +7,13 @@ import { DauTrang, ThanTrang } from "@/components/layout/DauTrang";
 import { LoiKetNoi, loiCua } from "@/components/common/LoiKetNoi";
 import { NUT_CHINH } from "@/components/common/ui";
 import { demBaiViet, dsBaiViet } from "@/features/posts/queries";
+import { thongTinWeb } from "@/features/dashboard/queries";
+import { ngay } from "@/lib/dinh-dang";
 import { CHU_DE_BAI, laTrangThai, TT_BAI } from "@/lib/trang-thai";
 import { MOI_TRANG, trangSo } from "@/lib/phan-trang";
 
 export const metadata = { title: "Bài viết" };
 export const dynamic = "force-dynamic";
-
-const ngay = (iso: string) => (iso ? new Intl.DateTimeFormat("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(iso)) : "");
 
 export default async function BaiViet({ searchParams }: { searchParams: Promise<{ tt?: string; cm?: string; q?: string; trang?: string }> }) {
   const sp = await searchParams;
@@ -22,11 +22,11 @@ export default async function BaiViet({ searchParams }: { searchParams: Promise<
   const q = (sp.q ?? "").slice(0, 80);
   let du;
   try {
-    du = await Promise.all([dsBaiViet(tab, cm, q, trangSo(sp.trang)), demBaiViet()]);
+    du = await Promise.all([dsBaiViet(tab, cm, q, trangSo(sp.trang)), demBaiViet(), thongTinWeb()]);
   } catch (e) {
     return <LoiKetNoi muc="Bài viết" chiTiet={loiCua(e)} />;
   }
-  const [kq, dem] = du;
+  const [kq, dem, web] = du;
   const ds = kq.ds;
   const tabs: [string, string][] = [["tat-ca", "Tất cả"], ...Object.entries(TT_BAI).map(([k, x]): [string, string] => [k, x.ten])];
   const link = (t: string, so = 1) => `/bai-viet?${new URLSearchParams({ ...(t !== "tat-ca" ? { tt: t } : {}), ...(cm ? { cm } : {}), ...(q ? { q } : {}), ...(so > 1 ? { trang: String(so) } : {}) })}`;
@@ -53,6 +53,7 @@ export default async function BaiViet({ searchParams }: { searchParams: Promise<
         <BangBaiViet
           key={`${tab}|${cm}|${q}|${kq.trang}`}
           tab={tab}
+          urlWeb={web.urlWeb}
           chan={
             <ChanBang
               tong={kq.tong}
@@ -60,7 +61,6 @@ export default async function BaiViet({ searchParams }: { searchParams: Promise<
               moiTrang={MOI_TRANG}
               donVi="bài"
               href={(so) => link(tab, so)}
-              them={<span className="hidden text-xs text-ink-3 sm:inline">· Lượt xem đếm khi web nối vào máy chủ (bước sau).</span>}
             />
           }
           ds={ds.map((b) => ({
@@ -70,8 +70,7 @@ export default async function BaiViet({ searchParams }: { searchParams: Promise<
             chuDe: b.chuDe,
             tacGia: b.tacGia,
             trangThai: b.trangThai,
-            ngay: b.trangThai === "da-xoa" ? `Xóa ${ngay(b.xoaLuc?.toISOString() ?? "")}` : ngay(b.ngayDang),
-            luotXem: b.luotXem,
+            ngay: b.trangThai === "da-xoa" ? `Xoá ${ngay(b.xoaLuc)}` : ngay(b.ngayDang),
             noiBat: b.noiBat,
             anh: b.anh,
             khongIndex: b.khongIndex,

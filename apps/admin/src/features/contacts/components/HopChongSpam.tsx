@@ -42,10 +42,10 @@ export function HopChongSpam({ chan }: { chan: Record<string, number> }) {
       <p className="mt-4 text-[0.6875rem] font-semibold tracking-wide text-ink-3 uppercase">Luật đang áp</p>
       <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-ink-2">
         <li>
-          Mỗi IP tối đa {LUAT_LUOT.chung.toiDa} lần mỗi phút vào cổng công khai; form liên hệ, nhận tin tối đa {lh.toiDa} lần mỗi {lh.cuaSoGiay / 60} phút, ứng tuyển {LUAT_LUOT["ho-so"].toiDa} lần. Quá thì khách thấy “Bạn thao tác quá nhanh, vui lòng thử lại sau ít phút.”
+          Mỗi địa chỉ mạng (IP) tối đa {LUAT_LUOT.chung.toiDa} lượt gửi mỗi phút; form liên hệ, nhận tin tối đa {lh.toiDa} lần mỗi {lh.cuaSoGiay / 60} phút, ứng tuyển {LUAT_LUOT["ho-so"].toiDa} lần. Quá thì khách thấy “Bạn thao tác quá nhanh, vui lòng thử lại sau ít phút.”
         </li>
-        <li>Ô bẫy bot, điền form dưới 3 giây: trả như đã nhận nhưng không lưu.</li>
-        <li>Cùng số điện thoại gửi lại trong 24 giờ: gộp vào yêu cầu cũ (ghi ở nhật ký yêu cầu), không tạo yêu cầu mới.</li>
+        <li>Máy tự điền (bot), điền form dưới 3 giây: báo như đã nhận nhưng không lưu.</li>
+        <li>Cùng số điện thoại gửi lại trong 24 giờ: gộp vào yêu cầu cũ (ghi ở lịch sử yêu cầu), không tạo yêu cầu mới.</li>
         <li>Tên có link, dãy số, chữ Nga, chữ Hán, mô tả nhiều link: vẫn lưu nhưng vào mục Rác (xem lại được, không mất khách thật).</li>
         <li>
           Đăng nhập trang quản trị sai {dn.toiDa} lần trong {dn.cuaSoGiay / 60} phút thì khoá IP đó tới hết thời gian.

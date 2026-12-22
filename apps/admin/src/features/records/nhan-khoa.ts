@@ -13,7 +13,7 @@ export const NHAN_KHOA: Record<string, string> = {
   mucDo: "Mức độ", haiCot: "Thẻ rộng hai cột",
   // Thông tin chung, menu
   tenDayDu: "Tên đầy đủ", urlGoc: "Địa chỉ web (https://...)", ngonNgu: "Ngôn ngữ", menuChinh: "Menu chính", chinhSach: "Liên kết chân trang",
-  duongDan: "Đường dẫn", dangPhatTrien: "Chưa làm (bấm hiện “đang phát triển”)", tenPhapLy: "Tên pháp lý trên giấy phép",
+  duongDan: "Đường dẫn", dangPhatTrien: "Đang phát triển (bấm chỉ hiện thông báo)", tenPhapLy: "Tên pháp lý trên giấy phép",
   maSoDoanhNghiep: "Mã số doanh nghiệp, nơi cấp", hotline: "Hotline", email: "Email", diaChi: "Địa chỉ", zalo: "Số Zalo (nút nổi)",
   messenger: "Tên trang Facebook (nút Messenger)", gioLamViec: "Giờ làm việc (mỗi dòng một mục)", mangXaHoi: "Mạng xã hội",
   facebook: "Facebook", tiktok: "TikTok", linkedin: "LinkedIn", videoGioiThieu: "Video giới thiệu chung",

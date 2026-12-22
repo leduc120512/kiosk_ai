@@ -13,6 +13,8 @@ export const locAnhSchema = z.object({
   /** Thư mục của ảnh ("chung" là ảnh không nằm trong thư mục con). Bỏ trống là mọi thư mục. */
   thuMuc: z.string().max(60).default(""),
   q: z.string().max(80).default(""),
+  /** "1": chỉ lấy ảnh chưa có mô tả (alt trống). */
+  thieuMoTa: z.enum(["", "1"]).default(""),
   limit: z.coerce.number().int().min(1).max(200).default(MOI_TRANG),
   offset: z.coerce.number().int().min(0).default(0),
 });

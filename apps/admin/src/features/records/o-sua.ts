@@ -26,7 +26,7 @@ export const NUT_DONG =
   "grid h-7 w-7 place-items-center rounded-md text-ink-3 transition hover:bg-soft hover:text-ink disabled:pointer-events-none disabled:opacity-30";
 
 /** Tên cột ngắn trong bảng (nhãn đầy đủ dài quá khi làm đầu cột). */
-const NHAN_COT: Record<string, string> = { dangPhatTrien: "Chưa làm", duongDan: "Đường dẫn", nhan: "Nhãn" };
+const NHAN_COT: Record<string, string> = { dangPhatTrien: "Đang phát triển", duongDan: "Đường dẫn", nhan: "Nhãn" };
 
 export const nhanCua = (khoa: string) => NHAN_KHOA[khoa] ?? khoa;
 export const nhanCot = (khoa: string) => NHAN_COT[khoa] ?? nhanCua(khoa);

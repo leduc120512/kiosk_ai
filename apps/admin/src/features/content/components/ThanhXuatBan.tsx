@@ -1,45 +1,40 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { boNhapNoiDung, xuatBanNoiDung } from "@/features/content/actions";
-import { NUT_CHINH, NUT_PHU } from "@/components/common/ui";
+import { luuHetChuaLuu, useSoChuaLuu } from "@/components/common/chua-luu";
+import { HopXacNhan } from "@/components/common/HopThoai";
+import { CacNutLuu } from "@/components/common/ThanhLuu";
+import { useHanhDong } from "@/components/common/ThongBao";
 
-/** Nút Xuất bản mọi chỗ sửa, Bỏ mọi chỗ sửa (có hỏi lại). */
+/** Thanh lưu của mục Trang. `soSua`: số chỗ ở bản nháp, tính trên mọi trang (xuất bản, bỏ là làm cho tất cả). */
 export function ThanhXuatBan({ soSua }: { soSua: number }) {
-  const [dang, batDau] = useTransition();
   const [hoi, datHoi] = useState(false);
-  const [tb, datTb] = useState<{ loi: boolean; chu: string } | null>(null);
-  const chay = (viec: () => Promise<{ ok: true; thongBao?: string } | { ok: false; loi: string }>) =>
-    batDau(async () => {
-      const kq = await viec();
-      datHoi(false);
-      datTb(kq.ok ? { loi: false, chu: kq.thongBao ?? "Xong." } : { loi: true, chu: kq.loi });
-    });
+  const chuaLuu = useSoChuaLuu();
+  const { dang, chay } = useHanhDong({ loiNoi: true });
+  const luuRoiXuatBan = async () => {
+    if (chuaLuu) {
+      const kq = await luuHetChuaLuu("");
+      if (!kq.ok) return kq;
+    }
+    return xuatBanNoiDung();
+  };
   return (
-    <div className="flex flex-wrap items-center justify-end gap-2">
-      {tb ? (
-        <p role="status" className={`text-sm ${tb.loi ? "text-loi" : "text-ok"}`}>
-          {tb.chu}
-        </p>
-      ) : null}
+    <>
+      <CacNutLuu
+        tt={chuaLuu ? "chua-luu" : soSua ? "nhap" : "da-xuat-ban"}
+        dem={!chuaLuu && soSua ? `${soSua} chỗ sửa` : undefined}
+        dang={dang}
+        bo={soSua ? { lam: () => datHoi(true) } : undefined}
+        luuNhap={{ lam: () => chay(() => luuHetChuaLuu("Đã lưu nháp.")), tat: !chuaLuu }}
+        xuatBan={{ lam: () => chay(luuRoiXuatBan), tat: !soSua && !chuaLuu }}
+      />
       {hoi ? (
-        <>
-          <span className="text-sm text-loi">Bỏ {soSua} chỗ sửa? Web giữ nguyên chữ đang chạy.</span>
-          <button type="button" className={NUT_PHU} disabled={dang} onClick={() => chay(boNhapNoiDung)}>
-            Bỏ thay đổi
-          </button>
-          <button type="button" className={NUT_PHU} onClick={() => datHoi(false)}>
-            Thôi
-          </button>
-        </>
-      ) : soSua ? (
-        <button type="button" className={NUT_PHU} onClick={() => datHoi(true)}>
-          Bỏ {soSua} chỗ sửa
-        </button>
+        <HopXacNhan tieuDe="Bỏ thay đổi?" nut="Bỏ thay đổi" nguy lam={boNhapNoiDung} dong={() => datHoi(false)}>
+          <p>{soSua} chỗ sửa ở tất cả các trang trở về như bản đang chạy trên web. Không lấy lại được.</p>
+          <p>Chỉ muốn bỏ một ô thì bấm mũi tên hoàn tác ở ô đó.</p>
+        </HopXacNhan>
       ) : null}
-      <button type="button" className={NUT_CHINH} disabled={!soSua || dang} onClick={() => chay(xuatBanNoiDung)}>
-        {dang ? "Đang xuất bản..." : `Xuất bản${soSua ? ` (${soSua})` : ""}`}
-      </button>
-    </div>
+    </>
   );
 }
