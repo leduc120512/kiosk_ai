@@ -6,6 +6,7 @@ import { hoanTacChu, luuChu } from "@/features/content/actions";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
 import { coDinhDang, SoiChu } from "@/components/common/SoiChu";
 import { NHAN_VANG } from "@/components/common/ui";
+import { DUOI_TIEU_DE, kiemSeo, type KetQuaSeo } from "@/features/content/kiem-seo";
 
 export interface DuLieuOChu {
   id: string;
@@ -38,6 +39,22 @@ export const nhanDep = (nhan: string) => {
   return nhan.replace(/\s*\([A-Za-z]\w*\)$/, "");
 };
 
+/** Nhãn xanh (đạt) hoặc đỏ (chưa đạt) kèm số ký tự, đổi ngay khi gõ. */
+function NhanSeo({ k }: { k: KetQuaSeo }) {
+  return (
+    <span className="block">
+      <span className={`inline-flex h-6 items-center gap-1 rounded-full px-2.5 text-xs font-semibold tabular-nums ${k.dat ? "bg-ok-nhat text-ok" : "bg-loi-nhat text-loi"}`}>
+        <svg viewBox="0 0 16 16" aria-hidden="true" className="h-3.5 w-3.5 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]">
+          <path d={k.dat ? "m3.5 8.5 3 3 6-7" : "m4 4 8 8m0-8-8 8"} />
+        </svg>
+        {k.so} ký tự
+        <span className="sr-only">{k.dat ? ", đạt" : ", chưa đạt"}</span>
+      </span>
+      {k.nhac ? <span className="mt-1 block text-[0.6875rem] whitespace-normal text-loi">{k.nhac}</span> : null}
+    </span>
+  );
+}
+
 /** Ô nhập trong bảng: không viền như ô bảng tính, rê chuột hiện viền, bấm vào thì nổi lên. */
 const O_BANG =
   "block w-full resize-y rounded-lg border border-transparent bg-transparent px-2.5 py-1.5 text-sm leading-relaxed text-ink transition placeholder:text-ink-3 hover:border-line hover:bg-the focus:border-brand focus:bg-the focus:ring-2 focus:ring-brand/30 focus:outline-none";
@@ -55,6 +72,7 @@ export function DongChu({ o, stt }: { o: DuLieuOChu; stt: number }) {
   const daSua = o.banNhap !== null;
   const dai = gt.length > 55 || gt.includes("\n");
   const nhan = nhanDep(o.nhan);
+  const seo = kiemSeo(o.nhan, o.goc, gt);
 
   const luu = () => {
     if (gt === dangHien || loiChuWeb(o.goc, gt)) return;
@@ -86,6 +104,7 @@ export function DongChu({ o, stt }: { o: DuLieuOChu; stt: number }) {
         <label htmlFor={`o-${o.id}`} className="block text-[0.8125rem] font-medium text-ink-2">
           {nhan}
         </label>
+        {seo?.coDuoi ? <span className="mt-0.5 block text-[0.6875rem] text-ink-3">Đếm cả “{DUOI_TIEU_DE.trim()}” web tự thêm</span> : null}
         {goiY ? <span className="mt-0.5 block text-[0.6875rem] text-ink-3">{goiY}</span> : null}
       </td>
       <td className="px-3 py-1.5">
@@ -105,7 +124,8 @@ export function DongChu({ o, stt }: { o: DuLieuOChu; stt: number }) {
           </p>
         ) : null}
       </td>
-      <td className="py-3 pr-5 pl-2 text-right whitespace-nowrap">
+      <td className="space-y-1.5 py-3 pr-5 pl-2 text-right whitespace-nowrap">
+        {seo ? <NhanSeo k={seo} /> : null}
         {dang ? (
           <span className="text-xs text-ink-3">Đang lưu…</span>
         ) : daSua ? (
