@@ -2,7 +2,7 @@ import { KHOA_DAI, NHAN_KHOA, TEN_KIEU_KHOI } from "./nhan-khoa";
 
 /*
  * Kiểu, class và hàm thuần cho bộ form sửa bản ghi (giải pháp, chính sách, thông tin chung, menu).
- * Bố cục theo form thiết lập của ERP Long Đỗ: nhãn nhỏ đậm vừa trên ô, ô cao 36px, lưới 2 cột;
+ * Bố cục theo form thiết lập của ERP Long Đỗ: nhãn nhỏ đậm vừa trên ô, ô cao 2.25rem, lưới 2 cột;
  * danh sách lặp là bảng sửa tại chỗ (STT, các cột ô nhập, cột thao tác lên/xuống/xoá).
  */
 
@@ -13,7 +13,7 @@ export const laDoiTuong = (x: GiaTri | undefined): x is DoiTuong => !!x && typeo
 export const laNguyenTo = (x: GiaTri | undefined) => typeof x === "string" || typeof x === "number" || typeof x === "boolean";
 export const giongNhau = (a: GiaTri | undefined, b: GiaTri | undefined) => JSON.stringify(a) === JSON.stringify(b);
 
-/** Ô một dòng cao 36px; `sua`: khác bản đang chạy thì viền vàng. */
+/** Ô một dòng cao 2.25rem; `sua`: khác bản đang chạy thì viền vàng. */
 export const oNhap = (sua: boolean) =>
   `h-9 w-full min-w-0 rounded-lg border px-3 text-sm text-ink placeholder:text-ink-3 transition focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none ${sua ? "border-warn-vien bg-warn-nhat" : "border-line bg-the"}`;
 /** Ô nhiều dòng. */

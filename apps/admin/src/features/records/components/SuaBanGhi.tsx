@@ -231,7 +231,7 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nhom, boCuc = "xep", to
                 role="tab"
                 aria-selected={bat}
                 onClick={() => chonTab(t.id)}
-                className={`-mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium whitespace-nowrap transition ${bat ? "border-brand text-brand-chu" : "border-transparent text-ink-2 hover:text-ink"}`}
+                className={`-mb-0.25 inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium whitespace-nowrap transition ${bat ? "border-brand text-brand-chu" : "border-transparent text-ink-2 hover:text-ink"}`}
               >
                 {t.ten}
                 {t.so !== undefined ? (

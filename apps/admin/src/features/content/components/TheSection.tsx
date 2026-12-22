@@ -5,6 +5,7 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import { tenPhan, TEN_MUC } from "@/features/content/ten-phan";
 import { baoVaoO, maDong, theoDoiO } from "@/features/content/kho-sua";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
+import { raRem } from "@/lib/rem";
 import { NHAN_TIM, NUT_CONG_CU_NHO } from "@/components/common/ui";
 import type { ChoXem } from "./KhungXemTruoc";
 import { NhacGoDo } from "./NhacGoDo";
@@ -66,7 +67,7 @@ function useCaoDauTrang(khung: React.RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
     const dau = document.querySelector<HTMLElement>("#noi-dung-chinh > header");
     if (!dau) return;
-    const ro = new ResizeObserver(() => khung.current?.style.setProperty("--cao-dau", `${dau.offsetHeight}px`));
+    const ro = new ResizeObserver(() => khung.current?.style.setProperty("--cao-dau", raRem(dau.offsetHeight)));
     ro.observe(dau);
     return () => ro.disconnect();
   }, [khung]);

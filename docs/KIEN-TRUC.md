@@ -115,6 +115,7 @@ trang quản trị (/quan-tri) ──> backend /website/* ──> MongoDB ──
 Mọi kích thước viết rem (Tailwind mặc định là rem; giá trị lẻ dùng `[2.5rem]`, không dùng px).
 Cỡ chữ gốc (`globals.css`): mobile 16px ở màn 390px, co theo màn; tablet khoảng 13px; máy tính có chuột từ 1024px: 16px ở màn 1920,
 co theo vw, thấp nhất 13px; khung nội dung luôn `85vw`. Đang Ctrl + zoom thì mức 13px chia theo mức zoom (`src/lib/thu-phong.ts`), nên bố cục đứng yên tới 400%.
+Quản trị (`apps/admin`) dùng cùng công thức cho máy tính có chuột, thấp nhất 14px; điện thoại và màn cảm ứng giữ 16px.
 
 ## Tải JS theo nhu cầu
 

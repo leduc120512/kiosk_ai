@@ -21,7 +21,8 @@ function vachTruc(lon: number): number[] {
 }
 
 /**
- * Biểu đồ cột một chuỗi (số theo ngày). Cột tối đa 24px, đầu bo 4px, mép đáy vuông, lưới mảnh;
+ * Biểu đồ cột một chuỗi (số theo ngày). Cột mảnh, đầu bo, mép đáy vuông, lưới mảnh;
+ * hình co theo bề ngang khung, còn chữ trên trục đặt ngoài hình bằng rem nên màn nào cũng đọc được;
  * rê chuột hoặc chạm vào cột hiện số; bảng ẩn cho trình đọc màn hình.
  */
 export function BieuDoCot({ ds, donVi, moTa }: { ds: Cot[]; donVi: string; moTa: string }) {
@@ -31,6 +32,8 @@ export function BieuDoCot({ ds, donVi, moTa }: { ds: Cot[]; donVi: string; moTa:
   const trai = 28;
   const duoi = 22;
   const tren = 8;
+  const NHAN_TRUC = "pointer-events-none absolute text-[0.6875rem] leading-none whitespace-nowrap text-ink-3 tabular-nums";
+  const ngang = (x: number) => `${(x / R) * 100}%`;
   const vach = vachTruc(Math.max(0, ...ds.map((x) => x.n)));
   const tran = vach[vach.length - 1] ?? 1;
   const rongO = (R - trai) / ds.length;
@@ -43,12 +46,7 @@ export function BieuDoCot({ ds, donVi, moTa }: { ds: Cot[]; donVi: string; moTa:
     <figure className="relative">
       <svg viewBox={`0 0 ${R} ${C}`} className="h-auto w-full" role="img" aria-label={moTa} onMouseLeave={() => datChon(null)}>
         {vach.map((v) => (
-          <g key={v}>
-            <line x1={trai} x2={R} y1={y(v)} y2={y(v)} className="stroke-line" strokeWidth={1} />
-            <text x={trai - 6} y={y(v)} dy="0.32em" textAnchor="end" className="fill-ink-3 text-[0.625rem] tabular-nums">
-              {v}
-            </text>
-          </g>
+          <line key={v} x1={trai} x2={R} y1={y(v)} y2={y(v)} className="stroke-line" strokeWidth={1} />
         ))}
         {ds.map((c, i) => {
           const x = trai + i * rongO + (rongO - rongCot) / 2;
@@ -64,21 +62,33 @@ export function BieuDoCot({ ds, donVi, moTa }: { ds: Cot[]; donVi: string; moTa:
                   className={chon === null || chon === i ? "fill-brand" : "fill-brand/35"}
                 />
               ) : null}
-              {(ds.length - 1 - i) % buocNhan === 0 ? (
-                <text x={i === ds.length - 1 ? x + rongCot : x + rongCot / 2} y={C - 6} textAnchor={i === ds.length - 1 ? "end" : "middle"} className="fill-ink-3 text-[0.625rem] tabular-nums">
-                  {c.nhan}
-                </text>
-              ) : null}
               {/* Vùng bắt chuột rộng cả ô, cao cả khung: dễ trỏ hơn cột mảnh. */}
               <rect x={trai + i * rongO} y={tren} width={rongO} height={caoVe} fill="transparent" onMouseEnter={() => datChon(i)} onClick={() => datChon(i)} />
             </g>
           );
         })}
       </svg>
+      <div aria-hidden="true">
+        {vach.map((v) => (
+          <span key={v} className={`${NHAN_TRUC} -translate-y-1/2`} style={{ right: ngang(R - trai + 6), top: `${(y(v) / C) * 100}%` }}>
+            {v}
+          </span>
+        ))}
+        {ds.map((c, i) => {
+          if ((ds.length - 1 - i) % buocNhan !== 0) return null;
+          const giua = trai + i * rongO + rongO / 2;
+          const cuoi = i === ds.length - 1;
+          return (
+            <span key={c.khoa} className={`${NHAN_TRUC} bottom-0 ${cuoi ? "" : "-translate-x-1/2"}`} style={cuoi ? { right: 0 } : { left: ngang(giua) }}>
+              {c.nhan}
+            </span>
+          );
+        })}
+      </div>
       {dang ? (
         <div
           className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 rounded-lg border border-line bg-the px-2.5 py-1.5 text-xs whitespace-nowrap shadow-the-noi"
-          style={{ left: `${((trai + (chon ?? 0) * rongO + rongO / 2) / R) * 100}%` }}
+          style={{ left: ngang(trai + (chon ?? 0) * rongO + rongO / 2) }}
         >
           <p className="text-ink-3">Ngày {dang.nhan}</p>
           <p className="font-semibold text-ink tabular-nums">

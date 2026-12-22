@@ -30,8 +30,8 @@ const DAI_NHAT = 700;
 
 const CSS = `
 [${DAU_O}]{cursor:pointer}
-[${DAU_O}]:hover{outline:1px dashed var(--color-brand);outline-offset:3px}
-[${DAU_SUA}],[${DAU_SUA}]:hover{outline:2px solid var(--color-brand);outline-offset:4px;border-radius:.25rem}
+[${DAU_O}]:hover{outline:.0625rem dashed var(--color-brand);outline-offset:.1875rem}
+[${DAU_SUA}],[${DAU_SUA}]:hover{outline:.125rem solid var(--color-brand);outline-offset:.25rem;border-radius:.25rem}
 `;
 
 const gon = (s: string) => s.replace(/\s+/g, " ").trim();

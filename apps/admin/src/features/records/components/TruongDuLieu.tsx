@@ -46,7 +46,7 @@ export function CongTac({ bat, doi, nhan, sua = false }: { bat: boolean; doi: (b
       onClick={() => doi(!bat)}
       className={`relative h-5 w-9 shrink-0 rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none ${bat ? "bg-brand" : "bg-ink-3/40"} ${sua ? "ring-2 ring-warn-vien" : ""}`}
     >
-      <span className={`absolute top-0.5 left-0.5 h-4 w-4 rounded-full bg-the shadow transition-transform ${bat ? "translate-x-4" : ""}`} />
+      <span className={`absolute top-0.5 left-0.5 h-4 w-4 rounded-full bg-the shadow-sm transition-transform ${bat ? "translate-x-4" : ""}`} />
     </button>
   );
 }
@@ -148,7 +148,7 @@ export function TruongDuLieu({ khoa, v, goc, doi, tenCot }: Props) {
         <XemTrenWeb v={v} />
         {canhBao ? (
           <p role="alert" className="mt-1.5 flex gap-1.5 rounded-lg bg-warn-nhat px-3 py-2 text-xs text-warn">
-            <BieuTuong ten="warn" className="mt-px h-3.5 w-3.5 shrink-0" />
+            <BieuTuong ten="warn" className="mt-0.25 h-3.5 w-3.5 shrink-0" />
             {canhBao}
           </p>
         ) : null}

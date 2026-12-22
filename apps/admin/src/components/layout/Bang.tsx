@@ -121,7 +121,7 @@ export function TabDem({ ds, dangChon, nhan }: { ds: MucTab[]; dangChon: string;
             key={t.khoa || "tat-ca"}
             href={t.href}
             aria-current={bat ? "page" : undefined}
-            className={`-mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium whitespace-nowrap transition ${bat ? "border-brand text-brand-chu [scroll-initial-target:nearest]" : "border-transparent text-ink-2 hover:text-ink"}`}
+            className={`-mb-0.25 inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium whitespace-nowrap transition ${bat ? "border-brand text-brand-chu [scroll-initial-target:nearest]" : "border-transparent text-ink-2 hover:text-ink"}`}
           >
             {t.ten}
             {t.so !== undefined ? (

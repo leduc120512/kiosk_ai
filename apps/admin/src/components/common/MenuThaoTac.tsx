@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { BieuTuong, type TenBieuTuong } from "@/components/layout/bieu-tuong";
+import { coRem, raRem } from "@/lib/rem";
 
 export interface MucThaoTac {
   ten: string;
@@ -16,8 +17,9 @@ export interface MucThaoTac {
   nguy?: boolean;
 }
 
-const KHE = 6;
-const LE = 8;
+/** Khe giữa nút và danh sách, lề tối thiểu tới mép màn (rem). */
+const KHE = 0.375;
+const LE = 0.5;
 
 /**
  * Nút ba chấm cuối dòng bảng, bấm ra danh sách việc làm được với dòng đó.
@@ -34,10 +36,12 @@ export function MenuThaoTac({ nhan, muc }: { nhan: string; muc: MucThaoTac[] }) 
     const n = nut.current?.getBoundingClientRect();
     const h = hop.current;
     if (!n || !h) return;
+    const khe = KHE * coRem();
+    const le = LE * coRem();
     const cao = h.offsetHeight;
-    const duoi = n.bottom + KHE + cao + LE <= window.innerHeight;
-    h.style.top = `${duoi ? n.bottom + KHE : Math.max(LE, n.top - KHE - cao)}px`;
-    h.style.left = `${Math.max(LE, Math.min(n.right - h.offsetWidth, window.innerWidth - h.offsetWidth - LE))}px`;
+    const duoi = n.bottom + khe + cao + le <= window.innerHeight;
+    h.style.top = raRem(duoi ? n.bottom + khe : Math.max(le, n.top - khe - cao));
+    h.style.left = raRem(Math.max(le, Math.min(n.right - h.offsetWidth, window.innerWidth - h.offsetWidth - le)));
   };
 
   // Cuộn, đổi cỡ màn thì đóng, không để danh sách trôi khỏi nút.

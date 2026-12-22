@@ -40,7 +40,7 @@ export default async function TrangGiaiPhap() {
                   </td>
                   <td className={`${TD} ${COT_PHU} whitespace-nowrap text-ink-2 tabular-nums`}>Bản {bg.phienBan}</td>
                   <td className={`${TD} ${COT_PHU} whitespace-nowrap`}>{bg.banNhap ? <span className={NHAN_VANG}>Chưa xuất bản</span> : <span className={NHAN_XANH}>Đã xuất bản</span>}</td>
-                  <td className={`${TD} w-px`}>
+                  <td className={`${TD} w-0.25`}>
                     <div className="relative z-10 flex justify-end">
                       <NutThuTu slug={bg._id} dau={i === 0} cuoi={i === ds.length - 1} ten={g.ten} />
                     </div>

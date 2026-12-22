@@ -26,8 +26,8 @@ export default async function TrangNhatKy({ searchParams }: { searchParams: Prom
           <Bang cot={["Thời gian", "Người làm", "Việc"]} anMobile={[0, 1]} trong={!log.length ? "Chưa có hoạt động." : undefined}>
             {log.map((l, i) => (
               <tr key={i} className={DONG}>
-                <td className={`${TD} ${COT_PHU} w-px whitespace-nowrap text-ink-2 tabular-nums`}>{ngayGio(l.luc)}</td>
-                <td className={`${TD} ${COT_PHU} w-px whitespace-nowrap`}>
+                <td className={`${TD} ${COT_PHU} w-0.25 whitespace-nowrap text-ink-2 tabular-nums`}>{ngayGio(l.luc)}</td>
+                <td className={`${TD} ${COT_PHU} w-0.25 whitespace-nowrap`}>
                   <span className="flex items-center gap-2.5">
                     <AnhChu ten={tenNguoiLam(l.ai)} nho />
                     <span className="font-medium text-ink">{tenNguoiLam(l.ai)}</span>
