@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
   // Gói dùng chung viết bằng TS thuần, Next tự biên dịch.
   transpilePackages: ["@kiosk-ai/shared"],
   poweredByHeader: false,
+  // Trang 404 cho đường dẫn lạ: src/app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   images: {
     // Dự án chỉ dùng webp: ảnh gốc đã là .webp, next/image cũng trả webp.
     formats: ["image/webp"],

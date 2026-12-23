@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { conChoChot } from "@kiosk-ai/shared/utils";
+import { conChoChot, layLienHe } from "@kiosk-ai/shared/utils";
 import { mucCoNoiDung } from "@/features/policies/bo-trong";
+import { dienLienHe } from "@/features/policies/dien-lien-he";
 import { DauChinhSach } from "@/features/policies/DauChinhSach";
 import { idMuc } from "@/features/policies/id-muc";
 import { KhoiBaiLienQuan } from "@/features/policies/KhoiBaiLienQuan";
@@ -40,8 +41,9 @@ export async function generateMetadata({ params }: ThamSoTrang): Promise<Metadat
 export default async function TrangChinhSach({ params }: ThamSoTrang) {
   await napChung();
   const { chinhSach } = await params;
-  const [t, dsBai] = await Promise.all([duLieu.layChinhSach(chinhSach), duLieu.layDanhSachBaiViet()]);
-  if (!t) notFound();
+  const [goc, dsBai] = await Promise.all([duLieu.layChinhSach(chinhSach), duLieu.layDanhSachBaiViet()]);
+  if (!goc) notFound();
+  const t = dienLienHe(goc, layLienHe());
   const bai = t.baiLienQuan.flatMap((slug) => dsBai.find((b) => b.slug === slug) ?? []);
   const dsMuc = mucCoNoiDung(t.muc);
   return (

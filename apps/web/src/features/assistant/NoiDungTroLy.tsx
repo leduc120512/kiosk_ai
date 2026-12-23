@@ -178,7 +178,7 @@ export function NoiDungTroLy({ hien }: { hien: boolean }) {
         </button>
       </form>
 
-      {/* Các kênh liên hệ của cụm nút nổi: gọi, Zalo, Messenger, đặt lịch. Kênh chưa có số thì mở popup liên hệ. */}
+      {/* Các kênh liên hệ của cụm nút nổi: gọi, Zalo, Messenger, đặt lịch. Kênh chưa có số thì không hiện. */}
       <div className="flex flex-none items-center justify-between gap-2 border-t border-line bg-white px-3.5 py-2">
         <span className="text-xs text-mute">{CHU.kenhKhac}</span>
         <ul className="flex gap-1.5">

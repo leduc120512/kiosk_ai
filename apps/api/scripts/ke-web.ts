@@ -329,7 +329,7 @@ const CHUNG: [string, string, string, string[]][] = [
   ["tro-ly", "Khung trợ lý AI", "Lời chào, câu gợi ý, form để lại số trong khung chat (chữ trả lời ở mục riêng bên dưới)", ["features/assistant/KhungTroLy.tsx", "features/assistant/NoiDungTroLy.tsx", "features/assistant/FormSoDienThoai.tsx", "features/assistant/hang-so.ts"]],
   ["video", "Hộp phát video", "", ["features/video/HopVideo.tsx", "features/video/KhungPhat.tsx", "features/video/NutVideo.tsx", "features/video/OPhat.tsx", "features/video/VideoTuPhat.tsx"]],
   ["chu-chung", "Chữ dùng chung", "Đường dẫn, phân trang, hộp thoại, thông báo", ["components/ui/DuongDan.tsx", "components/ui/PhanTrang.tsx", "components/ui/HopThoai.tsx", "components/ui/DaiBuoc.tsx", "components/ui/ThongBao.tsx", "app/(site)/layout.tsx", "features/policies/NutChep.tsx", "features/policies/NutIn.tsx"]],
-  ["loi", "Trang lỗi", "Trang không tìm thấy (404) và trang lỗi", ["app/not-found.tsx", "app/error.tsx"]],
+  ["loi", "Trang lỗi", "Trang không tìm thấy (404) và trang lỗi", ["app/(site)/not-found.tsx", "app/global-not-found.tsx", "components/layout/NoiDung404.tsx", "app/error.tsx"]],
 ];
 
 function keChu(): number {

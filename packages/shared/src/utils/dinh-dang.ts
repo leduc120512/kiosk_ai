@@ -20,3 +20,12 @@ export const anSoDienThoai = (so: string): string => {
   else if (s.startsWith("84") && s.length >= 11) s = `0${s.slice(2)}`;
   return s.length >= 6 ? `${s.slice(0, 2)}xx xxx ${s.slice(-3)}` : s;
 };
+
+/** Cắt chữ cho vừa `toiDa` ký tự, cắt ở ranh giới từ và thêm dấu ba chấm. Đủ ngắn thì giữ nguyên. */
+export const catTheoTu = (v: string, toiDa: number): string => {
+  const s = v.replace(/\s+/g, " ").trim();
+  if (s.length <= toiDa) return s;
+  const doan = s.slice(0, toiDa);
+  const cat = doan.lastIndexOf(" ");
+  return `${doan.slice(0, cat > 0 ? cat : toiDa - 1).replace(/[\s,.;:]+$/, "")}…`;
+};

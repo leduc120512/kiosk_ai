@@ -22,9 +22,9 @@ export interface ThongTinLienHe {
   hotline: string;
   email: string;
   diaChi: string;
-  /** Số Zalo (chỉ chữ số). Để trống: nút Zalo nổi mở popup liên hệ thay vì mở Zalo. */
+  /** Số Zalo (chỉ chữ số). Để trống: web ẩn kênh Zalo. */
   zalo: string;
-  /** Tên trang Facebook (m.me/<ten>). Để trống: nút Messenger nổi mở popup liên hệ. */
+  /** Tên trang Facebook (m.me/<ten>). Để trống: web ẩn kênh Messenger. */
   messenger: string;
   /** Từng dòng giờ làm việc, hiện ở footer. */
   gioLamViec: string[];

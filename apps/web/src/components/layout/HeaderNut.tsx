@@ -13,7 +13,7 @@ export const taiTruoc = (tai: () => Promise<unknown>) => ({ onPointerEnter: () =
  * Nút ở header. Ẩn hiện theo màn bằng span bọc ngoài, vì NutBam luôn có `inline-flex`
  * và class `hidden` đặt thẳng trên nút không thắng được nó.
  * Đã đăng nhập thì nút Đăng nhập đổi thành nút Quản trị kèm nút tài khoản.
- * Dưới 1168px: đăng nhập nằm trong MenuMobile; dưới 640px nút tư vấn cũng ở trong đó.
+ * Dưới 1216px: đăng nhập nằm trong MenuMobile; dưới 640px nút tư vấn cũng ở trong đó.
  */
 export function HeaderNut() {
   const batDangNhap = useGiaoDienStore((s) => s.batDangNhap);
@@ -21,7 +21,7 @@ export function HeaderNut() {
   useDocPhien();
   return (
     <>
-      <span className="hidden min-[73rem]:contents">
+      <span className="hidden min-[76rem]:contents">
         {quanTri ? (
           <>
             <a href="/quan-tri" className={lopNut("vien", "min-h-9.5 whitespace-nowrap")}>

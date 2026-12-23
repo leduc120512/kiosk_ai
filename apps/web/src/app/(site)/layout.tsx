@@ -1,13 +1,6 @@
 import { laySite } from "@kiosk-ai/shared/utils";
-import { CacHopTaiSau } from "@/components/layout/CacHopTaiSau";
-import { CtaNoi } from "@/components/layout/CtaNoi";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { CuonMuot } from "@/components/motion/CuonMuot";
-import { HienKhiCuon } from "@/components/motion/HienKhiCuon";
+import { KhungSite } from "@/components/layout/KhungSite";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { ThongBao } from "@/components/ui/ThongBao";
-import { chu } from "@/lib/chu";
 import { napChung } from "@/lib/du-lieu-chung";
 import { urlGoc } from "@/lib/seo";
 
@@ -19,21 +12,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   await napChung();
   return (
     <>
-      <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-90 focus:rounded-lg focus:bg-white focus:p-3">
-        {chu("Bỏ qua menu")}
-      </a>
-      <Header />
-      {/* Chừa chỗ cho header cố định (--cao-header trong globals.css). */}
-      <main id="noi-dung" className="pt-(--cao-header)">
-        {children}
-      </main>
-      <Footer />
-      <ThongBao />
-      {/* Hộp đăng nhập, popup liên hệ: chỉ tải khi có người mở. */}
-      <CacHopTaiSau />
-      <CtaNoi />
-      <CuonMuot />
-      <HienKhiCuon />
+      <KhungSite>{children}</KhungSite>
       <JsonLd
         duLieu={{
           "@context": "https://schema.org",

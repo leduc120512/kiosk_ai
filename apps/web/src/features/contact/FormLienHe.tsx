@@ -1,12 +1,14 @@
 "use client";
 
-import { useId, useState, type FocusEvent, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { LoiApi } from "@kiosk-ai/shared/services";
 import type { KetQuaGuiTuVan } from "@kiosk-ai/shared/types";
 import { LIEN_HE_TOI_DA } from "@kiosk-ai/shared/utils";
 import { LOP_O_NHAP } from "@/components/ui/lop-o-nhap";
 import { NutBam } from "@/components/ui/NutBam";
 import { OBay } from "@/components/ui/OBay";
+import { ODongY, OForm } from "@/components/ui/OForm";
+import { useKiemForm } from "@/hooks/useKiemForm";
 import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";
 import { guiDuLieu } from "@/lib/gui-du-lieu";
@@ -31,43 +33,22 @@ const LOP_NHAN = "grid min-w-0 gap-1.25 text-[0.7rem] font-medium text-txt sm:ga
  * Gửi về backend (/website/cong/lien-he) kèm trang đang xem, ô đồng ý, ô bẫy chống bot. Nguồn tĩnh thì báo thật là chưa gửi.
  */
 export function FormLienHe({ trongHop = false }: { trongHop?: boolean }) {
-  const [loi, setLoi] = useState("");
-  /** Câu báo ngay dưới ô số điện thoại. */
-  const [loiSo, setLoiSo] = useState("");
-  const idLoiSo = useId();
+  const { loi, suKien, kiem } = useKiemForm(async () => (await import("@kiosk-ai/shared/schema")).kiemYeuCauTuVan);
+  /** Câu báo khi gửi không được (mạng, máy chủ). Lỗi từng ô nằm ở `loi`. */
+  const [loiGui, setLoiGui] = useState("");
   const [dangGui, setDangGui] = useState(false);
   const [ketQua, setKetQua] = useState<KetQuaGuiTuVan | null>(null);
-
-  /** Rời ô số điện thoại là kiểm ngay, đúng luật backend dùng. Ô còn trống thì chưa nhắc, bấm gửi mới báo. */
-  async function kiemSo(e: FocusEvent<HTMLInputElement>) {
-    const o = e.currentTarget;
-    if (!o.value.trim()) return setLoiSo("");
-    // Đợi khách nhả chuột: câu báo hiện ngay sẽ đẩy ô bên dưới đi, cú bấm vào ô đồng ý, nút gửi bị trượt.
-    const [{ yeuCauTuVanSchema }] = await Promise.all([import("@kiosk-ai/shared/schema"), new Promise((r) => window.setTimeout(r, 250))]);
-    setLoiSo(o.value.trim() ? (yeuCauTuVanSchema.shape.soDienThoai.safeParse(o.value).error?.issues[0]?.message ?? "") : "");
-  }
 
   async function gui(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const kem = kemForm(form, trongHop ? "popup-lien-he" : "form-lien-he");
-    const o = Object.fromEntries(new FormData(form));
-    setLoi("");
-    setLoiSo("");
+    setLoiGui("");
     setDangGui(true);
     try {
-      // Bộ kiểm (zod) chỉ tải lúc bấm gửi, không nằm trong JS tải đầu của trang.
-      const { kiemTraYeuCauTuVan } = await import("@kiosk-ai/shared/schema");
-      const kt = kiemTraYeuCauTuVan({ ...o, dongY: kem.dongY });
-      if (!kt.hopLe) {
-        if (kt.truong === "soDienThoai") setLoiSo(kt.loi);
-        else setLoi(kem.dongY || kt.truong !== "dongY" ? kt.loi : chu("Bạn cần đồng ý để chúng tôi liên hệ lại."));
-        if (kt.truong) form.querySelector<HTMLElement>(`[name="${kt.truong}"]`)?.focus();
-        return;
-      }
-      setKetQua(await guiDuLieu.guiYeuCauTuVan(kt.duLieu, kem));
+      const duLieu = await kiem(form);
+      if (duLieu) setKetQua(await guiDuLieu.guiYeuCauTuVan(duLieu, kemForm(form, trongHop ? "popup-lien-he" : "form-lien-he")));
     } catch (err: unknown) {
-      setLoi(err instanceof LoiApi && err.trangThai < 500 ? err.message : chu("Chưa gửi được, bạn thử lại sau ít phút."));
+      setLoiGui(err instanceof LoiApi && err.trangThai < 500 ? err.message : chu("Chưa gửi được, bạn thử lại sau ít phút."));
     } finally {
       setDangGui(false);
     }
@@ -91,6 +72,7 @@ export function FormLienHe({ trongHop = false }: { trongHop?: boolean }) {
       // Khối liên hệ trên mobile trỏ tới đây. Popup dùng chung form nên không đặt id, tránh trùng.
       id={trongHop ? undefined : "form-lien-he"}
       onSubmit={gui}
+      {...suKien}
       noValidate
       className={cn("grid gap-3 bg-white sm:gap-4", !trongHop && "bong-the rounded-[0.48125rem] border border-line p-4.5 sm:rounded-2xl sm:p-8 sm:shadow-xl")}
     >
@@ -100,61 +82,39 @@ export function FormLienHe({ trongHop = false }: { trongHop?: boolean }) {
       </div>
       {/* Web: họ tên và số điện thoại chung hàng. Mobile: số điện thoại và công ty chung hàng. */}
       <div className="grid grid-cols-2 gap-3 sm:gap-y-4">
-        <label className={cn(LOP_NHAN, "col-span-2 content-start sm:col-span-1")}>
-          {chu("Họ và tên")}
-          <input name="hoTen" required maxLength={LIEN_HE_TOI_DA.hoTen} autoComplete="name" placeholder={chu("Nguyễn Văn A")} className={LOP_O} />
-        </label>
-        <label className={cn(LOP_NHAN, "content-start")}>
-          {chu("Số điện thoại")}
-          <input
-            name="soDienThoai"
-            required
-            maxLength={LIEN_HE_TOI_DA.soDienThoai}
-            inputMode="tel"
-            autoComplete="tel"
-            placeholder={chu("09xx xxx xxx")}
-            aria-invalid={loiSo ? true : undefined}
-            aria-describedby={loiSo ? idLoiSo : undefined}
-            onBlur={kiemSo}
-            onChange={() => setLoiSo("")}
-            className={cn(LOP_O, "aria-invalid:border-loi")}
-          />
-          {loiSo ? (
-            <span id={idLoiSo} role="alert" className="text-[0.7rem] font-normal text-loi sm:text-sm">
-              {loiSo}
-            </span>
-          ) : null}
-        </label>
-        <label className={cn(LOP_NHAN, "content-start sm:col-span-2")}>
-          {chu("Công ty, cơ quan")}
-          <input name="congTy" maxLength={LIEN_HE_TOI_DA.congTy} autoComplete="organization" placeholder={chu("Tên đơn vị")} className={LOP_O} />
-        </label>
+        <OForm ten="hoTen" nhan={chu("Họ và tên")} batBuoc loi={loi.hoTen} className={cn(LOP_NHAN, "col-span-2 content-start sm:col-span-1")}>
+          {(o) => <input {...o} maxLength={LIEN_HE_TOI_DA.hoTen} autoComplete="name" placeholder={chu("Nguyễn Văn A")} className={LOP_O} />}
+        </OForm>
+        <OForm ten="soDienThoai" nhan={chu("Số điện thoại")} batBuoc loi={loi.soDienThoai} className={cn(LOP_NHAN, "content-start")}>
+          {(o) => <input {...o} maxLength={LIEN_HE_TOI_DA.soDienThoai} inputMode="tel" autoComplete="tel" placeholder={chu("09xx xxx xxx")} className={LOP_O} />}
+        </OForm>
+        <OForm ten="congTy" nhan={chu("Công ty, cơ quan")} loi={loi.congTy} className={cn(LOP_NHAN, "content-start sm:col-span-2")}>
+          {(o) => <input {...o} maxLength={LIEN_HE_TOI_DA.congTy} autoComplete="organization" placeholder={chu("Tên đơn vị")} className={LOP_O} />}
+        </OForm>
       </div>
       <ChonNhuCau />
-      <label className={LOP_NHAN}>
-        {chu("Nhu cầu của bạn")}
-        <textarea
-          name="moTa"
-          maxLength={LIEN_HE_TOI_DA.moTa}
-          rows={2}
-          placeholder={chu("Ví dụ: muốn có trợ lý AI trả lời khách trên website công ty")}
-          className={cn(LOP_O, "py-2.5 sm:min-h-24")}
-        />
-      </label>
-      {loi ? (
-        <p className="text-[0.7rem] text-loi sm:text-sm" aria-live="polite">
-          {loi}
+      <OForm ten="moTa" nhan={chu("Nhu cầu của bạn")} loi={loi.moTa} className={LOP_NHAN}>
+        {(o) => (
+          <textarea
+            {...o}
+            maxLength={LIEN_HE_TOI_DA.moTa}
+            rows={2}
+            placeholder={chu("Ví dụ: muốn có trợ lý AI trả lời khách trên website công ty")}
+            className={cn(LOP_O, "py-2.5 sm:min-h-24")}
+          />
+        )}
+      </OForm>
+      <ODongY loi={loi.dongY} className="text-[0.6875rem] sm:text-sm">
+        {chu("Tôi đồng ý để Kiosk AI dùng thông tin này để liên hệ tư vấn.")}{" "}
+        <a href="/bao-ve-du-lieu-ca-nhan" target="_blank" rel="noopener" className="text-brand underline-offset-2 hover:underline">
+          {chu("Xem chính sách")}
+        </a>
+      </ODongY>
+      {loiGui ? (
+        <p role="alert" className="text-[0.7rem] text-loi sm:text-sm">
+          {loiGui}
         </p>
       ) : null}
-      <label className="flex cursor-pointer items-start gap-2 text-[0.6875rem] text-txt sm:text-sm">
-        <input name="dongY" type="checkbox" required className="mt-0.5 size-4 flex-none accent-brand" />
-        <span>
-          {chu("Tôi đồng ý để Kiosk AI dùng thông tin này để liên hệ tư vấn.")}{" "}
-          <a href="/bao-ve-du-lieu-ca-nhan" target="_blank" rel="noopener" className="text-brand underline-offset-2 hover:underline">
-            {chu("Xem chính sách")}
-          </a>
-        </span>
-      </label>
       <OBay />
       <NutBam type="submit" disabled={dangGui} className="min-h-10.5 w-full text-[0.8rem] sm:min-h-12 sm:text-base">
         {dangGui ? chu("Đang gửi...") : chu("Gửi yêu cầu tư vấn")}

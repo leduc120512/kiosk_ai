@@ -21,7 +21,7 @@
 | `manifest.webmanifest` | `src/app/manifest.ts` |
 | JSON-LD Organization | `src/app/(site)/layout.tsx` |
 | JSON-LD FAQPage, Article | `KhoiCauHoi.tsx`, `tin-tuc/[slug]/page.tsx` |
-| Trang 404 `noindex` | `src/app/not-found.tsx` |
+| Trang 404 `noindex` | `src/app/global-not-found.tsx` (đường dẫn lạ), `src/app/(site)/not-found.tsx` (bài, vị trí không còn); cùng nội dung `NoiDung404` |
 | Trang chính sách còn số liệu tạm `[[...]]`: `noindex`, không vào sitemap; bỏ hết ngoặc là tự vào lại | `src/app/(site)/[chinhSach]/page.tsx`, `src/app/sitemap.ts` |
 | Link "Bỏ qua menu" | `src/app/(site)/layout.tsx` |
 

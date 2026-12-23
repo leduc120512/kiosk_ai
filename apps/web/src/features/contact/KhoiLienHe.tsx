@@ -1,4 +1,4 @@
-import { coSoGoi, laEmail, laySite } from "@kiosk-ai/shared/utils";
+import { layLienHe } from "@kiosk-ai/shared/utils";
 import { chu, chuNoi } from "@/lib/chu";
 import { FormLienHe } from "./FormLienHe";
 
@@ -19,23 +19,23 @@ function Net({ khoa, className }: { khoa: keyof typeof NET; className: string })
 
 /**
  * Khối liên hệ: web là danh sách thông tin cạnh form; mobile là 3 nút gọi, email, chỉ đường rồi tới form.
- * Chưa có số, email thật (laySite().lienHe) thì nút gọi, email trượt xuống form ngay dưới; dòng thông tin (biểu tượng, nhãn) thì ẩn.
+ * Kênh chưa có số, email thật thì ẩn, cả nút lẫn dòng thông tin.
  */
 export function KhoiLienHe() {
-  const { lienHe } = laySite();
-  const soHotline = lienHe.hotline.replace(/\D/g, "");
-  const nut = [
-    { khoa: "hotline", nhan: chu("Gọi hotline"), href: soHotline ? `tel:${soHotline}` : "#form-lien-he" },
-    { khoa: "email", nhan: chu("Gửi email"), href: laEmail(lienHe.email) ? `mailto:${lienHe.email}` : "#form-lien-he" },
-    ...(lienHe.diaChi ? [{ khoa: "diaChi", nhan: chu("Chỉ đường"), href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lienHe.diaChi)}` } as const] : []),
-  ] as const;
+  const lienHe = layLienHe();
   const ds = (
     [
-      { khoa: "hotline", nhan: chu("Hotline"), giaTri: lienHe.hotline, co: coSoGoi(lienHe.hotline) },
-      { khoa: "email", nhan: chu("Email"), giaTri: lienHe.email, co: laEmail(lienHe.email) },
-      { khoa: "diaChi", nhan: chu("Văn phòng"), giaTri: lienHe.diaChi, co: lienHe.diaChi !== "" },
+      { khoa: "hotline", nut: chu("Gọi hotline"), href: `tel:${lienHe.hotline.replace(/[^\d+]/g, "")}`, nhan: chu("Hotline"), giaTri: lienHe.hotline },
+      { khoa: "email", nut: chu("Gửi email"), href: `mailto:${lienHe.email}`, nhan: chu("Email"), giaTri: lienHe.email },
+      {
+        khoa: "diaChi",
+        nut: chu("Chỉ đường"),
+        href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lienHe.diaChi)}`,
+        nhan: chu("Văn phòng"),
+        giaTri: lienHe.diaChi,
+      },
     ] as const
-  ).filter((m) => m.co);
+  ).filter((m) => m.giaTri);
 
   return (
     <section id="lien-he" className="xen-ke relative py-10 sm:py-20">
@@ -44,7 +44,7 @@ export function KhoiLienHe() {
           <h2 className="text-2xl leading-tight sm:text-3xl">{chuNoi("Liên hệ để được tư\u00a0vấn giải pháp AI")}</h2>
           <p className="text-[0.9375rem] text-txt sm:hidden">{chu("Chuyên viên gọi lại trong ngày làm việc. Tư vấn hoàn toàn miễn phí.")}</p>
           <ul className="mt-2 grid auto-cols-fr grid-flow-col gap-2 sm:hidden">
-            {nut.map((n) => (
+            {ds.map((n) => (
               <li key={n.khoa}>
                 <a
                   href={n.href}
@@ -54,7 +54,7 @@ export function KhoiLienHe() {
                   <span className="grid size-10 place-items-center rounded-xl bg-brand-nhat">
                     <Net khoa={n.khoa} className="size-5" />
                   </span>
-                  {n.nhan}
+                  {n.nut}
                 </a>
               </li>
             ))}

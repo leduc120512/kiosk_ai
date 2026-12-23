@@ -1,6 +1,6 @@
 import type { NguonYeuCau } from "@kiosk-ai/shared/types";
-import { chuanHoaTrang, chuTim, dauHieuRac, homNayVn, laEmail, laSoDienThoai, SDT_TOI_DA_24H } from "@kiosk-ai/shared/utils";
-import { kiemTraYeuCauTuVan } from "@kiosk-ai/shared/schema";
+import { chuanHoaTrang, chuTim, dauHieuRac, homNayVn, laEmail, SDT_TOI_DA_24H } from "@kiosk-ai/shared/utils";
+import { kiemHoSoUngTuyen, kiemTraYeuCauTuVan } from "@kiosk-ai/shared/schema";
 import { bang } from "../website-chung/bang.js";
 import { sinhMa } from "../website-chung/bo-dem-ma.js";
 import { ghiChan } from "../website-chung/chong-spam.js";
@@ -82,27 +82,19 @@ export interface HoSoGui {
 }
 
 /**
- * Nhận hồ sơ ứng tuyển (đã qua giới hạn lượt và kiểm bot ở route). Kiểm lại mọi ô như form web (kiemTraHoSoUngTuyen),
+ * Nhận hồ sơ ứng tuyển (đã qua giới hạn lượt và kiểm bot ở route). Kiểm lại mọi ô bằng đúng schema form web dùng (kiemHoSoUngTuyen),
  * vị trí phải đang tuyển, CV kiểm theo nội dung tệp. Lưu CV vào kho riêng (modules/website-chung/kho-cv), hồ sơ vào web_ho_so.
  */
 export async function nhanHoSo({ o, cv }: HoSoGui): Promise<{ maHoSo: string }> {
-  const hoTen = (o.hoTen ?? "").trim().slice(0, 120);
-  const soDienThoai = (o.soDienThoai ?? "").replace(/[\s.]/g, "");
-  const email = (o.email ?? "").trim().toLowerCase();
-  const lienKet = (o.lienKet ?? "").trim().slice(0, 300);
-  const gioiThieu = (o.gioiThieu ?? "").trim().slice(0, 2000);
-  if (!hoTen) throw badRequest("Bạn nhập họ và tên giúp.");
-  if (!laSoDienThoai(soDienThoai)) throw badRequest("Số điện thoại chưa đúng, ví dụ 0912 345 678.");
-  if (!laEmail(email) || email.length > 200) throw badRequest("Email chưa đúng.");
-  if (lienKet && !/^https?:\/\/\S+$/i.test(lienKet)) throw badRequest("Link hồ sơ cần bắt đầu bằng https://");
-  if (!cv && !lienKet) throw badRequest("Bạn gửi kèm CV hoặc một link hồ sơ giúp.");
-  if (o.dongY !== "true") throw badRequest("Bạn cần đồng ý để chúng tôi lưu hồ sơ.");
+  const { loi, duLieu: h } = kiemHoSoUngTuyen({ ...o, cv: cv ? { name: cv.ten, size: cv.du.length } : undefined, dongY: o.dongY === "true" });
+  if (!h) throw badRequest(Object.values(loi)[0] ?? "Dữ liệu không hợp lệ.");
+  const { hoTen, soDienThoai, lienKet, gioiThieu, viTri: idViTri } = h;
+  const email = h.email.toLowerCase();
 
   const duoi = cv ? duoiCv(cv.ten, cv.du) : null;
   if (cv && !duoi) throw new AppError(400, "TEP_KHONG_HOP_LE", "CV nhận tệp PDF hoặc Word (tệp phải đúng định dạng, không đổi đuôi).");
 
   const b = bang();
-  const idViTri = (o.viTri ?? "").trim().slice(0, 80);
   let tenViTri = "Hồ sơ chung";
   if (idViTri) {
     const v = await b.viTri.findOne({ _id: idViTri }, { projection: { trangThai: 1, "giaTri.ten": 1, "giaTri.hanNop": 1 } });

@@ -13,6 +13,7 @@ export const CAU_HINH_SITE: CauHinhSite = {
     { nhan: "Trang chủ", duongDan: "/" },
     { nhan: "Giới thiệu", duongDan: "/ve-chung-toi" },
     { nhan: "Giải pháp dịch vụ", duongDan: "/giai-phap" },
+    { nhan: "Bảng giá", duongDan: "/#goi" },
     { nhan: "Tin tức", duongDan: "/tin-tuc" },
     { nhan: "Tuyển dụng", duongDan: "/tuyen-dung" },
   ],

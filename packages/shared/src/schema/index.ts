@@ -7,4 +7,5 @@ export * from "./bai-viet";
 export * from "./thong-tin-chung";
 export * from "./vi-tri";
 export * from "./lien-he";
+export * from "./ung-tuyen";
 export * from "./mat-khau";

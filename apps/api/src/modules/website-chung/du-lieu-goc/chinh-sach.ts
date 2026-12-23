@@ -1,10 +1,11 @@
 import type { ChinhSach } from "@kiosk-ai/shared/types";
 import { CAU_HINH_SITE } from "@kiosk-ai/shared/data";
+import { coGiaTri } from "@kiosk-ai/shared/utils";
 
 const { lienHe } = CAU_HINH_SITE;
 
 /** Thông tin công ty lấy từ CAU_HINH_SITE.lienHe: điền ở site.ts là 7 trang tự đổi. Chưa điền thì hiện chỗ chờ chốt. */
-const hoacCho = (giaTri: string, tam = "Điền sau") => (giaTri && giaTri !== "Điền sau" ? giaTri : `[[${tam}]]`);
+const hoacCho = (giaTri: string, tam = "Điền sau") => (coGiaTri(giaTri) ? giaTri : `[[${tam}]]`);
 
 const HOTLINE = hoacCho(lienHe.hotline);
 const EMAIL = hoacCho(lienHe.email);

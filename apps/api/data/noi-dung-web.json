@@ -59,74 +59,68 @@
       },
       {
        "nhan": "Nhãn",
-       "chu": "Bảng giá",
-       "dong": 18,
-       "tep": "components/layout/MenuMobile.tsx"
-      },
-      {
-       "nhan": "Nhãn",
        "chu": "Gọi",
-       "dong": 26,
+       "dong": 22,
        "tep": "components/layout/MenuMobile.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Email",
-       "dong": 31,
+       "dong": 27,
        "tep": "components/layout/MenuMobile.tsx"
       },
       {
        "nhan": "Đọc cho người khiếm thị",
        "chu": "Đóng menu",
-       "dong": 97,
+       "dong": 94,
        "tep": "components/layout/MenuMobile.tsx"
       },
       {
        "nhan": "Đọc cho người khiếm thị",
        "chu": "Mở menu",
-       "dong": 97,
+       "dong": 94,
        "tep": "components/layout/MenuMobile.tsx"
       },
       {
        "nhan": "Đọc cho người khiếm thị",
        "chu": "Menu chính",
-       "dong": 109,
+       "dong": 106,
        "tep": "components/layout/MenuMobile.tsx"
       },
       {
        "nhan": "Đọc cho người khiếm thị",
        "chu": "Thu gọn danh mục {…}",
-       "dong": 151,
+       "dong": 148,
        "tep": "components/layout/MenuMobile.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Mở danh mục {…}",
-       "dong": 151,
+       "dong": 148,
        "tep": "components/layout/MenuMobile.tsx"
       },
       {
        "nhan": "Chữ trên link",
        "chu": "Vào trang quản trị",
-       "dong": 188,
+       "dong": 185,
        "tep": "components/layout/MenuMobile.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Đăng xuất",
-       "dong": 191,
+       "dong": 188,
        "tep": "components/layout/MenuMobile.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Đăng nhập",
-       "dong": 196,
+       "dong": 193,
        "tep": "components/layout/MenuMobile.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Nhận tư vấn miễn phí",
-       "dong": 202,
+       "dong": 199,
        "tep": "components/layout/MenuMobile.tsx"
       },
       {
@@ -257,98 +251,92 @@
      "truong": [
       {
        "nhan": "Nhãn",
-       "chu": "Bảng giá",
-       "dong": 12,
-       "tep": "components/layout/Footer.tsx"
-      },
-      {
-       "nhan": "Nhãn",
        "chu": "Liên hệ tư vấn",
-       "dong": 13,
+       "dong": 12,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Sẵn sàng đưa AI vào công việc của bạn?",
-       "dong": 88,
+       "dong": 86,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Chuyên viên gọi lại trong ngày làm việc, tư vấn miễn phí.",
-       "dong": 89,
+       "dong": 87,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Nhận tư vấn miễn phí",
-       "dong": 92,
+       "dong": 90,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Đọc cho người khiếm thị",
        "chu": "Công ty",
-       "dong": 129,
+       "dong": 127,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Tiêu đề",
        "chu": "Kiosk AI",
-       "dong": 130,
+       "dong": 128,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Đọc cho người khiếm thị",
        "chu": "Chính sách và điều khoản",
-       "dong": 142,
+       "dong": 140,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Tiêu đề",
        "chu": "Thông tin liên hệ",
-       "dong": 157,
+       "dong": 155,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Chữ trên link",
        "chu": "(Chỉ đường)",
-       "dong": 173,
+       "dong": 171,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Chữ",
        "chu": "Hotline tư vấn: {…}",
-       "dong": 184,
+       "dong": 182,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Chữ",
        "chu": "Email: {…}",
-       "dong": 195,
+       "dong": 193,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Giờ làm việc",
-       "dong": 206,
+       "dong": 204,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Ngoài giờ, bạn để lại thông tin, chúng tôi gọi lại sớm nhất.",
-       "dong": 212,
+       "dong": 210,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Chữ",
        "chu": "© {…} {…}. Bảo lưu mọi quyền.",
-       "dong": 223,
+       "dong": 221,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Chữ",
        "chu": "Dữ liệu khách hàng lưu trữ tại Việt Nam.",
-       "dong": 224,
+       "dong": 222,
        "tep": "components/layout/Footer.tsx"
       },
       {
@@ -360,31 +348,25 @@
       {
        "nhan": "Nhãn",
        "chu": "Đặt lịch tư vấn",
-       "dong": 63,
+       "dong": 74,
        "tep": "components/layout/kenh-lien-he.tsx"
       },
       {
-       "nhan": "Chữ trên trang",
+       "nhan": "Nhãn",
        "chu": "Gọi {…}",
-       "dong": 65,
-       "tep": "components/layout/kenh-lien-he.tsx"
-      },
-      {
-       "nhan": "Chữ trên trang",
-       "chu": "Gọi tư vấn",
-       "dong": 65,
+       "dong": 78,
        "tep": "components/layout/kenh-lien-he.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Chat Zalo",
-       "dong": 73,
+       "dong": 87,
        "tep": "components/layout/kenh-lien-he.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Chat Messenger",
-       "dong": 80,
+       "dong": 95,
        "tep": "components/layout/kenh-lien-he.tsx"
       }
      ]
@@ -400,25 +382,25 @@
       {
        "nhan": "Đọc cho người khiếm thị",
        "chu": "Liên hệ nhanh",
-       "dong": 129,
+       "dong": 118,
        "tep": "components/layout/CtaNoi.tsx"
       },
       {
-       "nhan": "Đọc cho người khiếm thị",
-       "chu": "Đóng liên hệ nhanh",
-       "dong": 263,
+       "nhan": "Chữ trên trang",
+       "chu": "Đóng",
+       "dong": 270,
        "tep": "components/layout/CtaNoi.tsx"
       },
       {
-       "nhan": "Đọc cho người khiếm thị",
-       "chu": "Mở liên hệ nhanh",
-       "dong": 263,
+       "nhan": "Chữ trên trang",
+       "chu": "Liên hệ",
+       "dong": 270,
        "tep": "components/layout/CtaNoi.tsx"
       },
       {
        "nhan": "Đọc cho người khiếm thị",
        "chu": "Lên đầu trang",
-       "dong": 312,
+       "dong": 279,
        "tep": "components/layout/CtaNoi.tsx"
       }
      ]
@@ -453,122 +435,116 @@
       },
       {
        "nhan": "Chữ trên trang",
-       "chu": "Bạn cần đồng ý để chúng tôi liên hệ lại.",
-       "dong": 64,
-       "tep": "features/contact/FormLienHe.tsx"
-      },
-      {
-       "nhan": "Chữ trên trang",
        "chu": "Chưa gửi được, bạn thử lại sau ít phút.",
-       "dong": 70,
+       "dong": 51,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Đã nhận yêu cầu tư vấn",
-       "dong": 79,
+       "dong": 60,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Chuyên viên sẽ gọi lại cho bạn trong ngày làm việc.",
-       "dong": 80,
+       "dong": 61,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Mã yêu cầu: {…}",
-       "dong": 81,
+       "dong": 62,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Gửi yêu cầu khác",
-       "dong": 83,
+       "dong": 64,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Tiêu đề thẻ (H3)",
        "chu": "Nhận tư vấn miễn phí",
-       "dong": 98,
+       "dong": 80,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
-       "nhan": "Nhãn ô nhập",
+       "nhan": "Nhãn",
        "chu": "Họ và tên",
-       "dong": 104,
+       "dong": 85,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "Nguyễn Văn A",
-       "dong": 105,
+       "dong": 86,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
-       "nhan": "Nhãn ô nhập",
+       "nhan": "Nhãn",
        "chu": "Số điện thoại",
-       "dong": 108,
+       "dong": 88,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "09xx xxx xxx",
-       "dong": 115,
+       "dong": 89,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
-       "nhan": "Nhãn ô nhập",
+       "nhan": "Nhãn",
        "chu": "Công ty, cơ quan",
-       "dong": 129,
+       "dong": 91,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "Tên đơn vị",
-       "dong": 130,
+       "dong": 92,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
-       "nhan": "Nhãn ô nhập",
+       "nhan": "Nhãn",
        "chu": "Nhu cầu của bạn",
-       "dong": 135,
+       "dong": 96,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "Ví dụ: muốn có trợ lý AI trả lời khách trên website công ty",
-       "dong": 140,
+       "dong": 102,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
-       "nhan": "Chữ",
+       "nhan": "Chữ trên trang",
        "chu": "Tôi đồng ý để Kiosk AI dùng thông tin này để liên hệ tư vấn.",
-       "dong": 152,
+       "dong": 108,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ trên link",
        "chu": "Xem chính sách",
-       "dong": 154,
+       "dong": 110,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Đang gửi...",
-       "dong": 160,
+       "dong": 120,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Gửi yêu cầu tư vấn",
-       "dong": 160,
+       "dong": 120,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Thông tin chỉ dùng để liên hệ tư vấn.",
-       "dong": 162,
+       "dong": 122,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
@@ -890,12 +866,6 @@
        "tep": "components/ui/DaiBuoc.tsx"
       },
       {
-       "nhan": "Chữ trên link",
-       "chu": "Bỏ qua menu",
-       "dong": 23,
-       "tep": "app/(site)/layout.tsx"
-      },
-      {
        "nhan": "Chữ trên trang",
        "chu": "Đã chép số tài khoản.",
        "dong": 13,
@@ -926,27 +896,77 @@
      "ten": "Trang lỗi",
      "mo": "Trang không tìm thấy (404) và trang lỗi",
      "tep": [
-      "app/not-found.tsx",
+      "app/(site)/not-found.tsx",
+      "app/global-not-found.tsx",
+      "components/layout/NoiDung404.tsx",
       "app/error.tsx"
      ],
      "truong": [
       {
        "nhan": "Chữ hiện khi rê chuột",
        "chu": "Không tìm thấy trang",
+       "dong": 10,
+       "tep": "app/global-not-found.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Giải pháp",
+       "dong": 8,
+       "tep": "components/layout/NoiDung404.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Tin tức",
        "dong": 9,
-       "tep": "app/not-found.tsx"
+       "tep": "components/layout/NoiDung404.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Tuyển dụng",
+       "dong": 10,
+       "tep": "components/layout/NoiDung404.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Liên hệ",
+       "dong": 11,
+       "tep": "components/layout/NoiDung404.tsx"
+      },
+      {
+       "nhan": "Tiêu đề trang (H1)",
+       "chu": "Không tìm thấy trang",
+       "dong": 19,
+       "tep": "components/layout/NoiDung404.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Trang bạn tìm không có hoặc đã được chuyển đi.",
        "dong": 20,
-       "tep": "app/not-found.tsx"
+       "tep": "components/layout/NoiDung404.tsx"
       },
       {
-       "nhan": "Chữ trên link",
-       "chu": "Về trang chủ",
-       "dong": 21,
-       "tep": "app/not-found.tsx"
+       "nhan": "Chữ",
+       "chu": "Từ khoá",
+       "dong": 23,
+       "tep": "components/layout/NoiDung404.tsx"
+      },
+      {
+       "nhan": "Chữ gợi ý trong ô nhập",
+       "chu": "Bạn muốn tìm gì?",
+       "dong": 30,
+       "tep": "components/layout/NoiDung404.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Tìm",
+       "dong": 36,
+       "tep": "components/layout/NoiDung404.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Trang gợi ý",
+       "dong": 39,
+       "tep": "components/layout/NoiDung404.tsx"
       },
       {
        "nhan": "Tiêu đề trang (H1)",
@@ -3183,39 +3203,39 @@
      ],
      "truong": [
       {
-       "nhan": "Nhãn",
+       "nhan": "Chữ trên nút",
        "chu": "Gọi hotline",
        "dong": 28,
        "tep": "features/contact/KhoiLienHe.tsx"
       },
       {
        "nhan": "Nhãn",
+       "chu": "Hotline",
+       "dong": 28,
+       "tep": "features/contact/KhoiLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
        "chu": "Gửi email",
        "dong": 29,
        "tep": "features/contact/KhoiLienHe.tsx"
       },
       {
        "nhan": "Nhãn",
-       "chu": "Chỉ đường",
-       "dong": 30,
-       "tep": "features/contact/KhoiLienHe.tsx"
-      },
-      {
-       "nhan": "Nhãn",
-       "chu": "Hotline",
-       "dong": 34,
-       "tep": "features/contact/KhoiLienHe.tsx"
-      },
-      {
-       "nhan": "Nhãn",
        "chu": "Email",
-       "dong": 35,
+       "dong": 29,
+       "tep": "features/contact/KhoiLienHe.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Chỉ đường",
+       "dong": 32,
        "tep": "features/contact/KhoiLienHe.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Văn phòng",
-       "dong": 36,
+       "dong": 34,
        "tep": "features/contact/KhoiLienHe.tsx"
       },
       {
@@ -3238,122 +3258,116 @@
       },
       {
        "nhan": "Chữ trên trang",
-       "chu": "Bạn cần đồng ý để chúng tôi liên hệ lại.",
-       "dong": 64,
-       "tep": "features/contact/FormLienHe.tsx"
-      },
-      {
-       "nhan": "Chữ trên trang",
        "chu": "Chưa gửi được, bạn thử lại sau ít phút.",
-       "dong": 70,
+       "dong": 51,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Đã nhận yêu cầu tư vấn",
-       "dong": 79,
+       "dong": 60,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Chuyên viên sẽ gọi lại cho bạn trong ngày làm việc.",
-       "dong": 80,
+       "dong": 61,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Mã yêu cầu: {…}",
-       "dong": 81,
+       "dong": 62,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Gửi yêu cầu khác",
-       "dong": 83,
+       "dong": 64,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Tiêu đề thẻ (H3)",
        "chu": "Nhận tư vấn miễn phí",
-       "dong": 98,
+       "dong": 80,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
-       "nhan": "Nhãn ô nhập",
+       "nhan": "Nhãn",
        "chu": "Họ và tên",
-       "dong": 104,
+       "dong": 85,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "Nguyễn Văn A",
-       "dong": 105,
+       "dong": 86,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
-       "nhan": "Nhãn ô nhập",
+       "nhan": "Nhãn",
        "chu": "Số điện thoại",
-       "dong": 108,
+       "dong": 88,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "09xx xxx xxx",
-       "dong": 115,
+       "dong": 89,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
-       "nhan": "Nhãn ô nhập",
+       "nhan": "Nhãn",
        "chu": "Công ty, cơ quan",
-       "dong": 129,
+       "dong": 91,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "Tên đơn vị",
-       "dong": 130,
+       "dong": 92,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
-       "nhan": "Nhãn ô nhập",
+       "nhan": "Nhãn",
        "chu": "Nhu cầu của bạn",
-       "dong": 135,
+       "dong": 96,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "Ví dụ: muốn có trợ lý AI trả lời khách trên website công ty",
-       "dong": 140,
+       "dong": 102,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
-       "nhan": "Chữ",
+       "nhan": "Chữ trên trang",
        "chu": "Tôi đồng ý để Kiosk AI dùng thông tin này để liên hệ tư vấn.",
-       "dong": 152,
+       "dong": 108,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ trên link",
        "chu": "Xem chính sách",
-       "dong": 154,
+       "dong": 110,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Đang gửi...",
-       "dong": 160,
+       "dong": 120,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Gửi yêu cầu tư vấn",
-       "dong": 160,
+       "dong": 120,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Thông tin chỉ dùng để liên hệ tư vấn.",
-       "dong": 162,
+       "dong": 122,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
@@ -6023,127 +6037,127 @@
       {
        "nhan": "Chữ trên trang",
        "chu": "Chưa gửi được, bạn thử lại sau ít phút.",
-       "dong": 57,
+       "dong": 51,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
        "nhan": "Tiêu đề section (H2)",
        "chu": "Đã nhận hồ sơ",
-       "dong": 67,
+       "dong": 61,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Cảm ơn bạn. Chúng tôi sẽ phản hồi trong 5 ngày làm việc.",
-       "dong": 69,
+       "dong": 63,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Đóng",
-       "dong": 71,
+       "dong": 65,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
        "nhan": "Tiêu đề section (H2)",
        "chu": "Ứng tuyển",
-       "dong": 81,
+       "dong": 75,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Điền thông tin, chúng tôi phản hồi trong 5 ngày làm việc.",
-       "dong": 83,
+       "dong": 77,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Vị trí ứng tuyển",
-       "dong": 87,
+       "dong": 81,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Ứng tuyển chung, chưa chọn vị trí",
-       "dong": 88,
+       "dong": 82,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
-       "nhan": "Nhãn ô nhập",
+       "nhan": "Nhãn",
        "chu": "Họ và tên",
-       "dong": 94,
+       "dong": 87,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "Nguyễn Văn A",
-       "dong": 95,
+       "dong": 88,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
-       "nhan": "Nhãn ô nhập",
+       "nhan": "Nhãn",
        "chu": "Số điện thoại",
-       "dong": 98,
+       "dong": 90,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "ban@email.com",
-       "dong": 104,
+       "dong": 95,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
-       "nhan": "Nhãn ô nhập",
+       "nhan": "Nhãn",
        "chu": "CV của bạn",
-       "dong": 107,
+       "dong": 97,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
        "nhan": "Chữ",
        "chu": "Chọn tệp PDF hoặc Word, tối đa 5 MB",
-       "dong": 117,
+       "dong": 115,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
-       "nhan": "Nhãn ô nhập",
+       "nhan": "Nhãn",
        "chu": "Hoặc link hồ sơ",
-       "dong": 121,
+       "dong": 119,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "GitHub, LinkedIn, trang cá nhân",
-       "dong": 122,
+       "dong": 120,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
-       "nhan": "Nhãn ô nhập",
+       "nhan": "Nhãn",
        "chu": "Giới thiệu ngắn",
-       "dong": 125,
+       "dong": 122,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "Bạn đã làm gì, muốn làm gì ở Kiosk AI",
-       "dong": 126,
+       "dong": 124,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
        "nhan": "Chữ trên trang",
        "chu": "Tôi đồng ý để Kiosk AI lưu hồ sơ này để liên hệ tuyển dụng.",
-       "dong": 130,
+       "dong": 128,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Đang gửi...",
-       "dong": 139,
+       "dong": 137,
        "tep": "features/careers/FormUngTuyen.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Gửi hồ sơ",
-       "dong": 139,
+       "dong": 137,
        "tep": "features/careers/FormUngTuyen.tsx"
       }
      ],
@@ -6335,51 +6349,51 @@
      ],
      "truong": [
       {
-       "nhan": "Mô tả",
+       "nhan": "Chữ trên trang",
        "chu": "Kiosk AI tuyển {…} tại {…}, kinh nghiệm: {…}. {…}.",
-       "dong": 41,
+       "dong": 44,
        "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
       },
       {
        "nhan": "Tên",
        "chu": "Mô tả công việc",
-       "dong": 63,
+       "dong": 68,
        "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
       },
       {
        "nhan": "Tên",
        "chu": "Yêu cầu",
-       "dong": 64,
+       "dong": 69,
        "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
       },
       {
        "nhan": "Tên",
        "chu": "Điểm cộng",
-       "dong": 65,
+       "dong": 70,
        "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
       },
       {
        "nhan": "Tên",
        "chu": "Quyền lợi",
-       "dong": 66,
+       "dong": 71,
        "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
       },
       {
        "nhan": "Mô tả ảnh (alt)",
        "chu": "Văn phòng mở với cửa kính lớn, vài người đang làm việc tại bàn",
-       "dong": 74,
+       "dong": 79,
        "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Tuyển dụng",
-       "dong": 77,
+       "dong": 82,
        "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
       },
       {
        "nhan": "Mô tả",
        "chu": "Ngành {…}, làm việc tại {…}. Nhận hồ sơ đến hết ngày {…}.",
-       "dong": 83,
+       "dong": 88,
        "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
       }
      ]
@@ -6396,7 +6410,7 @@
       {
        "nhan": "Mô tả",
        "chu": "Ngành {…}, làm việc tại {…}. Nhận hồ sơ đến hết ngày {…}.",
-       "dong": 83,
+       "dong": 88,
        "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
       },
       {
@@ -6466,7 +6480,7 @@
       {
        "nhan": "Đọc cho người khiếm thị",
        "chu": "Thông tin chung",
-       "dong": 98,
+       "dong": 103,
        "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
       }
      ]
@@ -6482,7 +6496,7 @@
       {
        "nhan": "Chữ trên trang",
        "chu": "Ứng tuyển ngay",
-       "dong": 103,
+       "dong": 108,
        "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
       },
       {
@@ -6516,25 +6530,25 @@
       {
        "nhan": "Tiêu đề section (H2)",
        "chu": "Cách ứng tuyển",
-       "dong": 123,
+       "dong": 128,
        "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Bấm Ứng tuyển ngay, điền thông tin và đính kèm CV trước ngày {…}. Chúng tôi phản hồi trong 5 ngày làm việc.",
-       "dong": 125,
+       "dong": 130,
        "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
       },
       {
        "nhan": "Tiêu đề section (H2)",
        "chu": "Vị trí khác",
-       "dong": 139,
+       "dong": 144,
        "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Xem tất cả",
-       "dong": 141,
+       "dong": 146,
        "tep": "app/(site)/tuyen-dung/[slug]/page.tsx"
       }
      ],
@@ -6891,43 +6905,43 @@
       {
        "nhan": "Chữ",
        "chu": "Tài khoản công ty",
-       "dong": 18,
+       "dong": 20,
        "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Số tài khoản",
-       "dong": 22,
+       "dong": 24,
        "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Chép số tài khoản",
-       "dong": 27,
+       "dong": 29,
        "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Chủ tài khoản",
-       "dong": 34,
+       "dong": 36,
        "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Ngân hàng",
-       "dong": 42,
+       "dong": 44,
        "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
       },
       {
        "nhan": "Tiêu đề thẻ (H3)",
        "chu": "Nội dung chuyển khoản",
-       "dong": 52,
+       "dong": 55,
        "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Ghi theo thứ tự này để chúng tôi nhận ra khoản tiền ngay.",
-       "dong": 53,
+       "dong": 56,
        "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
       },
       {

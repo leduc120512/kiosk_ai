@@ -2,6 +2,7 @@ import { chuTroLy } from "../data/tro-ly";
 import type { CauHinhSite, DuLieuTrangChu, GiaiPhap, HanhDongTroLy, TraLoiTroLy } from "../types";
 import { laySite } from "../utils/chu-chay";
 import { dienMau as dien } from "../utils/dinh-dang";
+import { locLienHe } from "../utils/lien-he";
 import { boDau } from "../utils/tim-chu";
 import type { NguonDuLieu } from "./nguon-du-lieu";
 
@@ -27,10 +28,6 @@ const chuanHoa = (v: string) => ` ${boDau(v).replace(/[^a-z0-9]+/g, " ").trim()}
 /** Viết thường chữ cái đầu, để ghép một câu của dữ liệu vào giữa câu khác. Từ viết tắt (AI, ERP) thì giữ nguyên. */
 const thuongDau = (v: string) => (/^\p{Lu}{2}/u.test(v) ? v : v.charAt(0).toLocaleLowerCase("vi") + v.slice(1));
 
-/** Chỉ hiện số, email thật; cấu hình còn ghi chữ tạm (vd "Điền sau") thì bỏ qua. */
-const coSo = (v: string) => /\d/.test(v);
-const coEmail = (v: string) => v.includes("@");
-
 /** Câu trả lời khi không khớp mục nào (chữ đang dùng, gọi lúc trả lời). */
 export function traLoiChuaHieu(): TraLoiTroLy {
   const { traLoi: MAU, goiY: GOI_Y } = chuTroLy();
@@ -46,7 +43,8 @@ function taoKienThuc(dsGiaiPhap: GiaiPhap[], trangChu: DuLieuTrangChu, site: Cau
   const LIEN_HE: HanhDongTroLy = { kieu: "lien-he", nhan: MAU.deLaiSo };
   const ds: MucKienThuc[] = [];
   const cauHoi = (id: string) => trangChu.cauHoi.find((c) => c.id === id);
-  const { lienHe } = site;
+  // Kênh chưa có số, email thật thì rỗng: không nhắc tới.
+  const lienHe = locLienHe(site.lienHe);
   const thoiGian = cauHoi("q5");
   const goi = trangChu.goiDichVu;
 
@@ -61,9 +59,9 @@ function taoKienThuc(dsGiaiPhap: GiaiPhap[], trangChu: DuLieuTrangChu, site: Cau
     traLoi: {
       doan: MAU.lienHe.doan,
       danhSach: [
-        ...(lienHe.diaChi.trim() ? [dien(MAU.lienHe.vanPhong, { diaChi: lienHe.diaChi })] : []),
-        ...(coSo(lienHe.hotline) ? [dien(MAU.lienHe.hotline, { hotline: lienHe.hotline })] : []),
-        ...(coEmail(lienHe.email) ? [dien(MAU.lienHe.email, { email: lienHe.email })] : []),
+        ...(lienHe.diaChi ? [dien(MAU.lienHe.vanPhong, { diaChi: lienHe.diaChi })] : []),
+        ...(lienHe.hotline ? [dien(MAU.lienHe.hotline, { hotline: lienHe.hotline })] : []),
+        ...(lienHe.email ? [dien(MAU.lienHe.email, { email: lienHe.email })] : []),
         ...lienHe.gioLamViec.map((g) => dien(MAU.lienHe.gioLam, { gio: thuongDau(g) })),
       ],
       ket: MAU.lienHe.ket,

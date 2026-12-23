@@ -1,7 +1,7 @@
 // Tìm chữ tiếng Việt còn viết thẳng trong code web (chưa bọc chu()/chuNoi(), nên quản trị không sửa được).
 // Chạy: node apps/web/scripts/kiem-chu.mjs [tệp hoặc thư mục ...]   (bỏ trống: cả apps/web/src)
 // Mỗi dòng in ra: tệp:dòng  chữ. Không còn dòng nào là xong. Xem docs/CHU-WEB.md.
-// Kiểm thêm: page, layout, not-found, manifest phải await napChung() (cuối tệp). Còn lỗi thì thoát mã 1.
+// Kiểm thêm: page, layout, not-found, global-not-found, manifest phải await napChung() (cuối tệp). Còn lỗi thì thoát mã 1.
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -69,11 +69,11 @@ for (const f of tep) {
 console.error(`${dem} chữ chưa bọc chu()/chuNoi()`);
 
 /*
- * Kiểm thứ hai: mọi page, layout, not-found, manifest chạy ở máy chủ phải `await napChung()` trong hàm mặc định và trong
+ * Kiểm thứ hai: mọi page, layout, not-found, global-not-found, manifest chạy ở máy chủ phải `await napChung()` trong hàm mặc định và trong
  * generateMetadata trước khi dựng. chu() đọc kho chữ đã sửa do napChung() nạp; quên nạp thì trang hiện chữ gốc mà không báo lỗi.
  * `export const metadata = {...}` có chu() cũng sai: chạy lúc import, trước khi nạp.
  */
-const TEP_TUYEN = new Set(["page.tsx", "layout.tsx", "not-found.tsx", "template.tsx", "default.tsx", "manifest.ts"]);
+const TEP_TUYEN = new Set(["page.tsx", "layout.tsx", "not-found.tsx", "global-not-found.tsx", "template.tsx", "default.tsx", "manifest.ts"]);
 
 /** Thân hàm có gọi napChung() nằm trong một `await` (kể cả `await Promise.all([..., napChung()])`), không tính hàm lồng bên trong. */
 function coNap(than) {

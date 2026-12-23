@@ -52,7 +52,7 @@ function DaiDemo({ ds, kichBan, onDoi, ref }: DaiDemoProps) {
 /**
  * Demo trợ lý ở hero kèm dải chọn ngành ngay phía trên khung, để vừa bấm vừa thấy demo đổi.
  * Dải ngành là một thanh "viên thuốc": chữ không xuống dòng, ngành đang chọn nền tối.
- * Mobile: vuốt ngang cả dải ngành lẫn khung demo (DaiDemo). Web: một hàng giữa trang (thiếu chỗ thì xuống hàng, vẫn căn giữa).
+ * Mobile: vuốt ngang cả dải ngành lẫn khung demo (DaiDemo). Web: một hàng giữa trang; thiếu chỗ thì xuống hàng, `text-balance` chia đều các hàng nên không còn một nút trơ ở hàng dưới.
  * Bấm ngành thì cuộn mượt tới để thấy cả dải lẫn demo. Mobile: khung demo thấp (DemoTroLyGon), đang thấy trọn thì không cuộn.
  */
 export function DemoNganh({ ds }: { ds: NganhNghe[] }) {
@@ -98,7 +98,7 @@ export function DemoNganh({ ds }: { ds: NganhNghe[] }) {
         ref={dai}
         role="tablist"
         aria-label={chu("Chọn ngành để xem trợ lý trong phần mềm của ngành đó")}
-        className="dai-vuot relative -mx-4 snap-none gap-1.5 px-4 pb-0 sm:mx-auto sm:flex-wrap sm:justify-center sm:overflow-visible sm:rounded-full sm:border sm:border-line sm:bg-white sm:p-1.5 sm:shadow-sm"
+        className="dai-vuot relative -mx-4 snap-none gap-1.5 px-4 pb-0 sm:mx-auto sm:block sm:overflow-visible sm:rounded-[1.75rem] sm:text-center sm:text-balance sm:border sm:border-line sm:bg-white sm:p-1.5 sm:shadow-sm"
       >
         {coDemo.map((n) => {
           const dangChon = n.id === chon;
@@ -112,7 +112,7 @@ export function DemoNganh({ ds }: { ds: NganhNghe[] }) {
               aria-controls="demo-nganh"
               onClick={() => chonNganh(n.id)}
               className={cn(
-                "flex flex-none items-center gap-2 rounded-full border py-1.5 pr-4 pl-1.5 text-sm font-medium whitespace-nowrap transition duration-300 sm:border-transparent",
+                "flex flex-none items-center gap-2 rounded-full sm:m-0.75 sm:inline-flex sm:align-top border py-1.5 pr-4 pl-1.5 text-sm font-medium whitespace-nowrap transition duration-300 sm:border-transparent",
                 n.id === NGANH_MAC_DINH && "order-first sm:order-none",
                 dangChon
                   ? "border-ink bg-ink text-white shadow-md shadow-ink/20"

@@ -1,11 +1,19 @@
-import type { HoSoUngTuyen } from "../types";
-
 const MAU_SDT = /^(\+?84|0)\d{8,10}$/;
 const MAU_EMAIL = /^\S+@\S+\.\S+$/;
 
 export const laSoDienThoai = (v: string): boolean => MAU_SDT.test(v.replace(/\s/g, ""));
-/** Hotline đã điền số thật; còn trống hoặc ghi chữ tạm (vd "Điền sau") thì không hiện ra web. */
-export const coSoGoi = (v: string): boolean => /\d/.test(v);
+/** Chữ tạm hay để ở ô chưa có số liệu, so sau khi bỏ khoảng trắng, ngoặc [[ ]] và viết thường. */
+const CHU_TAM = new Set(["", "điền sau", "todo", "...", "…"]);
+/** Ô đã có giá trị thật: không rỗng, không phải chữ tạm ("Điền sau", "TODO", "..."). */
+export const coGiaTri = (v: unknown): v is string =>
+  typeof v === "string" &&
+  !CHU_TAM.has(
+    v
+      .normalize("NFC")
+      .replace(/^\s*\[\[|\]\]\s*$/g, "")
+      .trim()
+      .toLowerCase(),
+  );
 export const laEmail = (v: string): boolean => MAU_EMAIL.test(v.trim());
 
 /** Số điện thoại nằm lẫn trong câu chữ (vd khách gõ thẳng vào khung chat), cho phép cách bằng dấu cách, chấm, gạch. */
@@ -35,26 +43,3 @@ export function loiTepCv(tep: { name: string; size: number }): string | null {
   return null;
 }
 
-/** Kiểm form ứng tuyển. Cần CV hoặc một link hồ sơ. */
-export function kiemTraHoSoUngTuyen(dauVao: Record<string, unknown>): KetQuaKiemTra<HoSoUngTuyen> {
-  const chu = (khoa: string) => {
-    const v = dauVao[khoa];
-    return typeof v === "string" ? v.trim() : "";
-  };
-  const hoTen = chu("hoTen");
-  const soDienThoai = chu("soDienThoai").replace(/[\s.]/g, "");
-  const email = chu("email");
-  const lienKet = chu("lienKet");
-  // Ô chọn tệp để trống vẫn gửi lên một File rỗng.
-  const cv = dauVao.cv instanceof File && dauVao.cv.size > 0 ? dauVao.cv : undefined;
-  if (!hoTen) return { hopLe: false, truong: "hoTen", loi: "Bạn nhập họ và tên giúp." };
-  if (!laSoDienThoai(soDienThoai)) return { hopLe: false, truong: "soDienThoai", loi: "Số điện thoại chưa đúng, ví dụ 0912 345 678." };
-  if (!laEmail(email)) return { hopLe: false, truong: "email", loi: "Email chưa đúng." };
-  if (cv) {
-    const loi = loiTepCv(cv);
-    if (loi) return { hopLe: false, truong: "cv", loi };
-  }
-  if (!cv && !lienKet) return { hopLe: false, truong: "lienKet", loi: "Bạn gửi kèm CV hoặc một link hồ sơ giúp." };
-  if (!dauVao.dongY) return { hopLe: false, truong: "dongY", loi: "Bạn cần đồng ý để chúng tôi lưu hồ sơ." };
-  return { hopLe: true, duLieu: { viTri: chu("viTri"), hoTen, soDienThoai, email, cv, lienKet, gioiThieu: chu("gioiThieu") } };
-}

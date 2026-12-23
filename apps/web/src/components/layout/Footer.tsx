@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import type { MangXaHoi, MucMenu } from "@kiosk-ai/shared/types";
-import { coSoGoi, laEmail, laySite } from "@kiosk-ai/shared/utils";
+import { layLienHe, laySite } from "@kiosk-ai/shared/utils";
 import { NutLienKet } from "@/components/ui/NutBam";
 import { chu, chuNoi } from "@/lib/chu";
 import { LienKetFooter } from "./LienKetFooter";
@@ -9,7 +9,6 @@ import { LienKetFooter } from "./LienKetFooter";
 /** Nhóm "Công ty" ở chân trang. Hàm, gọi lúc dựng (menu và chữ sửa được ở quản trị). */
 const layCongTy = (): MucMenu[] => [
   ...laySite().menuChinh,
-  { nhan: chu("Bảng giá"), duongDan: "/#goi" },
   { nhan: chu("Liên hệ tư vấn"), duongDan: "/#lien-he" },
 ];
 
@@ -65,12 +64,11 @@ const lopLink = "inline-block py-1.5 text-sm text-white/65 sm:py-1 sm:text-[0.93
  */
 export function Footer() {
   const site = laySite();
-  const { lienHe, chinhSach } = site;
+  const { chinhSach } = site;
+  const lienHe = layLienHe();
   const banDo = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lienHe.diaChi)}`;
-  const coHotline = coSoGoi(lienHe.hotline);
-  const coEmail = laEmail(lienHe.email);
   const coGio = lienHe.gioLamViec.length > 0;
-  const coLienHe = Boolean(lienHe.diaChi) || coHotline || coEmail || coGio;
+  const coLienHe = Boolean(lienHe.diaChi || lienHe.hotline || lienHe.email) || coGio;
   const mxh = (Object.keys(NET_MXH) as (keyof MangXaHoi)[]).filter((k) => lienHe.mangXaHoi[k]);
 
   return (
@@ -175,7 +173,7 @@ export function Footer() {
                       </span>
                     </p>
                   ) : null}
-                  {coHotline ? (
+                  {lienHe.hotline ? (
                     <p className="flex gap-3">
                       <BieuTuongDong>
                         <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
@@ -185,7 +183,7 @@ export function Footer() {
                       </span>
                     </p>
                   ) : null}
-                  {coEmail ? (
+                  {lienHe.email ? (
                     <p className="flex gap-3">
                       <BieuTuongDong>
                         <rect x="3" y="5" width="18" height="14" rx="2" />

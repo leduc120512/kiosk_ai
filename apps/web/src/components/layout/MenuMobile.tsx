@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useGiaoDienStore } from "@/stores";
-import { laEmail, laySite } from "@kiosk-ai/shared/utils";
+import { layLienHe } from "@kiosk-ai/shared/utils";
 import { NutBam } from "@/components/ui/NutBam";
 import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";
@@ -14,25 +14,21 @@ import { taiHopDangNhap, taiHopLienHe } from "./CacHopTaiSau";
 import { taiTruoc } from "./HeaderNut";
 import { useDangXuat } from "./NutTaiKhoan";
 
-/** Menu ngang trên desktop không có mục này, ở mobile thêm cho dễ tới. Hàm, gọi lúc dựng. */
-const layBangGia = (): MucHeader => ({ nhan: chu("Bảng giá"), duongDan: "/#goi" });
-
-/** Kênh gọi nhanh ở đáy menu. Chưa có số, email thật (laySite().lienHe) thì mở popup liên hệ, giống CtaNoi. Hàm, gọi lúc dựng. */
+/** Kênh gọi nhanh ở đáy menu, chỉ gồm kênh đã có số, email thật. Hàm, gọi lúc dựng. */
 function layKenh() {
-  const { hotline, email } = laySite().lienHe;
-  const SO_HOTLINE = hotline.replace(/\D/g, "");
+  const { hotline, email } = layLienHe();
   return [
     {
       nhan: chu("Gọi"),
-      href: SO_HOTLINE ? `tel:${SO_HOTLINE}` : undefined,
+      href: hotline && `tel:${hotline.replace(/[^\d+]/g, "")}`,
       net: "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2",
     },
     {
       nhan: chu("Email"),
-      href: laEmail(email) ? `mailto:${email}` : undefined,
+      href: email && `mailto:${email}`,
       net: "M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3.5 7l8.5 6 8.5-6",
     },
-  ];
+  ].filter((k) => k.href);
 }
 
 const LOP_CHU_MUC = "flex min-h-15 flex-1 items-center text-left text-xl font-medium tracking-tight";
@@ -56,7 +52,7 @@ function MuiTen({ xuong, mo }: { xuong?: boolean; mo?: boolean }) {
 }
 
 /**
- * Menu cho màn dưới 1168px (73rem): mở toàn màn dưới header, link lớn ở trên, nút liên hệ ở đáy cho gần ngón cái.
+ * Menu cho màn dưới 1216px (76rem): mở toàn màn dưới header, link lớn ở trên, nút liên hệ ở đáy cho gần ngón cái.
  * Mục có trang con: bấm chữ thì vào trang, bấm mũi tên thì đổ danh sách ngay dưới, mỗi lần mở một mục.
  */
 export function MenuMobile({ menu }: { menu: MucHeader[] }) {
@@ -67,6 +63,7 @@ export function MenuMobile({ menu }: { menu: MucHeader[] }) {
   const quanTri = useGiaoDienStore((s) => s.quanTri);
   const dangXuat = useDangXuat();
   const duongDan = usePathname();
+  const kenh = layKenh();
   const vo = useRef<HTMLDivElement>(null);
   const [mucMo, datMucMo] = useState<string | null>(null);
 
@@ -90,7 +87,7 @@ export function MenuMobile({ menu }: { menu: MucHeader[] }) {
   }, [mo, datMo]);
 
   return (
-    <div ref={vo} className="min-[73rem]:hidden">
+    <div ref={vo} className="min-[76rem]:hidden">
       <button
         type="button"
         className="grid size-10 place-items-center rounded-full border border-line bg-white"
@@ -115,7 +112,7 @@ export function MenuMobile({ menu }: { menu: MucHeader[] }) {
         )}
       >
         <div className="khung grid pt-2">
-          {[...menu, layBangGia()].map((m) => {
+          {menu.map((m) => {
             const ds = m.nhom?.[0]?.ds;
             const goc = m.duongDan;
             const dangXem = goc
@@ -201,27 +198,18 @@ export function MenuMobile({ menu }: { menu: MucHeader[] }) {
           <NutBam className="min-h-13 w-full text-base" onClick={batLienHe} aria-haspopup="dialog" {...taiTruoc(taiHopLienHe)}>
             {chu("Nhận tư vấn miễn phí")}
           </NutBam>
-          <div className="grid grid-cols-2 gap-2.5">
-            {layKenh().map((k) => {
-              const noiDung = (
-                <>
+          {kenh.length > 0 ? (
+            <div className="grid auto-cols-fr grid-flow-col gap-2.5">
+              {kenh.map((k) => (
+                <a key={k.nhan} href={k.href} className={LOP_NUT_KENH}>
                   <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4.5 fill-none stroke-current stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round]">
                     <path d={k.net} />
                   </svg>
                   {k.nhan}
-                </>
-              );
-              return k.href ? (
-                <a key={k.nhan} href={k.href} className={LOP_NUT_KENH}>
-                  {noiDung}
                 </a>
-              ) : (
-                <button key={k.nhan} type="button" onClick={batLienHe} aria-haspopup="dialog" {...taiTruoc(taiHopLienHe)} className={LOP_NUT_KENH}>
-                  {noiDung}
-                </button>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          ) : null}
         </div>
       </nav>
     </div>

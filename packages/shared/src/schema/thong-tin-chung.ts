@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { laDiaChiNoiBo, loiUrlGoc } from "../utils/dia-chi-web";
+import { coGiaTri } from "../utils/kiem-tra";
 import type { LoiO } from "./chung";
 
 /* Luật của Thông tin & SEO, Menu & Footer (một bản ghi), dùng chung form quản trị và backend. */
@@ -23,7 +24,7 @@ const mucMenuSchema = z.looseObject({
 const linkMang = z.string().refine((v) => !v || LINK_NGOAI.safeParse(v).success, "Link phải bắt đầu bằng https://.");
 
 /** Ô để trống hoặc còn chữ tạm của bộ dữ liệu gốc. */
-const chuaDien = (v: unknown): boolean => typeof v !== "string" || /^(điền sau)?$/i.test(v.trim());
+const chuaDien = (v: unknown): boolean => !coGiaTri(v);
 
 /** Đường dẫn của dòng Trang chủ trong menu chính. */
 export const DUONG_TRANG_CHU = "/";

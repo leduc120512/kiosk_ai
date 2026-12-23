@@ -2,7 +2,7 @@ import { CHU_TRO_LY, chuTroLy } from "@kiosk-ai/shared/data";
 import { taoTroLyTinh } from "@kiosk-ai/shared/services";
 import { useTroLyStore, type TinNhanMoi } from "@/stores";
 import type { NhuCauTuVan, TraLoiTroLy } from "@kiosk-ai/shared/types";
-import { anSoDienThoai, dienMau, laSoDienThoai, laySite, timSoDienThoai } from "@kiosk-ai/shared/utils";
+import { anSoDienThoai, dienMau, laSoDienThoai, layLienHe, timSoDienThoai } from "@kiosk-ai/shared/utils";
 import type { KemForm } from "@kiosk-ai/shared/types";
 import { duLieu } from "@/lib/du-lieu";
 import { guiDuLieu } from "@/lib/gui-du-lieu";
@@ -168,7 +168,7 @@ export async function guiSoDienThoai(idTin: string, du: DuLieuFormSo, kem: KemFo
 /**
  * Chuyển cho chuyên viên: dòng hệ thống, chuyên viên "đang soạn tin", rồi MỘT tin hẹn gọi lại trong giờ hành chính.
  * Web chưa có chat người thật nên không giả vờ trò chuyện tiếp, không hứa số phút.
- * Giờ gọi lại là giờ làm việc trong thông tin chung đang dùng (`laySite()`), không phải bản trong code.
+ * Giờ gọi lại là giờ làm việc trong thông tin chung đang dùng (`layLienHe()`), không phải bản trong code.
  */
 async function chuyenVienNhan(phien: number, soAn: string, hoTen: string) {
   const { chuyenVien: CV } = chuTroLy();
@@ -188,7 +188,7 @@ async function chuyenVienNhan(phien: number, soAn: string, hoTen: string) {
       dienMau(CV.tinNhan.chao, { xung: tenGoi ? dienMau(CV.xungTen, { ten: tenGoi }) : CV.xung, tenGoi: CV.tenGoi }),
       dienMau(CV.tinNhan.daNhan, { so: soAn, xungNgan: CV.xung }),
     ],
-    danhSach: [...laySite().lienHe.gioLamViec],
+    danhSach: [...layLienHe().gioLamViec],
     ket: dienMau(CV.tinNhan.ket, { xungNgan: CV.xung }),
     goiY: CV.goiY,
   });

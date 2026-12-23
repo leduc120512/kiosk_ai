@@ -38,7 +38,7 @@ kiosk-ai/
    │     │  │  └─ [chinhSach]/             # 7 trang chính sách ở footer, ISR 1 giờ; đường dẫn lạ ra 404
    │     │  ├─ api/lam-moi/     # backend gọi sau mỗi lần sửa ở quản trị để dựng lại trang
    │     │  ├─ sitemap.ts, robots.ts, manifest.ts
-   │     │  └─ not-found.tsx, error.tsx
+   │     │  └─ global-not-found.tsx, error.tsx   # 404 cho đường dẫn lạ (tự bọc KhungSite); 404 trong trang: (site)/not-found.tsx
    │     ├─ components/         # thẻ dùng chung, không biết nghiệp vụ
    │     │  ├─ layout/          # Header (MenuNgang, BangMenu), MenuMobile, Footer
    │     │  ├─ ui/              # TieuDeTrang (h1), TieuDeKhoi (h2), Khoi, NutBam, BieuTuong, ThongBao
@@ -52,7 +52,7 @@ kiosk-ai/
    │     │                      #   news (Tin tức), careers (Tuyển dụng), contact (popup, form liên hệ), auth (hộp đăng nhập),
    │     │                      #   policies (trang chính sách; blocks/), search (Tìm kiếm), video, assistant (trợ lý AI)
    │     ├─ stores/             # zustand: trạng thái giao diện (hộp đăng nhập, popup, video, trợ lý)
-   │     ├─ hooks/              # useGiaoDien, useLaGiaoDienWeb, useTuChuyenSlide, useVuotNgang (vuốt, kéo chuột để đổi tab), useHoatCanhKhiHien
+   │     ├─ hooks/              # useGiaoDien, useLaGiaoDienWeb, useTuChuyenSlide, useVuotNgang (vuốt, kéo chuột để đổi tab), useHoatCanhKhiHien, useKiemForm (kiểm form: báo lỗi dưới từng ô)
    │     ├─ lib/                # du-lieu (điểm lấy dữ liệu), gui-du-lieu (form gửi đi, client), chu (chữ sửa được), seo, render, gsap, cn
    │     └─ styles/globals.css  # Tailwind v4 + token + mốc sm (640px)
    ├─ admin/                    # @kiosk-ai/admin: Next.js, cổng 3060, basePath /quan-tri, chỉ gọi API (apps/admin/README.md)

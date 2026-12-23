@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useGiaoDienStore } from "@/stores";
-import { coSoGoi, laySite } from "@kiosk-ai/shared/utils";
+import { layLienHe } from "@kiosk-ai/shared/utils";
 import { chu, chuNoi } from "@/lib/chu";
 import { FormLienHe } from "./FormLienHe";
 
@@ -17,7 +17,7 @@ export function HopLienHe() {
   const mo = useGiaoDienStore((s) => s.moLienHe);
   const tat = useGiaoDienStore((s) => s.tatLienHe);
   const hop = useRef<HTMLDialogElement>(null);
-  const { hotline, gioLamViec } = laySite().lienHe;
+  const { hotline, gioLamViec } = layLienHe();
 
   useEffect(() => {
     const d = hop.current;
@@ -47,9 +47,9 @@ export function HopLienHe() {
         </button>
         <FormLienHe trongHop />
       </div>
-      {coSoGoi(hotline) || gioLamViec[0] ? (
+      {hotline || gioLamViec[0] ? (
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-line bg-soft px-6 py-4 text-sm text-txt sm:px-9">
-          {coSoGoi(hotline) ? <span>{chuNoi("Cần gấp? Gọi {hotline}", { hotline: <b className="font-semibold text-ink">{hotline}</b> })}</span> : null}
+          {hotline ? <span>{chuNoi("Cần gấp? Gọi {hotline}", { hotline: <b className="font-semibold text-ink">{hotline}</b> })}</span> : null}
           {gioLamViec[0] ? <span className="text-mute">{gioLamViec[0]}</span> : null}
         </div>
       ) : null}

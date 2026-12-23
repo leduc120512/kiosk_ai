@@ -10,7 +10,7 @@ import { KhungTroLy, taiNoiDungTroLy } from "@/features/assistant/KhungTroLy";
 import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";
 import { khiRanh } from "@/lib/khi-ranh";
-import { layDsKenh, IconAI, IconDienThoai, IconLich, IconMessenger, IconZalo } from "./kenh-lien-he";
+import { layDsKenh, IconAI, IconTaiNghe } from "./kenh-lien-he";
 
 /** Vòng tiến độ quanh nút lên đầu trang (viewBox 0 0 48 48, bán kính 22). */
 const CHU_VI = 2 * Math.PI * 22;
@@ -21,8 +21,8 @@ const EASE_LO_XO = "ease-[cubic-bezier(.22,1,.36,1)]";
 /**
  * Cụm nút nổi góc phải dưới, từ trên xuống:
  * 1. Nút Trợ lý Kiosk AI (riêng): bấm mở khung chat ngay phía trên (mobile: tấm trượt từ đáy), nút đổi thành dấu X.
- * 2. Nút liên hệ (như cũ): thu gọn thì biểu tượng tự đổi lần lượt (gọi, Zalo, Messenger, đặt lịch); bấm thì các kênh bung lên
- *    phía trên kèm nhãn, nút đổi thành dấu X. Esc hoặc bấm ra ngoài để thu lại. Kênh chưa có số / trang thì mở popup liên hệ.
+ * 2. Nút "Liên hệ" (biểu tượng tai nghe cố định): bấm thì các kênh bung lên phía trên kèm nhãn, nút đổi thành dấu X.
+ *    Esc hoặc bấm ra ngoài để thu lại. Chỉ có kênh đã điền số, trang; "Đặt lịch tư vấn" luôn có, mở popup liên hệ.
  * 3. Nút lên đầu trang có vòng tiến độ đọc trang, chỉ hiện khi đã cuộn xuống.
  * Khung chat và danh sách kênh không mở cùng lúc (cùng chỗ phía trên). Khung nút không nhận chuột, chỉ các nút nhận.
  * Mobile: nút nhỏ hơn web; cuộn xuống đọc thì cả cụm trượt ra mép phải cho khỏi che chữ, cuộn lên thì về (`lui-khi-cuon`, đi cùng header).
@@ -41,14 +41,10 @@ export function CtaNoi() {
   const moMenu = useGiaoDienStore((s) => s.moMenuMobile);
   const [vao, setVao] = useState(false);
   const [mo, setMo] = useState(false);
-  const [thuTuIcon, setThuTuIcon] = useState(0);
   const [daCuon, setDaCuon] = useState(false);
   const goc = useRef<HTMLElement>(null);
   /** Vòng tiến độ đọc trang: ghi thẳng vào SVG, không qua state, để cuộn không vẽ lại cả cụm nút. */
   const vongTienDo = useRef<SVGCircleElement>(null);
-
-  // Biểu tượng xoay vòng trên nút liên hệ thu gọn.
-  const XOAY = [<IconDienThoai key="g" />, <IconZalo key="z" />, <IconMessenger key="m" />, <IconLich key="l" />];
 
   useEffect(() => {
     const hen = setTimeout(() => setVao(true), 800);
@@ -77,13 +73,6 @@ export function CtaNoi() {
 
   // Tải trước phần trò chuyện lúc rảnh, để bấm nút trợ lý là có ngay.
   useEffect(() => khiRanh(() => void taiNoiDungTroLy()), []);
-
-  // Đổi biểu tượng mỗi 2,2 giây khi đang thu gọn.
-  useEffect(() => {
-    if (mo) return;
-    const nhip = setInterval(() => setThuTuIcon((i) => (i + 1) % XOAY.length), 2200);
-    return () => clearInterval(nhip);
-  }, [mo, XOAY.length]);
 
   // Danh sách kênh đang mở: Esc hoặc bấm ra ngoài để thu lại.
   useEffect(() => {
@@ -257,10 +246,9 @@ export function CtaNoi() {
             })}
           </ul>
 
-          {/* Nút liên hệ: thu gọn thì biểu tượng tự đổi, mở thì thành dấu X. */}
+          {/* Nút liên hệ: tai nghe kèm nhãn, mở thì thành dấu X. */}
           <button
             type="button"
-            aria-label={mo ? chu("Đóng liên hệ nhanh") : chu("Mở liên hệ nhanh")}
             aria-expanded={mo}
             aria-controls="cta-kenh"
             onClick={() => {
@@ -268,39 +256,18 @@ export function CtaNoi() {
               setMo((v) => !v);
             }}
             className={cn(
-              "pointer-events-auto relative grid size-11 place-items-center rounded-full text-white shadow-lg ring-2 ring-white transition duration-500 hover:scale-105 active:scale-90 sm:size-13",
+              "pointer-events-auto flex h-11 items-center gap-2 rounded-full px-3.5 font-tieu-de text-sm font-semibold whitespace-nowrap text-white shadow-lg ring-2 ring-white transition duration-300 hover:scale-105 active:scale-95 sm:h-13 sm:px-4.5 sm:text-base",
               mo ? "bg-ink shadow-ink/30" : "bg-linear-to-br from-brand to-messenger shadow-brand/40",
             )}
           >
-            {!mo ? <span aria-hidden="true" className="absolute inset-0 animate-loang rounded-full bg-brand" /> : null}
-            <span className="relative grid size-full place-items-center overflow-hidden rounded-full">
-              {XOAY.map((icon, i) => (
-                <span
-                  key={i}
-                  aria-hidden="true"
-                  className={cn(
-                    "absolute inset-0 grid place-items-center transition duration-500 ease-[cubic-bezier(.2,.8,.2,1)]",
-                    !mo && i === thuTuIcon
-                      ? "translate-y-0 rotate-0 opacity-100"
-                      : !mo && i === (thuTuIcon + XOAY.length - 1) % XOAY.length
-                        ? "-translate-y-full -rotate-45 opacity-0"
-                        : "translate-y-full rotate-45 opacity-0",
-                  )}
-                >
-                  {icon}
-                </span>
-              ))}
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                className={cn(
-                  "absolute size-6 fill-none stroke-current stroke-[2.4] [stroke-linecap:round] transition duration-500",
-                  mo ? "scale-100 rotate-0 opacity-100" : "scale-50 -rotate-90 opacity-0",
-                )}
-              >
+            {mo ? (
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-none stroke-current stroke-[2.4] [stroke-linecap:round] sm:size-6">
                 <path d="M6 6l12 12M18 6L6 18" />
               </svg>
-            </span>
+            ) : (
+              <IconTaiNghe className="size-5 sm:size-6" />
+            )}
+            {mo ? chu("Đóng") : chu("Liên hệ")}
           </button>
         </div>
 

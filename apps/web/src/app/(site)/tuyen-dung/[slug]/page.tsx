@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { dinhDangNgay } from "@kiosk-ai/shared/utils";
+import { catTheoTu, dinhDangNgay } from "@kiosk-ai/shared/utils";
 import { Khoi } from "@/components/ui/Khoi";
 import { NutLienKet } from "@/components/ui/NutBam";
 import { LOP_BANNER, NoiDungBanner } from "@/components/ui/NoiDungBanner";
@@ -21,6 +21,8 @@ export const revalidate = 600;
 export const dynamicParams = true;
 
 const SO_VI_TRI_KHAC = 2;
+/** Google cắt mô tả dài hơn mức này. */
+const MO_TA_TOI_DA = 160;
 
 interface ThamSoTrang {
   params: Promise<{ slug: string }>;
@@ -38,12 +40,15 @@ export async function generateMetadata({ params }: ThamSoTrang): Promise<Metadat
   if (!v) return taoMetadata({ tieuDe: chu("Không tìm thấy vị trí"), moTa: "", duongDan: "/tuyen-dung", khongIndex: true });
   return taoMetadata({
     tieuDe: chu("Tuyển {ten}", { ten: v.ten }),
-    moTa: chu("Kiosk AI tuyển {ten} tại {diaDiem}, kinh nghiệm: {kinhNghiem}. {viecLam}.", {
-      ten: v.ten,
-      diaDiem: v.diaDiem,
-      kinhNghiem: v.kinhNghiem.toLowerCase(),
-      viecLam: v.viecLam.slice(0, 2).join(". "),
-    }),
+    moTa: catTheoTu(
+      chu("Kiosk AI tuyển {ten} tại {diaDiem}, kinh nghiệm: {kinhNghiem}. {viecLam}.", {
+        ten: v.ten,
+        diaDiem: v.diaDiem,
+        kinhNghiem: v.kinhNghiem.toLowerCase(),
+        viecLam: v.viecLam.slice(0, 2).join(". "),
+      }),
+      MO_TA_TOI_DA,
+    ),
     duongDan: `/tuyen-dung/${v.id}`,
     khongIndex: v.khongIndex,
   });
