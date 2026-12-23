@@ -42,14 +42,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // Ảnh, font tĩnh trong public: cache dài.
+        // Ảnh trong public: nhớ 1 ngày. Không đặt "immutable" 1 năm: Next gắn đầu này cả cho 404, ảnh mới mở sớm một lần là máy khách nhớ lỗi cả năm.
         source: "/images/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }],
       },
       {
-        // Video: cache dài như ảnh, thay video thì đổi tên file.
+        // Video: như ảnh, thay video thì đổi tên file.
         source: "/video/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }],
       },
     ];
   },

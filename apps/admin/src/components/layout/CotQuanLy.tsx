@@ -7,6 +7,8 @@ import { ngayGio } from "@/lib/dinh-dang";
 import { NutDangXuat } from "@/features/auth/components/NutDangXuat";
 import { IconThanhBen } from "./icon-thanh-ben";
 import { NavQuanLy } from "./NavQuanLy";
+import logoToi from "@/assets/logo-kiosk-ai-nen-toi.webp";
+import logoSang from "@/assets/logo-kiosk-ai.webp";
 
 interface Props {
   so: SoDem | null;
@@ -24,10 +26,10 @@ export function CotQuanLy({ so, tenMien, urlWeb, xuatBanCuoi, nguoi, dangTai = f
   const phu = so ? tenMien : dangTai ? "Đang tải" : "Chưa kết nối dữ liệu";
   return (
     <aside id="cot-quan-ly" data-cot-quan-ly className="flex w-64 shrink-0 flex-col border-r border-line bg-the max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:z-50 max-lg:w-72 max-lg:max-w-[85vw] max-lg:shadow-the-noi">
-      {/* Logo là ảnh của web khách (cùng địa chỉ). Tệp logo nền sáng có sẵn lề trắng quanh hình, tệp nền tối thì không, nên cỡ khác nhau. */}
+      {/* Logo nằm trong app quản trị (src/assets), không gọi ảnh của web khách: hai app dựng xong lệch giờ nhau thì ảnh bị 404. Tệp logo nền sáng có sẵn lề trắng quanh hình, tệp nền tối thì không, nên cỡ khác nhau. */}
       <Link href="/" className="mx-3 mt-3 mb-2 flex h-14 items-center rounded-xl">
-        <img src="/images/logo-kiosk-ai.webp" alt="Kiosk AI, về Bảng tin" className="h-14 w-auto dark:hidden" />
-        <img src="/images/logo-kiosk-ai-nen-toi.webp" alt="Kiosk AI, về Bảng tin" className="ml-2.5 hidden h-11 w-auto dark:block" />
+        <img src={logoSang.src} alt="Kiosk AI, về Bảng tin" className="h-14 w-auto dark:hidden" />
+        <img src={logoToi.src} alt="Kiosk AI, về Bảng tin" className="ml-2.5 hidden h-11 w-auto dark:block" />
       </Link>
       <Suspense fallback={<div className="flex-1" />}>
         <NavQuanLy so={so} />
