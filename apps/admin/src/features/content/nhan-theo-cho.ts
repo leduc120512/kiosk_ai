@@ -90,6 +90,12 @@ export const NHAN_THEO_CHO: Record<string, Record<string, string>> = {
   "features/video/KhungPhat.tsx": {
     "Chưa phát được video này. Bạn tải lại trang rồi thử lại nhé.": "Báo lỗi: video không phát được",
   },
+  "features/video/VideoTuPhat.tsx": {
+    "Dừng video": "Nút dừng (đọc cho người khiếm thị)",
+    "Phát video": "Nút phát (đọc cho người khiếm thị)",
+    "Bật tiếng": "Nút bật tiếng (đọc cho người khiếm thị)",
+    "Tắt tiếng": "Nút tắt tiếng (đọc cho người khiếm thị)",
+  },
   "features/video/NutVideo.tsx": {
     "Xem video": "Chữ trên nút xem video",
     "{…}: {…}, dài {…}": "Nút xem video: đọc cho người khiếm thị",

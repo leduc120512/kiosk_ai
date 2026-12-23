@@ -270,85 +270,85 @@
       {
        "nhan": "Đoạn văn",
        "chu": "Sẵn sàng đưa AI vào công việc của bạn?",
-       "dong": 84,
+       "dong": 88,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Chuyên viên gọi lại trong ngày làm việc, tư vấn miễn phí.",
-       "dong": 85,
+       "dong": 89,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Nhận tư vấn miễn phí",
-       "dong": 88,
+       "dong": 92,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Đọc cho người khiếm thị",
        "chu": "Công ty",
-       "dong": 125,
+       "dong": 129,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Tiêu đề",
        "chu": "Kiosk AI",
-       "dong": 126,
+       "dong": 130,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Đọc cho người khiếm thị",
        "chu": "Chính sách và điều khoản",
-       "dong": 137,
+       "dong": 142,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Tiêu đề",
        "chu": "Thông tin liên hệ",
-       "dong": 150,
+       "dong": 157,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Chữ trên link",
        "chu": "(Chỉ đường)",
-       "dong": 165,
+       "dong": 173,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Chữ",
        "chu": "Hotline tư vấn: {…}",
-       "dong": 174,
+       "dong": 184,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Chữ",
        "chu": "Email: {…}",
-       "dong": 183,
+       "dong": 195,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Giờ làm việc",
-       "dong": 192,
+       "dong": 206,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Ngoài giờ, bạn để lại thông tin, chúng tôi gọi lại sớm nhất.",
-       "dong": 198,
+       "dong": 212,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Chữ",
        "chu": "© {…} {…}. Bảo lưu mọi quyền.",
-       "dong": 207,
+       "dong": 223,
        "tep": "components/layout/Footer.tsx"
       },
       {
        "nhan": "Chữ",
        "chu": "Dữ liệu khách hàng lưu trữ tại Việt Nam.",
-       "dong": 208,
+       "dong": 224,
        "tep": "components/layout/Footer.tsx"
       },
       {
@@ -448,7 +448,7 @@
       {
        "nhan": "Chữ",
        "chu": "Cần gấp? Gọi {…}",
-       "dong": 51,
+       "dong": 52,
        "tep": "features/contact/HopLienHe.tsx"
       },
       {
@@ -766,7 +766,8 @@
       "features/video/HopVideo.tsx",
       "features/video/KhungPhat.tsx",
       "features/video/NutVideo.tsx",
-      "features/video/OPhat.tsx"
+      "features/video/OPhat.tsx",
+      "features/video/VideoTuPhat.tsx"
      ],
      "truong": [
       {
@@ -798,6 +799,30 @@
        "chu": "Đóng video",
        "dong": 94,
        "tep": "features/video/OPhat.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Dừng video",
+       "dong": 119,
+       "tep": "features/video/VideoTuPhat.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Phát video",
+       "dong": 119,
+       "tep": "features/video/VideoTuPhat.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Bật tiếng",
+       "dong": 128,
+       "tep": "features/video/VideoTuPhat.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Tắt tiếng",
+       "dong": 128,
+       "tep": "features/video/VideoTuPhat.tsx"
       }
      ]
     },
@@ -2606,31 +2631,31 @@
       {
        "nhan": "Tiêu đề",
        "chu": "Chúng tôi làm AI cho **công việc thật** của doanh nghiệp",
-       "dong": 23,
+       "dong": 24,
        "tep": "features/home/KhoiTinhNang.tsx"
       },
       {
        "nhan": "Tiêu đề section (H2)",
        "chu": "Từ trợ lý trả lời người dùng đến AI đọc chứng từ, tự động hoá quy trình.",
-       "dong": 26,
+       "dong": 27,
        "tep": "features/home/KhoiTinhNang.tsx"
       },
       {
        "nhan": "Chữ",
        "chu": "Làm theo đúng hệ thống bạn đang có.",
-       "dong": 27,
+       "dong": 28,
        "tep": "features/home/KhoiTinhNang.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Tính năng",
-       "dong": 31,
+       "dong": 32,
        "tep": "features/home/KhoiTinhNang.tsx"
       },
       {
        "nhan": "Chữ trên trang",
        "chu": "Xem giải pháp",
-       "dong": 70,
+       "dong": 71,
        "tep": "features/home/KhoiTinhNang.tsx"
       }
      ],
@@ -2671,19 +2696,19 @@
       {
        "nhan": "Tiêu đề",
        "chu": "Xem AI **làm việc** ra sao",
-       "dong": 38,
+       "dong": 39,
        "tep": "app/(site)/page.tsx"
       },
       {
        "nhan": "Tiêu đề section (H2)",
        "chu": "Ba ví dụ từ những bài toán khách hàng hay mang đến.",
-       "dong": 41,
+       "dong": 42,
        "tep": "app/(site)/page.tsx"
       },
       {
        "nhan": "Chú thích nhỏ",
        "chu": "Hoạt cảnh minh hoạ, dữ liệu mẫu.",
-       "dong": 42,
+       "dong": 43,
        "tep": "app/(site)/page.tsx"
       },
       {
@@ -2954,19 +2979,19 @@
       {
        "nhan": "Chữ trên trang",
        "chu": "QUY TRÌNH",
-       "dong": 23,
+       "dong": 24,
        "tep": "features/home/KhoiCacBuoc.tsx"
       },
       {
        "nhan": "Tiêu đề",
        "chu": "Bắt đầu trong **3 bước**",
-       "dong": 29,
+       "dong": 30,
        "tep": "features/home/KhoiCacBuoc.tsx"
       },
       {
        "nhan": "Mô tả",
        "chu": "Bạn không cần đội kỹ thuật. Chúng tôi làm cùng bạn từ đầu đến khi chạy ổn.",
-       "dong": 30,
+       "dong": 31,
        "tep": "features/home/KhoiCacBuoc.tsx"
       },
       {
@@ -3023,37 +3048,37 @@
       {
        "nhan": "Tiêu đề",
        "chu": "Gói giải pháp **vừa với quy mô** của bạn",
-       "dong": 21,
+       "dong": 22,
        "tep": "features/home/KhoiBangGia.tsx"
       },
       {
        "nhan": "Mô tả",
        "chu": "Chạy nhanh trên cloud, hoặc xây phiên bản riêng đặt trên máy chủ của bạn.",
-       "dong": 22,
+       "dong": 23,
        "tep": "features/home/KhoiBangGia.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Các gói dịch vụ",
-       "dong": 26,
+       "dong": 27,
        "tep": "features/home/KhoiBangGia.tsx"
       },
       {
        "nhan": "Chữ",
        "chu": "Được chọn nhiều nhất",
-       "dong": 50,
+       "dong": 51,
        "tep": "features/home/KhoiBangGia.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Bao gồm",
-       "dong": 69,
+       "dong": 72,
        "tep": "features/home/KhoiBangGia.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Nội dung các gói là mẫu để bàn, giá và hạn mức chờ Kiosk AI chốt.",
-       "dong": 91,
+       "dong": 96,
        "tep": "features/home/KhoiBangGia.tsx"
       }
      ],
@@ -3111,25 +3136,25 @@
       {
        "nhan": "Đoạn văn",
        "chu": "Câu hỏi thường gặp",
-       "dong": 29,
+       "dong": 30,
        "tep": "features/home/KhoiCauHoi.tsx"
       },
       {
        "nhan": "Tiêu đề section (H2)",
        "chu": "Trước khi bắt đầu, bạn có thể thắc mắc",
-       "dong": 30,
+       "dong": 31,
        "tep": "features/home/KhoiCauHoi.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Những điều doanh nghiệp hay hỏi trước khi đưa AI vào phần mềm, kiosk và quy trình của mình.",
-       "dong": 32,
+       "dong": 33,
        "tep": "features/home/KhoiCauHoi.tsx"
       },
       {
        "nhan": "Mô tả ảnh (alt)",
        "chu": "Hai người trao đổi bên bàn gỗ, có sổ tay và điện thoại",
-       "dong": 36,
+       "dong": 37,
        "tep": "features/home/KhoiCauHoi.tsx"
       }
      ],
@@ -3178,37 +3203,37 @@
       {
        "nhan": "Nhãn",
        "chu": "Hotline",
-       "dong": 33,
-       "tep": "features/contact/KhoiLienHe.tsx"
-      },
-      {
-       "nhan": "Nhãn",
-       "chu": "Email",
        "dong": 34,
        "tep": "features/contact/KhoiLienHe.tsx"
       },
       {
        "nhan": "Nhãn",
-       "chu": "Văn phòng",
+       "chu": "Email",
        "dong": 35,
+       "tep": "features/contact/KhoiLienHe.tsx"
+      },
+      {
+       "nhan": "Nhãn",
+       "chu": "Văn phòng",
+       "dong": 36,
        "tep": "features/contact/KhoiLienHe.tsx"
       },
       {
        "nhan": "Tiêu đề section (H2)",
        "chu": "Liên hệ để được tư vấn giải pháp AI",
-       "dong": 42,
+       "dong": 44,
        "tep": "features/contact/KhoiLienHe.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Chuyên viên gọi lại trong ngày làm việc. Tư vấn hoàn toàn miễn phí.",
-       "dong": 43,
+       "dong": 45,
        "tep": "features/contact/KhoiLienHe.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Để lại thông tin, chuyên viên Kiosk AI sẽ gọi lại trong ngày làm việc để tìm hiểu nhu cầu và tư vấn giải pháp phù hợp với doanh nghiệp của bạn. Tư vấn hoàn toàn miễn phí.",
-       "dong": 66,
+       "dong": 70,
        "tep": "features/contact/KhoiLienHe.tsx"
       },
       {
@@ -4308,6 +4333,7 @@
       "features/solutions/MucGiaiPhap.tsx",
       "features/solutions/HaiDanhSach.tsx",
       "features/solutions/HinhGiaiPhap.tsx",
+      "features/video/VideoTuPhat.tsx",
       "features/solutions/illustrations/HinhAiRieng.tsx",
       "features/solutions/illustrations/HuongDan.tsx",
       "features/solutions/illustrations/KhungHinh.tsx",
@@ -4333,20 +4359,44 @@
       {
        "nhan": "Tên",
        "chu": "Phù hợp khi",
-       "dong": 10,
+       "dong": 8,
        "tep": "features/solutions/HaiDanhSach.tsx"
       },
       {
        "nhan": "Tên",
        "chu": "Bạn nhận được",
-       "dong": 11,
+       "dong": 9,
        "tep": "features/solutions/HaiDanhSach.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Minh hoạ: {…}",
-       "dong": 39,
+       "dong": 54,
        "tep": "features/solutions/HinhGiaiPhap.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Dừng video",
+       "dong": 119,
+       "tep": "features/video/VideoTuPhat.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Phát video",
+       "dong": 119,
+       "tep": "features/video/VideoTuPhat.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Bật tiếng",
+       "dong": 128,
+       "tep": "features/video/VideoTuPhat.tsx"
+      },
+      {
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Tắt tiếng",
+       "dong": 128,
+       "tep": "features/video/VideoTuPhat.tsx"
       },
       {
        "nhan": "Chữ (taiLieu)",
@@ -5255,25 +5305,25 @@
       {
        "nhan": "Mô tả ảnh (alt)",
        "chu": "Văn phòng tầng cao với dãy cửa kính lớn",
-       "dong": 54,
+       "dong": 55,
        "tep": "app/(site)/giai-phap/[slug]/page.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Giải pháp dịch vụ",
-       "dong": 56,
+       "dong": 57,
        "tep": "app/(site)/giai-phap/[slug]/page.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Nhận tư vấn",
-       "dong": 66,
+       "dong": 67,
        "tep": "app/(site)/giai-phap/[slug]/page.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Xem bản demo",
-       "dong": 72,
+       "dong": 73,
        "tep": "app/(site)/giai-phap/[slug]/page.tsx"
       }
      ]
@@ -5329,13 +5379,13 @@
       {
        "nhan": "Tiêu đề",
        "chu": "Giải pháp khác",
-       "dong": 98,
+       "dong": 100,
        "tep": "app/(site)/giai-phap/[slug]/page.tsx"
       },
       {
        "nhan": "Mô tả",
        "chu": "Các giải pháp dùng chung được một nguồn dữ liệu, kết hợp với nhau khi cần.",
-       "dong": 98,
+       "dong": 100,
        "tep": "app/(site)/giai-phap/[slug]/page.tsx"
       }
      ],
@@ -5352,25 +5402,25 @@
       {
        "nhan": "Tiêu đề",
        "chu": "Muốn chạy thử trên dữ liệu của bạn?",
-       "dong": 104,
+       "dong": 107,
        "tep": "app/(site)/giai-phap/[slug]/page.tsx"
       },
       {
        "nhan": "Mô tả",
        "chu": "Để lại thông tin, chuyên viên sẽ gọi lại trong ngày làm việc, tư vấn miễn phí và đề xuất cách bắt đầu.",
-       "dong": 105,
-       "tep": "app/(site)/giai-phap/[slug]/page.tsx"
-      },
-      {
-       "nhan": "Chữ trên nút",
-       "chu": "Liên hệ tư vấn",
        "dong": 108,
        "tep": "app/(site)/giai-phap/[slug]/page.tsx"
       },
       {
        "nhan": "Chữ trên nút",
-       "chu": "Xem gói giải pháp",
+       "chu": "Liên hệ tư vấn",
        "dong": 111,
+       "tep": "app/(site)/giai-phap/[slug]/page.tsx"
+      },
+      {
+       "nhan": "Chữ trên nút",
+       "chu": "Xem gói giải pháp",
+       "dong": 114,
        "tep": "app/(site)/giai-phap/[slug]/page.tsx"
       }
      ]
@@ -6695,6 +6745,7 @@
      "mo": "Banner, tiêu đề, ba ý chính",
      "tep": [
       "features/policies/DauChinhSach.tsx",
+      "features/policies/bo-trong.ts",
       "features/policies/ChuChinhSach.tsx",
       "features/policies/HinhHaiLop.tsx",
       "features/policies/net-hai-lop.ts",
@@ -6704,19 +6755,19 @@
       {
        "nhan": "Chữ",
        "chu": "Áp dụng từ {…}",
-       "dong": 32,
+       "dong": 34,
        "tep": "features/policies/DauChinhSach.tsx"
       },
       {
        "nhan": "Chữ",
        "chu": "Cập nhật {…}",
-       "dong": 33,
+       "dong": 35,
        "tep": "features/policies/DauChinhSach.tsx"
       },
       {
        "nhan": "Đọc cho người khiếm thị",
        "chu": "Ý chính",
-       "dong": 41,
+       "dong": 44,
        "tep": "features/policies/DauChinhSach.tsx"
       },
       {
@@ -6768,7 +6819,7 @@
       {
        "nhan": "Chữ trên trang",
        "chu": "Giờ làm việc",
-       "dong": 82,
+       "dong": 84,
        "tep": "features/policies/blocks/KhoiNoiDung.tsx"
       },
       {
@@ -6828,13 +6879,13 @@
       {
        "nhan": "Nhãn",
        "chu": "Đoạn chat mẫu",
-       "dong": 132,
+       "dong": 135,
        "tep": "features/policies/blocks/KhoiHinhVe.tsx"
       },
       {
        "nhan": "Chú thích ảnh",
        "chu": "Ví dụ minh hoạ",
-       "dong": 151,
+       "dong": 154,
        "tep": "features/policies/blocks/KhoiHinhVe.tsx"
       },
       {
@@ -6846,37 +6897,37 @@
       {
        "nhan": "Đoạn văn",
        "chu": "Số tài khoản",
-       "dong": 21,
+       "dong": 22,
        "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Chép số tài khoản",
-       "dong": 26,
+       "dong": 27,
        "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Chủ tài khoản",
-       "dong": 31,
+       "dong": 34,
        "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Ngân hàng",
-       "dong": 37,
+       "dong": 42,
        "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
       },
       {
        "nhan": "Tiêu đề thẻ (H3)",
        "chu": "Nội dung chuyển khoản",
-       "dong": 45,
+       "dong": 52,
        "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Ghi theo thứ tự này để chúng tôi nhận ra khoản tiền ngay.",
-       "dong": 46,
+       "dong": 53,
        "tep": "features/policies/blocks/KhoiTaiKhoan.tsx"
       },
       {

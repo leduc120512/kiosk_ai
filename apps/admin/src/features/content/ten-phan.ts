@@ -38,6 +38,7 @@ const TEN_PHAN: Record<string, string> = {
   KhungPhat: "Khung phát video",
   NutVideo: "Nút xem video",
   OPhat: "Ô phát video",
+  VideoTuPhat: "Video tự phát",
   DuongDan: "Đường dẫn (breadcrumb)",
   PhanTrang: "Phân trang",
   HopThoai: "Hộp thoại",

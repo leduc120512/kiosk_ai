@@ -10,6 +10,7 @@ import type {
   ViTriTuyenDung,
 } from "../types";
 import { O_BAY, O_MO_FORM } from "../utils/chong-spam";
+import { TIEN_TO_KHO_VIDEO } from "../utils/giai-phap";
 import { TIEN_TO_KHO_ANH } from "../utils/website";
 import type { NguonDuLieu } from "./nguon-du-lieu";
 
@@ -56,10 +57,12 @@ function truongKem(kem: KemForm | undefined): Record<string, string | number | b
 }
 
 /**
- * Địa chỉ thật của ảnh tải lên: `/kho-anh/x.webp` thành `<urlGoc>/anh/x.webp` (backend phát ảnh ở cổng công khai).
+ * Địa chỉ thật của ảnh, video tải lên: `/kho-anh/x.webp` thành `<urlGoc>/anh/x.webp`, `/kho-video/x.mp4` thành `<urlGoc>/video/x.mp4`
+ * (backend phát ở cổng công khai).
  * Chuỗi khác giữ nguyên.
  */
 export function diaChiAnh(urlGoc: string, duong: string): string {
+  if (duong.startsWith(TIEN_TO_KHO_VIDEO)) return `${urlGoc}/video/${duong.slice(TIEN_TO_KHO_VIDEO.length)}`;
   return duong.startsWith(TIEN_TO_KHO_ANH) ? `${urlGoc}/anh/${duong.slice(TIEN_TO_KHO_ANH.length)}` : duong;
 }
 

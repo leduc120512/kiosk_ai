@@ -1,6 +1,6 @@
 import { DU_LIEU_TRANG_CHU } from "../website-chung/du-lieu-goc/index.js";
 import type { BaiViet, BaiVietLuu, ChinhSach, DanhSachWeb, DuLieuChung, DuLieuTrangChu, GiaiPhap, ViTriTuyenDung } from "@kiosk-ai/shared/types";
-import { homNayVn, khoaChu } from "@kiosk-ai/shared/utils";
+import { homNayVn, khoaChu, videoDungDuoc } from "@kiosk-ai/shared/utils";
 import { bang } from "../website-chung/bang.js";
 
 /*
@@ -10,12 +10,18 @@ import { bang } from "../website-chung/bang.js";
 
 /* ---------- Giải pháp, chính sách ---------- */
 
+/** Video chưa đủ nguồn phát, ảnh chờ thì bỏ hẳn: web chỉ cần xét có `video` hay không. */
+function sangGiaiPhap({ video, ...g }: GiaiPhap): GiaiPhap {
+  return videoDungDuoc(video) ? { ...g, video } : g;
+}
+
 export async function dsGiaiPhap(): Promise<GiaiPhap[]> {
-  return (await bang().giaiPhap.find({}, { projection: { giaTri: 1 } }).sort({ thuTu: 1 }).toArray()).map((x) => x.giaTri);
+  return (await bang().giaiPhap.find({}, { projection: { giaTri: 1 } }).sort({ thuTu: 1 }).toArray()).map((x) => sangGiaiPhap(x.giaTri));
 }
 
 export async function motGiaiPhap(slug: string): Promise<GiaiPhap | null> {
-  return (await bang().giaiPhap.findOne({ _id: slug }, { projection: { giaTri: 1 } }))?.giaTri ?? null;
+  const bg = await bang().giaiPhap.findOne({ _id: slug }, { projection: { giaTri: 1 } });
+  return bg ? sangGiaiPhap(bg.giaTri) : null;
 }
 
 export async function dsChinhSach(): Promise<ChinhSach[]> {

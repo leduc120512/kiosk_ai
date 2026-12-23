@@ -23,6 +23,7 @@ import type {
 import { getDb } from "../../db/client.js";
 import type { TepAnhLuu } from "./kho-anh.js";
 import type { TepCvLuu } from "./kho-cv.js";
+import type { PhanVideoLuu, VideoLuu } from "./kho-video.js";
 
 /**
  * Tên bảng (collection) của phần website. Mọi bảng có tiền tố `web_` để sau gộp chung cơ sở dữ liệu với ERP Long Đỗ
@@ -44,6 +45,9 @@ export const BANG_WEB = {
   anh: "web_anh",
   /** Tệp ảnh tải lên ở quản trị (`_id` là đường /kho-anh/...webp). Thông tin ảnh ở web_anh. */
   khoAnh: "web_kho_anh",
+  /** Video tải lên ở quản trị (`_id` là đường /kho-video/...mp4) và các phần tệp của nó. */
+  khoVideo: "web_kho_video",
+  khoVideoPhan: "web_kho_video_phan",
   /** Tệp CV ứng viên (`_id` là mã hồ sơ), không có đường công khai. */
   khoCv: "web_kho_cv",
   phongBan: "web_phong_ban",
@@ -74,6 +78,8 @@ export function bang() {
     nhanTin: d.collection<NhanTinLuu>(BANG_WEB.nhanTin),
     anh: d.collection<AnhLuu>(BANG_WEB.anh),
     khoAnh: d.collection<TepAnhLuu>(BANG_WEB.khoAnh),
+    khoVideo: d.collection<VideoLuu>(BANG_WEB.khoVideo),
+    khoVideoPhan: d.collection<PhanVideoLuu>(BANG_WEB.khoVideoPhan),
     khoCv: d.collection<TepCvLuu>(BANG_WEB.khoCv),
     phongBan: d.collection<PhongBanLuu>(BANG_WEB.phongBan),
     nhatKy: d.collection<NhatKy>(BANG_WEB.nhatKy),

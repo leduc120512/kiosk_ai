@@ -13,6 +13,7 @@ import { NHAN_VANG, THE } from "@/components/common/ui";
 import { anTheoAnh, datP, giongNhau, laDoiTuong, layP, nhanCua, type GiaTri } from "@/features/records/o-sua";
 import { useTranhDe } from "@/components/common/tranh-de";
 import { HopXuatBanBanGhi } from "./HopXuatBanBanGhi";
+import { SuaKhungHinh } from "./SuaKhungHinh";
 import { BangLap, TruongDuLieu } from "./TruongDuLieu";
 
 export interface NhomTruong {
@@ -26,6 +27,8 @@ export interface NhomTruong {
   tab?: string;
   /** Nhóm chỉ là một danh sách: đơn vị đếm ở chân thẻ, vd "mục" (mặc định "dòng"). */
   donVi?: string;
+  /** "khung": form riêng chọn chữ, video hoặc ảnh (giải pháp). */
+  kieu?: "khung";
   /** Dòng gợi ý ở chân thẻ. */
   goiY?: string;
 }
@@ -168,7 +171,8 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
           <TieuDeThe ten={n.ten} mo={n.mo} />
           {daSua(n) ? <span className={NHAN_VANG}>Đã sửa</span> : null}
         </header>
-        {khoi.map((b, j) => {
+        {n.kieu === "khung" && laDoiTuong(ban) ? <SuaKhungHinh ban={ban} goc={laDoiTuong(giaTri) ? giaTri : {}} doi={datBan} /> : null}
+        {(n.kieu === "khung" ? [] : khoi).map((b, j) => {
           const vien = j > 0 ? "border-t border-line" : "";
           if (!b.mang)
             return (

@@ -5,7 +5,7 @@ import { NutVideo } from "@/features/video/NutVideo";
 import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";
 import { HaiDanhSach } from "./HaiDanhSach";
-import { HinhGiaiPhap } from "./HinhGiaiPhap";
+import { HinhGiaiPhap, laKhungVideo } from "./HinhGiaiPhap";
 
 /**
  * Một giải pháp ở trang danh sách (desktop): chữ một bên, hình một bên.
@@ -24,7 +24,7 @@ export function MucGiaiPhap({ g, daoBen = false }: { g: GiaiPhap; daoBen?: boole
           <NutLienKet href={`/giai-phap/${g.slug}`} kieu="vien">
             {chu("Xem chi tiết")}
           </NutLienKet>
-          {g.video ? <NutVideo video={g.video} tai={g.slug} kieu="nho" className="min-h-11 pr-4 pl-2 font-tieu-de" /> : null}
+          {g.video && !laKhungVideo(g) ? <NutVideo video={g.video} tai={g.slug} kieu="nho" className="min-h-11 pr-4 pl-2 font-tieu-de" /> : null}
         </div>
       </div>
       <HinhGiaiPhap g={g} />

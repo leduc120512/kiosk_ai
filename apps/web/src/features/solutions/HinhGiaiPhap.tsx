@@ -1,7 +1,9 @@
+import Image from "next/image";
 import type { ComponentType } from "react";
 import type { GiaiPhap } from "@kiosk-ai/shared/types";
 import { KhiHien } from "@/components/motion/KhiHien";
 import { OPhat } from "@/features/video/OPhat";
+import { VideoTuPhat } from "@/features/video/VideoTuPhat";
 import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";
 import { HinhAiRieng } from "./illustrations/HinhAiRieng";
@@ -25,13 +27,26 @@ const HINH: Record<string, ComponentType> = {
 const LOP_KHI_PHAT =
   "has-data-dang-phat:border-ink has-data-dang-phat:bg-ink max-sm:has-data-dang-phat:p-0 max-sm:has-data-dang-phat:*:not-data-o-phat:hidden";
 
+/** Khung hình đang là video tự phát: nút "Xem video" cạnh đó thừa nên ẩn. */
+export const laKhungVideo = (g: GiaiPhap) => g.loaiKhung === "video" && !!g.video;
+
 /**
- * Khung hình minh hoạ của một giải pháp, hoạt cảnh chỉ chạy khi đang nhìn thấy. Mỗi hình có vài nút cho khách bấm thử
+ * Khung hình của một giải pháp, chọn ở quản trị (`loaiKhung`): video tự phát, ảnh, hoặc hình minh hoạ có chữ (mặc định,
+ * cũng là bản thay khi video, ảnh đã chọn không có). Với hình minh hoạ, hoạt cảnh chỉ chạy khi đang nhìn thấy. Mỗi hình có vài nút cho khách bấm thử
  * (chọn câu hỏi, chọn thủ tục...); chưa bấm thì hình tự chạy như cũ. Khung render ở server, chỉ hình bên trong là client.
  * Có video thì NutVideo `tai={g.slug}` phát ngay trong khung này.
  * Là `@container`: hình bên trong đổi bố cục theo bề rộng khung này (`@md:`), không theo màn.
  */
 export function HinhGiaiPhap({ g, className }: { g: GiaiPhap; className?: string }) {
+  if (laKhungVideo(g) && g.video) return <VideoTuPhat v={g.video} className={className} />;
+  if (g.loaiKhung === "anh" && g.anh) {
+    return (
+      <div className={cn("relative aspect-4/3 overflow-hidden rounded-3xl border border-line bg-soft", className)}>
+        <Image src={g.anh} alt={g.moTaAnh ?? ""} fill sizes="(min-width: 40rem) 42vw, 92vw" className="object-cover" />
+        {g.video ? <OPhat ten={g.slug} coThanh /> : null}
+      </div>
+    );
+  }
   const Hinh = HINH[g.slug];
   if (!Hinh) return null;
   return (

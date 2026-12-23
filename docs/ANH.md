@@ -28,6 +28,7 @@ Tổng cộng 60 file. Banner và khối kêu gọi làm 2 bản (web, mobile), 
 | --- | --- | --- | --- | --- | --- | --- |
 | Banner đầu trang | 1 | 1600 × 1400 | 1080 × 2400 | `banner-giai-phap` + `-mobile` | web 768–1152 × 738–1004 (chỉ nửa phải), mobile 360–430 × 913–1087 | Web: ảnh nằm 60% bên phải rồi tan vào nền tối, chủ thể ở giữa ảnh. Mobile: phủ tối 70%, chủ thể ở 1/3 phía trên. |
 | Ảnh nhỏ từng giải pháp (ô chọn nhanh) | 6 | 600 × 250 | dùng chung bản web | `nho-tro-ly, nho-chatbot, nho-kiosk, nho-chung-tu, nho-quy-trinh, nho-ai-rieng` | web 164–251 × 85–104, mobile không hiện | Ảnh rất nhỏ: một vật hoặc một cảnh rõ, ít chi tiết. |
+| Khung hình giải pháp khi chọn Ảnh (quản trị) | tuỳ chọn | 1200 × 900 | dùng chung bản web | tải lên ở Thư viện ảnh | khung 4 : 3 | Dùng cho cả trang chi tiết. Ảnh chờ của video: 1280 × 720. |
 | Khối kêu gọi cuối trang | 1 | 1920 × 360 | 1080 × 720 | `keu-goi-giai-phap` + `-mobile` | web 1320 × 197–228, mobile 358 × 253 | Dùng chung cho trang Giải pháp và 6 trang chi tiết. Phủ tối mạnh, chữ bên trái: chọn ảnh sáng, chủ thể nửa phải. |
 
 ## Chi tiết giải pháp (6 trang) (`/giai-phap/…`)
