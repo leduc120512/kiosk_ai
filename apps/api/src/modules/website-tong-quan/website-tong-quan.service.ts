@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { ObjectId, type Filter } from "mongodb";
 import { CAU_HINH_SITE } from "@kiosk-ai/shared/data";
 import type { ChoSua, DongNhatKy, NhatKy } from "@kiosk-ai/shared/types";
@@ -82,7 +83,8 @@ export async function chiTietNhatKy(id: string): Promise<ChoSua[]> {
 }
 
 export interface LocNhatKy {
-  ai: string;
+  /** Id ở danh sách của nguoiNhatKy. */
+  nguoi: string;
   loai: LoaiNhatKy | "";
   /** Ngày YYYY-MM-DD theo giờ Việt Nam, tính cả hai đầu. */
   tu: string;
@@ -94,17 +96,53 @@ const dauNgayVn = (ngay: string) => new Date(`${ngay}T00:00:00+07:00`);
 /** Phần "(lệnh ...)" sau tên khi việc chạy bằng lệnh trên máy chủ: lọc thì gộp mọi lệnh vào một tên "Hệ thống". */
 const DUOI_LENH = "\\s*\\(lệnh[^)]*\\)$";
 
+/** Một lựa chọn ở ô lọc "Người làm". `id` là id tài khoản; tên không khớp tài khoản nào (hệ thống, tên cũ) thì là mã sinh từ tên. */
+export interface NguoiNhatKy {
+  id: string;
+  ten: string;
+}
+
+/** Dòng cũ chưa ghi id tài khoản: chỉ còn tên để tra. */
+const KHONG_ID = { aiId: { $exists: false } };
+const maTen = (ten: string) => `ten-${createHash("sha1").update(ten).digest("hex").slice(0, 12)}`;
+
+/** Người có trong nhật ký, kèm điều kiện tìm các dòng của người đó. Tài khoản đã xoá vẫn lọc được. */
+async function traNguoi(): Promise<(NguoiNhatKy & { dk: Filter<NhatKy> })[]> {
+  const b = bang();
+  const [dsId, tenCu, tk] = await Promise.all([
+    b.nhatKy.distinct("aiId"),
+    b.nhatKy.distinct("ai", KHONG_ID),
+    b.nguoiDung.find({}, { projection: { hoTen: 1, taiKhoan: 1 } }).toArray(),
+  ]);
+  const coId = new Set(dsId);
+  const coTen = new Set(tenCu);
+  const nguoi = tk
+    .filter((x) => coId.has(x._id) || coTen.has(x.hoTen))
+    .map((x) => ({
+      id: x._id,
+      // Hai người trùng họ tên thì ghi thêm tên đăng nhập.
+      ten: tk.some((y) => y._id !== x._id && y.hoTen === x.hoTen) ? `${x.hoTen} (${x.taiKhoan})` : x.hoTen,
+      dk: { $or: [{ aiId: x._id }, { ...KHONG_ID, ai: x.hoTen }] },
+    }));
+  const tenTk = new Set(tk.map((x) => x.hoTen));
+  const khac = [...new Set(tenCu.filter((x) => !tenTk.has(x)).map((x) => x.replace(new RegExp(DUOI_LENH), "")))].map((ten) => ({
+    id: maTen(ten),
+    ten,
+    dk: { ...KHONG_ID, ai: { $regex: `^${thoatRegex(ten)}(${DUOI_LENH})?$` } },
+  }));
+  return [...nguoi, ...khac].sort((a, c) => a.ten.localeCompare(c.ten, "vi"));
+}
+
 /** Những người có trong nhật ký, cho ô lọc. */
-export async function nguoiNhatKy(): Promise<string[]> {
-  const ds = await bang().nhatKy.distinct("ai");
-  return [...new Set(ds.map((x) => x.replace(new RegExp(DUOI_LENH), "")))].sort((a, c) => a.localeCompare(c, "vi"));
+export async function nguoiNhatKy(): Promise<NguoiNhatKy[]> {
+  return (await traNguoi()).map(({ id, ten }) => ({ id, ten }));
 }
 
 /** Nhật ký, mới nhất trước, có lọc và phân trang. */
 export async function dsNhatKy(loc: LocNhatKy, trang: { limit: number; offset: number }): Promise<{ ds: DongNhatKy[]; tong: number }> {
   const b = bang();
-  const dk: Filter<NhatKy> = {};
-  if (loc.ai) dk.ai = { $regex: `^${thoatRegex(loc.ai)}(${DUOI_LENH})?$` };
+  // Id lạ thì không khớp dòng nào.
+  const dk: Filter<NhatKy> = loc.nguoi ? { ...((await traNguoi()).find((x) => x.id === loc.nguoi)?.dk ?? { aiId: loc.nguoi }) } : {};
   if (loc.loai) dk.viec = { $regex: LOAI_NHAT_KY[loc.loai].mau };
   if (loc.tu || loc.den) dk.luc = { ...(loc.tu ? { $gte: dauNgayVn(loc.tu) } : {}), ...(loc.den ? { $lt: new Date(dauNgayVn(loc.den).getTime() + 86_400_000) } : {}) };
   const [ds, tong] = await Promise.all([

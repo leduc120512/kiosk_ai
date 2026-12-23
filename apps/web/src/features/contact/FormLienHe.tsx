@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useId, useState, type FocusEvent, type FormEvent } from "react";
 import { LoiApi } from "@kiosk-ai/shared/services";
 import type { KetQuaGuiTuVan } from "@kiosk-ai/shared/types";
 import { LIEN_HE_TOI_DA } from "@kiosk-ai/shared/utils";
@@ -32,8 +32,20 @@ const LOP_NHAN = "grid min-w-0 gap-1.25 text-[0.7rem] font-medium text-txt sm:ga
  */
 export function FormLienHe({ trongHop = false }: { trongHop?: boolean }) {
   const [loi, setLoi] = useState("");
+  /** Câu báo ngay dưới ô số điện thoại. */
+  const [loiSo, setLoiSo] = useState("");
+  const idLoiSo = useId();
   const [dangGui, setDangGui] = useState(false);
   const [ketQua, setKetQua] = useState<KetQuaGuiTuVan | null>(null);
+
+  /** Rời ô số điện thoại là kiểm ngay, đúng luật backend dùng. Ô còn trống thì chưa nhắc, bấm gửi mới báo. */
+  async function kiemSo(e: FocusEvent<HTMLInputElement>) {
+    const o = e.currentTarget;
+    if (!o.value.trim()) return setLoiSo("");
+    // Đợi khách nhả chuột: câu báo hiện ngay sẽ đẩy ô bên dưới đi, cú bấm vào ô đồng ý, nút gửi bị trượt.
+    const [{ yeuCauTuVanSchema }] = await Promise.all([import("@kiosk-ai/shared/schema"), new Promise((r) => window.setTimeout(r, 250))]);
+    setLoiSo(o.value.trim() ? (yeuCauTuVanSchema.shape.soDienThoai.safeParse(o.value).error?.issues[0]?.message ?? "") : "");
+  }
 
   async function gui(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -41,13 +53,15 @@ export function FormLienHe({ trongHop = false }: { trongHop?: boolean }) {
     const kem = kemForm(form, trongHop ? "popup-lien-he" : "form-lien-he");
     const o = Object.fromEntries(new FormData(form));
     setLoi("");
+    setLoiSo("");
     setDangGui(true);
     try {
       // Bộ kiểm (zod) chỉ tải lúc bấm gửi, không nằm trong JS tải đầu của trang.
       const { kiemTraYeuCauTuVan } = await import("@kiosk-ai/shared/schema");
       const kt = kiemTraYeuCauTuVan({ ...o, dongY: kem.dongY });
       if (!kt.hopLe) {
-        setLoi(kem.dongY || kt.truong !== "dongY" ? kt.loi : chu("Bạn cần đồng ý để chúng tôi liên hệ lại."));
+        if (kt.truong === "soDienThoai") setLoiSo(kt.loi);
+        else setLoi(kem.dongY || kt.truong !== "dongY" ? kt.loi : chu("Bạn cần đồng ý để chúng tôi liên hệ lại."));
         if (kt.truong) form.querySelector<HTMLElement>(`[name="${kt.truong}"]`)?.focus();
         return;
       }
@@ -86,15 +100,32 @@ export function FormLienHe({ trongHop = false }: { trongHop?: boolean }) {
       </div>
       {/* Web: họ tên và số điện thoại chung hàng. Mobile: số điện thoại và công ty chung hàng. */}
       <div className="grid grid-cols-2 gap-3 sm:gap-y-4">
-        <label className={cn(LOP_NHAN, "col-span-2 sm:col-span-1")}>
+        <label className={cn(LOP_NHAN, "col-span-2 content-start sm:col-span-1")}>
           {chu("Họ và tên")}
           <input name="hoTen" required maxLength={LIEN_HE_TOI_DA.hoTen} autoComplete="name" placeholder={chu("Nguyễn Văn A")} className={LOP_O} />
         </label>
-        <label className={LOP_NHAN}>
+        <label className={cn(LOP_NHAN, "content-start")}>
           {chu("Số điện thoại")}
-          <input name="soDienThoai" required maxLength={LIEN_HE_TOI_DA.soDienThoai} inputMode="tel" autoComplete="tel" placeholder={chu("09xx xxx xxx")} className={LOP_O} />
+          <input
+            name="soDienThoai"
+            required
+            maxLength={LIEN_HE_TOI_DA.soDienThoai}
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder={chu("09xx xxx xxx")}
+            aria-invalid={loiSo ? true : undefined}
+            aria-describedby={loiSo ? idLoiSo : undefined}
+            onBlur={kiemSo}
+            onChange={() => setLoiSo("")}
+            className={cn(LOP_O, "aria-invalid:border-loi")}
+          />
+          {loiSo ? (
+            <span id={idLoiSo} role="alert" className="text-[0.7rem] font-normal text-loi sm:text-sm">
+              {loiSo}
+            </span>
+          ) : null}
         </label>
-        <label className={cn(LOP_NHAN, "sm:col-span-2")}>
+        <label className={cn(LOP_NHAN, "content-start sm:col-span-2")}>
           {chu("Công ty, cơ quan")}
           <input name="congTy" maxLength={LIEN_HE_TOI_DA.congTy} autoComplete="organization" placeholder={chu("Tên đơn vị")} className={LOP_O} />
         </label>

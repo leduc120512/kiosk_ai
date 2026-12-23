@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { BieuDoCot } from "@/features/dashboard/components/BieuDoCot";
 import { BieuDoThanh } from "@/features/dashboard/components/BieuDoThanh";
 import { AnhChu } from "@/components/common/AnhChu";

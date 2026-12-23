@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { NutThuTu } from "@/features/records/components/NutThuTu";
 import { Bang, ChanBang, COT_PHU, DONG, TD, TheBang, TieuDeThe } from "@/components/layout/Bang";
 import { DauTrang, ThanTrang } from "@/components/layout/DauTrang";

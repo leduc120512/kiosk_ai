@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { useEffect, useState } from "react";
 import { chuanDiem, daQuaGio, homNayVn, LOI_DIEM } from "@kiosk-ai/shared/utils";
 import { danhDauDaXem, luuHoSo } from "@/features/recruitment/actions";

@@ -1,5 +1,5 @@
 import { mocSua } from "@/lib/moc-sua";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { KhongTimThay } from "@/components/common/KhongTimThay";
 import { NhanTrangThai } from "@/components/common/NhanTrangThai";
 import { BieuTuong } from "@/components/layout/bieu-tuong";

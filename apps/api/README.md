@@ -93,7 +93,7 @@ src/
 - Lỗi: `{ error: { code, message } }`, `message` tiếng Việt hiện được cho người dùng. Mã: `VALIDATION_ERROR` (400),
   `BAD_REQUEST`, `UNAUTHORIZED` (401), `FORBIDDEN`, `NOT_FOUND`, `CONFLICT` (409), `RATE_LIMITED` (429, có Retry-After), `DB_UNAVAILABLE` (503), `INTERNAL`.
 - Kiểm mọi dữ liệu vào bằng Zod ở route (body, query, params), kiểm nghiệp vụ ở service. Không tin dữ liệu từ trình duyệt.
-- Người thao tác: `tenNguoi(req)` (modules/website-chung/nguoi-thao-tac.ts); mọi thao tác sửa ghi `ghiNhatKy(ai, viec)`.
+- Người thao tác: `tenNguoi(req)` (modules/website-chung/nguoi-thao-tac.ts); mọi thao tác sửa ghi `ghiNhatKy(ai, viec)`, hàm này tự kèm id tài khoản đang đăng nhập (`aiId`).
 - Ngày giờ trả về dạng chuỗi ISO; trang quản trị tự đổi lại thành Date.
 - Luật Long Đỗ: xoá là xoá mềm (`xoaLuc` hoặc trạng thái `da-xoa`), không xoá cứng dữ liệu nghiệp vụ, không đổi `_id` bằng xoá rồi thêm;
   danh sách luôn phân trang; không `any`; không em dash; không đọc giá trị trong `.env*`; dữ liệu thật, không dựng dữ liệu hay chức năng giả.

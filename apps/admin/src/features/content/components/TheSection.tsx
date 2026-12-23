@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { tenPhan, TEN_MUC } from "@/features/content/ten-phan";
 import { baoVaoO, maDong, theoDoiO } from "@/features/content/kho-sua";

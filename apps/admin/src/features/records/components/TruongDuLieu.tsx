@@ -9,7 +9,7 @@ import { HopChonAnh } from "@/features/media/components/HopChonAnh";
 import { luaChonMa } from "@kiosk-ai/shared/utils";
 import { DUONG_TRANG_CHU } from "@kiosk-ai/shared/schema";
 import { HopXacNhan } from "@/components/common/HopThoai";
-import { LoiO, LoiTheoO, NhacDai, useLoiO } from "@/components/common/LoiO";
+import { LoiO, LoiTheoO, NhacDai, NhacO, useLoiO } from "@/components/common/LoiO";
 import { ngayPhongVan } from "@/lib/trang-thai";
 import { ONgay } from "@/components/common/ONgay";
 import { NHAN_VANG, NUT_CONG_CU_NHO } from "@/components/common/ui";
@@ -197,6 +197,7 @@ export function TruongDuLieu({ duong, khoa, cha, v, goc, doi, tenCot }: Props) {
         )}
         <XemTrenWeb v={v} />
         <LoiO chu={loi} />
+        {loi ? null : <NhacO duong={duong} />}
         {duong === "seo.tieuDe" ? <NhacDai la="tieu-de" chu={v} /> : null}
         {duong === "seo.moTa" ? <NhacDai la="mo-ta" chu={v} /> : null}
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { useEffect, useId, useRef, useState } from "react";
 import { BieuTuong, type TenBieuTuong } from "@/components/layout/bieu-tuong";
 import { coRem, raRem } from "@/lib/rem";

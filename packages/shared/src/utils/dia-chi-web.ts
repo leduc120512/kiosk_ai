@@ -7,7 +7,16 @@
 const NOI_BO =
   /^([^.:[\]]+|.+\.(localhost|local|internal|lan)|0\.0\.0\.0|127\.[\d.]+|10\.[\d.]+|192\.168\.[\d.]+|169\.254\.[\d.]+|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.[\d.]+|172\.(1[6-9]|2\d|3[01])\.[\d.]+|\[(::1?|f[cd][\da-f:]*|fe80:[\da-f:]*|::ffff:[\da-f:.]*)\])$/i;
 
-/** Câu báo vì sao địa chỉ web chưa xuất bản được, null là dùng được: phải https, tên miền thật, không có đường dẫn phía sau. */
+/** Địa chỉ đang trỏ về máy nội bộ (localhost, IP trong mạng): giai đoạn chạy thử vẫn cho xuất bản, chỉ cảnh báo. */
+export function laDiaChiNoiBo(diaChi: string): boolean {
+  try {
+    return NOI_BO.test(new URL(diaChi.trim()).hostname);
+  } catch {
+    return false;
+  }
+}
+
+/** Câu báo vì sao địa chỉ web chưa đưa ra Google được, null là dùng được: phải https, tên miền thật, không có đường dẫn phía sau. */
 export function loiUrlGoc(diaChi: string): string | null {
   const v = diaChi.trim();
   let u: URL;

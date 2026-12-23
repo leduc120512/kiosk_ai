@@ -104,7 +104,12 @@ export function SuaViTri({
     return moiLoi[d] ?? Object.entries(moiLoi).find(([k]) => k.startsWith(`${d}.`))?.[1];
   };
   const o = (id: string) => ({ id, "aria-invalid": !!loi(id), className: `${O_NHAP} ${loi(id) ? "!border-loi" : ""}` });
-  const soLoi = daBam ? Object.keys(moiLoi).length : 0;
+  // Còn ô sai là khoá nút Lưu. Câu báo dưới từng ô chỉ hiện khi đã rời ô đó hoặc bấm "ô chưa đúng".
+  const soLoi = doi ? Object.keys(moiLoi).length : 0;
+  const toiLoi = () => {
+    datDaBam(true);
+    window.setTimeout(toiOSai, 50);
+  };
   const webNgay = dangHien || tt.trangThai === "dang-tuyen";
   const { tranh, hop } = useTranhDe();
   const goi = () => tranh(luuLen);
@@ -116,8 +121,7 @@ export function SuaViTri({
     return { ok: true, thongBao: kq.thongBao };
   };
   const luu = () => {
-    datDaBam(true);
-    if (Object.keys(moiLoi).length) return void window.setTimeout(toiOSai, 50);
+    if (Object.keys(moiLoi).length) return toiLoi();
     // Không có bản nháp: lưu là web đổi ngay, nên hỏi lại.
     if (webNgay || dongLai) return datHoi(true);
     batDau(async () => {
@@ -153,7 +157,7 @@ export function SuaViTri({
           )}
         </HopXacNhan>
       ) : null}
-      <ThanhLuu soLoi={soLoi} toiLoi={toiOSai} webNgay={webNgay} tt={doi ? "chua-luu" : dangHien ? "da-xuat-ban" : null} dang={dang} luu={{ lam: luu, tat: !doi }} />
+      <ThanhLuu soLoi={soLoi} toiLoi={toiLoi} webNgay={webNgay} tt={doi ? "chua-luu" : dangHien ? "da-xuat-ban" : null} dang={dang} luu={{ lam: luu, tat: !doi }} />
       {/* Khoá trong lúc lưu: lưu xong form dựng lại theo bản mới, chữ gõ xen vào sẽ mất. */}
       <fieldset disabled={dang} onBlur={(e) => e.target.id && datCham((c) => (c.has(e.target.id) ? c : new Set(c).add(e.target.id)))} className="grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0">

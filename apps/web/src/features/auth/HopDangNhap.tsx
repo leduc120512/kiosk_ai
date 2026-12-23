@@ -103,9 +103,9 @@ export function HopDangNhap() {
         {/* Cột giới thiệu: chỉ giao diện web. Dùng <p> thay heading để hộp chỉ có một h2. */}
         <aside className="relative hidden content-between gap-8 overflow-hidden bg-soft p-9 sm:grid">
           <Image
-            src="/images/logo.webp"
+            src="/images/logo-kiosk-ai.webp"
             alt={laySite().tenDayDu}
-            width={164}
+            width={161}
             height={50}
             className="relative h-11.5 w-auto justify-self-start"
           />

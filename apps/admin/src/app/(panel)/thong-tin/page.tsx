@@ -1,5 +1,5 @@
 import { mocSua } from "@/lib/moc-sua";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import type { GiaTri } from "@/features/records/components/TruongDuLieu";
 import { SuaBanGhi, type NhomTruong } from "@/features/records/components/SuaBanGhi";
 import { MoTaTrang } from "@/components/layout/Bang";

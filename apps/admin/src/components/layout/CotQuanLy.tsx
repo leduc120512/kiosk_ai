@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { Suspense } from "react";
 import { AnhChu } from "@/components/common/AnhChu";
 import type { NguoiDangNhap } from "@/features/auth/queries";
@@ -26,8 +26,8 @@ export function CotQuanLy({ so, tenMien, urlWeb, xuatBanCuoi, nguoi, dangTai = f
     <aside id="cot-quan-ly" data-cot-quan-ly className="flex w-64 shrink-0 flex-col border-r border-line bg-the max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:z-50 max-lg:w-72 max-lg:max-w-[85vw] max-lg:shadow-the-noi">
       {/* Logo là ảnh của web khách (cùng địa chỉ). Tệp logo nền sáng có sẵn lề trắng quanh hình, tệp nền tối thì không, nên cỡ khác nhau. */}
       <Link href="/" className="mx-3 mt-3 mb-2 flex h-14 items-center rounded-xl">
-        <img src="/images/logo.webp" alt="Kiosk AI, về Bảng tin" className="h-14 w-auto dark:hidden" />
-        <img src="/images/logo-nen-toi.webp" alt="Kiosk AI, về Bảng tin" className="ml-2.5 hidden h-11 w-auto dark:block" />
+        <img src="/images/logo-kiosk-ai.webp" alt="Kiosk AI, về Bảng tin" className="h-14 w-auto dark:hidden" />
+        <img src="/images/logo-kiosk-ai-nen-toi.webp" alt="Kiosk AI, về Bảng tin" className="ml-2.5 hidden h-11 w-auto dark:block" />
       </Link>
       <Suspense fallback={<div className="flex-1" />}>
         <NavQuanLy so={so} />

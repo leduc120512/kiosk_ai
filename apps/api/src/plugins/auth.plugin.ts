@@ -1,6 +1,7 @@
 import fp from "fastify-plugin";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { AppError, forbidden, unauthorized } from "../lib/http.js";
+import { datIdNguoi } from "../modules/website-chung/nguoi-thao-tac.js";
 import { kiemPhien } from "../modules/website-auth/website-auth.service.js";
 
 /** Vai trò được vào phần quản trị website. Gộp vào ERP thì dùng UserRole của ERP. */
@@ -28,6 +29,7 @@ async function xacMinh(req: FastifyRequest): Promise<void> {
   }
   const nd = await kiemPhien(req.user.sid, req.user.sub);
   req.user.ten = nd.hoTen;
+  datIdNguoi(req.user.sub);
   if (nd.phaiDoiMatKhau && !(req.routeOptions.url ?? "").startsWith("/website/auth/")) {
     throw new AppError(403, "PHAI_DOI_MAT_KHAU", "Cần đổi mật khẩu trước khi dùng trang quản trị.");
   }

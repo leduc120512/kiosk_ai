@@ -14,17 +14,17 @@ export const metadata = { title: "Nhật ký" };
 export const dynamic = "force-dynamic";
 
 /** Nhật ký thao tác: một thẻ bảng rộng hết như danh sách Đề xuất của ERP, số đếm ở tiêu đề, phân trang ở chân thẻ. */
-export default async function TrangNhatKy({ searchParams }: { searchParams: Promise<{ trang?: string; ai?: string; loai?: string; tu?: string; den?: string }> }) {
+export default async function TrangNhatKy({ searchParams }: { searchParams: Promise<{ trang?: string; nguoi?: string; loai?: string; tu?: string; den?: string }> }) {
   const sp = await searchParams;
   const ngayDung = (v: string | undefined) => (v && laNgayThat(v) ? v : "");
-  const loc = { ai: (sp.ai ?? "").slice(0, 200), loai: laLoaiNhatKy(sp.loai) ? sp.loai : "", tu: ngayDung(sp.tu), den: ngayDung(sp.den) };
+  const loc = { nguoi: (sp.nguoi ?? "").slice(0, 100), loai: laLoaiNhatKy(sp.loai) ? sp.loai : "", tu: ngayDung(sp.tu), den: ngayDung(sp.den) };
   const dangLoc = Object.values(loc).some(Boolean);
   const href = (t: number) => {
     const p = new URLSearchParams([...Object.entries(loc), ["trang", t > 1 ? String(t) : ""]].filter(([, v]) => v) as [string, string][]).toString();
     return p ? `/nhat-ky?${p}` : "/nhat-ky";
   };
   let kq: Awaited<ReturnType<typeof nhatKyTrang>>;
-  let dsNguoi: string[];
+  let dsNguoi: Awaited<ReturnType<typeof nguoiNhatKy>>;
   try {
     [kq, dsNguoi] = await Promise.all([nhatKyTrang(trangSo(sp.trang), loc), nguoiNhatKy()]);
   } catch (e) {

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { FormDoiMatKhau } from "@/features/auth/components/FormDoiMatKhau";
 import { NutDangXuat } from "@/features/auth/components/NutDangXuat";
 import { toi } from "@/features/auth/queries";
@@ -20,8 +20,8 @@ export default async function DoiMatKhau() {
         <div className="flex flex-col gap-6 bg-brand-nhat p-6 sm:justify-between sm:gap-10 sm:p-9">
           {/* Logo là ảnh của web khách, dùng bản nền trong suốt theo chế độ sáng tối. */}
           <div>
-            <img src="/images/logo.webp" alt="Kiosk AI" className="-ml-2.5 h-14 w-auto mix-blend-multiply dark:hidden" />
-            <img src="/images/logo-nen-toi.webp" alt="Kiosk AI" className="hidden h-11 w-auto dark:block" />
+            <img src="/images/logo-kiosk-ai.webp" alt="Kiosk AI" className="-ml-2.5 h-14 w-auto mix-blend-multiply dark:hidden" />
+            <img src="/images/logo-kiosk-ai-nen-toi.webp" alt="Kiosk AI" className="hidden h-11 w-auto dark:block" />
           </div>
           <div>
             <h1 className="text-2xl leading-tight font-bold tracking-tight text-balance">{tam ? "Đặt mật khẩu của riêng bạn" : "Đổi mật khẩu"}</h1>

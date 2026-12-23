@@ -1,13 +1,13 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { soSanhBanGhi } from "@kiosk-ai/shared/utils";
-import { loiTheoO, thongTinChungXuatBanSchema } from "@kiosk-ai/shared/schema";
+import { canhBaoThongTin, loiTheoO, thongTinChungXuatBanSchema } from "@kiosk-ai/shared/schema";
 import { boBanNhap, luuBanNhap } from "@/features/records/actions";
 import type { CauHinhSite, ChinhSach, GiaiPhap } from "@kiosk-ai/shared/types";
 import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
-import { LoiO, LoiTheoO, toiOSai } from "@/components/common/LoiO";
+import { LoiO, LoiTheoO, NhacTheoO, toiOSai } from "@/components/common/LoiO";
 import { HopXacNhan } from "@/components/common/HopThoai";
 import { DsSeBo } from "@/components/common/DsSeBo";
 import { useHanhDong } from "@/components/common/ThongBao";
@@ -154,10 +154,12 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
 
   // Kiểm ngay khi gõ, đúng luật backend dùng lúc xuất bản.
   const loi = useMemo(() => (loai === "cau-hinh" ? loiTheoO(thongTinChungXuatBanSchema, ban) : {}), [loai, ban]);
+  const nhac = useMemo(() => (loai === "cau-hinh" ? canhBaoThongTin(ban) : {}), [loai, ban]);
   const duongLoi = Object.keys(loi);
   /** Nhóm trên màn này chứa ô sai (undefined: ô đó sửa ở màn khác). */
   const nhomLoi = (d: string) => nhomHien.find((x) => x.khoa.some((k) => d === k || d.startsWith(`${k}.`)));
   const loiManKhac = duongLoi.filter((d) => !nhomLoi(d));
+  const nhacManKhac = Object.keys(nhac).filter((d) => !nhomLoi(d));
   const toiLoi = () => {
     const x = duongLoi.map(nhomLoi).find(Boolean);
     if (x) chonTab(x.id);
@@ -276,11 +278,20 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
     <>
       {loiManKhac.length && !oTabThem ? (
         <p role="alert" className="rounded-lg bg-loi-nhat px-4 py-2.5 text-sm text-loi">
-          Chưa xuất bản được vì còn ô sai ở{" "}
+          Chưa lưu, chưa xuất bản được vì còn ô sai ở{" "}
           <Link href={nhom.some((n) => n.khoa.includes("menuChinh")) ? "/thong-tin" : "/menu"} className="font-medium underline">
             {nhom.some((n) => n.khoa.includes("menuChinh")) ? "Thông tin & SEO" : "Menu & Footer"}
           </Link>{" "}
           (chung bản nháp): {loiManKhac.map((d) => loi[d]).join(" ")}
+        </p>
+      ) : null}
+      {nhacManKhac.length && !oTabThem ? (
+        <p role="status" className="rounded-lg bg-warn-nhat px-4 py-2.5 text-sm text-warn">
+          {nhacManKhac.length} chỗ ở{" "}
+          <Link href="/thong-tin" className="font-medium underline">
+            Thông tin &amp; SEO
+          </Link>{" "}
+          nên điền trước khi chạy chính thức. Vẫn xuất bản được.
         </p>
       ) : null}
       {tb ? (
@@ -325,7 +336,9 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
         {thongBao}
         {nhomHien.map((x) => (
           <div key={x.id} role="tabpanel" hidden={x.id !== dangChon}>
-            <LoiTheoO value={loi}>{the(x)}</LoiTheoO>
+            <LoiTheoO value={loi}>
+              <NhacTheoO value={nhac}>{the(x)}</NhacTheoO>
+            </LoiTheoO>
           </div>
         ))}
         {tabThem.map((t) => (
@@ -369,7 +382,9 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
         </aside>
         <div className="min-w-0 space-y-4">
           {thongBao}
-          <LoiTheoO value={loi}>{hien ? the(hien) : null}</LoiTheoO>
+          <LoiTheoO value={loi}>
+            <NhacTheoO value={nhac}>{hien ? the(hien) : null}</NhacTheoO>
+          </LoiTheoO>
         </div>
       </div>
     );
@@ -379,7 +394,9 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
     <div className="space-y-4">
       {dauTrang}
       {thongBao}
-      <LoiTheoO value={loi}>{nhomHien.map((x) => the(x))}</LoiTheoO>
+      <LoiTheoO value={loi}>
+        <NhacTheoO value={nhac}>{nhomHien.map((x) => the(x))}</NhacTheoO>
+      </LoiTheoO>
     </div>
   );
 }

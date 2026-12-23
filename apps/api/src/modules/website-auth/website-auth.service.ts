@@ -5,6 +5,7 @@ import { env } from "../../config/env.js";
 import { AppError, badRequest, forbidden, unauthorized } from "../../lib/http.js";
 import { bang } from "../website-chung/bang.js";
 import { ghiChan, ghiDangNhapSai, khoaDangNhap, xoaDangNhapSai } from "../website-chung/chong-spam.js";
+import { datIdNguoi } from "../website-chung/nguoi-thao-tac.js";
 import { ghiNhatKy } from "../website-chung/nhat-ky.js";
 import { bamMatKhau, dungMatKhau, kiemGia, kiemMatKhauMoi } from "./mat-khau.js";
 
@@ -60,6 +61,7 @@ export async function dangNhap(taiKhoanGo: string, matKhau: string, ip: string):
     throw unauthorized("Sai tài khoản hoặc mật khẩu.");
   }
   if (nd.trangThai !== "hoat-dong") throw forbidden("Tài khoản này đã bị khoá. Nhờ một quản trị viên khác mở lại.");
+  datIdNguoi(nd._id);
   const [{ sid, hetHan }] = await Promise.all([
     moPhien(nd._id),
     xoaDangNhapSai(tk),

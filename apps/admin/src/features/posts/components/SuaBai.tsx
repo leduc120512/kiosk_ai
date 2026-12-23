@@ -302,7 +302,7 @@ export function SuaBai({
             </div>
             <div>
               <p className={`${NHOM} mb-1.5`}>Xem trước trên Google</p>
-              <XemGoogle diaChi={`${urlWeb.replace(/^https?:\/\//, "")} › tin-tuc › ${b.slug || "..."}`} tieuDe={`${tieuDeSeo} | Kiosk AI`} moTa={b.tomTat} />
+              <XemGoogle diaChi={`${urlWeb.replace(/^https?:\/\//, "")} › tin-tuc › ${loi.slug ? taoSlug(b.slug) || "(đường dẫn chưa hợp lệ)" : b.slug.trim() || "..."}`} tieuDe={`${tieuDeSeo} | Kiosk AI`} moTa={b.tomTat} />
             </div>
           </section>
           <section className={`${THE} space-y-2 p-5`}>

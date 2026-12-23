@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { useState, useTransition } from "react";
 import { layYeuCauMoi, type YeuCauMoi } from "@/features/contacts/actions";
 import { HopNoi } from "@/components/common/HopNoi";

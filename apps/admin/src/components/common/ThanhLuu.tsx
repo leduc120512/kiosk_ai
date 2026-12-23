@@ -35,7 +35,7 @@ interface Props {
   dang: boolean;
   /** Chỗ không có bản nháp: bấm lưu là web đổi ngay, phải ghi rõ. */
   webNgay?: boolean;
-  /** Số ô đang sai: khoá nút Xuất bản, hiện nút đưa tới ô sai đầu tiên. */
+  /** Số ô đang sai: khoá mọi nút lưu (Lưu nháp, Xuất bản, Lưu), hiện nút đưa tới ô sai đầu tiên. */
   soLoi?: number;
   toiLoi?: () => void;
   bo?: Nut;
@@ -47,18 +47,18 @@ interface Props {
 }
 
 /** Ctrl+S (máy Mac: Command+S) là lưu ở mọi màn sửa, thay cho hộp "Lưu trang" của trình duyệt. Không bao giờ tự xuất bản bản nháp. */
-function usePhimLuu(nut: Nut | undefined, dang: boolean) {
-  const moi = useRef({ nut, dang });
+function usePhimLuu(nut: Nut | undefined, dang: boolean, toiLoi: (() => void) | undefined) {
+  const moi = useRef({ nut, dang, toiLoi });
   useEffect(() => {
-    moi.current = { nut, dang };
+    moi.current = { nut, dang, toiLoi };
   });
   useEffect(() => {
     const bam = (e: KeyboardEvent) => {
       if (e.key.toLowerCase() !== "s" || !(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      const { nut: n, dang: d } = moi.current;
+      const { nut: n, dang: d, toiLoi: toi } = moi.current;
       // Đang mở hộp thoại thì thôi: phím lưu là của màn phía sau.
-      if (n && !n.tat && !d && !document.querySelector("dialog[open]")) n.lam();
+      if (n && !n.tat && !d && !document.querySelector("dialog[open]")) (toi ?? n.lam)();
     };
     window.addEventListener("keydown", bam);
     return () => window.removeEventListener("keydown", bam);
@@ -79,7 +79,8 @@ export function ThanhLuu(p: Props) {
 
 /** Phần ruột của thanh lưu, dùng thẳng khi đã đứng sẵn ở đầu trang. */
 export function CacNutLuu({ tt, dem, dang, webNgay = false, soLoi = 0, toiLoi, bo, luuNhap, xuatBan, luu, children }: Props) {
-  usePhimLuu(luuNhap ?? luu, dang);
+  // Còn ô sai: phím lưu đưa tới ô đó, không gửi gì.
+  usePhimLuu(luuNhap ?? luu, dang, soLoi ? toiLoi : undefined);
   return (
     <>
       {webNgay ? <span className="text-xs text-ink-3">{xuatBan ? "Xuất bản là web đổi ngay" : "Lưu là web đổi ngay"}</span> : null}
@@ -97,7 +98,7 @@ export function CacNutLuu({ tt, dem, dang, webNgay = false, soLoi = 0, toiLoi, b
         </button>
       ) : null}
       {luuNhap ? (
-        <button type="button" className={`${NUT_PHU} ${luuNhap.tat ? "max-sm:hidden" : ""}`} disabled={dang || luuNhap.tat} title="Lưu nháp (Ctrl + S)" aria-keyshortcuts="Control+S" onClick={luuNhap.lam}>
+        <button type="button" className={`${NUT_PHU} ${luuNhap.tat ? "max-sm:hidden" : ""}`} disabled={dang || luuNhap.tat || soLoi > 0} title="Lưu nháp (Ctrl + S)" aria-keyshortcuts="Control+S" onClick={luuNhap.lam}>
           Lưu nháp
         </button>
       ) : null}
@@ -107,7 +108,7 @@ export function CacNutLuu({ tt, dem, dang, webNgay = false, soLoi = 0, toiLoi, b
         </button>
       ) : null}
       {luu ? (
-        <button type="button" className={NUT_CHINH} disabled={dang || luu.tat} title="Lưu (Ctrl + S)" aria-keyshortcuts="Control+S" onClick={luu.lam}>
+        <button type="button" className={NUT_CHINH} disabled={dang || luu.tat || soLoi > 0} title="Lưu (Ctrl + S)" aria-keyshortcuts="Control+S" onClick={luu.lam}>
           {dang ? "Đang lưu..." : "Lưu"}
         </button>
       ) : null}

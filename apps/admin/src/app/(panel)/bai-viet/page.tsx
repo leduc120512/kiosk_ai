@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { BangBaiViet } from "@/features/posts/components/BangBaiViet";
 import { LocBai } from "@/features/posts/components/LocBai";
 import { ChanBang, TabDem, ThanhCongCu } from "@/components/layout/Bang";

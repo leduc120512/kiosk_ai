@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { usePathname, useSearchParams } from "next/navigation";
 import type { TrangTomTat } from "@/features/content/queries";
 

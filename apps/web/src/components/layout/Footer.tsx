@@ -96,7 +96,7 @@ export function Footer() {
         <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-x-5 gap-y-8 py-8 sm:grid-cols-2 sm:gap-10 sm:py-12 lg:grid-cols-[1.35fr_0.8fr_1.05fr_1.3fr] lg:gap-12">
           <div className="col-span-2 grid content-start gap-3 sm:col-span-1 sm:gap-4">
             <Image
-              src="/images/logo-nen-toi.webp"
+              src="/images/logo-kiosk-ai-nen-toi.webp"
               alt={site.tenDayDu}
               width={189}
               height={50}

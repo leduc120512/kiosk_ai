@@ -454,121 +454,121 @@
       {
        "nhan": "Chữ trên trang",
        "chu": "Bạn cần đồng ý để chúng tôi liên hệ lại.",
-       "dong": 44,
+       "dong": 64,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ trên trang",
        "chu": "Chưa gửi được, bạn thử lại sau ít phút.",
-       "dong": 50,
+       "dong": 70,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Đã nhận yêu cầu tư vấn",
-       "dong": 59,
+       "dong": 79,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Chuyên viên sẽ gọi lại cho bạn trong ngày làm việc.",
-       "dong": 60,
+       "dong": 80,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Mã yêu cầu: {…}",
-       "dong": 61,
+       "dong": 81,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Gửi yêu cầu khác",
-       "dong": 63,
+       "dong": 83,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Tiêu đề thẻ (H3)",
        "chu": "Nhận tư vấn miễn phí",
-       "dong": 78,
+       "dong": 98,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Nhãn ô nhập",
        "chu": "Họ và tên",
-       "dong": 84,
+       "dong": 104,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "Nguyễn Văn A",
-       "dong": 85,
+       "dong": 105,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Nhãn ô nhập",
        "chu": "Số điện thoại",
-       "dong": 88,
+       "dong": 108,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "09xx xxx xxx",
-       "dong": 89,
+       "dong": 115,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Nhãn ô nhập",
        "chu": "Công ty, cơ quan",
-       "dong": 92,
+       "dong": 129,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "Tên đơn vị",
-       "dong": 93,
+       "dong": 130,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Nhãn ô nhập",
        "chu": "Nhu cầu của bạn",
-       "dong": 98,
+       "dong": 135,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "Ví dụ: muốn có trợ lý AI trả lời khách trên website công ty",
-       "dong": 102,
+       "dong": 140,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ",
        "chu": "Tôi đồng ý để Kiosk AI dùng thông tin này để liên hệ tư vấn.",
-       "dong": 114,
+       "dong": 152,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ trên link",
        "chu": "Xem chính sách",
-       "dong": 116,
+       "dong": 154,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Đang gửi...",
-       "dong": 122,
+       "dong": 160,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Gửi yêu cầu tư vấn",
-       "dong": 122,
+       "dong": 160,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Thông tin chỉ dùng để liên hệ tư vấn.",
-       "dong": 124,
+       "dong": 162,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
@@ -753,7 +753,7 @@
       {
        "nhan": "Chữ trên trang",
        "chu": "Tôi đồng ý để Kiosk AI dùng số này để gọi lại tư vấn.",
-       "dong": 131,
+       "dong": 132,
        "tep": "features/assistant/FormSoDienThoai.tsx"
       }
      ]
@@ -3239,121 +3239,121 @@
       {
        "nhan": "Chữ trên trang",
        "chu": "Bạn cần đồng ý để chúng tôi liên hệ lại.",
-       "dong": 44,
+       "dong": 64,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ trên trang",
        "chu": "Chưa gửi được, bạn thử lại sau ít phút.",
-       "dong": 50,
+       "dong": 70,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Đã nhận yêu cầu tư vấn",
-       "dong": 59,
+       "dong": 79,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Chuyên viên sẽ gọi lại cho bạn trong ngày làm việc.",
-       "dong": 60,
+       "dong": 80,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Mã yêu cầu: {…}",
-       "dong": 61,
+       "dong": 81,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Gửi yêu cầu khác",
-       "dong": 63,
+       "dong": 83,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Tiêu đề thẻ (H3)",
        "chu": "Nhận tư vấn miễn phí",
-       "dong": 78,
+       "dong": 98,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Nhãn ô nhập",
        "chu": "Họ và tên",
-       "dong": 84,
+       "dong": 104,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "Nguyễn Văn A",
-       "dong": 85,
+       "dong": 105,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Nhãn ô nhập",
        "chu": "Số điện thoại",
-       "dong": 88,
+       "dong": 108,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "09xx xxx xxx",
-       "dong": 89,
+       "dong": 115,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Nhãn ô nhập",
        "chu": "Công ty, cơ quan",
-       "dong": 92,
+       "dong": 129,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "Tên đơn vị",
-       "dong": 93,
+       "dong": 130,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Nhãn ô nhập",
        "chu": "Nhu cầu của bạn",
-       "dong": 98,
+       "dong": 135,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ gợi ý trong ô nhập",
        "chu": "Ví dụ: muốn có trợ lý AI trả lời khách trên website công ty",
-       "dong": 102,
+       "dong": 140,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ",
        "chu": "Tôi đồng ý để Kiosk AI dùng thông tin này để liên hệ tư vấn.",
-       "dong": 114,
+       "dong": 152,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ trên link",
        "chu": "Xem chính sách",
-       "dong": 116,
+       "dong": 154,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Đang gửi...",
-       "dong": 122,
+       "dong": 160,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Chữ trên nút",
        "chu": "Gửi yêu cầu tư vấn",
-       "dong": 122,
+       "dong": 160,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {
        "nhan": "Đoạn văn",
        "chu": "Thông tin chỉ dùng để liên hệ tư vấn.",
-       "dong": 124,
+       "dong": 162,
        "tep": "features/contact/FormLienHe.tsx"
       },
       {

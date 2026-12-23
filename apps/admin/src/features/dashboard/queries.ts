@@ -38,13 +38,13 @@ export async function nhatKy(soDong: number): Promise<DongNhatKy[]> {
   return api<DongNhatKy[]>("/website/nhat-ky", { query: { limit: soDong } });
 }
 
-export async function nhatKyTrang(trang: number, loc: { ai: string; loai: string; tu: string; den: string }) {
+export async function nhatKyTrang(trang: number, loc: { nguoi: string; loai: string; tu: string; den: string }) {
   return apiTrang<DongNhatKy>("/website/nhat-ky", trang, loc);
 }
 
 /** Những người có trong nhật ký, cho ô lọc. */
-export function nguoiNhatKy(): Promise<string[]> {
-  return api<string[]>("/website/nhat-ky/nguoi");
+export function nguoiNhatKy(): Promise<{ id: string; ten: string }[]> {
+  return api<{ id: string; ten: string }[]>("/website/nhat-ky/nguoi");
 }
 
 export interface DongNhap {

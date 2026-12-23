@@ -225,6 +225,22 @@
    "kb": 4
   },
   {
+   "duong": "/images/logo-kiosk-ai-nen-toi.webp",
+   "ten": "logo-kiosk-ai-nen-toi.webp",
+   "thuMuc": "chung",
+   "rong": 1250,
+   "cao": 332,
+   "kb": 27
+  },
+  {
+   "duong": "/images/logo-kiosk-ai.webp",
+   "ten": "logo-kiosk-ai.webp",
+   "thuMuc": "chung",
+   "rong": 1250,
+   "cao": 388,
+   "kb": 31
+  },
+  {
    "duong": "/images/logo-nen-toi.webp",
    "ten": "logo-nen-toi.webp",
    "thuMuc": "chung",
@@ -446,13 +462,13 @@
     "url": "/"
    }
   ],
-  "/images/logo-nen-toi.webp": [
+  "/images/logo-kiosk-ai-nen-toi.webp": [
    {
     "ten": "Toàn web",
     "url": "/"
    }
   ],
-  "/images/logo.webp": [
+  "/images/logo-kiosk-ai.webp": [
    {
     "ten": "Toàn web",
     "url": "/"

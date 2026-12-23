@@ -10,7 +10,7 @@ import { chiTietNhatKy, dsNhatKy, khung, nguoiNhatKy, soDem, tongQuan } from "./
 const ngay = z.string().refine((v) => !v || laNgayThat(v), "Ngày không đúng.").default("");
 const nhatKySchema = z.object({
   ...trangQuery,
-  ai: z.string().max(200).default(""),
+  nguoi: z.string().max(100).default(""),
   loai: z.custom<LoaiNhatKy | "">((v) => v === "" || laLoaiNhatKy(v), "Loại hoạt động không đúng.").default(""),
   tu: ngay,
   den: ngay,
@@ -21,8 +21,8 @@ const nhatKySchema = z.object({
  * - GET /website/tong-quan/so-dem   số đếm (nháp, khách mới, hồ sơ mới...) cho cột trái, đầu trang
  * - GET /website/tong-quan/khung    tên miền, địa chỉ web, lần xuất bản gần nhất
  * - GET /website/tong-quan          mọi số liệu trang Tổng quan (số đếm, chờ xuất bản, biểu đồ, hoạt động gần đây)
- * - GET /website/nhat-ky            nhật ký, mới nhất trước, phân trang, lọc ?ai=&loai=&tu=&den=
- * - GET /website/nhat-ky/nguoi      những người có trong nhật ký (cho ô lọc)
+ * - GET /website/nhat-ky            nhật ký, mới nhất trước, phân trang, lọc ?nguoi=<id>&loai=&tu=&den=
+ * - GET /website/nhat-ky/nguoi      những người có trong nhật ký, { id, ten } (cho ô lọc)
  * - GET /website/nhat-ky/:id        từng chỗ đã đổi của một lần xuất bản ở mục Trang
  */
 export default async function websiteTongQuanRoutes(app: FastifyInstance) {

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { NhanTrangThai } from "@/components/common/NhanTrangThai";
 import { HopChongSpam } from "@/features/contacts/components/HopChongSpam";
 import { NutChepEmail, NutHuyNhanTin } from "@/features/contacts/components/NutNhanTin";

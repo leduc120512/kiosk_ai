@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { ngayGio } from "@/lib/dinh-dang";
 import type { DongHoSo } from "@/features/recruitment/queries";
 import { ngayPhongVan, TT_HO_SO } from "@/lib/trang-thai";

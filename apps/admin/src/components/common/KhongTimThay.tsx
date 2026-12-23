@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { DauTrang, ThanTrang } from "@/components/layout/DauTrang";
 import { NUT_CHINH, THE } from "./ui";
 

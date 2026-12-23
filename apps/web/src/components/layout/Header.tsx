@@ -26,7 +26,7 @@ export async function Header() {
       <div className="khung relative flex h-16 items-center gap-6 sm:h-19 sm:gap-9">
         <Link href="/" className="flex-none" aria-label={chu("{ten}, về trang chủ", { ten: site.tenDayDu })}>
           {/* width, height là cỡ HIỂN THỊ, để next/image trả bản nhỏ; ghi cỡ ảnh gốc thì trình duyệt tải bản rộng 1920px. */}
-          <Image src="/images/logo.webp" alt={site.tenDayDu} width={164} height={50} preload className="h-10 w-auto sm:h-12.5" />
+          <Image src="/images/logo-kiosk-ai.webp" alt={site.tenDayDu} width={161} height={50} preload className="h-10 w-auto sm:h-12.5" />
         </Link>
 
         {/* Từ 73rem (1168px): menu ngang cùng hàng logo, dưới mức đó 6 mục không đủ chỗ nên ẩn, dùng MenuMobile. Khoảng cách co theo màn. */}

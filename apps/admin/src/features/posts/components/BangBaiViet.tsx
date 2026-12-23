@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { useState } from "react";
 import { doiTrangThaiBai, ghimBai, type ViecBai } from "@/features/posts/actions";
 import { TT_BAI } from "@/lib/trang-thai";

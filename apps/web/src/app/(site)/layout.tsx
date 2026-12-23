@@ -40,7 +40,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           "@type": "Organization",
           name: laySite().tenDayDu,
           url: urlGoc(),
-          logo: `${urlGoc()}/images/logo.webp`,
+          logo: `${urlGoc()}/images/logo-kiosk-ai.webp`,
         }}
       />
     </>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { LOAI_KHUNG, maYoutube, VIDEO_TOI_DA } from "@kiosk-ai/shared/utils";
 import { baoNoi } from "@/components/common/BaoNoi";
 import { NUT_CONG_CU_NHO } from "@/components/common/ui";

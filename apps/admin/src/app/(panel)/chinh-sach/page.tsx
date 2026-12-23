@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { demChoChot } from "@kiosk-ai/shared/utils";
 import { Bang, ChanBang, COT_PHU, DONG, TD, TheBang, TieuDeThe } from "@/components/layout/Bang";
 import { BieuTuong } from "@/components/layout/bieu-tuong";

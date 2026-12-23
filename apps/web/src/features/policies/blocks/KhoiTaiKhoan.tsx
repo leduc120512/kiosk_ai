@@ -14,7 +14,7 @@ export function KhoiTaiKhoan({ b }: { b: KhoiKieu<"tai-khoan"> }) {
           className="absolute inset-0 -z-1 bg-[radial-gradient(28rem_18rem_at_100%_0%,color-mix(in_srgb,var(--color-brand)_75%,transparent),transparent),radial-gradient(20rem_14rem_at_0%_120%,color-mix(in_srgb,var(--color-brand-dam)_90%,transparent),transparent)]"
         />
         <div className="flex items-start justify-between gap-4">
-          <Image src="/images/logo-nen-toi.webp" alt="Kiosk AI" width={151} height={40} className="h-9 w-auto" />
+          <Image src="/images/logo-kiosk-ai-nen-toi.webp" alt="Kiosk AI" width={151} height={40} className="h-9 w-auto" />
           <span className="rounded-full bg-white/15 px-3 py-1 text-[0.8125rem]">{chu("Tài khoản công ty")}</span>
         </div>
         {b.soTaiKhoan ? (

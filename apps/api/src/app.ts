@@ -5,6 +5,7 @@ import { serializerCompiler, validatorCompiler } from "fastify-type-provider-zod
 import { z } from "zod";
 import { env } from "./config/env.js";
 import { registerErrorHandler } from "./lib/http.js";
+import { moYeuCau } from "./modules/website-chung/nguoi-thao-tac.js";
 import { dangKyLamMoiWeb } from "./modules/website-chung/lam-moi-web.js";
 import authPlugin from "./plugins/auth.plugin.js";
 import dbPlugin from "./plugins/db.plugin.js";
@@ -36,6 +37,9 @@ export async function buildApp(): Promise<FastifyInstance> {
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
   registerErrorHandler(app);
+
+  // Mỗi yêu cầu một ngữ cảnh riêng để nhật ký biết id tài khoản đang thao tác.
+  app.addHook("preValidation", (_req, _reply, done) => moYeuCau(done));
 
   await app.register(dbPlugin);
   await app.register(jwtPlugin);

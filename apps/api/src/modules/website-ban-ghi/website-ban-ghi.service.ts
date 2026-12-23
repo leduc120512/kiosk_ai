@@ -93,7 +93,7 @@ export async function xuatBan(loai: LoaiBanGhi, slug: string, ai: string, nen?: 
   if (!bg) throw notFound(`Không thấy ${TEN_LOAI[loai]} này.`);
   kiemNen("Bản nháp", bg, nen);
   if (!bg.banNhap) throw badRequest("Không có thay đổi để xuất bản.");
-  // Lưu nháp địa chỉ máy thử thì được, đưa lên web thì phải là tên miền thật (canonical, sitemap lấy từ đây).
+  // Địa chỉ máy nội bộ chỉ cảnh báo ở form: canonical, sitemap không bao giờ lấy địa chỉ đó (chonUrlGoc).
   const loiCh = loai === "cau-hinh" ? loiCauHinh(bg.banNhap as CauHinhSite, true) : null;
   if (loiCh) throw badRequest(loiCh);
   const nhap = du(loai, bg.banNhap);

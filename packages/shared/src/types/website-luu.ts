@@ -94,7 +94,10 @@ export interface ChoSua {
 }
 
 export interface NhatKy {
+  /** Tên lúc thao tác. */
   ai: string;
+  /** Id tài khoản. Dòng ghi trước 23/12/2026 và dòng của hệ thống không có. */
+  aiId?: string;
   viec: string;
   luc: Date;
   /** Xuất bản ở mục Trang: từng chỗ đã đổi, để xem lại và khôi phục chữ cũ. */
@@ -104,7 +107,7 @@ export interface NhatKy {
 }
 
 /** Một dòng nhật ký trả ra trang quản trị: chi tiết lấy riêng khi bấm xem. */
-export type DongNhatKy = Omit<NhatKy, "chiTiet" | "banCu"> & { id: string; soChiTiet: number };
+export type DongNhatKy = Omit<NhatKy, "aiId" | "chiTiet" | "banCu"> & { id: string; soChiTiet: number };
 
 /** Kết quả trả về của mọi server action. `trung`: chỗ này vừa được sửa ở nơi khác, chưa lưu để khỏi đè lên. */
 export type KetQua = { ok: true; thongBao?: string } | { ok: false; loi: string; trung?: true };
