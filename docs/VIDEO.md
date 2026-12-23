@@ -37,7 +37,12 @@ Video tải lên ở quản trị: MP4 (H.264), tối đa 20 MB, gửi từng ph
 
 ## Đang dùng video mẫu
 
-7 file trong `apps/web/public/video` quay từ hoạt cảnh của chính web, không có tiếng. Dòng "Hoạt cảnh minh hoạ, dữ liệu mẫu." (`ghiChu`) hiện ở hộp phát và ở thanh tên phía trên video.
+7 file `<tên>-co-tieng.mp4` trong `apps/web/public/video` quay từ hoạt cảnh của chính web, có lời đọc và nhạc nền (23/12/2026). Tên cũ không có đuôi `-co-tieng` được chuyển hướng sang bản này (`redirects` trong `apps/web/next.config.ts`). Dòng "Hoạt cảnh minh hoạ, dữ liệu mẫu." (`ghiChu`) hiện ở hộp phát và ở thanh tên phía trên video.
+
+Nguồn tiếng, đều dùng thương mại được:
+
+- Lời đọc: giọng AI "Mai Anh" của [VieNeu-TTS v3 Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo), giấy phép Apache 2.0. Không dùng giọng nhân bản từ người thật khi chưa có người đó đồng ý.
+- Nhạc nền: tự tổng hợp bằng code, không lấy mẫu hay bài có sẵn.
 
 ## Thay video thật
 

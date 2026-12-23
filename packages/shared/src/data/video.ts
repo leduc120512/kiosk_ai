@@ -4,14 +4,14 @@ const GHI_CHU = "Hoạt cảnh minh hoạ, dữ liệu mẫu.";
 
 const tao = (ten: string, tep: string, thoiLuong: number): Video => ({
   ten,
-  tep: `/video/${tep}.mp4`,
+  tep: `/video/${tep}-co-tieng.mp4`,
   anhBia: `/images/video/${tep}.webp`,
   thoiLuong,
   ghiChu: GHI_CHU,
 });
 
 /*
- * Video mẫu quay từ hoạt cảnh của chính web, không có tiếng. Có video thật thì thay ở đây:
+ * Video mẫu quay từ hoạt cảnh của chính web, có lời đọc và nhạc nền (nguồn tiếng: docs/VIDEO.md). Có video thật thì thay ở đây:
  * file mp4 bỏ vào public/video, hoặc điền `youtube`. Cách làm: docs/VIDEO.md.
  */
 export const VIDEO_GIOI_THIEU = tao("Kiosk AI trong một phút", "kiosk-ai-mot-phut", 59);

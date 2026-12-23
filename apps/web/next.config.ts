@@ -27,6 +27,17 @@ const nextConfig: NextConfig = {
     remotePatterns: ANH_BACKEND,
     dangerouslyAllowLocalIP: BACKEND_TRONG_MAY,
   },
+  async redirects() {
+    // 7 video mẫu bản cũ không có tiếng: chỗ nào còn ghi tên cũ (bản nháp, link đã gửi) thì mở bản có tiếng.
+    return [
+      {
+        source:
+          "/video/:ten(ai-doc-chung-tu|ai-rieng-tren-du-lieu-rieng|chatbot-da-kenh|kiosk-ai-mot-phut|kiosk-ai-tu-phuc-vu|tro-ly-ai-trong-phan-mem|tu-dong-hoa-quy-trinh).mp4",
+        destination: "/video/:ten-co-tieng.mp4",
+        permanent: false,
+      },
+    ];
+  },
   async rewrites() {
     // Phải là beforeFiles. Trên Vercel, rewrite thường (afterFiles) chạy SAU bước đổi đường của yêu cầu RSC theo header:
     // "/quan-tri/bai-viet" tải trước thành "/quan-tri/bai-viet.segments/_tree.segment", app quản trị không có đường đó nên trả 404.
