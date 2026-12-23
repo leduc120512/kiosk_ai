@@ -13,7 +13,7 @@ import { VoHeader } from "./VoHeader";
 /**
  * Header cố định trên cùng (fixed), cuộn xuống thì ẩn, cuộn lên thì hiện (VoHeader). Phần tĩnh render ở server,
  * chỉ các nút bấm là client (MenuNgang, ThanhTimKiem, HeaderNut, MenuMobile).
- * Dưới 1216px (76rem): menu nằm sau nút ba gạch, bấm mới đổ ra (MenuMobile). Chủ site không dùng menu vuốt ngang (chốt 17/12/2026).
+ * Dưới 1216px (76rem), hoặc Ctrl + zoom từ 300%: menu nằm sau nút ba gạch, bấm mới đổ ra (MenuMobile); mốc là tiền tố `ngang:` ở globals.css. Chủ site không dùng menu vuốt ngang (chốt 17/12/2026).
  * Rê chuột vào Giải pháp, Tin tức, Tuyển dụng, Chính sách thì đổ danh sách xuống (BangMenu), dữ liệu lấy ở lib/menu.ts.
  * Chiều cao header nằm ở biến --cao-header (globals.css); đổi chiều cao hàng thì sửa cả biến đó.
  * Nền trắng đặc, KHÔNG dùng backdrop-blur: header luôn hiện nên blur phải vẽ lại ở mọi khung hình, máy yếu rất giật.
@@ -29,7 +29,7 @@ export async function Header() {
           <Image src="/images/logo-kiosk-ai.webp" alt={site.tenDayDu} width={161} height={50} preload className="h-10 w-auto sm:h-12.5" />
         </Link>
 
-        {/* Từ 76rem (1216px): menu ngang cùng hàng logo, dưới mức đó 7 mục không đủ chỗ nên ẩn, dùng MenuMobile. Khoảng cách co theo màn. */}
+        {/* Từ 76rem (1216px, tiền tố `ngang:`): menu ngang cùng hàng logo, dưới mức đó 7 mục không đủ chỗ nên ẩn, dùng MenuMobile. Khoảng cách co theo màn. */}
         <MenuNgang
           ds={menu.map((m) => ({
             nhan: m.nhan,
@@ -37,7 +37,7 @@ export async function Header() {
             trangCon: m.duongDan ? undefined : m.nhom?.flatMap((n) => n.ds.map((d) => d.duongDan)),
             bang: m.nhom ? <BangMenu m={m} /> : undefined,
           }))}
-          className="hidden gap-[min(1.875rem,2.9vw-1.4rem)] self-stretch text-[0.9375rem] font-medium whitespace-nowrap text-txt min-[76rem]:flex"
+          className="hidden gap-[min(1.875rem,2.9vw-1.4rem)] self-stretch text-[0.9375rem] font-medium whitespace-nowrap text-txt ngang:flex"
         />
 
         <div className="ml-auto flex items-center gap-2.5">

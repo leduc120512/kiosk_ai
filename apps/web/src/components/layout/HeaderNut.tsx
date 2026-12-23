@@ -21,7 +21,7 @@ export function HeaderNut() {
   useDocPhien();
   return (
     <>
-      <span className="hidden min-[76rem]:contents">
+      <span className="hidden ngang:contents">
         {quanTri ? (
           <>
             <a href="/quan-tri" className={lopNut("vien", "min-h-9.5 whitespace-nowrap")}>

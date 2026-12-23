@@ -21,7 +21,7 @@ Khai ở 2 chỗ, PHẢI khớp nhau:
 - CSS: `@theme` trong `apps/web/src/styles/globals.css`.
 - JS: `packages/shared/src/utils/breakpoint.ts` (`MOC_GIAO_DIEN_WEB`, `MEDIA_GIAO_DIEN_WEB`).
 
-Code đã chuyển sang mốc `sm:` (15/12/2026), đã bỏ `xsm`. Còn vài chỗ cũ dùng `lg:` để chia thêm cột hoặc hiện menu ngang từ 1216px, tức `min-[76rem]:` vì 7 mục không đủ chỗ ở màn hẹp hơn (Header, MenuMobile, Footer, KhoiGiaiPhap, KhoiBangGia, KhoiCauHoi), không thêm mới.
+Code đã chuyển sang mốc `sm:` (15/12/2026), đã bỏ `xsm`. Còn vài chỗ cũ dùng `lg:` để chia thêm cột hoặc hiện menu ngang từ 1216px, tức `ngang:` vì 7 mục không đủ chỗ ở màn hẹp hơn, Ctrl + zoom dưới 300% vẫn giữ menu ngang (Header, MenuMobile, Footer, KhoiGiaiPhap, KhoiBangGia, KhoiCauHoi), không thêm mới.
 
 Code mới viết từ nay dùng `sm:` theo luật 2 màn.
 

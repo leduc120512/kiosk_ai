@@ -31,6 +31,20 @@
   }
 }
 /*
+ * Menu ngang ở header: cần 76rem (1216px) mới đủ chỗ 7 mục. Đang Ctrl + zoom dưới 300% thì xét theo bề rộng thật của
+ * cửa sổ (data-phong="ngang"), nên zoom 110% tới 250% không gập thành nút ba gạch. Chỉ dùng cho Header, HeaderNut, MenuMobile.
+ */
+@custom-variant ngang {
+  @media (min-width: 76rem) {
+    @slot;
+  }
+  @media (width < 76rem) {
+    :where(html[data-phong="ngang"]) & {
+      @slot;
+    }
+  }
+}
+/*
  * Chuyển động theo MỘT công tắc: CO_CHUYEN_DONG ở src/lib/chuyen-dong.ts. Máy phải giảm chuyển động thì <html> có
  * data-giam-chuyen-dong (ghi trong <head>). `motion-reduce:`, `motion-safe:` đọc thuộc tính đó, không đọc thẳng cài đặt
  * của máy: chủ site muốn hiệu ứng chạy cả trên máy tắt "Hiệu ứng hoạt ảnh" của Windows.

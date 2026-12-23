@@ -87,7 +87,7 @@ export function MenuMobile({ menu }: { menu: MucHeader[] }) {
   }, [mo, datMo]);
 
   return (
-    <div ref={vo} className="min-[76rem]:hidden">
+    <div ref={vo} className="ngang:hidden">
       <button
         type="button"
         className="grid size-10 place-items-center rounded-full border border-line bg-white"
