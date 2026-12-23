@@ -34,4 +34,4 @@
 ## Ảnh webp
 
 Ảnh gốc bỏ vào `apps/web/assets-src/`, chạy `pnpm webp`, ảnh ra `apps/web/public/images/*.webp`. `next.config.ts` đặt `images.formats = ["image/webp"]`.
-Ảnh `og-mac-dinh.webp` hiện là ảnh giữ chỗ, thay khi chốt giao diện. Logo: `logo-kiosk-ai.webp` (nền sáng), `logo-kiosk-ai-nen-toi.webp` (nền tối); ảnh cache 1 ngày; quản trị giữ bản riêng ở `apps/admin/src/assets`, thay logo thì thay cả hai nơi nên thay logo thì đổi tên tệp.
+Ảnh `og-mac-dinh.webp` hiện là ảnh giữ chỗ, thay khi chốt giao diện. Logo: `logo-kiosk-ai.webp` (nền sáng), `logo-kiosk-ai-nen-toi.webp` (nền tối); ảnh cache 1 ngày nên thay logo thì đổi tên tệp. Quản trị giữ bản riêng ở `apps/admin/src/assets`, thay logo thì thay cả hai nơi.
