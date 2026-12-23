@@ -19,13 +19,29 @@ Mỗi lúc chỉ một video phát. Hết video, bấm nút đóng hoặc Esc th
 
 Không có `video` thì chỗ đó không hiện nút.
 
+## Video tự phát ở khung hình giải pháp
+
+Khung bên cạnh chữ của từng giải pháp (trang Giải pháp, đầu trang chi tiết) chọn ở quản trị, **Giải pháp > Chữ, video hoặc ảnh** (`loaiKhung`):
+
+| Chọn | Web hiện |
+|---|---|
+| Chữ (mặc định) | Hình minh hoạ có chữ (`illustrations/`) |
+| Video | `video` của giải pháp, `features/video/VideoTuPhat.tsx`: hiện ảnh chờ `anhBia`, cuộn tới (thấy nửa khung) thì tự phát, tắt tiếng, lặp lại; cuộn qua thì dừng. Nút "Xem video" cạnh đó ẩn đi |
+| Ảnh | `anh`, alt `moTaAnh` |
+
+Trình duyệt chỉ cho tự phát khi tắt tiếng, khách bấm loa để nghe. Tệp video và khung YouTube chỉ tải khi cuộn tới.
+Thiếu video, ảnh chờ hoặc alt thì backend không cho xuất bản (`packages/shared/src/utils/giai-phap.ts`).
+
+Video tải lên ở quản trị: MP4 (H.264), tối đa 20 MB, gửi từng phần 768 KB, lưu trong MongoDB (`web_kho_video`, `web_kho_video_phan`),
+đường dẫn `/kho-video/<tên>.mp4`, phát ở `<NEXT_PUBLIC_API_URL>/video/<tên>.mp4` có Range. Gói Atlas miễn phí chỉ có 512 MB: video dài thì dùng YouTube.
+
 ## Đang dùng video mẫu
 
 7 file trong `apps/web/public/video` quay từ hoạt cảnh của chính web, không có tiếng. Dòng "Hoạt cảnh minh hoạ, dữ liệu mẫu." (`ghiChu`) hiện ở hộp phát và ở thanh tên phía trên video.
 
 ## Thay video thật
 
-Sửa ở `packages/shared/src/data/video.ts`, chọn một cách:
+Video của giải pháp: sửa ở quản trị (mục trên). Video giới thiệu chung là dữ liệu nạp lần đầu ở `packages/shared/src/data/video.ts`, chọn một cách:
 
 1. **YouTube**: điền `youtube` là mã video (phần sau `v=` trên link). Nên dùng cách này với video dài hoặc nặng.
 2. **File mp4**: bỏ vào `apps/web/public/video`, điền `tep`. Mã hoá H.264, 1280x720, dưới 10 MB. Đặt tên file mới, không ghi đè tên cũ: trình duyệt của khách giữ bản cũ tới một năm.

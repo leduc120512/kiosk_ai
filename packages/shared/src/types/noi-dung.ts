@@ -37,7 +37,7 @@ export type KhoaBieuTuong =
 /** Video bật trong hộp phát (NutVideo). Phải có `tep` hoặc `youtube`. */
 export interface Video {
   ten: string;
-  /** File mp4 (H.264) trong public/video, vd "/video/kiosk.mp4". Thay video thì đổi luôn tên file vì trình duyệt giữ bản cũ rất lâu. */
+  /** File mp4 (H.264) trong public/video, vd "/video/kiosk.mp4", hoặc video tải lên ở quản trị "/kho-video/kiosk.mp4". Thay video thì đổi luôn tên file vì trình duyệt giữ bản cũ rất lâu. */
   tep?: string;
   /** Mã video YouTube (phần sau "v="). Có mã này thì phát từ YouTube, không dùng `tep`. */
   youtube?: string;
@@ -73,8 +73,12 @@ export interface GiaiPhap {
   tieuDe: string;
   moTaNgan: string;
   noiDung: string[];
-  /** Ảnh webp trong public/images, vd "/images/giai-phap/tro-ly.webp". */
+  /** Khung hình bên cạnh chữ hiện gì: "chu" (hoạt cảnh chữ, mặc định), "video" (`video`, tự phát khi cuộn tới), "anh" (`anh`). */
+  loaiKhung?: "chu" | "video" | "anh";
+  /** Ảnh webp trong khung hình (khi `loaiKhung` là "anh"), cũng là ảnh chia sẻ của trang chi tiết. */
   anh?: string;
+  /** Mô tả ảnh (alt) của `anh`. */
+  moTaAnh?: string;
   /** Ảnh nhỏ webp trên ô chọn nhanh ở banner trang Giải pháp. */
   anhNho: string;
   /**
@@ -101,7 +105,7 @@ export interface GiaiPhap {
    * Để tuỳ chọn vì nguồn API có thể chưa trả trường này; thiếu thì trang chi tiết ẩn khối ví dụ.
    */
   viDu?: ViDuGiaiPhap[];
-  /** Có video thì hiện nút "Xem video" ở trang chủ và trang chi tiết. */
+  /** Có video thì hiện nút "Xem video" ở trang chủ, trang chi tiết; `loaiKhung` là "video" thì tự phát trong khung hình. */
   video?: Video;
 }
 

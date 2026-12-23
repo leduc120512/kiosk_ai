@@ -7,7 +7,7 @@ import { Nhan } from "@/components/ui/Nhan";
 import { LOP_BANNER, NoiDungBanner } from "@/components/ui/NoiDungBanner";
 import { TieuDeKhoi } from "@/components/ui/TieuDeKhoi";
 import { HaiDanhSach } from "@/features/solutions/HaiDanhSach";
-import { HinhGiaiPhap } from "@/features/solutions/HinhGiaiPhap";
+import { HinhGiaiPhap, laKhungVideo } from "@/features/solutions/HinhGiaiPhap";
 import { KhoiViDu } from "@/features/solutions/KhoiViDu";
 import { LuoiGiaiPhap } from "@/features/solutions/LuoiGiaiPhap";
 import { NutVideo } from "@/features/video/NutVideo";
@@ -66,7 +66,7 @@ export default async function ChiTietGiaiPhap({ params }: ThamSoTrang) {
               <NutLienKet href="/#lien-he" kieu="trang" className="px-4 sm:px-5">
                 {chu("Nhận tư vấn")}
               </NutLienKet>
-              {g.video ? <NutVideo video={g.video} tai={g.slug} kieu="toi" /> : null}
+              {g.video && !laKhungVideo(g) ? <NutVideo video={g.video} tai={g.slug} kieu="toi" /> : null}
               {/* Demo chạy được ở hero trang chủ là demo của trợ lý trong phần mềm. */}
               {g.slug === "tro-ly-ai-trong-phan-mem" ? (
                 <NutLienKet href="/#demo-nganh" kieu="vien-toi" className="px-4 sm:px-5">

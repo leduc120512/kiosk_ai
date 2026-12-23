@@ -19,7 +19,7 @@ const NHOM: NhomTruong[] = [
   { id: "noi-dung", tab: "Nội dung", ten: "Nội dung", mo: "Các đoạn giới thiệu chi tiết, mỗi dòng một đoạn", khoa: ["noiDung"], donVi: "đoạn" },
   { id: "phu-hop", tab: "Phù hợp với, nhận được", ten: "Phù hợp với, khách nhận được", mo: "Hai cột danh sách ở trang chi tiết", khoa: ["phuHop", "nhanDuoc"] },
   { id: "vi-du", tab: "Ví dụ thực tế", ten: "Ví dụ thực tế", mo: "Tình huống minh hoạ, không ghi tên đơn vị hay con số kết quả", khoa: ["viDu"], donVi: "ví dụ" },
-  { id: "video", tab: "Video", ten: "Video", mo: "Nút “Xem video” ở trang chủ và trang chi tiết", khoa: ["video"] },
+  { id: "video", tab: "Chữ, video hoặc ảnh", ten: "Khung hình của giải pháp", mo: "Khung bên cạnh phần giới thiệu, ở trang Giải pháp và đầu trang chi tiết", khoa: ["loaiKhung", "video", "anh", "moTaAnh"], kieu: "khung" },
 ];
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

@@ -12,6 +12,7 @@ import websiteNoiDungRoutes from "./website-noi-dung/website-noi-dung.route.js";
 import websitePhongBanRoutes from "./website-phong-ban/website-phong-ban.route.js";
 import websiteTongQuanRoutes from "./website-tong-quan/website-tong-quan.route.js";
 import websiteTuyenDungRoutes from "./website-tuyen-dung/website-tuyen-dung.route.js";
+import websiteVideoRoutes from "./website-video/website-video.route.js";
 
 /** Các module của backend. Thêm module mới thì khai ở đây (mỗi module một thư mục modules/website-<tên>). */
 export const MODULES: ((app: FastifyInstance) => Promise<void>)[] = [
@@ -28,4 +29,5 @@ export const MODULES: ((app: FastifyInstance) => Promise<void>)[] = [
   websitePhongBanRoutes,
   websiteBaiVietRoutes,
   websiteAnhRoutes,
+  websiteVideoRoutes,
 ];

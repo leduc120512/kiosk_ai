@@ -160,6 +160,7 @@ Web làm mới mọi trang ngay, không chờ hết nhịp ISR. Máy dev bỏ tr
 | `web_nhan_tin` | email | `trangThai` (cho-xac-nhan, dang-nhan, da-huy), nguồn, lúc |
 | `web_anh` | đường dẫn (`/images/...` ảnh giao diện, `/kho-anh/...` ảnh tải lên) | Tên, thư mục, kích thước, KB, `alt`, `xoaLuc` (xoá mềm) |
 | `web_kho_anh` | đường dẫn `/kho-anh/...webp` | Tệp ảnh tải lên (`du`, nhị phân), `luc`. Không ghi đè: trùng tên thì thêm -2, -3... Xoá mềm ở `web_anh` giữ nguyên tệp |
+| `web_kho_video`, `web_kho_video_phan` | `/kho-video/<tên>.mp4`; phần: `<đường>#<số>` | Video tải lên ở quản trị (module `website-video`): thông tin (`kichThuoc`, `coPhan`, `xong`) và tệp cắt từng phần 768 KB. Tải dở quá một ngày thì tự dọn |
 | `web_kho_cv` | mã hồ sơ `HS-...` | Tệp CV (`du`, nhị phân), `duoi`, `luc`. Không có đường công khai |
 | `web_phong_ban` | id | Tên, email nhận thư báo, `thanhVien` (người nhận việc), `smtp` (không có mật khẩu), `smtpMatKhau` (AES-256-GCM, không bao giờ trả ra API) |
 | `web_luot_gui`, `web_chan_spam`, `web_bo_dem` | | Đếm lượt gửi (tự xoá 24 giờ), lần bị chặn (tự xoá 30 ngày), bộ đếm mã theo ngày |

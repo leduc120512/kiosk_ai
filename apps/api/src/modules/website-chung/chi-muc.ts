@@ -17,6 +17,7 @@ export async function ensureIndexes(): Promise<void> {
     b.baiViet.createIndex({ trangThai: 1, ngayDang: -1 }),
     b.baiViet.createIndex({ chuDe: 1, ngayDang: -1 }),
     b.anh.createIndex({ xoaLuc: 1, thuMuc: 1, ten: 1 }),
+    b.khoVideo.createIndex({ xong: 1, luc: -1 }),
     b.yeuCau.createIndex({ nguon: 1 }),
     b.hoSo.createIndex({ luc: -1 }),
     b.hoSo.createIndex({ soDienThoai: 1 }),

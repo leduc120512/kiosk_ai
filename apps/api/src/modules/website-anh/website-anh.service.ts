@@ -16,7 +16,7 @@ const thoatRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const RE_ANH = /\/(?:images|kho-anh)\/[\w/-]+\.webp/g;
 
 /** Phần của màn sửa giải pháp, chính sách có chứa trường này (mã tab ở trang quản trị). */
-const TAB_GIAI_PHAP = (khoa: string) => (khoa === "video" ? "video" : "banner");
+const TAB_GIAI_PHAP = (khoa: string) => (khoa === "video" || khoa === "anh" ? "video" : "banner");
 const TAB_CHINH_SACH = (khoa: string, i: number) => (khoa === "muc" ? `muc-${i + 1}` : "dau-trang");
 
 /** Mỗi ảnh đang được dùng ở đâu: dữ liệu web (chữ, danh sách, giải pháp, chính sách, bài viết) và code web. */

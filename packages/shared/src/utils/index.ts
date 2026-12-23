@@ -16,3 +16,4 @@ export * from "./dia-chi-web";
 export * from "./chu-nhap";
 export * from "./lien-he";
 export * from "./loai-nhat-ky";
+export * from "./giai-phap";
