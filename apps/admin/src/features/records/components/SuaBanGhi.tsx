@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { soSanhBanGhi } from "@kiosk-ai/shared/utils";
 import { loiTheoO, thongTinChungXuatBanSchema } from "@kiosk-ai/shared/schema";
 import { boBanNhap, luuBanNhap } from "@/features/records/actions";
 import type { CauHinhSite, ChinhSach, GiaiPhap } from "@kiosk-ai/shared/types";
 import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
 import { LoiO, LoiTheoO, toiOSai } from "@/components/common/LoiO";
 import { HopXacNhan } from "@/components/common/HopThoai";
+import { DsSeBo } from "@/components/common/DsSeBo";
 import { useHanhDong } from "@/components/common/ThongBao";
 import { TieuDeThe } from "@/components/layout/Bang";
 import { TabDangMo } from "@/components/common/tab-dang-mo";
@@ -223,6 +225,13 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
     );
   };
 
+  /** Các chỗ sẽ mất khi bỏ thay đổi, gồm cả chỗ vừa gõ chưa lưu. Thông tin chung: ghi rõ chỗ đó ở màn nào. */
+  const seBo = () => {
+    const man = (khoa: string) => (loai !== "cau-hinh" ? "" : khoa === "menuChinh" || khoa === "chinhSach" ? "Menu & Footer › " : "Thông tin & SEO › ");
+    if (!laDoiTuong(giaTri) || !laDoiTuong(ban)) return [];
+    return Object.keys(ban).flatMap((k) => soSanhBanGhi({ [k]: giaTri[k] }, { [k]: ban[k] }).map((x) => `${man(k)}${x.noi}`));
+  };
+
   // Tab thêm (vd Phòng ban) lưu riêng trong tab, không dính tới bản nháp này nên không hiện nút Lưu nháp, Xuất bản.
   const oTabThem = boCuc === "tab" && tabThem.some((t) => t.id === chon);
   const dauTrang = (
@@ -251,6 +260,7 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
           sau={() => datBan(giaTri)}
         >
           <p>Mọi chỗ đã sửa trở về như bản đang chạy trên web. Không lấy lại được.</p>
+          <DsSeBo ds={seBo()} />
           {loai === "cau-hinh" && banNhap ? <p>Thông tin &amp; SEO và Menu &amp; Footer dùng chung một bản nháp nên chỗ sửa ở cả hai trang đều bị bỏ.</p> : null}
         </HopXacNhan>
       ) : null}
@@ -286,7 +296,7 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
     return (
       <div className="space-y-4">
         {dauTrang}
-        <div role="tablist" aria-label="Các phần" className="cuon-manh flex gap-1 overflow-x-auto border-b border-line">
+        <div role="tablist" aria-label="Các phần" className="cuon-manh flex gap-1 overflow-x-auto overflow-y-hidden shadow-[inset_0_-0.0625rem_0_var(--color-line)]">
           {ds.map((t) => {
             const bat = t.id === dangChon;
             return (
@@ -297,7 +307,7 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
                 role="tab"
                 aria-selected={bat}
                 onClick={() => chonTab(t.id)}
-                className={`-mb-0.25 inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium whitespace-nowrap transition ${bat ? "border-brand text-brand-chu" : "border-transparent text-ink-2 hover:text-ink"}`}
+                className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium whitespace-nowrap transition ${bat ? "border-brand text-brand-chu" : "border-transparent text-ink-2 hover:text-ink"}`}
               >
                 {t.ten}
                 {t.so !== undefined ? (
@@ -331,7 +341,7 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
         {dauTrang}
         {/* Mobile: aside tan vào lưới (contents) để tóm tắt xuống dưới phần đang sửa. */}
         <aside className="contents lg:sticky lg:top-20 lg:block lg:space-y-4">
-          <nav aria-label="Các phần" className={`${THE} cuon-manh flex min-w-0 gap-1 overflow-x-auto p-2 lg:block`}>
+          <nav aria-label="Các phần" className={`${THE} cuon-manh flex min-w-0 gap-1 overflow-x-auto overflow-y-hidden p-2 lg:block`}>
             <p className="hidden px-3 pt-2 pb-1.5 text-[0.6875rem] font-semibold tracking-wide text-ink-3 uppercase lg:block">Các phần</p>
             {nhomHien.map((x) => {
               const bat = x.id === dangChon;

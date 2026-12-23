@@ -1,12 +1,10 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useState } from "react";
 import { anhXem } from "@/lib/duong-anh";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
+import { HopChonAnh } from "./HopChonAnh";
 import { NUT_PHU } from "@/components/common/ui";
-
-const HopChonAnh = dynamic(() => import("./HopChonAnh").then((m) => m.HopChonAnh), { ssr: false });
 
 export interface AnhChon {
   duong: string;
@@ -21,7 +19,7 @@ export function ChonAnh({ ds, giaTri, doi }: { ds: AnhChon[]; giaTri: string; do
   return (
     <div className="space-y-2">
       {giaTri ? (
-        <img src={anhXem(giaTri)} alt="" className="h-40 w-full rounded-xl bg-soft object-cover" />
+        <img src={anhXem(giaTri)} alt="" className="h-40 w-full nen-caro rounded-xl object-cover" />
       ) : (
         <button type="button" onClick={() => datMo(true)} className="grid h-40 w-full place-items-center rounded-xl border-2 border-dashed border-line text-sm text-ink-2 hover:border-brand hover:text-brand-chu">
           <span className="text-center">

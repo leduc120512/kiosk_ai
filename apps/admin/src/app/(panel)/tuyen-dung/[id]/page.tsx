@@ -1,5 +1,5 @@
 import { mocSua } from "@/lib/moc-sua";
-import { notFound } from "next/navigation";
+import { KhongTimThay } from "@/components/common/KhongTimThay";
 import type { ViTriTuyenDung } from "@kiosk-ai/shared/types";
 import { homNayVn } from "@kiosk-ai/shared/utils";
 import { NhanTrangThai } from "@/components/common/NhanTrangThai";
@@ -42,7 +42,7 @@ export default async function ViTri({ params, searchParams }: { params: Promise<
     return <LoiKetNoi muc="Tuyển dụng" chiTiet={loiCua(e)} />;
   }
   const [v, hs] = du;
-  if (!moi && !v) notFound();
+  if (!moi && !v) return <KhongTimThay muc="Tuyển dụng" loai="vị trí" ma={id} ve="/tuyen-dung" nutVe="Về danh sách vị trí" />;
   // Cùng luật với web khách: đang tuyển và còn hạn nộp (tính theo ngày Việt Nam) thì mới hiện.
   const conHan = !!v && v.giaTri.hanNop >= homNayVn();
   const dangHien = v?.trangThai === "dang-tuyen" && conHan;

@@ -1,5 +1,5 @@
 import { mocSua } from "@/lib/moc-sua";
-import { notFound } from "next/navigation";
+import { KhongTimThay } from "@/components/common/KhongTimThay";
 import { SuaBai } from "@/features/posts/components/SuaBai";
 import { DauTrang, ThanTrang } from "@/components/layout/DauTrang";
 import { LoiKetNoi, loiCua } from "@/components/common/LoiKetNoi";
@@ -22,7 +22,7 @@ export default async function SuaBaiViet({ params }: { params: Promise<{ slug: s
     return <LoiKetNoi muc="Bài viết" chiTiet={loiCua(e)} />;
   }
   const [b, anh, web, ai] = du;
-  if (!moi && !b) notFound();
+  if (!moi && !b) return <KhongTimThay muc="Bài viết" loai="bài viết" ma={slug} ve="/bai-viet" nutVe="Về danh sách bài viết" />;
   return (
     <>
       <DauTrang

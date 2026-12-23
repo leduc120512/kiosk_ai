@@ -37,13 +37,15 @@ const VIEC: { viec: ViecBai; ten: string; icon: TenBieuTuong; hop: TrangThaiBai[
 ];
 
 const COT = ["Bài viết", "Chuyên mục", "Tác giả", "Ngày đăng", "Trạng thái", "Nổi bật", "Thao tác"];
+/** Bề rộng tối thiểu từng cột: bảng trống hay ít bài thì cột vẫn đứng yên, cột đầu lấy phần còn lại. */
+const RONG = ["w-full", "min-w-40", "min-w-32", "min-w-28", "min-w-32", "min-w-20", "min-w-24"];
 const O_TICH = "h-4 w-4 accent-brand";
 
 /**
- * Bảng bài viết: mỗi dòng có menu ba chấm (sửa, xem, xuất bản, ẩn, xoá); tích nhiều bài thì đầu thẻ hiện thanh làm hàng loạt.
+ * Bảng bài viết: mỗi dòng có menu ba chấm (sửa, xem, xuất bản, ẩn, xoá); tích nhiều bài thì thanh làm hàng loạt nổi đè lên hàng đầu cột (cuộn thì dính dưới đầu trang), bảng không bị đẩy xuống.
  * `chan`: chân thẻ (tổng, phân trang) do trang dựng.
  */
-export function BangBaiViet({ ds, tab, urlWeb, chan }: { ds: DongBai[]; tab: string; urlWeb: string; chan?: React.ReactNode }) {
+export function BangBaiViet({ ds, tab, urlWeb, boLoc, chan }: { ds: DongBai[]; tab: string; urlWeb: string; /** Đang lọc: đường dẫn bỏ lọc, hiện nút ở bảng trống. */ boLoc?: string; chan?: React.ReactNode }) {
   const [chon, datChon] = useState<Set<string>>(new Set());
   const [hoi, datHoi] = useState<{ viec: ViecBai; bai: DongBai[] } | null>(null);
   const { dang, chay } = useHanhDong({ loiNoi: true });
@@ -58,7 +60,7 @@ export function BangBaiViet({ ds, tab, urlWeb, chan }: { ds: DongBai[]; tab: str
   const v = VIEC.find((x) => x.viec === hoi?.viec);
 
   const dau = dsChon.length ? (
-    <div role="region" aria-label="Thao tác với bài đã chọn" className="flex w-full flex-wrap items-center gap-2">
+    <div role="region" aria-label="Thao tác với bài đã chọn" className="cuon-manh absolute top-0 right-0 left-10 flex h-10.5 items-center gap-2 overflow-x-auto overflow-y-hidden rounded-tr-xl border-b border-brand-vien bg-the px-3 *:shrink-0">
       <span className="mr-1 text-sm font-semibold text-brand-chu">Đã chọn {dsChon.length} bài</span>
       {VIEC.map((x) => {
         const hop = dsChon.filter((b) => x.hop.includes(b.trangThai));
@@ -73,7 +75,7 @@ export function BangBaiViet({ ds, tab, urlWeb, chan }: { ds: DongBai[]; tab: str
         Bỏ chọn
       </button>
     </div>
-  ) : undefined;
+  ) : null;
 
   const thaoTac = (b: DongBai): MucThaoTac[] => [
     { ten: b.trangThai === "da-xoa" ? "Xem nội dung" : "Sửa bài", icon: "pen", href: `/bai-viet/${b.id}` },
@@ -82,7 +84,9 @@ export function BangBaiViet({ ds, tab, urlWeb, chan }: { ds: DongBai[]; tab: str
   ];
 
   return (
-    <TheBang dau={dau} chan={chan}>
+    <div className="relative">
+      <div className="sticky top-16 z-10 h-0">{dau}</div>
+      <TheBang chan={chan}>
       <table className="w-full text-sm">
         <thead>
           <tr className="border-b border-line">
@@ -90,8 +94,8 @@ export function BangBaiViet({ ds, tab, urlWeb, chan }: { ds: DongBai[]; tab: str
               <input type="checkbox" className={O_TICH} checked={het} disabled={!ds.length} onChange={() => datChon(het ? new Set() : new Set(ds.map((b) => b.id)))} aria-label={`Chọn tất cả ${ds.length} bài`} />
             </th>
             {COT.map((c, i) => (
-              <th key={c} scope="col" className={`${TH} ${i === 5 ? "text-center" : i === 6 ? "text-right" : ""} ${i > 0 && i < 6 ? COT_PHU : ""}`}>
-                {c}
+              <th key={c} scope="col" className={`${TH} ${RONG[i]} ${i === 5 ? "text-center" : i === 6 ? "text-right" : ""} ${i > 0 && i < 6 ? COT_PHU : ""}`}>
+                <span className="block">{c}</span>
               </th>
             ))}
           </tr>
@@ -154,7 +158,14 @@ export function BangBaiViet({ ds, tab, urlWeb, chan }: { ds: DongBai[]; tab: str
           {!ds.length ? (
             <tr>
               <td colSpan={COT.length + 1} className="px-4 py-14 text-center text-sm text-ink-3">
-                {tab === "da-xoa" ? "Chưa có bài nào bị xoá. Bài bị xoá nằm ở đây và khôi phục được." : "Không có bài viết phù hợp."}
+                {tab === "da-xoa" ? "Chưa có bài nào bị xoá. Bài bị xoá nằm ở đây và khôi phục được." : boLoc ? "Không có bài nào khớp bộ lọc." : "Chưa có bài viết nào ở mục này."}
+                {boLoc ? (
+                  <span className="mt-3 block">
+                    <Link href={boLoc} className={`${NUT} text-ink hover:bg-soft`}>
+                      Bỏ lọc
+                    </Link>
+                  </span>
+                ) : null}
               </td>
             </tr>
           ) : null}
@@ -173,6 +184,7 @@ export function BangBaiViet({ ds, tab, urlWeb, chan }: { ds: DongBai[]; tab: str
           <p>Bài {v.hau}</p>
         </HopXacNhan>
       ) : null}
-    </TheBang>
+      </TheBang>
+    </div>
   );
 }

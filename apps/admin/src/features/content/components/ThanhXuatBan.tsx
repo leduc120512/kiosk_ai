@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { boNhapNoiDung } from "@/features/content/actions";
+import { DsSeBo } from "@/components/common/DsSeBo";
+import { boNhapNoiDung, dsChoXuatBan } from "@/features/content/actions";
 import { luuHetChuaLuu, useSoChuaLuu, useSoLoi } from "@/components/common/chua-luu";
 import { HopXacNhan } from "@/components/common/HopThoai";
 import { CacNutLuu } from "@/components/common/ThanhLuu";
@@ -47,6 +48,7 @@ export function ThanhXuatBan({ soSua }: { soSua: number }) {
       {xem ? <HopXuatBan dong={() => datXem(false)} /> : null}
       {hoi ? (
         <HopXacNhan tieuDe="Bỏ thay đổi?" nut="Bỏ thay đổi" nguy lam={boNhapNoiDung} dong={() => datHoi(false)}>
+          <DsSeBo tai={dsChoXuatBan} />
           <p>{soSua} chỗ sửa ở tất cả các trang trở về như bản đang chạy trên web. Không lấy lại được.</p>
           <p>Chỉ muốn bỏ một ô thì bấm mũi tên hoàn tác ở ô đó.</p>
         </HopXacNhan>

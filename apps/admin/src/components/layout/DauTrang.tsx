@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { soDem } from "@/features/dashboard/queries";
 import { BieuTuong } from "./bieu-tuong";
+import { ChuongThongBao } from "./ChuongThongBao";
 import { NutGiaoDien } from "./NutGiaoDien";
 import { NutThuCot } from "./NutThuCot";
 
@@ -55,10 +56,7 @@ export async function DauTrang({ muc, hrefMuc, tieuDe, dem, veLai, hanhDong }: P
       {/* Điện thoại: sáng tối, chuông đứng cùng hàng tiêu đề; nút thao tác xuống hàng dưới, sát phải (hàng trống thì không chiếm chỗ). */}
       <div className="flex shrink-0 items-center gap-2 sm:order-2">
         <NutGiaoDien />
-        <Link href="/lien-he" title="Yêu cầu khách mới" aria-label={`Thông báo: ${soMoi} yêu cầu khách mới`} className="relative grid h-9 w-9 place-items-center rounded-lg text-ink-3 transition hover:bg-soft hover:text-ink">
-          <BieuTuong ten="chuong" className="h-5 w-5" />
-          {soMoi ? <span className="absolute -top-0.5 -right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-loi px-1 text-[0.625rem] font-bold text-tren-brand">{soMoi > 9 ? "9+" : soMoi}</span> : null}
-        </Link>
+        <ChuongThongBao so={soMoi} />
       </div>
       <div className="flex w-full flex-wrap items-center justify-end gap-2 has-[>#hanh-dong-trang:only-child:empty]:hidden sm:order-1 sm:w-auto">
         {hanhDong}

@@ -220,6 +220,12 @@
   }
 }
 
+/* Nền ô caro xám vừa dưới ảnh trong thư viện: ảnh nền trong suốt, chữ trắng hay chữ đen đều thấy. Ảnh kín thì che hết. */
+.nen-caro {
+  --o-caro: color-mix(in srgb, var(--color-ink-3) 55%, var(--color-line));
+  background: repeating-conic-gradient(var(--o-caro) 0 25%, var(--color-ink-3) 0 50%) 0 0 / 1rem 1rem;
+}
+
 /* Nút thu gọn ở thanh icon ẩn cột "Quản lý website". */
 @media (min-width: 64rem) {
   html[data-an-cot] [data-cot-quan-ly] {

@@ -113,7 +113,7 @@ export interface MucTab {
 /** Tab gạch chân có số đếm (số của tab đang chọn nền chàm, như ERP). */
 export function TabDem({ ds, dangChon, nhan }: { ds: MucTab[]; dangChon: string; nhan: string }) {
   return (
-    <nav aria-label={nhan} className="cuon-manh mb-4 flex gap-1 overflow-x-auto border-b border-line">
+    <nav aria-label={nhan} className="cuon-manh mb-4 flex gap-1 overflow-x-auto overflow-y-hidden shadow-[inset_0_-0.0625rem_0_var(--color-line)]">
       {ds.map((t) => {
         const bat = t.khoa === dangChon;
         return (
@@ -121,7 +121,7 @@ export function TabDem({ ds, dangChon, nhan }: { ds: MucTab[]; dangChon: string;
             key={t.khoa || "tat-ca"}
             href={t.href}
             aria-current={bat ? "page" : undefined}
-            className={`-mb-0.25 inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium whitespace-nowrap transition ${bat ? "border-brand text-brand-chu [scroll-initial-target:nearest]" : "border-transparent text-ink-2 hover:text-ink"}`}
+            className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium whitespace-nowrap transition ${bat ? "border-brand text-brand-chu [scroll-initial-target:nearest]" : "border-transparent text-ink-2 hover:text-ink"}`}
           >
             {t.ten}
             {t.so !== undefined ? (

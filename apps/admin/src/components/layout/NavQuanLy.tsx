@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { SoDem } from "@/features/dashboard/queries";
 import { boDau } from "@kiosk-ai/shared/utils";
+import { datMoCot, manRong } from "./cot-mo";
 import { BieuTuong } from "./bieu-tuong";
 import { IconThanhBen, type TenIcon } from "./icon-thanh-ben";
 
@@ -15,7 +16,7 @@ import { IconThanhBen, type TenIcon } from "./icon-thanh-ben";
  * - Nút tạo mới (viết bài, thêm vị trí) nằm trong trang danh sách, không nằm ở đây.
  */
 
-type Dem = { n: number; kieu: "cam" | "tim"; tip: string } | null;
+type Dem = { n: number; tip: string } | null;
 
 interface MucCon {
   ten: string;
@@ -32,18 +33,18 @@ interface Muc extends MucCon {
 
 const tab = (sp: URLSearchParams) => sp.get("tab") ?? "";
 const trong = (goc: string) => (d: string) => d === goc || d.startsWith(`${goc}/`);
-const nhap = (n: number, tip: string): Dem => (n ? { n, kieu: "cam", tip } : null);
-const moi = (n: number, tip: string): Dem => (n ? { n, kieu: "tim", tip } : null);
+/** Việc mới, việc đang chờ: cùng một kiểu số ở thanh bên, chuông, nhãn trạng thái (màu chàm). */
+const cho = (n: number, tip: string): Dem => (n ? { n, tip } : null);
 
 const NHOM: { ten: string; muc: Muc[] }[] = [
   { ten: "", muc: [{ ten: "Bảng tin", href: "/", ic: "bang-tin", khop: (d) => d === "/" }] },
   {
     ten: "Nội dung web",
     muc: [
-      { ten: "Trang", href: "/noi-dung", ic: "trang", khop: trong("/noi-dung"), dem: (s) => nhap(s.nhapNoiDung, "chỗ sửa chưa xuất bản") },
-      { ten: "Giải pháp", href: "/giai-phap", ic: "giai-phap", khop: trong("/giai-phap"), dem: (s) => nhap(s.nhapGiaiPhap, "giải pháp có nháp chưa xuất bản") },
-      { ten: "Bài viết", href: "/bai-viet", ic: "bai-viet", khop: trong("/bai-viet"), dem: (s) => nhap(s.baiNhap, "bài nháp") },
-      { ten: "Chính sách", href: "/chinh-sach", ic: "chinh-sach", khop: trong("/chinh-sach"), dem: (s) => nhap(s.nhapChinhSach, "chính sách có nháp chưa xuất bản") },
+      { ten: "Trang", href: "/noi-dung", ic: "trang", khop: trong("/noi-dung"), dem: (s) => cho(s.nhapNoiDung, "chỗ sửa chưa xuất bản") },
+      { ten: "Giải pháp", href: "/giai-phap", ic: "giai-phap", khop: trong("/giai-phap"), dem: (s) => cho(s.nhapGiaiPhap, "giải pháp có nháp chưa xuất bản") },
+      { ten: "Bài viết", href: "/bai-viet", ic: "bai-viet", khop: trong("/bai-viet"), dem: (s) => cho(s.baiNhap, "bài nháp") },
+      { ten: "Chính sách", href: "/chinh-sach", ic: "chinh-sach", khop: trong("/chinh-sach"), dem: (s) => cho(s.nhapChinhSach, "chính sách có nháp chưa xuất bản") },
       { ten: "Menu & Footer", href: "/menu", ic: "menu", khop: trong("/menu") },
       { ten: "Thư viện ảnh", href: "/thu-vien", ic: "anh", khop: trong("/thu-vien") },
     ],
@@ -56,7 +57,7 @@ const NHOM: { ten: string; muc: Muc[] }[] = [
         href: "/lien-he",
         ic: "lien-he",
         khop: trong("/lien-he"),
-        dem: (s) => moi(s.yeuCauMoi, "yêu cầu mới chưa xử lý"),
+        dem: (s) => cho(s.yeuCauMoi, "yêu cầu mới chưa xử lý"),
         con: [
           { ten: "Yêu cầu tư vấn", href: "/lien-he", khop: (d, sp) => trong("/lien-he")(d) && tab(sp) !== "nhan-tin" },
           { ten: "Đăng ký nhận tin", href: "/lien-he?tab=nhan-tin", khop: (d, sp) => d === "/lien-he" && tab(sp) === "nhan-tin" },
@@ -67,7 +68,7 @@ const NHOM: { ten: string; muc: Muc[] }[] = [
         href: "/tuyen-dung",
         ic: "vi-tri",
         khop: trong("/tuyen-dung"),
-        dem: (s) => moi(s.hoSoMoi, "hồ sơ mới chưa xem"),
+        dem: (s) => cho(s.hoSoMoi, "hồ sơ mới chưa xem"),
         con: [
           {
             ten: "Vị trí tuyển dụng",
@@ -90,12 +91,10 @@ const NHOM: { ten: string; muc: Muc[] }[] = [
   },
 ];
 
-const MAU_DEM = { cam: "bg-tone-orange text-tone-orange-fg", tim: "bg-brand text-tren-brand" };
-
 function NhanDem({ d }: { d: Dem }) {
   if (!d) return null;
   return (
-    <span title={`${d.n} ${d.tip}`} className={`grid h-5 min-w-5 shrink-0 place-items-center rounded-full px-1.5 text-[0.6875rem] font-semibold tabular-nums ${MAU_DEM[d.kieu]}`}>
+    <span title={`${d.n} ${d.tip}`} className="grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-brand px-1.5 text-[0.6875rem] font-semibold text-tren-brand tabular-nums">
       {d.n}
       <span className="sr-only"> {d.tip}</span>
     </span>
@@ -109,6 +108,20 @@ export function NavQuanLy({ so }: { so: SoDem | null }) {
   const [tim, datTim] = useState("");
   // Mục người dùng tự xổ, tự gập; chưa bấm thì mục đang mở tự xổ.
   const [xo, datXo] = useState<Record<string, boolean>>({});
+  const oTim = useRef<HTMLInputElement>(null);
+  // Ctrl+K (máy Mac: Command+K): vào ô tìm mục. Thanh bên đang đóng thì mở ra trước.
+  useEffect(() => {
+    const bam = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() !== "k" || !(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || document.querySelector("dialog[open]")) return;
+      e.preventDefault();
+      if (manRong()) document.documentElement.removeAttribute("data-an-cot");
+      else datMoCot(true);
+      // Ngăn kéo hiện ra rồi ô mới nhận con trỏ được.
+      requestAnimationFrame(() => oTim.current?.focus());
+    };
+    window.addEventListener("keydown", bam);
+    return () => window.removeEventListener("keydown", bam);
+  }, []);
   const q = boDau(tim.trim());
   const khopTim = (ten: string) => boDau(ten).includes(q);
 
@@ -120,7 +133,21 @@ export function NavQuanLy({ so }: { so: SoDem | null }) {
         <label className="relative block">
           <span className="sr-only">Tìm trong mục</span>
           <BieuTuong ten="tim" className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-3" />
-          <input value={tim} onChange={(e) => datTim(e.target.value)} placeholder="Tìm trong mục" className="h-9 w-full rounded-lg border border-line bg-the pr-3 pl-9 text-sm text-ink placeholder:text-ink-3 focus:border-brand focus:ring-2 focus:ring-brand/25 focus:outline-none" />
+          <input
+            ref={oTim}
+            value={tim}
+            onChange={(e) => datTim(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key !== "Escape" || !tim) return;
+              // Còn chữ thì Esc chỉ xoá chữ; ô trống mới để Esc đóng ngăn kéo.
+              e.preventDefault();
+              datTim("");
+            }}
+            aria-keyshortcuts="Control+K"
+            placeholder="Tìm trong mục"
+            className="peer h-9 w-full rounded-lg border border-line bg-the pr-14 pl-9 text-sm text-ink placeholder:text-ink-3 focus:border-brand focus:ring-2 focus:ring-brand/25 focus:outline-none"
+          />
+          {tim ? null : <kbd className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 rounded border border-line px-1 font-sans text-[0.625rem] text-ink-3 peer-focus:hidden max-lg:hidden">Ctrl K</kbd>}
         </label>
       </div>
       <nav aria-label="Mục quản lý website" className="cuon-manh flex-1 overflow-y-auto px-3 pb-3 text-sm">

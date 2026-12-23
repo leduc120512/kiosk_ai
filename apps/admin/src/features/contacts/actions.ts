@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { api, hanhDong, layVe, maDuong, type Loi } from "@/lib/api";
-import type { KetQua } from "@/lib/kieu";
+import type { KetQua, YeuCauLuu } from "@/lib/kieu";
 
 /*
  * Thao tác trên yêu cầu tư vấn, đăng ký nhận tin. Chỉ gọi backend (module website-khach);
@@ -36,4 +36,11 @@ export async function huyNhanTin(email: string): Promise<KetQua> {
     revalidatePath("/lien-he");
     return kq.thongBao;
   });
+}
+
+export type YeuCauMoi = Pick<YeuCauLuu, "_id" | "hoTen" | "nhuCau" | "luc">;
+
+/** 5 yêu cầu khách mới nhất chưa xử lý, cho chuông ở đầu trang. */
+export async function layYeuCauMoi(): Promise<{ ok: true; ds: YeuCauMoi[] } | Loi> {
+  return layVe(async () => ({ ds: (await api<YeuCauMoi[]>("/website/khach/yeu-cau", { query: { tt: "moi", limit: 5 } })).map(({ _id, hoTen, nhuCau, luc }) => ({ _id, hoTen, nhuCau, luc })) }));
 }

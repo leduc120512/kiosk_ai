@@ -1,5 +1,6 @@
 import type { DongLichSu, NhanTinLuu, TrangThaiYeuCau, YeuCauLuu } from "@kiosk-ai/shared/types";
 import { boDau } from "@kiosk-ai/shared/utils";
+import { demTheoTrangThai } from "../website-chung/truy-van.js";
 import { bang } from "../website-chung/bang.js";
 import { demChan } from "../website-chung/chong-spam.js";
 import { cheSo } from "../website-chung/du-lieu-ca-nhan.js";
@@ -49,15 +50,14 @@ export async function dsYeuCau(loc: { tt: TrangThaiYeuCau | undefined; q: string
 }
 
 /** Số cho các thẻ đầu trang Khách liên hệ. */
-export async function demLienHe(): Promise<{ moi: number; tong: number; troLy: number; dangNhan: number }> {
+export async function demLienHe(): Promise<{ moi: number; tong: number; troLy: number; dangNhan: number; theoTrangThai: Record<string, number> }> {
   const b = bang();
-  const [moi, tong, troLy, dangNhan] = await Promise.all([
-    b.yeuCau.countDocuments({ trangThai: "moi" }),
-    b.yeuCau.countDocuments(),
+  const [theoTrangThai, troLy, dangNhan] = await Promise.all([
+    demTheoTrangThai(b.yeuCau),
     b.yeuCau.countDocuments({ nguon: "tro-ly" }),
     b.nhanTin.countDocuments({ trangThai: "dang-nhan" }),
   ]);
-  return { moi, tong, troLy, dangNhan };
+  return { moi: theoTrangThai.moi ?? 0, tong: Object.values(theoTrangThai).reduce((a, n) => a + n, 0), troLy, dangNhan, theoTrangThai };
 }
 
 export const thongKeChan = (ngay: number) => demChan(ngay);

@@ -40,6 +40,8 @@ export function HopThoai({ tieuDe, mo, dong, khoaDong = false, giuKhiBamNgoai = 
       ref={hop}
       aria-labelledby={`${id}-ten`}
       onCancel={(e) => {
+        // Chỉ nghe Esc của chính hộp này: hộp con mở chồng lên, ô chọn tệp bấm Huỷ cũng phát "cancel" lan tới đây.
+        if (e.target !== e.currentTarget) return;
         e.preventDefault();
         if (!khoaDong) dong();
       }}

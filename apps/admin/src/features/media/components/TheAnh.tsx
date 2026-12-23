@@ -18,7 +18,7 @@ export function TheAnh({ duong, ten, rong, cao, kb, alt, dung }: { duong: string
   const dai = rong / cao > 1.85 || rong / cao < 0.7;
   return (
     <figure className="flex flex-col overflow-hidden rounded-lg border border-line bg-the transition hover:shadow-the-noi">
-      <a href={anhXem(duong)} target="_blank" rel="noreferrer" className="block bg-soft" title="Mở ảnh cỡ thật">
+      <a href={anhXem(duong)} target="_blank" rel="noreferrer" className="nen-caro block" title="Mở ảnh cỡ thật">
         <img src={anhXem(duong)} alt={alt} loading="lazy" className={`aspect-[4/3] w-full ${dai ? "object-contain p-3" : "object-cover"}`} />
       </a>
       <figcaption className="flex flex-1 flex-col gap-2 p-2.5 text-xs">

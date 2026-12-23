@@ -7,6 +7,7 @@ export interface NhanTrangThai {
   cls: string;
 }
 
+// Mới, đang chờ xử lý, bản nháp: luôn là màu chàm, ở mọi màn.
 const TIM = "bg-brand-nhat text-brand-chu";
 const XAM = "bg-soft text-ink-2";
 const VANG = "bg-warn-nhat text-warn";
@@ -30,7 +31,7 @@ export const NGUON_YEU_CAU: Record<NguonYeuCau, string> = {
 };
 
 export const TT_NHAN_TIN: Record<TrangThaiNhanTin, NhanTrangThai> = {
-  "cho-xac-nhan": { ten: "Chờ xác nhận", cls: VANG },
+  "cho-xac-nhan": { ten: "Chờ xác nhận", cls: TIM },
   "dang-nhan": { ten: "Đang nhận", cls: XANH },
   "da-huy": { ten: "Đã huỷ", cls: XAM },
 };

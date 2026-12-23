@@ -1,6 +1,6 @@
 import { mocSua } from "@/lib/moc-sua";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { KhongTimThay } from "@/components/common/KhongTimThay";
 import { NhanTrangThai } from "@/components/common/NhanTrangThai";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
 import { DauTrang, ThanTrang } from "@/components/layout/DauTrang";
@@ -35,7 +35,7 @@ export default async function HoSo({ params }: { params: Promise<{ ma: string }>
   } catch (e) {
     return <LoiKetNoi muc="Tuyển dụng" chiTiet={loiCua(e)} />;
   }
-  if (!hs) notFound();
+  if (!hs) return <KhongTimThay muc="Tuyển dụng" loai="hồ sơ" ma={ma} ve="/tuyen-dung?tab=ho-so" nutVe="Về danh sách hồ sơ" />;
   const lichSu = [...hs.lichSu].reverse();
   const dau = {
     trangThai: hs.trangThai === "moi" ? "da-xem" : hs.trangThai,

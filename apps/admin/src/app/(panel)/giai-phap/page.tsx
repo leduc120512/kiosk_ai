@@ -19,7 +19,7 @@ export default async function TrangGiaiPhap() {
   const soNhap = ds.filter((x) => x.banNhap).length;
   return (
     <>
-      <DauTrang muc="Giải pháp" tieuDe="Giải pháp" dem={`${ds.length} trang`} />
+      <DauTrang muc="Giải pháp" tieuDe="Giải pháp" dem={`${ds.length} giải pháp`} />
       <ThanTrang>
         <TheBang
           dau={<TieuDeThe ten="Danh sách giải pháp" mo="Bấm một dòng để sửa trang đó. Thứ tự ở đây là thứ tự trên menu và trang chủ, đổi bằng mũi tên là web cập nhật ngay." />}

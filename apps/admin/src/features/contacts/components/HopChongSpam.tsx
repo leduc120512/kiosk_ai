@@ -1,7 +1,7 @@
 import { LUAT_LUOT } from "@kiosk-ai/shared/utils";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
 import { NUT_CONG_CU } from "@/components/layout/Bang";
-import { HopNoi } from "./HopNoi";
+import { HopNoi } from "@/components/common/HopNoi";
 
 /**
  * Nút "Chống spam" ở hàng công cụ trang Khách liên hệ: bấm mở hộp nổi có số lượt chặn 7 ngày qua theo loại

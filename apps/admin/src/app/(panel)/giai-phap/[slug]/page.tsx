@@ -1,6 +1,6 @@
 import { mocSua } from "@/lib/moc-sua";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { KhongTimThay } from "@/components/common/KhongTimThay";
 import { SuaBanGhi, type NhomTruong } from "@/features/records/components/SuaBanGhi";
 import { TomTatBanGhi } from "@/features/records/components/TomTatBanGhi";
 import { DauTrang, ThanTrang } from "@/components/layout/DauTrang";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SuaGiaiPhap({ params }: Props) {
   const { slug } = await params;
   const [bg, web] = await Promise.all([motGiaiPhap(slug), thongTinWeb().catch(() => null)]);
-  if (!bg) notFound();
+  if (!bg) return <KhongTimThay muc="Giải pháp" loai="giải pháp" ma={slug} ve="/giai-phap" nutVe="Về danh sách giải pháp" />;
   const duong = `/giai-phap/${slug}`;
   return (
     <>

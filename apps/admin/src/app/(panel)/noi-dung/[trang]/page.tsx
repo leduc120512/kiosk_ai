@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { KhongTimThay } from "@/components/common/KhongTimThay";
 import { TheBang, TieuDeThe } from "@/components/layout/Bang";
 import { BangTheoPhan } from "@/features/content/components/TheSection";
 import { trangDayDu } from "@/features/content/queries";
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function TrangNoiDung({ params, searchParams }: Props) {
   const [{ trang }, { loc }] = await Promise.all([params, searchParams]);
   const du = await trangDayDu(trang);
-  if (!du) notFound();
+  if (!du) return <KhongTimThay muc="Trang" loai="trang" ma={trang} ve="/noi-dung" nutVe="Về mục Trang" />;
   const { trang: t, chu, danhSach } = du;
   const urlTrang = await urlTrangMau(t._id, t.url || "/").catch(() => null);
   const ds = t.section.map((s) => sectionChoClient(s, chu, danhSach, t._id, urlTrang));

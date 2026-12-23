@@ -1,14 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useContext, useId, useState, useTransition } from "react";
+import { useContext, useId, useState } from "react";
 import { anhXem } from "@/lib/duong-anh";
 import { coDinhDang, SoiChu } from "@/components/common/SoiChu";
 import { TD, TH } from "@/components/layout/Bang";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
-import { baoNoi } from "@/components/common/BaoNoi";
-import { layAnhChon } from "@/features/media/actions";
-import type { AnhChon } from "@/features/media/components/ChonAnh";
+import { HopChonAnh } from "@/features/media/components/HopChonAnh";
 import { luaChonMa } from "@kiosk-ai/shared/utils";
 import { DUONG_TRANG_CHU } from "@kiosk-ai/shared/schema";
 import { HopXacNhan } from "@/components/common/HopThoai";
@@ -37,7 +34,6 @@ import {
   type DoiTuong,
   type GiaTri,
 } from "@/features/records/o-sua";
-import { goiAnToan } from "@/lib/goi-an-toan";
 
 export { rongTheoMau, type GiaTri } from "@/features/records/o-sua";
 
@@ -66,30 +62,21 @@ function XemTrenWeb({ v }: { v: string }) {
   ) : null;
 }
 
-const HopChonAnh = dynamic(() => import("@/features/media/components/HopChonAnh").then((m) => m.HopChonAnh), { ssr: false });
-
-/** Ô ảnh: ảnh nhỏ có dấu bút, tên tệp, nút Đổi ảnh và Xoá. Danh sách ảnh của thư viện chỉ lấy khi mở. */
+/** Ô ảnh: ảnh nhỏ có dấu bút, tên tệp, nút Đổi ảnh và Xoá. Hộp chọn tự lấy danh sách ảnh khi mở. */
 function OAnh({ id, v, sua, xoaDuoc, nhan, doi }: { id?: string; v: string; sua: boolean; xoaDuoc: boolean; nhan: string; doi: (m: string) => void }) {
-  const [ds, datDs] = useState<AnhChon[] | null>(null);
-  const [dang, batDau] = useTransition();
-  const mo = () =>
-    batDau(async () => {
-      const kq = await goiAnToan(layAnhChon);
-      if (kq.ok) datDs(kq.ds);
-      else baoNoi(kq.loi, true);
-    });
+  const [dangMo, datDangMo] = useState(false);
+  const mo = () => datDangMo(true);
   const viec = v ? "Đổi ảnh" : "Chọn ảnh";
   return (
     <div className={`flex items-center gap-3 rounded-lg border p-2 ${sua ? "border-warn-vien bg-warn-nhat" : "border-line bg-the"}`}>
       <button
         type="button"
-        disabled={dang}
         title={viec}
         aria-label={`${viec}: ${nhan}`}
         onClick={mo}
         className="relative grid h-16 w-24 shrink-0 place-items-center overflow-hidden rounded-md bg-soft text-ink-3 ring-1 ring-line transition hover:ring-2 hover:ring-brand"
       >
-        {v ? <img src={anhXem(v)} alt="" className={`h-full w-full object-cover ${dang ? "opacity-40" : ""}`} /> : <BieuTuong ten="anh" className="h-6 w-6" />}
+        {v ? <img src={anhXem(v)} alt="" className="nen-caro h-full w-full object-cover" /> : <BieuTuong ten="anh" className="h-6 w-6" />}
         <span className="absolute right-1 bottom-1 grid h-6 w-6 place-items-center rounded-full bg-the text-brand-chu shadow-the ring-1 ring-line">
           <BieuTuong ten={v ? "pen" : "plus"} className="h-3.5 w-3.5" />
         </span>
@@ -99,9 +86,9 @@ function OAnh({ id, v, sua, xoaDuoc, nhan, doi }: { id?: string; v: string; sua:
           {v ? v.split("/").pop() : "Chưa có ảnh"}
         </p>
         <div className="flex flex-wrap gap-1.5">
-          <button id={id} type="button" className={NUT_CONG_CU_NHO} disabled={dang} onClick={mo}>
+          <button id={id} type="button" className={NUT_CONG_CU_NHO} onClick={mo}>
             <BieuTuong ten={v ? "pen" : "plus"} className="h-3.5 w-3.5" />
-            {dang ? "Đang mở..." : viec}
+            {viec}
           </button>
           {v && xoaDuoc ? (
             <button type="button" className={`${NUT_CONG_CU_NHO} text-loi`} onClick={() => doi("")} aria-label={`Xoá ảnh: ${nhan}`}>
@@ -111,7 +98,7 @@ function OAnh({ id, v, sua, xoaDuoc, nhan, doi }: { id?: string; v: string; sua:
           ) : null}
         </div>
       </div>
-      {ds ? <HopChonAnh ds={ds} giaTri={v} chon={(a) => doi(a.duong)} dong={() => datDs(null)} /> : null}
+      {dangMo ? <HopChonAnh giaTri={v} chon={(a) => doi(a.duong)} dong={() => datDangMo(false)} /> : null}
     </div>
   );
 }

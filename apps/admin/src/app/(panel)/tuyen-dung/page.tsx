@@ -7,7 +7,7 @@ import { DauTrang, ThanTrang } from "@/components/layout/DauTrang";
 import { LoiKetNoi, loiCua } from "@/components/common/LoiKetNoi";
 import { BangHoSo } from "@/features/recruitment/components/BangHoSo";
 import { HINH_THUC, ngayNgan, VienCham } from "@/features/recruitment/components/ChiTiet";
-import { NUT_CHINH } from "@/components/common/ui";
+import { NHAN_TIM, NUT_CHINH } from "@/components/common/ui";
 import { demHoSo, dsHoSo, dsViTri, lichPhongVan } from "@/features/recruitment/queries";
 import { laTrangThai, ngayPhongVan, TT_HO_SO, TT_VI_TRI } from "@/lib/trang-thai";
 import { MOI_TRANG, trangSo } from "@/lib/phan-trang";
@@ -91,8 +91,8 @@ export default async function TuyenDung({ searchParams }: { searchParams: Promis
                 <VienLoc
                   dangChon={tt}
                   ds={[
-                    { khoa: "", ten: "Tất cả" },
-                    ...Object.entries(TT_HO_SO).map(([khoa, x]) => ({ khoa, ten: x.ten, so: khoa === "moi" ? demHs.moi : khoa === "phong-van" ? demHs.phongVan : undefined })),
+                    { khoa: "", ten: "Tất cả", so: demHs.tong },
+                    ...Object.entries(TT_HO_SO).map(([khoa, x]) => ({ khoa, ten: x.ten, so: demHs.theoTrangThai[khoa] ?? 0 })),
                   ].map((x) => ({ ...x, href: lienKet({ tab: "ho-so", tt: x.khoa, q }) }))}
                 />
               }
@@ -191,7 +191,7 @@ export default async function TuyenDung({ searchParams }: { searchParams: Promis
                       </td>
                       <td className={`${TD} whitespace-nowrap`}>
                         <b className="font-semibold text-ink tabular-nums">{v.hoSo.tong}</b> <span className="text-ink-2">hồ sơ</span>
-                        {v.hoSo.moi ? <span className="ml-1.5 rounded-full bg-brand-nhat px-1.5 py-0.5 text-[0.6875rem] font-semibold text-brand-chu">{v.hoSo.moi} mới</span> : null}
+                        {v.hoSo.moi ? <span className={`ml-1.5 ${NHAN_TIM}`}>{v.hoSo.moi} mới</span> : null}
                       </td>
                       <td className={`${TD} ${COT_PHU}`}>
                         <NhanTrangThai nhan={quaHan ? { ...TT_VI_TRI["tam-dung"], ten: "Quá hạn nộp" } : TT_VI_TRI[v.trangThai]} />

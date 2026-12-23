@@ -1,9 +1,10 @@
-import { ObjectId } from "mongodb";
+import { ObjectId, type Filter } from "mongodb";
 import { CAU_HINH_SITE } from "@kiosk-ai/shared/data";
-import type { ChoSua, DongNhatKy } from "@kiosk-ai/shared/types";
-import { chonUrlGoc, demChoChot } from "@kiosk-ai/shared/utils";
+import type { ChoSua, DongNhatKy, NhatKy } from "@kiosk-ai/shared/types";
+import { chonUrlGoc, demChoChot, LOAI_NHAT_KY, type LoaiNhatKy } from "@kiosk-ai/shared/utils";
 import { env } from "../../config/env.js";
 import { notFound } from "../../lib/http.js";
+import { thoatRegex } from "../website-chung/truy-van.js";
 import { bang } from "../website-chung/bang.js";
 
 /** Số đếm cho cột trái, đầu trang và Tổng quan. */
@@ -62,9 +63,10 @@ export async function khung(): Promise<{ tenMien: string; urlWeb: string; xuatBa
 }
 
 /** Dòng nhật ký gọn: chỉ đếm số chỗ đã đổi, không gửi kèm chữ cũ chữ mới. */
-const nhatKyGon = (skip: number, limit: number) =>
+const nhatKyGon = (skip: number, limit: number, dk: Filter<NhatKy> = {}) =>
   bang()
     .nhatKy.aggregate<DongNhatKy>([
+      { $match: dk },
       { $sort: { luc: -1 } },
       { $skip: skip },
       { $limit: limit },
@@ -79,12 +81,35 @@ export async function chiTietNhatKy(id: string): Promise<ChoSua[]> {
   return l.chiTiet ?? [];
 }
 
-/** Nhật ký, mới nhất trước, có phân trang. */
-export async function dsNhatKy(trang: { limit: number; offset: number }): Promise<{ ds: DongNhatKy[]; tong: number }> {
+export interface LocNhatKy {
+  ai: string;
+  loai: LoaiNhatKy | "";
+  /** Ngày YYYY-MM-DD theo giờ Việt Nam, tính cả hai đầu. */
+  tu: string;
+  den: string;
+}
+
+const dauNgayVn = (ngay: string) => new Date(`${ngay}T00:00:00+07:00`);
+
+/** Phần "(lệnh ...)" sau tên khi việc chạy bằng lệnh trên máy chủ: lọc thì gộp mọi lệnh vào một tên "Hệ thống". */
+const DUOI_LENH = "\\s*\\(lệnh[^)]*\\)$";
+
+/** Những người có trong nhật ký, cho ô lọc. */
+export async function nguoiNhatKy(): Promise<string[]> {
+  const ds = await bang().nhatKy.distinct("ai");
+  return [...new Set(ds.map((x) => x.replace(new RegExp(DUOI_LENH), "")))].sort((a, c) => a.localeCompare(c, "vi"));
+}
+
+/** Nhật ký, mới nhất trước, có lọc và phân trang. */
+export async function dsNhatKy(loc: LocNhatKy, trang: { limit: number; offset: number }): Promise<{ ds: DongNhatKy[]; tong: number }> {
   const b = bang();
+  const dk: Filter<NhatKy> = {};
+  if (loc.ai) dk.ai = { $regex: `^${thoatRegex(loc.ai)}(${DUOI_LENH})?$` };
+  if (loc.loai) dk.viec = { $regex: LOAI_NHAT_KY[loc.loai].mau };
+  if (loc.tu || loc.den) dk.luc = { ...(loc.tu ? { $gte: dauNgayVn(loc.tu) } : {}), ...(loc.den ? { $lt: new Date(dauNgayVn(loc.den).getTime() + 86_400_000) } : {}) };
   const [ds, tong] = await Promise.all([
-    nhatKyGon(trang.offset, trang.limit),
-    b.nhatKy.estimatedDocumentCount(),
+    nhatKyGon(trang.offset, trang.limit, dk),
+    Object.keys(dk).length ? b.nhatKy.countDocuments(dk) : b.nhatKy.estimatedDocumentCount(),
   ]);
   return { ds, tong };
 }

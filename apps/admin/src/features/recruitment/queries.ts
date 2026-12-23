@@ -23,7 +23,7 @@ export function motViTri(id: string) {
 
 /** Số cho các thẻ đầu trang Tuyển dụng (mọi hồ sơ, cả hồ sơ chung). */
 export function demHoSo() {
-  return api<{ tong: number; moi: number; phongVan: number }>("/website/tuyen-dung/dem");
+  return api<{ tong: number; theoTrangThai: Record<string, number> }>("/website/tuyen-dung/dem");
 }
 
 /** `soTrung`: số hồ sơ khác cùng vị trí của cùng ứng viên (chung số điện thoại hoặc email). */

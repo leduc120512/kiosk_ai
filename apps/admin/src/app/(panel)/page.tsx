@@ -76,12 +76,12 @@ export default async function TongQuan() {
     );
 
   const tong30 = bd.ngay.reduce((t, x) => t + x.n, 0);
-  // Chấm màu theo nghĩa: xanh là khách mới (việc cần làm ngay), chàm là số tổng, cam là đang chờ, tím là nội dung.
+  // Chấm chàm là việc mới, việc đang chờ (cùng màu với số ở thanh bên, chuông, nhãn "Mới"); chấm xám là số để biết.
   const kpi: { ten: string; so: number; phu: string; cham: string; href: string }[] = [
-    { ten: "Yêu cầu khách mới", so: so.yeuCauMoi, phu: "Chưa ai gọi lại", cham: "bg-ok", href: "/lien-he?tt=moi" },
-    { ten: "Hồ sơ chưa xem", so: so.hoSoMoi, phu: "Ứng viên đang chờ", cham: "bg-warn", href: "/tuyen-dung?tab=ho-so&tt=moi" },
-    { ten: "Chờ xuất bản", so: soNhap + so.baiNhap, phu: `${soNhap} chỗ sửa · ${so.baiNhap} bài nháp`, cham: "bg-violet", href: !soNhap && so.baiNhap ? "/bai-viet?tt=nhap" : "/noi-dung" },
-    { ten: "Yêu cầu 30 ngày qua", so: tong30, phu: "Không tính rác", cham: "bg-brand", href: "/lien-he" },
+    { ten: "Yêu cầu khách mới", so: so.yeuCauMoi, phu: "Chưa ai gọi lại", cham: "bg-brand", href: "/lien-he?tt=moi" },
+    { ten: "Hồ sơ chưa xem", so: so.hoSoMoi, phu: "Ứng viên đang chờ", cham: "bg-brand", href: "/tuyen-dung?tab=ho-so&tt=moi" },
+    { ten: "Chờ xuất bản", so: soNhap + so.baiNhap, phu: `${soNhap} chỗ sửa · ${so.baiNhap} bài nháp`, cham: "bg-brand", href: !soNhap && so.baiNhap ? "/bai-viet?tt=nhap" : "/noi-dung" },
+    { ten: "Yêu cầu 30 ngày qua", so: tong30, phu: "Không tính rác", cham: "bg-ink-3", href: "/lien-he" },
   ];
   // Vạch chia giữa các ô: mobile 2 cột (vạch dọc giữa, vạch ngang giữa hai hàng), desktop 4 cột một hàng.
   const vach = ["border-b sm:border-b-0", "border-b border-l sm:border-b-0", "sm:border-l", "border-l"];
@@ -141,7 +141,7 @@ export default async function TongQuan() {
           </div>
 
           {/* Việc cần làm đứng trước, biểu đồ xem sau. */}
-          <div className="grid gap-5 sm:grid-cols-3">
+          <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-3">
             <The tieuDe="Yêu cầu khách mới" dem={so.yeuCauMoi} href="/lien-he?tt=moi" chuLink="Tất cả">
               {tq.yeuCauMoi.length ? (
                 <ul className="-my-2 divide-y divide-line-nhat">
@@ -206,7 +206,7 @@ export default async function TongQuan() {
           </div>
 
           {coSo.length ? (
-            <div className="grid grid-flow-dense gap-5 sm:grid-cols-3">
+            <div className="grid grid-flow-dense grid-cols-1 items-start gap-5 sm:grid-cols-3">
               {coSo.map((b) => (
                 <The key={b.tieuDe} tieuDe={b.tieuDe} phu={b.phu} href={b.href} chuLink={b.chuLink} className={b.rong ? "sm:col-span-2" : ""}>
                   {b.ve}

@@ -5,7 +5,7 @@ import { cheEmail, cheSo } from "../website-chung/du-lieu-ca-nhan.js";
 import { badRequest, conflict, notFound } from "../../lib/http.js";
 import { conNguyen, kiemNen, suaNoiKhac } from "../website-chung/sua-noi-khac.js";
 import { ghiNhatKy } from "../website-chung/nhat-ky.js";
-import { mauTim } from "../website-chung/truy-van.js";
+import { demTheoTrangThai, mauTim } from "../website-chung/truy-van.js";
 import { nguoiNhanViec } from "../website-phong-ban/website-phong-ban.service.js";
 import { docCv, KIEU_CV } from "../website-chung/kho-cv.js";
 
@@ -142,10 +142,9 @@ export async function dsHoSo(loc: { viTri: string; tt: TrangThaiHoSo | undefined
 }
 
 /** Số cho các thẻ đầu trang Tuyển dụng (mọi hồ sơ, cả hồ sơ chung không theo vị trí). */
-export async function demHoSo(): Promise<{ tong: number; moi: number; phongVan: number }> {
-  const b = bang();
-  const [tong, moi, phongVan] = await Promise.all([b.hoSo.countDocuments(), b.hoSo.countDocuments({ trangThai: "moi" }), b.hoSo.countDocuments({ trangThai: "phong-van" })]);
-  return { tong, moi, phongVan };
+export async function demHoSo(): Promise<{ tong: number; theoTrangThai: Record<string, number> }> {
+  const theoTrangThai = await demTheoTrangThai(bang().hoSo);
+  return { tong: Object.values(theoTrangThai).reduce((a, n) => a + n, 0), theoTrangThai };
 }
 
 /** Hồ sơ khác của cùng ứng viên (chung số điện thoại hoặc email), mới trước. */

@@ -14,7 +14,7 @@ export const O_NHAP =
   "w-full rounded-lg border border-line bg-the px-3 py-2 text-sm text-ink placeholder:text-ink-3 focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none";
 export const NHAN_O = "mb-1 block text-xs font-medium text-ink-2";
 export const THE = "rounded-xl bg-the shadow-the";
-export const NHAN_VANG = "rounded-full bg-warn-nhat px-2 py-0.5 text-[0.6875rem] font-semibold text-warn";
-export const NHAN_XANH = "rounded-full bg-ok-nhat px-2 py-0.5 text-[0.6875rem] font-semibold text-ok";
-export const NHAN_TIM = "rounded-full bg-brand-nhat px-2 py-0.5 text-[0.6875rem] font-semibold text-brand-chu";
-export const NHAN_XAM = "rounded-full bg-soft px-2 py-0.5 text-[0.6875rem] font-semibold text-ink-2";
+export const NHAN_VANG = "rounded-full bg-warn-nhat px-2 py-0.5 text-xs font-medium text-warn";
+export const NHAN_XANH = "rounded-full bg-ok-nhat px-2 py-0.5 text-xs font-medium text-ok";
+export const NHAN_TIM = "rounded-full bg-brand-nhat px-2 py-0.5 text-xs font-medium text-brand-chu";
+export const NHAN_XAM = "rounded-full bg-soft px-2 py-0.5 text-xs font-medium text-ink-2";

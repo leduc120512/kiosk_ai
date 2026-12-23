@@ -120,6 +120,8 @@ export const NHAN_THEO_CHO: Record<string, Record<string, string>> = {
     "Không thay hệ thống đang dùng": "Cam kết 1 dưới nút",
     "Dữ liệu đặt tại Việt Nam": "Cam kết 2 dưới nút",
     "Chạy thử trước khi ký": "Cam kết 3 dưới nút",
+    "Nhận tư vấn miễn phí": "Nút chính",
+    "Xem giải pháp": "Nút phụ",
     "Mới": "Nhãn nhỏ trên tiêu đề: chữ “Mới”",
     "Trợ lý AI gắn vào phần mềm có sẵn": "Nhãn nhỏ trên tiêu đề: câu giới thiệu",
   },

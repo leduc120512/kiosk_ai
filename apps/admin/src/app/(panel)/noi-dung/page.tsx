@@ -28,7 +28,7 @@ export default async function NoiDung({ searchParams }: { searchParams: Promise<
             </a>
           </h3>
           {nhanKhongTrung(k.o.map((o) => oChoClient(o, o.thuTu + 1))).map((o) => (
-            <DongChu key={o.id} o={o} />
+            <DongChu key={o.id} o={o} tim={q} />
           ))}
         </section>
       ))}

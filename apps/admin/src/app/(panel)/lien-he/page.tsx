@@ -65,8 +65,8 @@ export default async function KhachLienHe({ searchParams }: { searchParams: Tham
                 <VienLoc
                   dangChon={tt}
                   ds={[
-                    { khoa: "", ten: "Tất cả", href: hrefYc({}) },
-                    ...Object.entries(TT_YEU_CAU).map(([khoa, x]) => ({ khoa, ten: x.ten, so: khoa === "moi" ? dem.moi : undefined, href: hrefYc({ tt: khoa }) })),
+                    { khoa: "", ten: "Tất cả", so: dem.tong, href: hrefYc({}) },
+                    ...Object.entries(TT_YEU_CAU).map(([khoa, x]) => ({ khoa, ten: x.ten, so: dem.theoTrangThai[khoa] ?? 0, href: hrefYc({ tt: khoa }) })),
                   ]}
                 />
               }

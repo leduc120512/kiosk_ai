@@ -29,7 +29,7 @@ const kiemTep = (t: File) => (t.type !== "image/webp" ? "Chỉ nhận ảnh .web
  * Hộp tải ảnh lên thư viện: chọn hoặc kéo thả nhiều ảnh, mỗi ảnh một mô tả (bắt buộc). Tải lần lượt từng ảnh;
  * ảnh nào xong thì rời danh sách, ảnh lỗi ở lại kèm lý do để tải lại.
  */
-export function HopTaiAnh({ dsThuMuc, dong }: { dsThuMuc: string[]; dong: () => void }) {
+export function HopTaiAnh({ dsThuMuc, dong, xong: khiXong }: { dsThuMuc: string[]; dong: () => void; /** Có ảnh vừa lên thư viện. */ xong?: () => void }) {
   const r = useRouter();
   const [ds, datDs] = useState<AnhCho[]>([]);
   const [thuMuc, datThuMuc] = useState("tai-len");
@@ -72,6 +72,7 @@ export function HopTaiAnh({ dsThuMuc, dong }: { dsThuMuc: string[]; dong: () => 
     if (xong) {
       baoNoi(`Đã tải lên ${xong} ảnh.`);
       r.refresh();
+      khiXong?.();
     }
     if (xong === ds.length) dong();
   };
@@ -128,7 +129,7 @@ export function HopTaiAnh({ dsThuMuc, dong }: { dsThuMuc: string[]; dong: () => 
             <ul className="divide-y divide-line-nhat">
               {ds.map((a) => (
                 <li key={a.id} className="flex items-start gap-3 py-2.5">
-                  <img src={a.xem} alt="" className="h-16 w-20 shrink-0 rounded-lg bg-soft object-cover" />
+                  <img src={a.xem} alt="" className="h-16 w-20 shrink-0 nen-caro rounded-lg object-cover" />
                   <div className="min-w-0 flex-1">
                     <p className="mb-1 truncate text-xs text-ink-3" title={a.tep.name}>
                       {a.tep.name} · {Math.round(a.tep.size / 1024)} KB

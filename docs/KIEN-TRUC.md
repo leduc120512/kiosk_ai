@@ -65,7 +65,7 @@ kiosk-ai/
    │     │                      #   recruitment (Tuyển dụng), settings (Cài đặt: phòng ban, SMTP), accounts (Cài đặt: tài khoản),
    │     │                      #   auth (đăng xuất, đổi mật khẩu; đăng nhập ở hộp của web khách)
    │     ├─ components/layout/  # khung trang quản trị: thanh bên, đầu trang, bảng, biểu tượng
-   │     ├─ components/common/  # mảnh dùng chung nhiều khu: nhãn trạng thái, thông báo, lỗi kết nối, số điện thoại, ui.ts (lớp CSS)
+   │     ├─ components/common/  # mảnh dùng chung nhiều khu: nhãn trạng thái, thông báo, lỗi kết nối, không tìm thấy (404 trong khung), lỗi dưới ô, số điện thoại, ui.ts (lớp CSS)
    │     ├─ lib/                # api (gọi backend), trang-thai (nhãn trạng thái), so-dien-thoai, phan-trang, dinh-dang, duong-goc...
    │     └─ proxy.ts            # chưa đăng nhập thì về /dang-nhap (rồi sang hộp đăng nhập ở trang chủ web)
    └─ api/                      # @kiosk-ai/api: Fastify + MongoDB, cổng 3070, khuôn ERP Long Đỗ (apps/api/README.md)

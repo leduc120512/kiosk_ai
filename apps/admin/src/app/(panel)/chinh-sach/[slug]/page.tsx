@@ -1,6 +1,6 @@
 import { mocSua } from "@/lib/moc-sua";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { KhongTimThay } from "@/components/common/KhongTimThay";
 import { demChoChot } from "@kiosk-ai/shared/utils";
 import { SuaBanGhi, type NhomTruong } from "@/features/records/components/SuaBanGhi";
 import { TomTatBanGhi } from "@/features/records/components/TomTatBanGhi";
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SuaChinhSach({ params }: Props) {
   const { slug } = await params;
   const [bg, web] = await Promise.all([motChinhSach(slug), thongTinWeb().catch(() => null)]);
-  if (!bg) notFound();
+  if (!bg) return <KhongTimThay muc="Chính sách" loai="chính sách" ma={slug} ve="/chinh-sach" nutVe="Về danh sách chính sách" />;
   const c = bg.banNhap ?? bg.giaTri;
   const n = demChoChot(c);
   const nhom: NhomTruong[] = [

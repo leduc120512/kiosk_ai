@@ -1,5 +1,5 @@
 import { mocSua } from "@/lib/moc-sua";
-import { notFound } from "next/navigation";
+import { KhongTimThay } from "@/components/common/KhongTimThay";
 import { NhanTrangThai } from "@/components/common/NhanTrangThai";
 import { FormXuLyYeuCau } from "@/features/contacts/components/FormXuLyYeuCau";
 import { SoDienThoai } from "@/components/common/SoDienThoai";
@@ -52,7 +52,7 @@ export default async function YeuCau({ params }: { params: Promise<{ ma: string 
     return <LoiKetNoi muc="Liên hệ" chiTiet={loiCua(e)} />;
   }
   const [y, pb, nguoi] = du;
-  if (!y) notFound();
+  if (!y) return <KhongTimThay muc="Liên hệ" loai="yêu cầu" ma={ma} ve="/lien-he" nutVe="Về danh sách yêu cầu" />;
   const phong = pb.find((p) => p._id === (PHONG_BAN_THEO_NHU_CAU[y.nhuCau] ?? "tu-van"));
   const lichSu = [...y.lichSu].reverse();
   return (

@@ -8,10 +8,10 @@ interface Cot {
   n: number;
 }
 
-/** Vạch chia trục tròn số: 0, bước đẹp (1, 2, 5 x 10^k), đủ phủ giá trị lớn nhất. */
+/** Vạch chia trục: từ 0, bước nguyên tròn số (1, 2, 5 x 10^k), vừa đủ phủ giá trị lớn nhất, ít nhất tới 5. */
 function vachTruc(lon: number): number[] {
-  const tran = Math.max(lon, 4);
-  const tho = tran / 4;
+  const tran = Math.max(lon, 5);
+  const tho = tran / 5;
   const mu = 10 ** Math.floor(Math.log10(tho));
   const buoc = [1, 2, 5, 10].map((x) => x * mu).find((x) => x >= tho) ?? tho;
   const ds: number[] = [];

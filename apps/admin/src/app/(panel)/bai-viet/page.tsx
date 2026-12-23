@@ -43,9 +43,9 @@ export default async function BaiViet({ searchParams }: { searchParams: Promise<
             </Link>
           }
         >
-          <LocBai key={`${tab}|${cm}|${q}`} tab={tab} q={q} cm={cm} dsChuDe={CHU_DE_BAI} />
+          <LocBai tab={tab} q={q} cm={cm} dsChuDe={CHU_DE_BAI} />
           {q || cm ? (
-            <Link href={link(tab)} className="text-xs font-medium text-ink-2 hover:text-brand-chu hover:underline">
+            <Link href={`/bai-viet${tab !== "tat-ca" ? `?tt=${tab}` : ""}`} className="text-xs font-medium text-ink-2 hover:text-brand-chu hover:underline">
               Bỏ lọc
             </Link>
           ) : null}
@@ -54,6 +54,7 @@ export default async function BaiViet({ searchParams }: { searchParams: Promise<
           key={`${tab}|${cm}|${q}|${kq.trang}`}
           tab={tab}
           urlWeb={web.urlWeb}
+          boLoc={q || cm ? `/bai-viet${tab !== "tat-ca" ? `?tt=${tab}` : ""}` : undefined}
           chan={
             <ChanBang
               tong={kq.tong}

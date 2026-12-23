@@ -14,7 +14,7 @@ export function dsYeuCau(loc: string, q: string, trang: number): Promise<Trang<D
 }
 
 export function demLienHe() {
-  return api<{ moi: number; tong: number; troLy: number; dangNhan: number }>("/website/khach/dem");
+  return api<{ moi: number; tong: number; troLy: number; dangNhan: number; theoTrangThai: Record<string, number> }>("/website/khach/dem");
 }
 
 /** Số lần chặn spam theo loại trong N ngày. */

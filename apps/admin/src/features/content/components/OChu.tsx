@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
-import { loiChuWeb } from "@kiosk-ai/shared/utils";
+import { Fragment, useEffect, useRef, useState, useTransition } from "react";
+import { loiChuWeb, tachKhop } from "@kiosk-ai/shared/utils";
 import { hoanTacChu, luuChu } from "@/features/content/actions";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
 import { coDinhDang, SoiChu } from "@/components/common/SoiChu";
@@ -46,6 +46,28 @@ function NhanSeo({ k }: { k: KetQuaSeo }) {
 const O_NHAP_CHU =
   "block max-h-60 w-full resize-none rounded-lg border border-line bg-the py-2 pr-9 pl-3 text-sm leading-relaxed text-ink transition placeholder:text-ink-3 hover:border-brand-vien focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none";
 
+/** Chữ có tô sáng từ khoá. `gon`: chữ dài thì chỉ lấy quanh chỗ khớp đầu tiên; không khớp thì không hiện gì. */
+function ToKhop({ chu, tim, gon = false }: { chu: string; tim: string; gon?: boolean }) {
+  const doan = tachKhop(chu, tim);
+  const dau = doan.findIndex((d) => d.khop);
+  if (gon && dau < 0) return null;
+  return (
+    <>
+      {doan.map((d, i) => {
+        if (d.khop)
+          return (
+            <mark key={i} className="rounded bg-warn-vien/60 px-0.5 font-semibold text-ink">
+              {d.chu}
+            </mark>
+          );
+        if (gon && i === dau - 1 && d.chu.length > 60) return <Fragment key={i}>…{d.chu.slice(-60)}</Fragment>;
+        if (gon && i === doan.length - 1 && d.chu.length > 100) return <Fragment key={i}>{d.chu.slice(0, 100)}…</Fragment>;
+        return <Fragment key={i}>{d.chu}</Fragment>;
+      })}
+    </>
+  );
+}
+
 /** Enter ở ô không có xuống dòng: sang ô kế tiếp đang hiện (rời ô là ô cũ tự lưu nháp). */
 function sangOSau(o: HTMLElement) {
   const ds = [...document.querySelectorAll<HTMLElement>("[data-o-chu]")].filter((x) => x.getClientRects().length > 0);
@@ -59,7 +81,7 @@ function sangOSau(o: HTMLElement) {
  * có bản sao trên máy phòng khi đóng nhầm tab. Ô ở bản nháp có vạch tím, ghi bản đang chạy, có nút hoàn tác.
  * `an`: không hiện (đang lọc) nhưng vẫn giữ ô để không mất chữ đang gõ.
  */
-export function DongChu({ o, an = false }: { o: DuLieuOChu; an?: boolean }) {
+export function DongChu({ o, an = false, tim }: { o: DuLieuOChu; an?: boolean; /** Đang ở kết quả tìm: tô sáng chỗ khớp từ này. */ tim?: string }) {
   const dangHien = o.banNhap ?? o.giaTri;
   const [gt, datGt] = useState(dangHien);
   const [nen, datNen] = useState(dangHien);
@@ -138,7 +160,7 @@ export function DongChu({ o, an = false }: { o: DuLieuOChu; an?: boolean }) {
     <div hidden={an} className={`scroll-my-28 border-l-3 py-1.5 pr-5 pl-[1.0625rem] ${daSua || chuaLuu ? "border-brand bg-brand-nhat/40" : "border-transparent"}`}>
       <div className="mb-1 flex min-h-6 items-center gap-2">
         <label htmlFor={`o-${o.id}`} className="min-w-0 flex-1 text-[0.8125rem] font-medium text-ink-2">
-          {o.nhan}
+          {tim ? <ToKhop chu={o.nhan} tim={tim} /> : o.nhan}
         </label>
         {seo ? <NhanSeo k={seo} /> : null}
         {dang ? (
@@ -207,6 +229,12 @@ export function DongChu({ o, an = false }: { o: DuLieuOChu; an?: boolean }) {
         </div>
       ) : null}
       {goiY ? <p className="pt-1 text-xs text-ink-3">{goiY}</p> : null}
+      {/* Ô nhập không tô màu từng chữ được, nên chỗ khớp hiện ở dòng dưới. */}
+      {tim ? (
+        <p className="pt-1 text-xs text-ink-2">
+          <ToKhop chu={gt} tim={tim} gon />
+        </p>
+      ) : null}
       {coDinhDang(gt) ? (
         <p className="pt-1 text-xs text-ink-3">
           Trên web: <span className="text-ink-2"><SoiChu chu={gt} /></span>

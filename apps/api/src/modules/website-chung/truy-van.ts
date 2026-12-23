@@ -1,3 +1,4 @@
+import type { Collection } from "mongodb";
 import { z } from "zod";
 
 /** Số dòng mặc định một trang (mọi danh sách đều phân trang, luật Long Đỗ). */
@@ -24,6 +25,12 @@ export function mauTim(chu: string): string {
   // Số đủ dài: bỏ đầu 0 hoặc 84 để ra cả bản ghi lưu kiểu kia.
   const loi = so.length >= 10 ? so.replace(/^(84|0)/, "") : so;
   return `${goc}|${loi}`;
+}
+
+/** Số bản ghi theo từng trạng thái (cho số trên các viên lọc). Trạng thái không có bản ghi nào thì không có khoá. */
+export async function demTheoTrangThai<T extends { trangThai: string }>(b: Collection<T>): Promise<Record<string, number>> {
+  const ds = await b.aggregate<{ _id: string; n: number }>([{ $group: { _id: "$trangThai", n: { $sum: 1 } } }]).toArray();
+  return Object.fromEntries(ds.map((x) => [x._id, x.n]));
 }
 
 /** Thoát ký tự đặc biệt để dùng chữ người dùng gõ trong $regex. */
