@@ -305,6 +305,14 @@
    "kb": 25
   },
   {
+   "duong": "/images/video/kiosk-ai-gioi-thieu.webp",
+   "ten": "kiosk-ai-gioi-thieu.webp",
+   "thuMuc": "video",
+   "rong": 1280,
+   "cao": 720,
+   "kb": 93
+  },
+  {
    "duong": "/images/video/kiosk-ai-mot-phut.webp",
    "ten": "kiosk-ai-mot-phut.webp",
    "thuMuc": "video",

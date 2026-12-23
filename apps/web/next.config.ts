@@ -28,12 +28,17 @@ const nextConfig: NextConfig = {
     dangerouslyAllowLocalIP: BACKEND_TRONG_MAY,
   },
   async redirects() {
-    // 7 video mẫu bản cũ không có tiếng: chỗ nào còn ghi tên cũ (bản nháp, link đã gửi) thì mở bản có tiếng.
+    // Tên video cũ (bản nháp, link đã gửi) thì mở bản đang dùng: 6 video giải pháp bản có tiếng, video một phút đổi thành video giới thiệu.
     return [
       {
         source:
-          "/video/:ten(ai-doc-chung-tu|ai-rieng-tren-du-lieu-rieng|chatbot-da-kenh|kiosk-ai-mot-phut|kiosk-ai-tu-phuc-vu|tro-ly-ai-trong-phan-mem|tu-dong-hoa-quy-trinh).mp4",
+          "/video/:ten(ai-doc-chung-tu|ai-rieng-tren-du-lieu-rieng|chatbot-da-kenh|kiosk-ai-tu-phuc-vu|tro-ly-ai-trong-phan-mem|tu-dong-hoa-quy-trinh).mp4",
         destination: "/video/:ten-co-tieng.mp4",
+        permanent: false,
+      },
+      {
+        source: "/video/:ten(kiosk-ai-mot-phut|kiosk-ai-mot-phut-co-tieng).mp4",
+        destination: "/video/kiosk-ai-gioi-thieu-co-tieng.mp4",
         permanent: false,
       },
     ];
