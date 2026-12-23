@@ -1,4 +1,5 @@
 import { randomBytes, randomInt, scrypt, timingSafeEqual, type ScryptOptions } from "node:crypto";
+import { matKhauMoiSchema } from "@kiosk-ai/shared/schema";
 import { badRequest } from "../../lib/http.js";
 
 /*
@@ -39,16 +40,10 @@ export async function kiemGia(matKhau: string): Promise<void> {
   await dungMatKhau(matKhau, await bamGia);
 }
 
-export const MAT_KHAU_TOI_THIEU = 10;
-export const MAT_KHAU_TOI_DA = 200;
-
-/** Luật mật khẩu mới (theo NIST: đủ dài, không giống tên đăng nhập; không bắt ghép ký tự đặc biệt). Sai thì ném lỗi 400. */
+/** Luật mật khẩu mới (dùng chung với form, @kiosk-ai/shared/schema). Sai thì ném lỗi 400. */
 export function kiemMatKhauMoi(matKhau: string, taiKhoan: string): void {
-  if (matKhau.length < MAT_KHAU_TOI_THIEU) throw badRequest(`Mật khẩu cần ít nhất ${MAT_KHAU_TOI_THIEU} ký tự.`);
-  if (matKhau.length > MAT_KHAU_TOI_DA) throw badRequest(`Mật khẩu dài tối đa ${MAT_KHAU_TOI_DA} ký tự.`);
-  if (!matKhau.trim()) throw badRequest("Mật khẩu không được chỉ có khoảng trắng.");
-  if (taiKhoan && matKhau.toLowerCase().includes(taiKhoan.toLowerCase())) throw badRequest("Mật khẩu không được chứa tên đăng nhập.");
-  if (new Set(matKhau).size < 4) throw badRequest("Mật khẩu quá đơn giản (lặp lại vài ký tự).");
+  const kq = matKhauMoiSchema(taiKhoan).safeParse(matKhau);
+  if (!kq.success) throw badRequest(kq.error.issues[0]?.message ?? "Mật khẩu chưa đạt.");
 }
 
 /** Mật khẩu tạm ngẫu nhiên (tạo tài khoản đầu tiên bằng lệnh): 16 ký tự dễ đọc, bỏ các ký tự dễ nhầm (0/O, 1/l/I). */

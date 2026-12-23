@@ -92,16 +92,16 @@ export function FormUngTuyen({ ds, viTriDau, idTieuDe, dong }: FormUngTuyenProps
       <div className="grid gap-3.5 sm:grid-cols-2">
         <label className={LOP_NHAN}>
           {chu("Họ và tên")}
-          <input name="hoTen" required autoComplete="name" placeholder={chu("Nguyễn Văn A")} className={LOP_O_NHAP} />
+          <input name="hoTen" required maxLength={120} autoComplete="name" placeholder={chu("Nguyễn Văn A")} className={LOP_O_NHAP} />
         </label>
         <label className={LOP_NHAN}>
           {chu("Số điện thoại")}
-          <input name="soDienThoai" required inputMode="tel" autoComplete="tel" placeholder="09xx xxx xxx" className={LOP_O_NHAP} />
+          <input name="soDienThoai" required maxLength={20} inputMode="tel" autoComplete="tel" placeholder="09xx xxx xxx" className={LOP_O_NHAP} />
         </label>
       </div>
       <label className={LOP_NHAN}>
         Email
-        <input name="email" type="email" required autoComplete="email" placeholder={chu("ban@email.com")} className={LOP_O_NHAP} />
+        <input name="email" type="email" required maxLength={200} autoComplete="email" placeholder={chu("ban@email.com")} className={LOP_O_NHAP} />
       </label>
       <label className={LOP_NHAN}>
         {chu("CV của bạn")}
@@ -119,11 +119,11 @@ export function FormUngTuyen({ ds, viTriDau, idTieuDe, dong }: FormUngTuyenProps
       </label>
       <label className={LOP_NHAN}>
         {chu("Hoặc link hồ sơ")}
-        <input name="lienKet" type="url" inputMode="url" placeholder={chu("GitHub, LinkedIn, trang cá nhân")} className={LOP_O_NHAP} />
+        <input name="lienKet" type="url" maxLength={300} inputMode="url" placeholder={chu("GitHub, LinkedIn, trang cá nhân")} className={LOP_O_NHAP} />
       </label>
       <label className={LOP_NHAN}>
         {chu("Giới thiệu ngắn")}
-        <textarea name="gioiThieu" rows={3} placeholder={chu("Bạn đã làm gì, muốn làm gì ở Kiosk AI")} className={`${LOP_O_NHAP} py-2.5`} />
+        <textarea name="gioiThieu" maxLength={2000} rows={3} placeholder={chu("Bạn đã làm gì, muốn làm gì ở Kiosk AI")} className={`${LOP_O_NHAP} py-2.5`} />
       </label>
       <label className="flex cursor-pointer items-start gap-2.5 text-sm text-txt">
         <input name="dongY" type="checkbox" className="mt-0.5 size-4.5 flex-none accent-brand" />

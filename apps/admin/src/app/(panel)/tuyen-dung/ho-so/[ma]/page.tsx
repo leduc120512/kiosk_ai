@@ -70,9 +70,7 @@ export default async function HoSo({ params }: { params: Promise<{ ma: string }>
                   <SoDienThoai loai="ho-so" ma={hs._id} soChe={hs.soDienThoai} />
                 </DongTT>
                 <DongTT rong nhan="Email">
-                  <a href={`mailto:${hs.email}`} className="text-brand-chu hover:underline">
-                    {hs.email}
-                  </a>
+                  <SoDienThoai la="email" loai="ho-so" ma={hs._id} soChe={hs.email} />
                 </DongTT>
                 {hs.kinhNghiem ? <DongTT rong nhan="Kinh nghiệm">{hs.kinhNghiem}</DongTT> : null}
                 <DongTT rong nhan="Liên kết">

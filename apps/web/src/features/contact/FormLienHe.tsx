@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { LoiApi } from "@kiosk-ai/shared/services";
 import type { KetQuaGuiTuVan } from "@kiosk-ai/shared/types";
-import { kiemTraYeuCauTuVan } from "@kiosk-ai/shared/utils";
+import { LIEN_HE_TOI_DA } from "@kiosk-ai/shared/utils";
 import { LOP_O_NHAP } from "@/components/ui/lop-o-nhap";
 import { NutBam } from "@/components/ui/NutBam";
 import { OBay } from "@/components/ui/OBay";
@@ -38,13 +38,19 @@ export function FormLienHe({ trongHop = false }: { trongHop?: boolean }) {
   async function gui(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const kt = kiemTraYeuCauTuVan(Object.fromEntries(new FormData(form)));
-    if (!kt.hopLe) return setLoi(kt.loi);
     const kem = kemForm(form, trongHop ? "popup-lien-he" : "form-lien-he");
-    if (!kem.dongY) return setLoi(chu("Bạn cần đồng ý để chúng tôi liên hệ lại."));
+    const o = Object.fromEntries(new FormData(form));
     setLoi("");
     setDangGui(true);
     try {
+      // Bộ kiểm (zod) chỉ tải lúc bấm gửi, không nằm trong JS tải đầu của trang.
+      const { kiemTraYeuCauTuVan } = await import("@kiosk-ai/shared/schema");
+      const kt = kiemTraYeuCauTuVan({ ...o, dongY: kem.dongY });
+      if (!kt.hopLe) {
+        setLoi(kem.dongY || kt.truong !== "dongY" ? kt.loi : chu("Bạn cần đồng ý để chúng tôi liên hệ lại."));
+        if (kt.truong) form.querySelector<HTMLElement>(`[name="${kt.truong}"]`)?.focus();
+        return;
+      }
       setKetQua(await guiDuLieu.guiYeuCauTuVan(kt.duLieu, kem));
     } catch (err: unknown) {
       setLoi(err instanceof LoiApi && err.trangThai < 500 ? err.message : chu("Chưa gửi được, bạn thử lại sau ít phút."));
@@ -82,15 +88,15 @@ export function FormLienHe({ trongHop = false }: { trongHop?: boolean }) {
       <div className="grid grid-cols-2 gap-3 sm:gap-y-4">
         <label className={cn(LOP_NHAN, "col-span-2 sm:col-span-1")}>
           {chu("Họ và tên")}
-          <input name="hoTen" required autoComplete="name" placeholder={chu("Nguyễn Văn A")} className={LOP_O} />
+          <input name="hoTen" required maxLength={LIEN_HE_TOI_DA.hoTen} autoComplete="name" placeholder={chu("Nguyễn Văn A")} className={LOP_O} />
         </label>
         <label className={LOP_NHAN}>
           {chu("Số điện thoại")}
-          <input name="soDienThoai" required inputMode="tel" autoComplete="tel" placeholder={chu("09xx xxx xxx")} className={LOP_O} />
+          <input name="soDienThoai" required maxLength={LIEN_HE_TOI_DA.soDienThoai} inputMode="tel" autoComplete="tel" placeholder={chu("09xx xxx xxx")} className={LOP_O} />
         </label>
         <label className={cn(LOP_NHAN, "sm:col-span-2")}>
           {chu("Công ty, cơ quan")}
-          <input name="congTy" autoComplete="organization" placeholder={chu("Tên đơn vị")} className={LOP_O} />
+          <input name="congTy" maxLength={LIEN_HE_TOI_DA.congTy} autoComplete="organization" placeholder={chu("Tên đơn vị")} className={LOP_O} />
         </label>
       </div>
       <ChonNhuCau />
@@ -98,6 +104,7 @@ export function FormLienHe({ trongHop = false }: { trongHop?: boolean }) {
         {chu("Nhu cầu của bạn")}
         <textarea
           name="moTa"
+          maxLength={LIEN_HE_TOI_DA.moTa}
           rows={2}
           placeholder={chu("Ví dụ: muốn có trợ lý AI trả lời khách trên website công ty")}
           className={cn(LOP_O, "py-2.5 sm:min-h-24")}
@@ -109,7 +116,7 @@ export function FormLienHe({ trongHop = false }: { trongHop?: boolean }) {
         </p>
       ) : null}
       <label className="flex cursor-pointer items-start gap-2 text-[0.6875rem] text-txt sm:text-sm">
-        <input name="dongY" type="checkbox" className="mt-0.5 size-4 flex-none accent-brand" />
+        <input name="dongY" type="checkbox" required className="mt-0.5 size-4 flex-none accent-brand" />
         <span>
           {chu("Tôi đồng ý để Kiosk AI dùng thông tin này để liên hệ tư vấn.")}{" "}
           <a href="/bao-ve-du-lieu-ca-nhan" target="_blank" rel="noopener" className="text-brand underline-offset-2 hover:underline">

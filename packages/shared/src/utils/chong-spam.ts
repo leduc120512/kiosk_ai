@@ -1,3 +1,5 @@
+import { laSoDienThoai } from "./kiem-tra";
+
 /*
  * Chống spam cho form công khai (liên hệ, popup, trợ lý để số, nhận tin, ứng tuyển), làm theo ERP Long Đỗ:
  * giới hạn lượt theo IP (mặc định 30 lần mỗi phút), cổng nhạy cảm giới hạn riêng chặt hơn, quá thì 429 với câu báo thân thiện.
@@ -47,18 +49,26 @@ export function dauHieuBot(dauVao: Record<string, unknown>, bayGio: number): str
   return null;
 }
 
+/** Chỉ có chữ số và dấu ngăn, không có chữ nào. */
+const CHI_SO = /^[\d\s.,+()/-]+$/;
 const MAU_LINK = /https?:\/\/|www\.|\.(?:ru|cn|xyz|top|click)\b/gi;
 
 /**
  * Nội dung trông như rác (vẫn lưu để không mất khách thật, nhưng vào trạng thái "Rác" thay vì "Mới").
  * Trả lý do ngắn, hiện trong lịch sử yêu cầu.
  */
-export function dauHieuRac(d: { hoTen: string; congTy?: string; moTa?: string }): string | null {
+export function dauHieuRac(d: { hoTen: string; soDienThoai?: string; congTy?: string; moTa?: string }): string | null {
   if ((d.hoTen.match(MAU_LINK) ?? []).length || (d.congTy?.match(MAU_LINK) ?? []).length) return "có đường link trong tên, công ty";
   if ((d.moTa?.match(MAU_LINK) ?? []).length > 2) return "mô tả có nhiều đường link";
   if (/\d{4,}/.test(d.hoTen)) return "tên có dãy số";
-  if (d.hoTen.length > 80) return "tên quá dài";
-  if (/(.)\1{7,}/u.test(`${d.hoTen} ${d.moTa ?? ""}`)) return "lặp một ký tự nhiều lần";
+  if (!/\p{L}/u.test(d.hoTen)) return "tên không có chữ";
+  if (d.congTy && CHI_SO.test(d.congTy)) return "tên công ty chỉ có số";
+  // Khách hay ghi thêm một số điện thoại vào ô nhu cầu: đó không phải rác.
+  if (d.moTa && CHI_SO.test(d.moTa) && !laSoDienThoai(d.moTa.replace(/[\s.-]/g, ""))) return "nhu cầu chỉ có số";
+  if (/^(\+?84|0)?(\d)\2{7,}$/.test(d.soDienThoai ?? "")) return "số điện thoại lặp một chữ số";
+  if (/^(\S)\1{2,}$/iu.test(d.hoTen.replace(/\s/g, ""))) return "tên lặp một ký tự";
+  // Dấu chấm, gạch ngang kéo dài là cách viết bình thường, chỉ xét chữ và số.
+  if (/([\p{L}\d])\1{4,}/iu.test(`${d.hoTen} ${d.congTy ?? ""} ${d.moTa ?? ""}`)) return "lặp một ký tự nhiều lần";
   if (/[\u0400-\u04FF\u4E00-\u9FFF]/u.test(`${d.hoTen} ${d.moTa ?? ""}`)) return "chữ Nga, chữ Hán (không phải khách Việt)";
   return null;
 }

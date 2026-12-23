@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { dsChoXuatBan, xuatBanNoiDung } from "@/features/content/actions";
+import { CanhBaoChuNhap } from "@/components/common/CanhBaoChuNhap";
 import { ChanHop, HopThoai } from "@/components/common/HopThoai";
 import { DongThongBao, useHanhDong } from "@/components/common/ThongBao";
 import { NUT_CHINH, NUT_PHU } from "@/components/common/ui";
@@ -65,6 +66,7 @@ export function HopXuatBan({ dong }: { dong: () => void }) {
           </section>
         ))}
       </div>
+      <CanhBaoChuNhap giaTri={chon.filter((c) => !c.trang.startsWith("chinh-sach")).map((c) => c.moi)} />
       <DongThongBao tb={tb} className="mt-3" />
       <div className="sticky -bottom-5 -mb-5 bg-the pb-5 *:mt-3 *:pt-3 *:border-t *:border-line">
         <ChanHop>

@@ -20,12 +20,17 @@ export const CHU_DE_BAI = ["Tin công ty", "Kiến thức AI", "Câu chuyện tr
 export const KHOA_BIEU_TUONG = ["benhvien", "nganhang", "hanhchinh", "banle", "giaoduc", "sanxuat", "chat", "kenh", "kiosk", "chungtu", "agent", "dulieu", "khien", "bieudo", "mat", "lop", "ma", "nguoi", "tainghe", "sach", "vi", "dongho", "tim", "tenlua", "vong", "phichcam", "lich", "sao", "khoa", "danhsach", "qua"] as const;
 export const MAU_BIA = { xanh: "Xanh", toi: "Tối", nhat: "Nhạt", xam: "Xám" } as const;
 
-/** Đường dẫn từ tiêu đề: bỏ dấu, nối gạch ngang. */
-export const taoSlug = (v: string) =>
-  boDau(v)
+/** Độ dài tối đa của đường dẫn bài viết. */
+export const SLUG_TOI_DA = 100;
+
+/** Đường dẫn từ tiêu đề: bỏ thẻ HTML, bỏ dấu, nối gạch ngang, không kết thúc bằng gạch khi bị cắt. */
+export const taoSlug = (v: string, toiDa = SLUG_TOI_DA) =>
+  boDau(v.replace(/<\/?[a-z][^>]*>/gi, " ").replace(/&(?:[a-z]+|#\d+);/gi, " "))
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 80);
+    .slice(0, toiDa + 1)
+    .replace(/^-+/, "")
+    .slice(0, toiDa)
+    .replace(/-+$/, "");
 
 /**
  * Tiền tố đường dẫn của ảnh tải lên ở quản trị (lưu trong MongoDB, vd `/kho-anh/tai-len/anh.webp`). Tệp nằm ở kho riêng của backend,

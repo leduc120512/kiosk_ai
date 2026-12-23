@@ -14,3 +14,4 @@ export * from "./chu-chay";
 export * from "./ban-ghi";
 export * from "./dia-chi-web";
 export * from "./chu-nhap";
+export * from "./lien-he";

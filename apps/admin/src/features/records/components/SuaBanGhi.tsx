@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { loiTheoO, thongTinChungXuatBanSchema } from "@kiosk-ai/shared/schema";
 import { boBanNhap, luuBanNhap } from "@/features/records/actions";
 import type { CauHinhSite, ChinhSach, GiaiPhap } from "@kiosk-ai/shared/types";
 import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
+import { LoiO, LoiTheoO, toiOSai } from "@/components/common/LoiO";
 import { HopXacNhan } from "@/components/common/HopThoai";
 import { useHanhDong } from "@/components/common/ThongBao";
 import { TieuDeThe } from "@/components/layout/Bang";
@@ -144,6 +147,19 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
     });
   };
 
+  // Kiểm ngay khi gõ, đúng luật backend dùng lúc xuất bản.
+  const loi = useMemo(() => (loai === "cau-hinh" ? loiTheoO(thongTinChungXuatBanSchema, ban) : {}), [loai, ban]);
+  const duongLoi = Object.keys(loi);
+  /** Nhóm trên màn này chứa ô sai (undefined: ô đó sửa ở màn khác). */
+  const nhomLoi = (d: string) => nhomHien.find((x) => x.khoa.some((k) => d === k || d.startsWith(`${k}.`)));
+  const loiManKhac = duongLoi.filter((d) => !nhomLoi(d));
+  const toiLoi = () => {
+    const x = duongLoi.map(nhomLoi).find(Boolean);
+    if (x) chonTab(x.id);
+    // Đợi tab vẽ xong rồi mới tìm ô.
+    window.setTimeout(toiOSai, 100);
+  };
+
   const daSua = (n: NhomTruong) => n.khoa.some((k) => !giongNhau(layP(ban, k), layP(giaTri, k)));
   /** Nhóm chỉ là một danh sách thì đếm số dòng (hiện trên tab, nav, chân thẻ). */
   const demNhom = (khoa: string[]) => {
@@ -174,7 +190,7 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
             return (
               <div key={j} className={`grid gap-x-5 gap-y-4 p-5 sm:grid-cols-2 ${vien}`}>
                 {b.khoa.map((k) => (
-                  <TruongDuLieu key={k} khoa={k.split(".").pop() ?? k} v={layP(ban, k) ?? ""} goc={layP(giaTri, k)} doi={(m) => datBan(datP(ban, k, m))} />
+                  <TruongDuLieu key={k} duong={k} khoa={k.split(".").pop() ?? k} v={layP(ban, k) ?? ""} goc={layP(giaTri, k)} doi={(m) => datBan(datP(ban, k, m))} />
                 ))}
               </div>
             );
@@ -188,7 +204,12 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
                   {nhanCua(ten)} <span className="font-normal text-ink-3">· {Array.isArray(v) ? v.length : 0} dòng</span>
                 </p>
               ) : null}
-              <BangLap tran khoa={ten} v={Array.isArray(v) ? v : []} goc={layP(giaTri, k)} doi={(m) => datBan(datP(ban, k, m))} />
+              {loi[k] ? (
+                <div className="px-5 pb-2">
+                  <LoiO chu={loi[k]} />
+                </div>
+              ) : null}
+              <BangLap tran duong={k} khoa={ten} v={Array.isArray(v) ? v : []} goc={layP(giaTri, k)} doi={(m) => datBan(datP(ban, k, m))} />
             </div>
           );
         })}
@@ -211,6 +232,8 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
         <ThanhLuu
           tt={chuaLuu ? "chua-luu" : banNhap ? "nhap" : "da-xuat-ban"}
           dang={dang}
+          soLoi={duongLoi.length}
+          toiLoi={toiLoi}
           bo={banNhap || chuaLuu ? { lam: () => datHoiBo(true) } : undefined}
           luuNhap={{ lam: () => chay(luuNhap, theoMayChu), tat: !chuaLuu }}
           xuatBan={{ lam: moXuatBan, tat: !banNhap && !chuaLuu }}
@@ -235,14 +258,27 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
   );
 
   // Xong thì báo nổi; lỗi (thường là ô nào sai) giữ ngay trên form tới khi bấm Đóng hoặc lưu lại.
-  const thongBao = tb ? (
+  const thongBao = (
+    <>
+      {loiManKhac.length && !oTabThem ? (
+        <p role="alert" className="rounded-lg bg-loi-nhat px-4 py-2.5 text-sm text-loi">
+          Chưa xuất bản được vì còn ô sai ở{" "}
+          <Link href={nhom.some((n) => n.khoa.includes("menuChinh")) ? "/thong-tin" : "/menu"} className="font-medium underline">
+            {nhom.some((n) => n.khoa.includes("menuChinh")) ? "Thông tin & SEO" : "Menu & Footer"}
+          </Link>{" "}
+          (chung bản nháp): {loiManKhac.map((d) => loi[d]).join(" ")}
+        </p>
+      ) : null}
+      {tb ? (
     <p role="alert" className="flex items-start gap-3 rounded-lg bg-loi-nhat px-4 py-2.5 text-sm text-loi">
       <span className="min-w-0 flex-1">{tb.chu}</span>
       <button type="button" className="text-xs font-medium underline" onClick={() => datTb(null)}>
         Đóng
       </button>
     </p>
-  ) : null;
+      ) : null}
+    </>
+  );
 
   if (boCuc === "tab") {
     const ds = [...nhomHien.map((x) => ({ id: x.id, ten: x.n.tab ?? x.n.ten, so: demNhom(x.khoa), sua: daSua(x.n) })), ...tabThem.map((t) => ({ id: t.id, ten: t.ten, so: t.so, sua: false }))];
@@ -275,7 +311,7 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
         {thongBao}
         {nhomHien.map((x) => (
           <div key={x.id} role="tabpanel" hidden={x.id !== dangChon}>
-            {the(x)}
+            <LoiTheoO value={loi}>{the(x)}</LoiTheoO>
           </div>
         ))}
         {tabThem.map((t) => (
@@ -319,7 +355,7 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
         </aside>
         <div className="min-w-0 space-y-4">
           {thongBao}
-          {hien ? the(hien) : null}
+          <LoiTheoO value={loi}>{hien ? the(hien) : null}</LoiTheoO>
         </div>
       </div>
     );
@@ -329,7 +365,7 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
     <div className="space-y-4">
       {dauTrang}
       {thongBao}
-      {nhomHien.map((x) => the(x))}
+      <LoiTheoO value={loi}>{nhomHien.map((x) => the(x))}</LoiTheoO>
     </div>
   );
 }

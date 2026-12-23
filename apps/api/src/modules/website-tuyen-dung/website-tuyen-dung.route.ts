@@ -1,7 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
-import { KHOA_BIEU_TUONG } from "@kiosk-ai/shared/utils";
+import { laNgayThat, luuViTriSchema } from "@kiosk-ai/shared/schema";
 import { paginated } from "../../lib/http.js";
 import { chuTimQuery, trangQuery } from "../website-chung/truy-van.js";
 import { nenSchema } from "../website-chung/sua-noi-khac.js";
@@ -12,6 +12,7 @@ import {
   dsHoSo,
   dsViTri,
   layCvHoSo,
+  layEmailHoSo,
   laySoHoSo,
   lichPhongVan,
   luuHoSo,
@@ -19,56 +20,18 @@ import {
   motHoSo,
   motViTri,
   TT_HO_SO,
-  TT_VI_TRI,
 } from "./website-tuyen-dung.service.js";
 
 const idSchema = z.object({ id: z.string().trim().min(1).max(80) });
 const maSchema = z.object({ ma: z.string().trim().min(1).max(40) });
 
-const dong = z.array(z.string().max(500)).max(30);
-
-/** Tin tuyển dụng (đúng các trường web đọc, kiểu ViTriTuyenDung). */
-const viTriSchema = z.object({
-  id: z.string().max(80),
-  ten: z.string().max(120),
-  bieuTuong: z.enum(KHOA_BIEU_TUONG, { error: "Biểu tượng không đúng." }),
-  phongBan: z.string().max(80),
-  diaDiem: z.string().max(120),
-  hinhThuc: z.enum(["toan-thoi-gian", "ban-thoi-gian", "thuc-tap"], { error: "Hình thức không đúng." }),
-  kinhNghiem: z.string().max(80),
-  luong: z
-    .object({
-      tu: z.number().positive("Mức lương “từ” phải lớn hơn 0.").max(10_000),
-      den: z.number().positive().max(10_000).optional(),
-    })
-    .optional(),
-  hanNop: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Hạn nộp không đúng ngày."),
-  viecLam: dong,
-  yeuCau: dong,
-  diemCong: dong,
-  tuyenGap: z.boolean().optional(),
-  khongIndex: z.boolean().optional(),
-});
-
-const luuViTriSchema = z.object({
-  nen: nenSchema,
-  giaTri: viTriSchema,
-  trangThai: z.enum(TT_VI_TRI, { error: "Trạng thái không đúng." }),
-  soLuong: z.number({ error: "Số người cần tuyển từ 1 đến 99." }).int("Số người cần tuyển từ 1 đến 99.").min(1, "Số người cần tuyển từ 1 đến 99.").max(99, "Số người cần tuyển từ 1 đến 99."),
-  lyDo: z.string().max(300).default(""),
-});
-
-/** Ngày YYYY-MM-DD có thật (không nhận 2026-02-31). */
-const laNgay = (v: string) => {
-  const d = new Date(`${v}T00:00:00Z`);
-  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
-};
+const luuViTriBody = z.intersection(luuViTriSchema, z.object({ nen: nenSchema }));
 
 const luuHoSoSchema = z.object({
   trangThai: z.enum(TT_HO_SO, { error: "Trạng thái không đúng." }),
   phongVan: z
     .object({
-      ngay: z.string().refine((v) => v === "" || laNgay(v), "Ngày phỏng vấn không đúng."),
+      ngay: z.string().refine((v) => v === "" || laNgayThat(v), "Ngày phỏng vấn không đúng."),
       gio: z.string().regex(/^(|([01]\d|2[0-3]):[0-5]\d)$/, "Giờ phỏng vấn không đúng (HH:MM)."),
       nguoi: z.array(z.string().max(120)).max(20),
       diaDiem: z.string().max(300),
@@ -90,12 +53,12 @@ export default async function websiteTuyenDungRoutes(app: FastifyInstance) {
 
   r.get("/website/tuyen-dung/vi-tri/:id", { ...can, schema: { params: idSchema } }, async (req) => ({ data: await motViTri(req.params.id) }));
 
-  r.post("/website/tuyen-dung/vi-tri", { ...can, schema: { body: luuViTriSchema } }, async (req, reply) => {
+  r.post("/website/tuyen-dung/vi-tri", { ...can, schema: { body: luuViTriBody } }, async (req, reply) => {
     reply.code(201);
     return { data: await luuViTri(null, req.body, tenNguoi(req)) };
   });
 
-  r.put("/website/tuyen-dung/vi-tri/:id", { ...can, schema: { params: idSchema, body: luuViTriSchema } }, async (req) => ({
+  r.put("/website/tuyen-dung/vi-tri/:id", { ...can, schema: { params: idSchema, body: luuViTriBody } }, async (req) => ({
     data: await luuViTri(req.params.id, req.body, tenNguoi(req)),
   }));
 
@@ -125,7 +88,6 @@ export default async function websiteTuyenDungRoutes(app: FastifyInstance) {
     data: { thongBao: await luuHoSo(req.params.ma, req.body, tenNguoi(req)) },
   }));
 
-  /** Số điện thoại đầy đủ của ứng viên: đường riêng, mỗi lần gọi đều ghi lại ai đã xem. */
   /** Tải tệp CV (tệp gốc ứng viên gửi). Tên tệp gửi kèm theo chuẩn RFC 5987 để giữ chữ có dấu. */
   r.get("/website/tuyen-dung/ho-so/:ma/cv", { ...can, schema: { params: maSchema } }, async (req, reply) => {
     const cv = await layCvHoSo(req.params.ma, tenNguoi(req));
@@ -135,6 +97,11 @@ export default async function websiteTuyenDungRoutes(app: FastifyInstance) {
       .header("Cache-Control", "no-store")
       .send(cv.du);
   });
+
+  /** Số điện thoại, email đầy đủ của ứng viên: đường riêng, mỗi lần gọi đều ghi lại ai đã xem. */
+  r.post("/website/tuyen-dung/ho-so/:ma/email", { ...can, schema: { params: maSchema } }, async (req) => ({
+    data: { email: await layEmailHoSo(req.params.ma, tenNguoi(req)) },
+  }));
 
   r.post("/website/tuyen-dung/ho-so/:ma/so-dien-thoai", { ...can, schema: { params: maSchema } }, async (req) => ({
     data: { so: await laySoHoSo(req.params.ma, tenNguoi(req)) },

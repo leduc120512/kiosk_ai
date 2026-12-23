@@ -3,6 +3,7 @@
 import { soSanhBanGhi } from "@kiosk-ai/shared/utils";
 import { xuatBan } from "@/features/records/actions";
 import { SoSanhSua } from "@/features/content/components/SoSanhSua";
+import { CanhBaoChuNhap } from "@/components/common/CanhBaoChuNhap";
 import { ChanHop, HopThoai } from "@/components/common/HopThoai";
 import { DongThongBao, useHanhDong } from "@/components/common/ThongBao";
 import { NUT_CHINH, NUT_PHU } from "@/components/common/ui";
@@ -28,6 +29,7 @@ export function HopXuatBanBanGhi({ loai, slug, giaTri, banNhap, nen, dong, sau }
       ) : (
         <p className="py-6 text-center text-sm text-ink-3">Bản nháp giống bản đang chạy.</p>
       )}
+      {loai === "chinh-sach" ? null : <CanhBaoChuNhap giaTri={banNhap} />}
       {LUU_Y[loai] ? <p className="mt-3 text-xs text-ink-3">{LUU_Y[loai]}</p> : null}
       <DongThongBao tb={tb} className="mt-3" />
       <div className="sticky -bottom-5 -mb-5 bg-the pb-5 *:mt-3 *:border-t *:border-line *:pt-3">

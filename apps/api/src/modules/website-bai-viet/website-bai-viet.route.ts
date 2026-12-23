@@ -2,8 +2,8 @@ import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { paginated } from "../../lib/http.js";
 import { tenNguoi } from "../website-chung/nguoi-thao-tac.js";
-import { doiTrangThaiSchema, locBaiSchema, luuBaiSchema, thamIdBai } from "./website-bai-viet.schema.js";
-import { demBaiViet, doiTrangThaiBai, dsBaiViet, ghimBai, luuBai, motBai } from "./website-bai-viet.service.js";
+import { doiTrangThaiSchema, kiemDuongDanSchema, locBaiSchema, luuBaiSchema, thamIdBai } from "./website-bai-viet.schema.js";
+import { demBaiViet, doiTrangThaiBai, dsBaiViet, baiTrungDuongDan, ghimBai, luuBai, motBai } from "./website-bai-viet.service.js";
 
 /** Bài viết (tin tức của web): danh sách, đếm theo trạng thái, soạn, đăng, ẩn, xoá mềm, khôi phục, ghim Nổi bật. */
 export default async function websiteBaiVietRoutes(app: FastifyInstance) {
@@ -16,6 +16,11 @@ export default async function websiteBaiVietRoutes(app: FastifyInstance) {
   });
 
   r.get("/website/bai-viet/dem", can, async () => ({ data: await demBaiViet() }));
+
+  /** Đường dẫn đã có bài khác dùng chưa: { trung: null | tiêu đề bài đang dùng }. */
+  r.get("/website/bai-viet/kiem-duong-dan", { ...can, schema: { querystring: kiemDuongDanSchema } }, async (req) => ({
+    data: { trung: (await baiTrungDuongDan(req.query.slug, req.query.bo || null))?.tieuDe ?? null },
+  }));
 
   r.get("/website/bai-viet/:id", { ...can, schema: { params: thamIdBai } }, async (req) => ({ data: await motBai(req.params.id) }));
 

@@ -1,7 +1,7 @@
 import type { DongLichSu, HoSoLuu, TrangThaiHoSo, TrangThaiViTri, ViTriLuu, ViTriTuyenDung } from "@kiosk-ai/shared/types";
 import { boDau, chuanDiem, daQuaGio, LOI_DIEM, taoSlug } from "@kiosk-ai/shared/utils";
 import { bang } from "../website-chung/bang.js";
-import { cheSo } from "../website-chung/du-lieu-ca-nhan.js";
+import { cheEmail, cheSo } from "../website-chung/du-lieu-ca-nhan.js";
 import { badRequest, conflict, notFound } from "../../lib/http.js";
 import { conNguyen, kiemNen, suaNoiKhac } from "../website-chung/sua-noi-khac.js";
 import { ghiNhatKy } from "../website-chung/nhat-ky.js";
@@ -11,7 +11,7 @@ import { docCv, KIEU_CV } from "../website-chung/kho-cv.js";
 
 /*
  * Tuyển dụng: vị trí (tin trên web), hồ sơ ứng tuyển, lịch phỏng vấn.
- * Hồ sơ là dữ liệu cá nhân: danh sách, chi tiết chỉ có số đã che; số đầy đủ lấy qua laySoHoSo (ghi lịch sử, nhật ký).
+ * Hồ sơ là dữ liệu cá nhân: danh sách, chi tiết chỉ có số, email đã che; bản đầy đủ lấy qua laySoHoSo, layEmailHoSo (ghi lịch sử, nhật ký).
  */
 
 export const TEN_TT_VI_TRI: Record<TrangThaiViTri, string> = { "dang-tuyen": "Đang tuyển", "tam-dung": "Tạm dừng", "da-dong": "Đã đóng" };
@@ -67,17 +67,13 @@ export interface ViTriGui {
 
 const sach = (ds: string[]) => ds.map((x) => x.trim()).filter(Boolean);
 
-/** Thêm (idCu null) hoặc sửa một vị trí. Web đọc thẳng bảng này nên lưu xong là web cập nhật. */
+/** Thêm (idCu null) hoặc sửa một vị trí (đã qua luuViTriSchema ở route). Web đọc thẳng bảng này nên lưu xong là web cập nhật. */
 export async function luuViTri(idCu: string | null, g: ViTriGui, ai: string): Promise<{ id: string; thongBao: string }> {
   const v = g.giaTri;
   const ten = v.ten.trim();
-  if (!ten) throw badRequest("Cần tên vị trí.");
-  const id = idCu ?? taoSlug(ten);
+  const id = idCu ?? taoSlug(ten, 80);
   if (!id) throw badRequest("Tên vị trí không tạo được đường dẫn.");
   const lyDo = g.lyDo.trim();
-  if (g.trangThai !== "dang-tuyen" && !lyDo) throw badRequest("Tạm dừng, đóng vị trí thì ghi lý do (để nhóm biết).");
-  if (Number.isNaN(Date.parse(v.hanNop))) throw badRequest("Hạn nộp không đúng ngày.");
-  if (v.luong && v.luong.den !== undefined && v.luong.den < v.luong.tu) throw badRequest("Mức lương: “đến” không nhỏ hơn “từ”.");
   const giaTri: ViTriTuyenDung = {
     ...v,
     id,
@@ -89,7 +85,6 @@ export async function luuViTri(idCu: string | null, g: ViTriGui, ai: string): Pr
     yeuCau: sach(v.yeuCau),
     diemCong: sach(v.diemCong),
   };
-  if (!giaTri.viecLam.length || !giaTri.yeuCau.length) throw badRequest("Cần ít nhất một dòng “Việc sẽ làm” và “Yêu cầu”.");
 
   const b = bang();
   const luc = new Date();
@@ -143,7 +138,7 @@ export async function dsHoSo(loc: { viTri: string; tt: TrangThaiHoSo | undefined
   const nghi = await b.hoSo
     .find({ $or: [{ soDienThoai: { $in: ds.map((h) => h.soDienThoai) } }, { email: { $in: ds.map((h) => h.email) } }] }, { projection: { viTri: 1, soDienThoai: 1, email: 1 } })
     .toArray();
-  return { ds: ds.map((h) => ({ ...h, soTrung: nghi.filter((x) => x.viTri === h.viTri && cungNguoi(h, x)).length, soDienThoai: cheSo(h.soDienThoai) })), tong };
+  return { ds: ds.map((h) => ({ ...h, soTrung: nghi.filter((x) => x.viTri === h.viTri && cungNguoi(h, x)).length, soDienThoai: cheSo(h.soDienThoai), email: cheEmail(h.email) })), tong };
 }
 
 /** Số cho các thẻ đầu trang Tuyển dụng (mọi hồ sơ, cả hồ sơ chung không theo vị trí). */
@@ -165,7 +160,7 @@ export async function motHoSo(ma: string): Promise<Omit<HoSoLuu, "timKiem"> & { 
     .sort({ luc: -1 })
     .limit(10)
     .toArray();
-  return { ...h, soDienThoai: cheSo(h.soDienThoai), cungNguoi: cung };
+  return { ...h, soDienThoai: cheSo(h.soDienThoai), email: cheEmail(h.email), cungNguoi: cung };
 }
 
 /** Mở hồ sơ “Mới” thì chuyển “Đã xem”. Trả true nếu có chuyển. */
@@ -195,6 +190,14 @@ export async function laySoHoSo(ma: string, ai: string): Promise<string> {
   if (!h) throw notFound("Không còn hồ sơ này.");
   await ghiNhatKy(ai, `xem số điện thoại của hồ sơ ${ma}`);
   return h.soDienThoai;
+}
+
+/** Email đầy đủ của ứng viên. Mỗi lần lấy ghi lịch sử hồ sơ và nhật ký. */
+export async function layEmailHoSo(ma: string, ai: string): Promise<string> {
+  const h = await bang().hoSo.findOneAndUpdate({ _id: ma }, { $push: { lichSu: { luc: new Date(), ai, viec: "xem email đầy đủ" } } }, { projection: { email: 1 } });
+  if (!h) throw notFound("Không còn hồ sơ này.");
+  await ghiNhatKy(ai, `xem email của hồ sơ ${ma}`);
+  return h.email;
 }
 
 export interface XuLyHoSo {

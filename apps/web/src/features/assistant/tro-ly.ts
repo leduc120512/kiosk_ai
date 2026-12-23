@@ -2,7 +2,7 @@ import { CHU_TRO_LY, chuTroLy } from "@kiosk-ai/shared/data";
 import { taoTroLyTinh } from "@kiosk-ai/shared/services";
 import { useTroLyStore, type TinNhanMoi } from "@/stores";
 import type { NhuCauTuVan, TraLoiTroLy } from "@kiosk-ai/shared/types";
-import { anSoDienThoai, dienMau, kiemTraYeuCauTuVan, laSoDienThoai, laySite, timSoDienThoai } from "@kiosk-ai/shared/utils";
+import { anSoDienThoai, dienMau, laSoDienThoai, laySite, timSoDienThoai } from "@kiosk-ai/shared/utils";
 import type { KemForm } from "@kiosk-ai/shared/types";
 import { duLieu } from "@/lib/du-lieu";
 import { guiDuLieu } from "@/lib/gui-du-lieu";
@@ -136,11 +136,14 @@ export async function guiSoDienThoai(idTin: string, du: DuLieuFormSo, kem: KemFo
   const s = useTroLyStore.getState();
   const hoTen = du.hoTen.trim();
   const cauHoi = s.tinNhan.findLast((t) => t.vaiTro === "nguoi-dung")?.doan.join(" ") ?? "";
+  const { kiemTraYeuCauTuVan } = await import("@kiosk-ai/shared/schema");
   const kt = kiemTraYeuCauTuVan({
     hoTen: hoTen || CHU_FORM.tenMacDinh,
     soDienThoai: so,
     nhuCau: du.nhuCau,
-    moTa: dienMau(CHU_FORM.moTa, { cauHoi }),
+    // Câu hỏi dài thì cắt bớt để không vượt giới hạn ô nhu cầu.
+    moTa: dienMau(CHU_FORM.moTa, { cauHoi: cauHoi.slice(0, 1000) }),
+    dongY: kem.dongY,
   });
   if (!kt.hopLe) return CHU_FORM.loiChung;
 

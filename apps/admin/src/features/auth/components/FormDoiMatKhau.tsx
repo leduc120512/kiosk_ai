@@ -1,10 +1,8 @@
 "use client";
 
 import { useActionState, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { MAT_KHAU_TOI_THIEU as TOI_THIEU } from "@kiosk-ai/shared/schema";
 import { doiMatKhau } from "@/features/auth/actions";
-
-/** Cùng luật với backend (kiemMatKhauMoi ở apps/api website-auth/mat-khau.ts); backend vẫn kiểm lại. */
-const TOI_THIEU = 10;
 
 const O = "h-11 w-full rounded-xl border border-line bg-the px-3.5 pr-16 text-base text-ink focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none";
 
@@ -89,6 +87,7 @@ export function FormDoiMatKhau({ taiKhoan, tam }: { taiKhoan: string; tam: boole
     khac: moi !== "" && moi !== cu,
     khop: lai !== "" && lai === moi,
   };
+  const du = !!cu && dk.dai && dk.ten && dk.khac && dk.khop;
   const chon = (ten: OMatKhauProps["ten"]) => form.current?.querySelector<HTMLInputElement>(`#${ten}`)?.focus();
   const doiO = (dat: (v: string) => void) => (v: string) => {
     dat(v);
@@ -136,7 +135,7 @@ export function FormDoiMatKhau({ taiKhoan, tam }: { taiKhoan: string; tam: boole
           {loi}
         </p>
       ) : null}
-      <button type="submit" disabled={dangGui} className="h-12 w-full rounded-xl bg-brand-dam text-base font-medium text-tren-brand transition hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60">
+      <button type="submit" disabled={dangGui || !du} className="h-12 w-full rounded-xl bg-brand-dam text-base font-medium text-tren-brand transition hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60">
         {dangGui ? "Đang lưu..." : tam ? "Lưu và vào quản trị" : "Đổi mật khẩu"}
       </button>
     </form>

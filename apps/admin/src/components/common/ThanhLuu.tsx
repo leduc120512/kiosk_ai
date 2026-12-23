@@ -35,6 +35,9 @@ interface Props {
   dang: boolean;
   /** Chỗ không có bản nháp: bấm lưu là web đổi ngay, phải ghi rõ. */
   webNgay?: boolean;
+  /** Số ô đang sai: khoá nút Xuất bản, hiện nút đưa tới ô sai đầu tiên. */
+  soLoi?: number;
+  toiLoi?: () => void;
   bo?: Nut;
   luuNhap?: Nut;
   xuatBan?: Nut;
@@ -75,11 +78,16 @@ export function ThanhLuu(p: Props) {
 }
 
 /** Phần ruột của thanh lưu, dùng thẳng khi đã đứng sẵn ở đầu trang. */
-export function CacNutLuu({ tt, dem, dang, webNgay = false, bo, luuNhap, xuatBan, luu, children }: Props) {
+export function CacNutLuu({ tt, dem, dang, webNgay = false, soLoi = 0, toiLoi, bo, luuNhap, xuatBan, luu, children }: Props) {
   usePhimLuu(luuNhap ?? luu, dang);
   return (
     <>
       {webNgay ? <span className="text-xs text-ink-3">{xuatBan ? "Xuất bản là web đổi ngay" : "Lưu là web đổi ngay"}</span> : null}
+      {soLoi ? (
+        <button type="button" onClick={toiLoi} className="rounded-full bg-loi-nhat px-2.5 py-1 text-xs font-semibold text-loi hover:underline">
+          {soLoi} ô chưa đúng<span className="hidden sm:inline">, bấm để tới ô đó</span>
+        </button>
+      ) : null}
       {tt ? <NhanLuu tt={tt} dem={dem} /> : null}
       {bo ? (
         <button type="button" className={NUT_PHU} disabled={dang || bo.tat} aria-label="Bỏ thay đổi" onClick={bo.lam}>
@@ -94,7 +102,7 @@ export function CacNutLuu({ tt, dem, dang, webNgay = false, bo, luuNhap, xuatBan
         </button>
       ) : null}
       {xuatBan ? (
-        <button type="button" className={NUT_CHINH} disabled={dang || xuatBan.tat} onClick={xuatBan.lam}>
+        <button type="button" className={NUT_CHINH} disabled={dang || xuatBan.tat || soLoi > 0} onClick={xuatBan.lam}>
           {dang ? "Đang lưu..." : "Xuất bản"}
         </button>
       ) : null}

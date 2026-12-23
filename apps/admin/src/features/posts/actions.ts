@@ -39,6 +39,11 @@ export async function luuBai(idBai: string | null, g: BaiGui, dang: boolean, nen
   });
 }
 
+/** Tiêu đề bài khác đang dùng đường dẫn này (null: còn trống). `bo`: bài đang sửa. */
+export async function kiemDuongDan(slug: string, bo: string | null): Promise<{ ok: true; trung: string | null } | Loi> {
+  return layVe(() => api<{ trung: string | null }>(`/website/bai-viet/kiem-duong-dan?${new URLSearchParams({ slug, bo: bo ?? "" })}`));
+}
+
 export type ViecBai = "dang" | "an" | "xoa" | "khoi-phuc";
 
 const TEN_VIEC: Record<ViecBai, string> = { dang: "xuất bản", an: "ẩn", xoa: "xoá", "khoi-phuc": "khôi phục" };

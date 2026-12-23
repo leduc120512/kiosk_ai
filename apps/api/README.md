@@ -167,8 +167,8 @@ Web làm mới mọi trang ngay, không chờ hết nhịp ISR. Máy dev bỏ tr
 | `web_nguoi_dung` | mã ngẫu nhiên | `taiKhoan` (duy nhất trong tài khoản chưa xoá), `hoTen`, `matKhauBam` (scrypt, không bao giờ trả ra API), `trangThai` (hoat-dong, da-khoa), `phaiDoiMatKhau`, `dangNhapLuc`, `daXoa`, `xoaLuc` |
 | `web_phien` | mã phiên (claim `sid`) | `nguoiDungId`, `taoLuc`, `hetHan` (tự xoá khi hết hạn) |
 
-Người phụ trách yêu cầu, người phỏng vấn chọn từ thành viên các phòng ban. Số điện thoại khách, ứng viên luôn che trong API;
-`POST .../so-dien-thoai` trả số đủ và ghi nhật ký (NĐ13).
+Người phụ trách yêu cầu, người phỏng vấn chọn từ thành viên các phòng ban. Số điện thoại khách, ứng viên và email ứng viên luôn che trong API;
+`POST .../so-dien-thoai`, `POST .../email` trả bản đủ và ghi nhật ký (NĐ13).
 
 ## Seed dữ liệu, chữ mới trong code web
 

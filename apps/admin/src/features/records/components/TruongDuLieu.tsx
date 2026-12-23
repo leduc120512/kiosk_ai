@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useId, useState, useTransition } from "react";
+import { useContext, useId, useState, useTransition } from "react";
 import { anhXem } from "@/lib/duong-anh";
 import { coDinhDang, SoiChu } from "@/components/common/SoiChu";
 import { TD, TH } from "@/components/layout/Bang";
@@ -9,8 +9,10 @@ import { BieuTuong } from "@/components/layout/bieu-tuong";
 import { baoNoi } from "@/components/common/BaoNoi";
 import { layAnhChon } from "@/features/media/actions";
 import type { AnhChon } from "@/features/media/components/ChonAnh";
-import { loiUrlGoc, luaChonMa } from "@kiosk-ai/shared/utils";
+import { luaChonMa } from "@kiosk-ai/shared/utils";
+import { DUONG_TRANG_CHU } from "@kiosk-ai/shared/schema";
 import { HopXacNhan } from "@/components/common/HopThoai";
+import { LoiO, LoiTheoO, NhacDai, useLoiO } from "@/components/common/LoiO";
 import { ngayPhongVan } from "@/lib/trang-thai";
 import { ONgay } from "@/components/common/ONgay";
 import { NHAN_VANG, NUT_CONG_CU_NHO } from "@/components/common/ui";
@@ -115,8 +117,10 @@ function OAnh({ id, v, sua, xoaDuoc, nhan, doi }: { id?: string; v: string; sua:
 }
 
 /** Ô chữ không nhãn (dùng trong ô bảng và trong trường có nhãn). Ô mang mã nội bộ (biểu tượng, màu...) thì là ô chọn; `cha`: đối tượng chứa ô. */
-function OChu({ id, khoa, cha, v, goc, doi, nhan, dongToiThieu = 2, moiDong, luonDai }: { id?: string; khoa: string; cha?: GiaTri; v: string; goc: GiaTri | undefined; doi: (m: GiaTri) => void; nhan: string; dongToiThieu?: number; moiDong?: number; luonDai?: boolean }) {
+function OChu({ id, khoa, cha, v, goc, doi, nhan, dongToiThieu = 2, moiDong, luonDai, loi }: { id?: string; khoa: string; cha?: GiaTri; v: string; goc: GiaTri | undefined; doi: (m: GiaTri) => void; nhan: string; dongToiThieu?: number; moiDong?: number; luonDai?: boolean; loi?: string }) {
   const sua = v !== goc;
+  const sai = loi ? { "aria-invalid": true } : {};
+  const vienSai = loi ? " !border-loi" : "";
   const chon = luaChonMa(khoa, cha);
   if (chon)
     return (
@@ -131,9 +135,9 @@ function OChu({ id, khoa, cha, v, goc, doi, nhan, dongToiThieu = 2, moiDong, luo
     );
   if (laAnh(khoa)) return <OAnh id={id} v={v} sua={sua} xoaDuoc={anhXoaDuoc(khoa)} nhan={nhan} doi={doi} />;
   const o = (luonDai ?? chuDai(khoa, v)) ? (
-    <textarea id={id} rows={soDong(v, dongToiThieu, moiDong)} className={oDai(sua)} value={v} onChange={(e) => doi(e.target.value)} aria-label={id ? undefined : nhan} />
+    <textarea id={id} {...sai} rows={soDong(v, dongToiThieu, moiDong)} className={oDai(sua) + vienSai} value={v} onChange={(e) => doi(e.target.value)} aria-label={id ? undefined : nhan} />
   ) : (
-    <input id={id} className={oNhap(sua)} value={v} onChange={(e) => doi(e.target.value)} aria-label={id ? undefined : nhan} />
+    <input id={id} {...sai} className={oNhap(sua) + vienSai} value={v} onChange={(e) => doi(e.target.value)} aria-label={id ? undefined : nhan} />
   );
   return o;
 }
@@ -162,6 +166,8 @@ function ONgayApDung({ id, ngay, sua, doi }: { id: string; ngay: { iso: string; 
 }
 
 interface Props {
+  /** Đường tới ô trong bản ghi, để lấy đúng câu báo lỗi của ô (LoiTheoO). */
+  duong?: string;
   /** Tên cột cho danh sách dạng lưới (vd khối Bảng: lấy từ "Tiêu đề cột"). */
   tenCot?: string[];
   khoa: string;
@@ -176,14 +182,14 @@ interface Props {
  * Một trường trong lưới 2 cột: nhãn trên, ô dưới. Chữ ngắn, số, bật tắt chiếm một cột;
  * chữ dài, danh sách, nhóm con chiếm cả hàng. Ô khác bản đang chạy có viền vàng.
  */
-export function TruongDuLieu({ khoa, cha, v, goc, doi, tenCot }: Props) {
+export function TruongDuLieu({ duong, khoa, cha, v, goc, doi, tenCot }: Props) {
   const id = useId();
+  const loi = useLoiO(duong);
   const nhan = nhanCua(khoa);
   const hang = chiemCaHang(khoa, v) ? "sm:col-span-2" : "";
 
   if (typeof v === "string") {
     const ngayApDung = khoa === "apDungTu" ? docNgay(v) : null;
-    const canhBao = khoa === "urlGoc" ? loiUrlGoc(v) : null;
     return (
       <div className={`min-w-0 ${hang}`}>
         <label htmlFor={id} className={NHAN}>
@@ -200,15 +206,12 @@ export function TruongDuLieu({ khoa, cha, v, goc, doi, tenCot }: Props) {
         ) : ngayApDung ? (
           <ONgayApDung id={id} ngay={ngayApDung} sua={v !== goc} doi={doi} />
         ) : (
-          <OChu id={id} khoa={khoa} cha={cha} v={v} goc={goc} doi={doi} nhan={nhan} />
+          <OChu id={id} khoa={khoa} cha={cha} v={v} goc={goc} doi={doi} nhan={nhan} loi={loi} />
         )}
         <XemTrenWeb v={v} />
-        {canhBao ? (
-          <p role="alert" className="mt-1.5 flex gap-1.5 rounded-lg bg-warn-nhat px-3 py-2 text-xs text-warn">
-            <BieuTuong ten="warn" className="mt-0.25 h-3.5 w-3.5 shrink-0" />
-            {canhBao}
-          </p>
-        ) : null}
+        <LoiO chu={loi} />
+        {duong === "seo.tieuDe" ? <NhacDai la="tieu-de" chu={v} /> : null}
+        {duong === "seo.moTa" ? <NhacDai la="mo-ta" chu={v} /> : null}
       </div>
     );
   }
@@ -239,7 +242,7 @@ export function TruongDuLieu({ khoa, cha, v, goc, doi, tenCot }: Props) {
           <span className="font-normal text-ink-3">· {v.length} dòng</span>
         </p>
         <div className="overflow-hidden rounded-lg border border-line">
-          <BangLap khoa={khoa} v={v} goc={goc} doi={doi} tenCot={tenCot} />
+          <BangLap duong={duong} khoa={khoa} v={v} goc={goc} doi={doi} tenCot={tenCot} />
         </div>
       </div>
     );
@@ -247,21 +250,21 @@ export function TruongDuLieu({ khoa, cha, v, goc, doi, tenCot }: Props) {
     return (
       <fieldset className={`min-w-0 rounded-lg border border-line px-4 pt-1 pb-4 ${hang}`}>
         <legend className="px-1 text-[0.8125rem] font-semibold text-ink">{nhan}</legend>
-        <LuoiTruong v={v} goc={goc} doi={doi} />
+        <LuoiTruong duong={duong} v={v} goc={goc} doi={doi} />
       </fieldset>
     );
   return null;
 }
 
 /** Các trường của một đối tượng xếp lưới 2 cột (bỏ khoá "kieu": tên kiểu đã hiện ở đầu khối). */
-export function LuoiTruong({ v, goc, doi }: { v: DoiTuong; goc: GiaTri | undefined; doi: (m: GiaTri) => void }) {
+export function LuoiTruong({ duong, v, goc, doi }: { duong?: string; v: DoiTuong; goc: GiaTri | undefined; doi: (m: GiaTri) => void }) {
   const gocDt = laDoiTuong(goc) ? goc : {};
   // Khối Bảng: "Tiêu đề cột" làm đầu cột cho lưới "Các hàng".
   const cotBang = Array.isArray(v.cot) ? v.cot.map((c) => (typeof c === "string" ? c : "")) : undefined;
   return (
     <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
       {Object.entries(v).map(([k, x]) =>
-        k === "kieu" || anTheoAnh(k, v) ? null : <TruongDuLieu key={k} khoa={k} cha={v} v={x} goc={gocDt[k]} doi={(m) => doi({ ...v, [k]: m })} tenCot={k === "hang" ? cotBang : undefined} />,
+        k === "kieu" || anTheoAnh(k, v) ? null : <TruongDuLieu key={k} duong={duong && `${duong}.${k}`} khoa={k} cha={v} v={x} goc={gocDt[k]} doi={(m) => doi({ ...v, [k]: m })} tenCot={k === "hang" ? cotBang : undefined} />,
       )}
     </div>
   );
@@ -270,7 +273,7 @@ export function LuoiTruong({ v, goc, doi }: { v: DoiTuong; goc: GiaTri | undefin
 const coChu = (x: GiaTri | undefined): boolean => (typeof x === "string" ? !!x.trim() : Array.isArray(x) ? x.some(coChu) : laDoiTuong(x) ? Object.entries(x).some(([k, y]) => k !== "kieu" && !luaChonMa(k, x) && coChu(y)) : false);
 
 /** Nút lên, xuống, xoá của một dòng. Dòng có chữ, hoặc dòng cuối cùng còn lại, thì hỏi trước khi xoá. */
-function NutDong({ i, n, dong, len, xuong, xoa }: { i: number; n: number; dong: GiaTri | undefined; len: () => void; xuong: () => void; xoa: () => void }) {
+function NutDong({ i, n, dong, giu, len, xuong, xoa }: { /** Lý do không cho xoá dòng này. */ giu?: string; i: number; n: number; dong: GiaTri | undefined; len: () => void; xuong: () => void; xoa: () => void }) {
   const [hoi, datHoi] = useState(false);
   const ten = dong === undefined ? "" : typeof dong === "string" ? dong : tenDong(dong, i).ten;
   return (
@@ -281,7 +284,7 @@ function NutDong({ i, n, dong, len, xuong, xoa }: { i: number; n: number; dong: 
       <button type="button" className={NUT_DONG} disabled={i === n - 1} onClick={xuong} aria-label={`Đưa dòng ${i + 1} xuống`} title="Đưa xuống">
         <BieuTuong ten="down" className="h-3.5 w-3.5" />
       </button>
-      <button type="button" className={`${NUT_DONG} hover:bg-loi-nhat hover:text-loi`} onClick={() => (coChu(dong) ? datHoi(true) : xoa())} aria-label={`Xoá dòng ${i + 1}`} title="Xoá dòng">
+      <button type="button" className={`${NUT_DONG} hover:bg-loi-nhat hover:text-loi`} disabled={!!giu} onClick={() => (coChu(dong) ? datHoi(true) : xoa())} aria-label={`Xoá dòng ${i + 1}`} title={giu ?? "Xoá dòng"}>
         <BieuTuong ten="trash" className="h-3.5 w-3.5" />
       </button>
       {hoi ? (
@@ -341,6 +344,9 @@ function OLuoi({ v, goc, doi, nhan }: { v: GiaTri; goc: GiaTri | undefined; doi:
   );
 }
 
+/** Dòng Trang chủ của menu chính. */
+const laTrangChu = (x: GiaTri | undefined) => laDoiTuong(x) && x.duongDan === DUONG_TRANG_CHU;
+
 function NutThem({ them }: { them: () => void }) {
   return (
     <button type="button" onClick={them} className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-brand-chu hover:underline">
@@ -355,8 +361,9 @@ function NutThem({ them }: { them: () => void }) {
  * cột thao tác lên/xuống/xoá, dòng "Thêm dòng" cuối bảng. Dòng phức tạp: mỗi dòng một khối có đầu khối.
  * `tran`: nằm sát mép thẻ (không viền riêng), lề trái phải theo thẻ.
  */
-export function BangLap({ khoa, v, goc, doi, tran = false, tenCot: tenCotLuoi }: { khoa: string; v: GiaTri[]; goc: GiaTri | undefined; doi: (m: GiaTri) => void; tran?: boolean; tenCot?: string[] }) {
+export function BangLap({ duong, khoa, v, goc, doi, tran = false, tenCot: tenCotLuoi }: { duong?: string; khoa: string; v: GiaTri[]; goc: GiaTri | undefined; doi: (m: GiaTri) => void; tran?: boolean; tenCot?: string[] }) {
   const gocMang = Array.isArray(goc) ? goc : [];
+  const loi = useContext(LoiTheoO);
   const mau = v[0] ?? gocMang[0];
   const kieu = kieuDanhSach(v, mau);
   const doiDong = (i: number, m: GiaTri) => doi(v.map((y, j) => (j === i ? m : y)));
@@ -369,7 +376,7 @@ export function BangLap({ khoa, v, goc, doi, tran = false, tenCot: tenCotLuoi }:
     moi[b] = x;
     doi(moi);
   };
-  const nut = (i: number) => <NutDong i={i} n={v.length} dong={v[i]} len={() => doiCho(i - 1, i)} xuong={() => doiCho(i, i + 1)} xoa={() => doi(v.filter((_, j) => j !== i))} />;
+  const nut = (i: number) => <NutDong i={i} n={v.length} dong={v[i]} giu={khoa === "menuChinh" && laTrangChu(v[i]) ? "Menu phải có dòng Trang chủ, không xoá được" : undefined} len={() => doiCho(i - 1, i)} xuong={() => doiCho(i, i + 1)} xoa={() => doi(v.filter((_, j) => j !== i))} />;
   const them = mau !== undefined ? () => doi([...v, rongTheoMau(mau)]) : null;
   const le = tran ? "first:pl-5 last:pr-5" : "";
 
@@ -527,6 +534,7 @@ export function BangLap({ khoa, v, goc, doi, tran = false, tenCot: tenCotLuoi }:
                     const o = dt[k];
                     const og = laDoiTuong(g) ? g[k] : undefined;
                     const nhan = `${nhanCot(k)} dòng ${i + 1}`;
+                    const loiO = duong ? loi[`${duong}.${i}.${k}`] : undefined;
                     const doiO = (m: GiaTri) => doiDong(i, { ...dt, [k]: m });
                     return (
                       <td key={k} className={`px-2 py-2 sm:table-cell ${typeof o === "boolean" ? "sm:text-center" : "basis-full"}`}>
@@ -539,7 +547,8 @@ export function BangLap({ khoa, v, goc, doi, tran = false, tenCot: tenCotLuoi }:
                           <input type="number" className={`${oNhap(o !== og)} tabular-nums`} value={o} onChange={(e) => doiO(Number(e.target.value))} onWheel={(e) => e.currentTarget.blur()} aria-label={nhan} />
                         ) : (
                           <>
-                            <OChu khoa={k} cha={dt} v={typeof o === "string" ? o : ""} goc={og} doi={doiO} nhan={nhan} dongToiThieu={1} moiDong={28} luonDai={typeof o === "string" && o.length > 28} />
+                            <OChu khoa={k} cha={dt} v={typeof o === "string" ? o : ""} goc={og} doi={doiO} nhan={nhan} dongToiThieu={1} moiDong={28} luonDai={typeof o === "string" && o.length > 28} loi={loiO} />
+                            <LoiO chu={loiO} />
                             {typeof o === "string" ? <XemTrenWeb v={o} /> : null}
                           </>
                         )}

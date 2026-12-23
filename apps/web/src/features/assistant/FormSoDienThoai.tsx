@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { chuTroLy } from "@kiosk-ai/shared/data";
 import { NHU_CAU_TU_VAN, type FormSoTroLy, type NhuCauTuVan } from "@kiosk-ai/shared/types";
-import { dienMau } from "@kiosk-ai/shared/utils";
+import { dienMau, LIEN_HE_TOI_DA } from "@kiosk-ai/shared/utils";
 import { OBay } from "@/components/ui/OBay";
 import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";
@@ -76,6 +76,7 @@ export function FormSoDienThoai({ id, form }: { id: string; form: FormSoTroLy })
             inputMode="tel"
             autoComplete="tel"
             required
+            maxLength={LIEN_HE_TOI_DA.soDienThoai}
             aria-required="true"
             aria-invalid={loi ? true : undefined}
             aria-describedby={loi ? idLoi : undefined}
@@ -101,7 +102,7 @@ export function FormSoDienThoai({ id, form }: { id: string; form: FormSoTroLy })
             id={`ten-${id}`}
             name="hoTen"
             autoComplete="name"
-            maxLength={80}
+            maxLength={LIEN_HE_TOI_DA.hoTen}
             placeholder={CHU.goiYTen}
             value={ten}
             onChange={(e) => setTen(e.target.value)}
@@ -127,7 +128,7 @@ export function FormSoDienThoai({ id, form }: { id: string; form: FormSoTroLy })
           {dangGui ? CHU.dangGui : CHU.gui}
         </button>
         <label className="flex cursor-pointer items-start gap-2 text-[0.6875rem] text-txt">
-          <input name="dongY" type="checkbox" className="mt-px size-3.5 flex-none accent-brand" />
+          <input name="dongY" type="checkbox" required className="mt-px size-3.5 flex-none accent-brand" />
           {chu("Tôi đồng ý để Kiosk AI dùng số này để gọi lại tư vấn.")}
         </label>
         <OBay />

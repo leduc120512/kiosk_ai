@@ -1,14 +1,18 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
+import { chuBaiSchema, loiTheoO, TIEU_DE_TOI_DA, TOM_TAT_TOI_DA } from "@kiosk-ai/shared/schema";
+import { timChuNhap } from "@kiosk-ai/shared/utils";
 import type { Video } from "@kiosk-ai/shared/types";
-import { doiTrangThaiBai, luuBai, type BaiGui } from "@/features/posts/actions";
+import { doiTrangThaiBai, kiemDuongDan, luuBai, type BaiGui } from "@/features/posts/actions";
 import { CHU_DE_BAI, KHOA_BIEU_TUONG, MAU_BIA, taoSlug, TEN_BIEU_TUONG, TT_BAI } from "@/lib/trang-thai";
 import type { TrangThaiBai } from "@/lib/kieu";
 import { ChonAnh, type AnhChon } from "@/features/media/components/ChonAnh";
 import { baoNoi } from "@/components/common/BaoNoi";
 import { CanhBaoRoi } from "@/components/common/CanhBaoRoi";
+import { CanhBaoChuNhap } from "@/components/common/CanhBaoChuNhap";
+import { LoiO, NhacDai, toiOSai } from "@/components/common/LoiO";
 import { HopXacNhan } from "@/components/common/HopThoai";
 import { MenuThaoTac, type MucThaoTac } from "@/components/common/MenuThaoTac";
 import { NhanTrangThai } from "@/components/common/NhanTrangThai";
@@ -127,12 +131,50 @@ export function SuaBai({
   const [b, datB] = useState(dau);
   const [tuSlug, datTuSlug] = useState(!slugCu);
   const [dang, batDau] = useTransition();
-  const [hoi, datHoi] = useState<"an" | "xoa" | null>(null);
+  const [hoi, datHoi] = useState<"an" | "xoa" | "dang" | null>(null);
   const daXoa = trangThai === "da-xoa";
   const doi = JSON.stringify(b) !== JSON.stringify(dau);
   const dat = <K extends keyof BaiGui>(k: K, v: BaiGui[K]) => datB((x) => ({ ...x, [k]: v, ...(k === "tieuDe" && tuSlug ? { slug: taoSlug(String(v)) } : {}) }));
 
+  // Kiểm ngay khi gõ, cùng luật với backend. Bài mới còn trống thì chưa báo "cần tiêu đề" cho tới khi bấm lưu.
+  const [daBam, datDaBam] = useState(false);
+  const loi = loiTheoO(chuBaiSchema, b);
+  const [trung, datTrung] = useState<{ slug: string; bai: string } | null>(null);
+  const slugDung = !loi.slug && !daXoa && b.slug.trim() !== dau.slug ? b.slug.trim() : "";
+  useEffect(() => {
+    if (!slugDung) return;
+    let con = true;
+    const hen = window.setTimeout(async () => {
+      const kq = await goiAnToan(() => kiemDuongDan(slugDung, slugCu));
+      // Hỏi không được thì thôi: lúc lưu backend vẫn kiểm lại.
+      if (con && kq.ok) datTrung(kq.trung === null ? null : { slug: slugDung, bai: kq.trung });
+    }, 400);
+    return () => {
+      con = false;
+      window.clearTimeout(hen);
+    };
+  }, [slugDung, slugCu]);
+  if (trung && trung.slug === slugDung) loi.slug = `Đường dẫn này đã có bài “${trung.bai}” dùng.`;
+  const trongMoi = !b.tieuDe.trim() && !dau.tieuDe && !daBam;
+  if (trongMoi) {
+    delete loi.tieuDe;
+    if (!b.slug) delete loi.slug;
+  }
+  const soLoi = Object.keys(loi).length;
+
   const { tranh, hop } = useTranhDe();
+  /** Trước khi lưu: còn ô sai thì đưa tới ô đó. */
+  const duocLuu = () => {
+    datDaBam(true);
+    if (!soLoi && b.tieuDe.trim()) return true;
+    window.setTimeout(toiOSai, 50);
+    return false;
+  };
+  const bamDang = () => {
+    if (!duocLuu()) return;
+    if (timChuNhap(b).length) datHoi("dang");
+    else luu(true);
+  };
   const luu = (dangBai: boolean) =>
     batDau(async () => {
       const kq = await tranh(async (luuDe) => {
@@ -178,8 +220,10 @@ export function SuaBai({
           webNgay={trangThai === "da-dang"}
           tt={doi ? "chua-luu" : trangThai === "da-dang" ? "da-xuat-ban" : trangThai === "nhap" && slugCu ? "nhap" : null}
           dang={dang}
-          luuNhap={trangThai === "da-dang" ? undefined : { lam: () => luu(false), tat: !doi }}
-          xuatBan={{ lam: () => luu(true), tat: trangThai === "da-dang" && !doi }}
+          soLoi={soLoi}
+          toiLoi={toiOSai}
+          luuNhap={trangThai === "da-dang" ? undefined : { lam: () => (duocLuu() ? luu(false) : undefined), tat: !doi }}
+          xuatBan={{ lam: bamDang, tat: trangThai === "da-dang" && !doi }}
         >
           {slugCu ? <MenuThaoTac nhan="Việc khác với bài này" muc={viecKhac} /> : null}
         </ThanhLuu>
@@ -187,7 +231,18 @@ export function SuaBai({
 
       {daXoa ? <p className="rounded-lg border border-loi/30 bg-loi-nhat px-4 py-2.5 text-sm text-loi">Bài này đã bị xoá và gỡ khỏi website. Chỉ xem được; khôi phục để sửa (bài về Bản nháp).</p> : null}
       {trangThai === "an" ? <p className="rounded-lg border border-line bg-soft px-4 py-2.5 text-sm text-ink-2">Bài đang ẩn khỏi website. Bấm “Xuất bản” để hiện lại.</p> : null}
-      {hoi && slugCu ? (
+      {hoi === "dang" ? (
+        <HopXacNhan
+          tieuDe="Xuất bản bài còn chữ nháp?"
+          nut="Vẫn xuất bản"
+          lam={async () => ({ ok: true })}
+          dong={() => datHoi(null)}
+          sau={() => luu(true)}
+        >
+          <CanhBaoChuNhap giaTri={b} />
+        </HopXacNhan>
+      ) : null}
+      {(hoi === "an" || hoi === "xoa") && slugCu ? (
         <HopXacNhan tieuDe={hoi === "an" ? "Ẩn bài khỏi website?" : "Xoá bài này?"} nut={hoi === "an" ? "Ẩn bài" : "Xoá bài"} nguy={hoi === "xoa"} lam={() => doiTrangThaiBai([slugCu], hoi)} dong={() => datHoi(null)} sau={() => r.refresh()}>
           <p>{hoi === "an" ? "Bài gỡ khỏi website ngay và bỏ ghim Nổi bật. Nội dung giữ nguyên, xuất bản lại được." : "Bài gỡ khỏi website và chuyển sang mục Đã xoá. Vẫn khôi phục được."}</p>
           {doi ? <p className="text-warn">Phần vừa sửa chưa lưu sẽ mất. Muốn giữ thì lưu trước.</p> : null}
@@ -202,34 +257,48 @@ export function SuaBai({
             <div>
               <label htmlFor="b-td" className={NHAN_O}>
                 Tiêu đề bài viết <span className="text-loi">*</span>
-                <Dem v={b.tieuDe} max={150} />
+                <Dem v={b.tieuDe} max={TIEU_DE_TOI_DA} />
               </label>
-              <input id="b-td" maxLength={150} className={`${O_NHAP} text-base font-semibold`} value={b.tieuDe} onChange={(e) => dat("tieuDe", e.target.value)} placeholder="Nhập tiêu đề" />
+              <input id="b-td" aria-invalid={!!loi.tieuDe} aria-describedby="b-td-loi" className={`${O_NHAP} text-base font-semibold ${loi.tieuDe ? "!border-loi" : ""}`} value={b.tieuDe} onChange={(e) => dat("tieuDe", e.target.value)} placeholder="Nhập tiêu đề" />
+              <LoiO id="b-td-loi" chu={loi.tieuDe} />
+              {b.tieuDe.trim().length === TIEU_DE_TOI_DA ? <p role="status" className="mt-1 text-xs text-warn">Đã chạm giới hạn {TIEU_DE_TOI_DA} ký tự.</p> : null}
+              {loi.tieuDe ? null : <NhacDai la="tieu-de" chu={b.tieuDe} />}
             </div>
             <div>
               <label htmlFor="b-slug" className={NHAN_O}>
                 Đường dẫn
               </label>
-              <div className="flex items-center overflow-hidden rounded-lg border border-line bg-the focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/30">
+              <div className={`flex items-center overflow-hidden rounded-lg border bg-the ${loi.slug ? "border-loi" : "border-line"} focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/30`}>
                 <span className="border-r border-line bg-soft px-3 py-2 text-sm text-ink-2">/tin-tuc/</span>
                 <input
                   id="b-slug"
                   className="min-w-0 flex-1 bg-transparent px-3 py-2 font-mono text-sm text-ink focus:outline-none"
+                  aria-invalid={!!loi.slug}
+                  aria-describedby="b-slug-loi"
                   value={b.slug}
                   onChange={(e) => {
                     datTuSlug(false);
                     dat("slug", e.target.value);
                   }}
+                  onBlur={() => {
+                    // Xoá trống ô này là muốn sinh lại từ tiêu đề.
+                    if (b.slug.trim()) return;
+                    datTuSlug(!slugCu);
+                    dat("slug", taoSlug(b.tieuDe));
+                  }}
                 />
               </div>
-              {slugCu && trangThai === "da-dang" && taoSlug(b.slug) !== dau.slug ? <p className="mt-1 text-xs text-warn">Đổi đường dẫn bài đang đăng thì link cũ (đã chia sẻ, Google) sẽ hỏng.</p> : null}
+              <LoiO id="b-slug-loi" chu={loi.slug} />
+              {slugCu && trangThai === "da-dang" && b.slug !== dau.slug ? <p className="mt-1 text-xs text-warn">Đổi đường dẫn bài đang đăng thì link cũ (đã chia sẻ, Google) sẽ hỏng.</p> : null}
             </div>
             <div>
               <label htmlFor="b-tt" className={NHAN_O}>
                 Mô tả ngắn
-                <Dem v={b.tomTat} max={250} />
+                <Dem v={b.tomTat} max={TOM_TAT_TOI_DA} />
               </label>
-              <textarea id="b-tt" rows={3} maxLength={250} className={O_NHAP} value={b.tomTat} onChange={(e) => dat("tomTat", e.target.value)} placeholder="Hiện ở danh sách tin và trên Google" />
+              <textarea id="b-tt" rows={3} aria-invalid={!!loi.tomTat} aria-describedby="b-tt-loi" className={`${O_NHAP} ${loi.tomTat ? "!border-loi" : ""}`} value={b.tomTat} onChange={(e) => dat("tomTat", e.target.value)} placeholder="Hiện ở danh sách tin và trên Google" />
+              <LoiO id="b-tt-loi" chu={loi.tomTat} />
+              {loi.tomTat ? null : <NhacDai la="mo-ta" chu={b.tomTat} />}
             </div>
             <div>
               <p className={`${NHOM} mb-1.5`}>Xem trước trên Google</p>

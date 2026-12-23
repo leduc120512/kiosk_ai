@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { slugSchema } from "@kiosk-ai/shared/schema";
 import { DUONG_ANH_HOP_LE } from "../website-chung/kho-anh.js";
 import { nenSchema } from "../website-chung/sua-noi-khac.js";
 import { MOI_TRANG } from "../website-chung/truy-van.js";
@@ -47,6 +48,8 @@ export const baiGuiSchema = z.object({
   video: videoBaiSchema.nullable().default(null),
   tacGia: z.string().max(120).default(""),
 });
+/** Kiểm trước một đường dẫn trong lúc soạn. `bo`: id bài đang sửa (không tính chính nó). */
+export const kiemDuongDanSchema = z.object({ slug: slugSchema, bo: z.string().max(100).default("") });
 export type BaiGui = z.infer<typeof baiGuiSchema>;
 
 export const luuBaiSchema = z.object({

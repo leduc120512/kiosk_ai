@@ -10,7 +10,8 @@
     "./types": "./src/types/index.ts",
     "./data": "./src/data/index.ts",
     "./services": "./src/services/index.ts",
-    "./utils": "./src/utils/index.ts"
+    "./utils": "./src/utils/index.ts",
+    "./schema": "./src/schema/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

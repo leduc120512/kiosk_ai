@@ -1,5 +1,6 @@
 import type { Filter } from "mongodb";
 import type { BaiVietLuu, TrangThaiBai } from "@kiosk-ai/shared/types";
+import { chuBaiSchema } from "@kiosk-ai/shared/schema";
 import { CHU_DE_BAI, KHOA_BIEU_TUONG, MAU_BIA, taoSlug } from "@kiosk-ai/shared/utils";
 import { bang } from "../website-chung/bang.js";
 import { DUONG_ANH_HOP_LE } from "../website-chung/kho-anh.js";
@@ -42,26 +43,33 @@ export async function motBai(id: string): Promise<BaiVietLuu> {
 }
 
 /**
+ * Bài khác đang dùng đường dẫn này. Đường dẫn không được trùng slug hay id của bài khác (bài cũ vẫn mở được theo id).
+ * Bài mới (`bo` null) thì không trùng bài nào, nếu không sẽ ghi đè lên bài đang có id bằng đường dẫn này.
+ */
+export function baiTrungDuongDan(slug: string, bo: string | null): Promise<Pick<BaiVietLuu, "_id" | "tieuDe"> | null> {
+  const dk: Filter<BaiVietLuu> = { $or: [{ slug }, { _id: slug }], ...(bo ? { _id: { $ne: bo } } : {}) };
+  return bang().baiViet.findOne(dk, { projection: { tieuDe: 1 } });
+}
+
+/**
  * Lưu bài. `idBai` null là bài mới (id lấy theo đường dẫn lúc tạo rồi giữ cố định; đổi đường dẫn chỉ đổi trường slug,
  * không xoá bản ghi). `dang`: true là đăng (hoặc cập nhật bài đang đăng), false là lưu nháp.
  */
 export async function luuBai(idBai: string | null, g: BaiGui, dang: boolean, ai: string, nen?: string): Promise<{ id: string }> {
-  const tieuDe = g.tieuDe.trim();
-  const slug = taoSlug(g.slug || tieuDe);
+  // Ô đường dẫn trống thì sinh từ tiêu đề; đã gõ thì phải đúng luật, không tự sửa sau lưng người dùng.
+  const chu = chuBaiSchema.safeParse({ tieuDe: g.tieuDe, slug: g.slug.trim() || taoSlug(g.tieuDe), tomTat: g.tomTat });
+  if (!chu.success) throw badRequest(chu.error.issues[0]?.message ?? "Bài chưa hợp lệ.");
+  const { tieuDe, slug, tomTat } = chu.data;
   const doan = g.noiDung
     .split(/\n\s*\n/)
     .map((d) => d.trim())
     .filter(Boolean);
-  if (!tieuDe) throw badRequest("Cần tiêu đề bài viết.");
-  if (tieuDe.length > 150) throw badRequest("Tiêu đề tối đa 150 ký tự.");
-  if (!slug) throw badRequest("Đường dẫn không hợp lệ.");
-  if (g.tomTat.length > 250) throw badRequest("Mô tả ngắn tối đa 250 ký tự.");
   if (!CHU_DE_BAI.includes(g.chuDe)) throw badRequest("Chọn chuyên mục.");
   if (!(KHOA_BIEU_TUONG as readonly string[]).includes(g.bieuTuong) || !Object.hasOwn(MAU_BIA, g.mauBia)) throw badRequest("Ảnh bìa vẽ sẵn không đúng.");
   if (g.anh && !DUONG_ANH_HOP_LE.test(g.anh)) throw badRequest("Ảnh phải là ảnh .webp trong thư viện.");
   if (g.anh && !g.moTaAnh.trim()) throw badRequest("Có ảnh thì cần mô tả ảnh (alt) cho người khiếm thị và Google.");
   if (dang && !doan.length) throw badRequest("Bài chưa có nội dung.");
-  if (dang && !g.tomTat.trim()) throw badRequest("Cần mô tả ngắn trước khi đăng (hiện ở danh sách tin và trên Google).");
+  if (dang && !tomTat) throw badRequest("Cần mô tả ngắn trước khi đăng (hiện ở danh sách tin và trên Google).");
 
   const b = bang();
   const cu = idBai ? await b.baiViet.findOne({ _id: idBai }) : null;
@@ -69,10 +77,7 @@ export async function luuBai(idBai: string | null, g: BaiGui, dang: boolean, ai:
   if (cu) kiemNen("Bài này", cu, nen);
   if (cu?.trangThai === "da-xoa") throw badRequest("Bài đã xóa: khôi phục trước khi sửa.");
   const id = cu?._id ?? slug;
-  // Đường dẫn không được trùng slug hay id của bài khác (bài cũ vẫn mở được theo id). Bài mới thì không trùng bài nào,
-  // nếu không sẽ ghi đè lên bài đang có id bằng đường dẫn này.
-  const trung = cu ? { $or: [{ slug }, { _id: slug }], _id: { $ne: id } } : { $or: [{ slug }, { _id: slug }] };
-  if (await b.baiViet.countDocuments(trung)) throw conflict(`Đường dẫn /${slug} đã có bài khác dùng.`);
+  if (await baiTrungDuongDan(slug, cu ? id : null)) throw conflict(`Đường dẫn /${slug} đã có bài khác dùng.`);
 
   const trangThai: TrangThaiBai = dang ? "da-dang" : cu?.trangThai === "da-dang" ? "da-dang" : (cu?.trangThai ?? "nhap");
   const soChu = doan.join(" ").split(/\s+/).filter(Boolean).length;
@@ -81,7 +86,7 @@ export async function luuBai(idBai: string | null, g: BaiGui, dang: boolean, ai:
     slug,
     chuDe: g.chuDe,
     tieuDe,
-    tomTat: g.tomTat.trim(),
+    tomTat,
     noiDung: doan,
     anh: g.anh,
     moTaAnh: g.anh ? g.moTaAnh.trim() : "",

@@ -17,3 +17,12 @@ export async function layVaGhiSo(loai: "yeu-cau" | "ho-so", maBg: string): Promi
     return kq;
   });
 }
+
+/** Email đầy đủ của một ứng viên (danh sách, chi tiết chỉ có email đã che). */
+export async function layVaGhiEmail(maHs: string): Promise<{ ok: true; so: string } | Loi> {
+  return layVe(async () => {
+    const { email } = await api<{ email: string }>(`/website/tuyen-dung/ho-so/${maDuong(maHs)}/email`, { method: "POST" });
+    revalidatePath(`/tuyen-dung/ho-so/${maHs}`);
+    return { so: email };
+  });
+}

@@ -1,6 +1,7 @@
 import type { Collection } from "mongodb";
 import type { BanGhiNoiDung, NhatKy, CauHinhSite, ChinhSach, GiaiPhap } from "@kiosk-ai/shared/types";
-import { loiBanGhi, loiUrlGoc, saiKhuon, soSanhBanGhi } from "@kiosk-ai/shared/utils";
+import { thongTinChungSchema, thongTinChungXuatBanSchema } from "@kiosk-ai/shared/schema";
+import { loiBanGhi, NHAN_KHOA, saiKhuon, soSanhBanGhi } from "@kiosk-ai/shared/utils";
 import { bang } from "../website-chung/bang.js";
 import { badRequest, notFound } from "../../lib/http.js";
 import { conNguyen, kiemNen, suaNoiKhac } from "../website-chung/sua-noi-khac.js";
@@ -26,24 +27,13 @@ function bangCua(loai: LoaiBanGhi): Collection<BanGhiNoiDung<GiaTriBanGhi>> {
 
 type Loc = Parameters<Collection<BanGhiNoiDung<GiaTriBanGhi>>["updateOne"]>[0];
 
-const LINK_NGOAI = /^https:\/\/\S+$/;
-const LINK_TRONG = /^\/[\w\-/#?=&.]*$/;
-
-/** Kiểm thông tin chung trước khi lưu (web dùng thẳng các ô này ở menu, chân trang, SEO). */
-function loiCauHinh(c: CauHinhSite): string | null {
-  if (!c.ten.trim() || !c.tenDayDu.trim()) return "Cần tên ngắn và tên đầy đủ.";
-  if (c.moTa.length > 160) return "Mô tả chung (Google) tối đa 160 ký tự.";
-  if (!/^https?:\/\/[^/\s]+$/.test(c.urlGoc)) return "Địa chỉ web phải dạng https://ten-mien.vn, không có dấu / ở cuối.";
-  const l = c.lienHe;
-  if (l.email && l.email !== "Điền sau" && !/^\S+@\S+\.\S+$/.test(l.email)) return "Email liên hệ chưa đúng.";
-  if (l.zalo && !/^\d{9,11}$/.test(l.zalo)) return "Số Zalo chỉ gồm chữ số.";
-  for (const [k, v] of Object.entries(l.mangXaHoi)) if (v && !LINK_NGOAI.test(v)) return `Link ${k} phải bắt đầu bằng https://.`;
-  for (const m of [...c.menuChinh, ...c.chinhSach]) {
-    if (!m.nhan.trim()) return "Mục menu, liên kết chân trang không để trống nhãn.";
-    if (!LINK_TRONG.test(m.duongDan) && !LINK_NGOAI.test(m.duongDan)) return `Đường dẫn “${m.duongDan}” phải bắt đầu bằng / (trang trong web) hoặc https://.`;
-  }
-  if (c.menuChinh.length > 8) return "Menu chính tối đa 8 mục (dài hơn sẽ tràn trên máy tính).";
-  return null;
+/** Kiểm thông tin chung, menu theo luật dùng chung với form (@kiosk-ai/shared/schema). Câu báo nói rõ ô nào, dòng mấy. */
+function loiCauHinh(c: CauHinhSite, xuatBan: boolean): string | null {
+  const kq = (xuatBan ? thongTinChungXuatBanSchema : thongTinChungSchema).safeParse(c);
+  const i = kq.error?.issues[0];
+  if (!i) return null;
+  const noi = i.path.map((k) => (typeof k === "number" ? `dòng ${k + 1}` : (NHAN_KHOA[String(k)] ?? String(k)))).join(", ");
+  return `${noi}: ${i.message}`;
 }
 
 /** Danh sách bản ghi một loại, theo thứ tự hiện trên web. */
@@ -73,7 +63,7 @@ export async function luuBanNhap(loai: LoaiBanGhi, slug: string, moi: Record<str
   // Đã qua saiKhuon: cùng khuôn với bản đang chạy.
   const giaTri = moi as unknown as GiaTriBanGhi;
   if (loai === "cau-hinh") {
-    const loi = loiCauHinh(giaTri as CauHinhSite);
+    const loi = loiCauHinh(giaTri as CauHinhSite, false);
     if (loi) throw badRequest(loi);
   } else if (moi.slug !== slug) throw badRequest("Không đổi đường dẫn (slug) ở đây: đường dẫn đang có link trỏ tới.");
   const loiNd = loiBanGhi(moi, bg.giaTri);
@@ -92,8 +82,8 @@ export async function xuatBan(loai: LoaiBanGhi, slug: string, ai: string, nen?: 
   kiemNen("Bản nháp", bg, nen);
   if (!bg.banNhap) throw badRequest("Không có thay đổi để xuất bản.");
   // Lưu nháp địa chỉ máy thử thì được, đưa lên web thì phải là tên miền thật (canonical, sitemap lấy từ đây).
-  const loiUrl = loai === "cau-hinh" ? loiUrlGoc((bg.banNhap as CauHinhSite).urlGoc) : null;
-  if (loiUrl) throw badRequest(`Thông tin & SEO, ô Địa chỉ web: ${loiUrl}`);
+  const loiCh = loai === "cau-hinh" ? loiCauHinh(bg.banNhap as CauHinhSite, true) : null;
+  if (loiCh) throw badRequest(loiCh);
   const loi = loiBanGhi(bg.banNhap, bg.giaTri);
   if (loi) throw badRequest(loi);
   // Ngày cập nhật theo giờ Việt Nam (toISOString là UTC: xuất bản trước 7 giờ sáng sẽ ghi thành hôm qua).

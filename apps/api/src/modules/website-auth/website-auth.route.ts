@@ -2,7 +2,7 @@ import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 import { bang } from "../website-chung/bang.js";
-import { MAT_KHAU_TOI_DA } from "./mat-khau.js";
+import { MAT_KHAU_TOI_DA } from "@kiosk-ai/shared/schema";
 import { coTaiKhoan, dangNhap, dangXuat, doiMatKhau, GIAY_PHIEN } from "./website-auth.service.js";
 
 const dangNhapSchema = z.object({

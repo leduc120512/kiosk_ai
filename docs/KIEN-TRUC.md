@@ -19,6 +19,7 @@ kiosk-ai/
 │        ├─ types/              # kiểu dữ liệu: web đọc (noi-dung.ts...), bảng MongoDB (website-luu.ts)
 │        ├─ data/               # dữ liệu gốc web và backend cùng dùng: CAU_HINH_SITE (chữ gốc, dự phòng SEO), chữ trợ lý, video
 │        ├─ services/           # NguonDuLieu: taoNguonApi (đọc, gửi qua backend; đổi /kho-anh/ sang địa chỉ ảnh), trợ lý dò từ khoá
+│        ├─ schema/             # luật kiểm dữ liệu bằng zod, form và backend dùng chung (web khách chỉ tải lúc bấm gửi)
 │        └─ utils/              # breakpoint, định dạng, kiểm form (web và backend dùng chung), chống spam, tìm kiếm
 └─ apps/
    ├─ web/                      # @kiosk-ai/web: Next.js 16 App Router, cổng 3050, cửa vào duy nhất (chuyển /quan-tri sang admin)

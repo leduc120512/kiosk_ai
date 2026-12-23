@@ -1,5 +1,6 @@
 import type { NguonYeuCau } from "@kiosk-ai/shared/types";
-import { chuanHoaTrang, chuTim, dauHieuRac, homNayVn, kiemTraYeuCauTuVan, laEmail, laSoDienThoai, SDT_TOI_DA_24H } from "@kiosk-ai/shared/utils";
+import { chuanHoaTrang, chuTim, dauHieuRac, homNayVn, laEmail, laSoDienThoai, SDT_TOI_DA_24H } from "@kiosk-ai/shared/utils";
+import { kiemTraYeuCauTuVan } from "@kiosk-ai/shared/schema";
 import { bang } from "../website-chung/bang.js";
 import { sinhMa } from "../website-chung/bo-dem-ma.js";
 import { ghiChan } from "../website-chung/chong-spam.js";
@@ -23,7 +24,6 @@ async function phienBanChinhSachDuLieu(): Promise<number> {
 export async function nhanYeuCau(d: Record<string, unknown>, ip: string, cong: string): Promise<{ maYeuCau: string }> {
   const kt = kiemTraYeuCauTuVan(d);
   if (!kt.hopLe) throw badRequest(kt.loi);
-  if (d.dongY !== true) throw badRequest("Bạn cần đồng ý để chúng tôi liên hệ lại.");
   const y = kt.duLieu;
   const nguon = NGUON.includes(d.nguon as NguonYeuCau) ? (d.nguon as NguonYeuCau) : "form-lien-he";
   const trang = chuanHoaTrang(d.trang);
@@ -44,11 +44,11 @@ export async function nhanYeuCau(d: Record<string, unknown>, ip: string, cong: s
   await b.yeuCau.insertOne({
     _id: ma,
     luc,
-    hoTen: y.hoTen.slice(0, 120),
+    hoTen: y.hoTen,
     soDienThoai: y.soDienThoai,
-    congTy: (y.congTy ?? "").slice(0, 200),
+    congTy: y.congTy ?? "",
     nhuCau: y.nhuCau,
-    moTa: (y.moTa ?? "").slice(0, 2000),
+    moTa: y.moTa ?? "",
     nguon,
     trang,
     trangThai: rac ? "rac" : "moi",

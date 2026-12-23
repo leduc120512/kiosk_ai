@@ -4,7 +4,7 @@ import { z } from "zod";
 import { paginated } from "../../lib/http.js";
 import { tenNguoi } from "../website-chung/nguoi-thao-tac.js";
 import { trangQuery } from "../website-chung/truy-van.js";
-import { MAT_KHAU_TOI_DA } from "./mat-khau.js";
+import { MAT_KHAU_TOI_DA } from "@kiosk-ai/shared/schema";
 import { datLaiMatKhau, doiHoTen, dsTaiKhoan, khoaTaiKhoan, taoTaiKhoan, xoaTaiKhoan } from "./website-tai-khoan.service.js";
 
 const idSchema = z.object({ id: z.string().trim().min(1).max(60) });
