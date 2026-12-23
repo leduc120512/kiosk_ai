@@ -26,10 +26,16 @@ const nextConfig: NextConfig = {
     dangerouslyAllowLocalIP: BACKEND_TRONG_MAY,
   },
   async rewrites() {
-    return [
-      { source: "/quan-tri", destination: `${QUAN_TRI_URL}/quan-tri` },
-      { source: "/quan-tri/:duong*", destination: `${QUAN_TRI_URL}/quan-tri/:duong*` },
-    ];
+    // Phải là beforeFiles. Trên Vercel, rewrite thường (afterFiles) chạy SAU bước đổi đường của yêu cầu RSC theo header:
+    // "/quan-tri/bai-viet" tải trước thành "/quan-tri/bai-viet.segments/_tree.segment", app quản trị không có đường đó nên trả 404.
+    return {
+      beforeFiles: [
+        { source: "/quan-tri", destination: `${QUAN_TRI_URL}/quan-tri` },
+        { source: "/quan-tri/:duong*", destination: `${QUAN_TRI_URL}/quan-tri/:duong*` },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   async headers() {
     return [

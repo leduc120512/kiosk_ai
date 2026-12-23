@@ -27,7 +27,9 @@
 
 ## Biến môi trường
 
-`NEXT_PUBLIC_URL_GOC` phải là domain thật khi deploy, vì canonical, sitemap, OG đều dựa vào nó.
+Địa chỉ gốc (canonical, sitemap, robots, OG) lấy qua `urlGoc()` ở `src/lib/seo.ts`, gọi sau `await napChung()`. Thứ tự: ô "Địa chỉ web" đã xuất bản
+(quản trị > Thông tin & SEO), `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_URL_GOC` (tên cũ), tên miền Vercel. Địa chỉ không phải https hoặc là máy nội bộ
+(localhost, IP trong mạng) bị bỏ qua. Xuất bản Thông tin chung mà địa chỉ web chưa đạt thì backend chặn (`loiUrlGoc`, `packages/shared/src/utils/dia-chi-web.ts`).
 
 ## Ảnh webp
 

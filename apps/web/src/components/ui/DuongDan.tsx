@@ -2,7 +2,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { chu } from "@/lib/chu";
 import { cn } from "@/lib/cn";
-import { URL_GOC } from "@/lib/seo";
+import { urlGoc } from "@/lib/seo";
 
 export interface MucDuongDan {
   nhan: string;
@@ -38,7 +38,7 @@ export function DuongDan({ ds, toi = false }: { ds: MucDuongDan[]; toi?: boolean
         duLieu={{
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
-          itemListElement: tatCa.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.nhan, item: `${URL_GOC}${m.duongDan}` })),
+          itemListElement: tatCa.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.nhan, item: `${urlGoc()}${m.duongDan}` })),
         }}
       />
     </nav>

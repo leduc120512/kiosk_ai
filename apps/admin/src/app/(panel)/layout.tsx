@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { KhungBaoNoi } from "@/components/common/BaoNoi";
 import { CotQuanLy } from "@/components/layout/CotQuanLy";
-import { NavQuanLy } from "@/components/layout/NavQuanLy";
+import { NganCot } from "@/components/layout/NganCot";
 import { toi, type NguoiDangNhap } from "@/features/auth/queries";
 import { soDem, thongTinWeb, xuatBanCuoi, type SoDem } from "@/features/dashboard/queries";
 
@@ -9,7 +9,7 @@ import { soDem, thongTinWeb, xuatBanCuoi, type SoDem } from "@/features/dashboar
 async function CotCoSo() {
   // Backend chưa chạy thì vẫn vẽ khung, trang con tự báo lỗi.
   let so: SoDem | null = null;
-  let web = { tenMien: "kioskai.vn", urlWeb: "http://localhost:3050" };
+  let web = { tenMien: "kioskai.vn", urlWeb: process.env.NEXT_PUBLIC_SITE_URL || "/" };
   let cuoi: Date | null = null;
   let nguoi: NguoiDangNhap | null = null;
   try {
@@ -29,12 +29,10 @@ export default function KhungQuanTri({ children }: { children: React.ReactNode }
       <Suspense fallback={<CotQuanLy so={null} tenMien="" urlWeb="/" xuatBanCuoi={null} nguoi={null} dangTai />}>
         <CotCoSo />
       </Suspense>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <div className="border-b border-line bg-the sm:hidden">
-          <Suspense fallback={null}>
-            <NavQuanLy so={null} ngang />
-          </Suspense>
-        </div>
+      <Suspense fallback={null}>
+        <NganCot />
+      </Suspense>
+      <div id="khung-noi-dung" className="flex min-w-0 flex-1 flex-col">
         <main id="noi-dung-chinh" className="cuon-manh min-h-0 flex-1 overflow-y-auto">
           {children}
         </main>

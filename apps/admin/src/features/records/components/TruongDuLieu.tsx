@@ -9,8 +9,7 @@ import { BieuTuong } from "@/components/layout/bieu-tuong";
 import { baoNoi } from "@/components/common/BaoNoi";
 import { layAnhChon } from "@/features/media/actions";
 import type { AnhChon } from "@/features/media/components/ChonAnh";
-import { canhBaoDiaChiWeb } from "@/features/records/kiem-dia-chi";
-import { luaChonMa } from "@kiosk-ai/shared/utils";
+import { loiUrlGoc, luaChonMa } from "@kiosk-ai/shared/utils";
 import { HopXacNhan } from "@/components/common/HopThoai";
 import { ngayPhongVan } from "@/lib/trang-thai";
 import { ONgay } from "@/components/common/ONgay";
@@ -184,7 +183,7 @@ export function TruongDuLieu({ khoa, cha, v, goc, doi, tenCot }: Props) {
 
   if (typeof v === "string") {
     const ngayApDung = khoa === "apDungTu" ? docNgay(v) : null;
-    const canhBao = khoa === "urlGoc" ? canhBaoDiaChiWeb(v) : null;
+    const canhBao = khoa === "urlGoc" ? loiUrlGoc(v) : null;
     return (
       <div className={`min-w-0 ${hang}`}>
         <label htmlFor={id} className={NHAN}>

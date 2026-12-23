@@ -291,12 +291,12 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
     const dangChon = nhomHien.some((x) => x.id === chon) ? chon : (nhomHien[0]?.id ?? "");
     const hien = nhomHien.find((x) => x.id === dangChon);
     return (
-      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 sm:grid-cols-[18rem_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
         {dauTrang}
         {/* Mobile: aside tan vào lưới (contents) để tóm tắt xuống dưới phần đang sửa. */}
-        <aside className="contents sm:sticky sm:top-20 sm:block sm:space-y-4">
-          <nav aria-label="Các phần" className={`${THE} cuon-manh flex min-w-0 gap-1 overflow-x-auto p-2 sm:block`}>
-            <p className="hidden px-3 pt-2 pb-1.5 text-[0.6875rem] font-semibold tracking-wide text-ink-3 uppercase sm:block">Các phần</p>
+        <aside className="contents lg:sticky lg:top-20 lg:block lg:space-y-4">
+          <nav aria-label="Các phần" className={`${THE} cuon-manh flex min-w-0 gap-1 overflow-x-auto p-2 lg:block`}>
+            <p className="hidden px-3 pt-2 pb-1.5 text-[0.6875rem] font-semibold tracking-wide text-ink-3 uppercase lg:block">Các phần</p>
             {nhomHien.map((x) => {
               const bat = x.id === dangChon;
               const so = demNhom(x.khoa);
@@ -306,7 +306,7 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
                   type="button"
                   aria-current={bat ? "true" : undefined}
                   onClick={() => chonTab(x.id)}
-                  className={`flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-left text-sm whitespace-nowrap transition sm:w-full ${bat ? "bg-brand-nhat font-medium text-brand-chu" : "text-ink-2 hover:bg-soft hover:text-ink"}`}
+                  className={`flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-left text-sm whitespace-nowrap transition lg:w-full ${bat ? "bg-brand-nhat font-medium text-brand-chu" : "text-ink-2 hover:bg-soft hover:text-ink"}`}
                 >
                   <span className="min-w-0 flex-1 truncate">{x.n.tab ?? x.n.ten}</span>
                   {daSua(x.n) ? <span className="h-2 w-2 shrink-0 rounded-full bg-warn-vien" title="Đã sửa" /> : null}
@@ -315,7 +315,7 @@ export function SuaBanGhi({ loai, slug, giaTri, banNhap, nen, nhom, boCuc = "xep
               );
             })}
           </nav>
-          <div className="order-last sm:order-none">{tomTat}</div>
+          <div className="order-last lg:order-none">{tomTat}</div>
         </aside>
         <div className="min-w-0 space-y-4">
           {thongBao}

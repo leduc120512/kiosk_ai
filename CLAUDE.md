@@ -31,6 +31,7 @@ Web giới thiệu Kiosk AI và trang quản trị của nó. Workspace pnpm, đ
 4. **Web lấy dữ liệu chỉ qua `duLieu`** (`src/lib/du-lieu.ts`, đọc từ backend), không import thẳng `@kiosk-ai/shared/data` trong page (trừ chữ gốc của trợ lý). Form ở client gửi qua `guiDuLieu` (`src/lib/gui-du-lieu.ts`).
 5. **Ảnh chỉ `.webp`, mỗi file dưới 1 MB** trong `public/images`, qua `next/image`, có `alt`. Kích thước từng chỗ: `docs/ANH.md`.
 6. **Chỉ 2 màn, mobile trước**: dưới 640px là mobile (class không tiền tố), từ 640px là desktop (`sm:`). Không dùng `xsm:`, `md:`, `lg:`... để đổi bố cục (chốt 15/12/2026; code cũ còn mốc `md:`, chuyển theo đợt). Vuốt: mobile flex `.dai-vuot`, web Swiper (`Slider`). Xem `docs/MOBILE.md`.
+   Riêng quản trị (user chốt 23/12/2026): bố cục cột (thanh bên, các màn sửa nhiều cột) đổi ở `lg:` (1024px); dưới đó thanh bên là ngăn kéo, màn sửa về một cột.
 7. **Không hardcode màu**: dùng token ở `@theme` (`text-ink`, `bg-soft`, `text-brand`...). Kích thước bằng rem.
 8. `packages/shared` không import React DOM, Next. Logic dùng chung (tính toán, kiểm form) để ở đó.
 9. `"use client"` chỉ ở component thật sự cần (state, effect, sự kiện, thư viện chạy trình duyệt).

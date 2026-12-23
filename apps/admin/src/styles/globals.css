@@ -221,6 +221,25 @@
 }
 
 /* Nút thu gọn ở thanh icon ẩn cột "Quản lý website". */
-html[data-an-cot] [data-cot-quan-ly] {
-  display: none;
+@media (min-width: 64rem) {
+  html[data-an-cot] [data-cot-quan-ly] {
+    display: none;
+  }
+}
+/* Màn dưới 1024px: cột là ngăn kéo, nằm ngoài mép trái tới khi <html data-mo-cot> (components/layout/cot-mo.ts). Đóng thì visibility: hidden để không tab vào được. */
+@media (width < 64rem) {
+  [data-cot-quan-ly] {
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition:
+      transform 0.2s ease-out,
+      visibility 0.2s;
+  }
+  html[data-mo-cot] [data-cot-quan-ly] {
+    visibility: visible;
+    transform: none;
+    transition:
+      transform 0.2s ease-out,
+      visibility 0s;
+  }
 }

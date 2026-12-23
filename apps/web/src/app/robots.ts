@@ -1,10 +1,16 @@
 import type { MetadataRoute } from "next";
-import { URL_GOC } from "@/lib/seo";
+import { napChung } from "@/lib/du-lieu-chung";
+import { urlGoc } from "@/lib/seo";
 
-export default function robots(): MetadataRoute.Robots {
+// Địa chỉ gốc sửa được ở quản trị nên phải dựng lại theo nhịp.
+export const revalidate = 3600;
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  await napChung();
+  const goc = urlGoc();
   return {
     rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/quan-tri"] }],
-    sitemap: `${URL_GOC}/sitemap.xml`,
-    host: URL_GOC,
+    sitemap: `${goc}/sitemap.xml`,
+    host: goc,
   };
 }

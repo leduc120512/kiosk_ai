@@ -5,6 +5,7 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import { tenPhan, TEN_MUC } from "@/features/content/ten-phan";
 import { baoVaoO, maDong, theoDoiO } from "@/features/content/kho-sua";
 import { BieuTuong } from "@/components/layout/bieu-tuong";
+import { manRong } from "@/components/layout/cot-mo";
 import { raRem } from "@/lib/rem";
 import { NHAN_TIM, NUT_CONG_CU_NHO } from "@/components/common/ui";
 import type { ChoXem } from "./KhungXemTruoc";
@@ -182,11 +183,11 @@ export function BangTheoPhan({ tieuDe, ds, url, locDau }: { tieuDe: React.ReactN
     datCanToi(null);
   }, [canToi, mo]);
 
-  /** Nút "Xem trước" ở từng phần. Máy tính: chuyển khung bên phải sang phần đó; điện thoại: mở khung phủ màn. */
+  /** Nút "Xem trước" ở từng phần. Máy tính: chuyển khung bên phải sang phần đó; màn dưới 1024px: mở khung phủ màn. */
   const xemTruoc = (id: string) => {
     datXemPhan(id);
     if (!loc) ghiDiaChi(id);
-    if (window.innerWidth < 640) datPhuMan(true);
+    if (!manRong()) datPhuMan(true);
   };
 
   const doiLoc = (v: boolean) => {
@@ -216,7 +217,7 @@ export function BangTheoPhan({ tieuDe, ds, url, locDau }: { tieuDe: React.ReactN
         </div>
         <div className="flex gap-1.5">
           {coKhung && !hienXem ? (
-            <button type="button" className={`${NUT_CONG_CU_NHO} hidden sm:inline-flex`} onClick={() => datXem(true)}>
+            <button type="button" className={`${NUT_CONG_CU_NHO} hidden lg:inline-flex`} onClick={() => datXem(true)}>
               <BieuTuong ten="eye" className="h-3.5 w-3.5" />
               Hiện xem trước
             </button>
@@ -238,14 +239,14 @@ export function BangTheoPhan({ tieuDe, ds, url, locDau }: { tieuDe: React.ReactN
       </div>
       <NhacGoDo dangCo={dangCo} danhSach={maDanhSach} />
       {loc && !hien.length ? <p className="px-5 py-14 text-center text-sm text-ink-3">Trang này không có chỗ nào đang chờ xuất bản. Trang có chỗ sửa mang số ở danh sách trang.</p> : null}
-      <div className={chia ? "sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]" : ""}>
+      <div className={chia ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]" : ""}>
         <div className="min-w-0">
           {ds.map((s, i) => (
             <NhomSection key={s.id} s={s} so={i + 1} mo={loc || mo.has(s.id)} dangXem={chia && xemPhan === s.id} loc={loc} hep={chia} canToi={canToi} doiMo={() => doiMo(s.id)} xemTruoc={url ? () => xemTruoc(s.id) : undefined} />
           ))}
         </div>
         {coKhung ? (
-          <div className={`${phuMan ? "fixed inset-0 z-40" : "hidden"} ${hienXem ? "sm:sticky sm:top-(--cao-dau) sm:z-auto sm:block sm:h-[calc(100dvh-var(--cao-dau))] sm:self-start sm:border-l sm:border-line" : "sm:hidden"}`}>
+          <div className={`${phuMan ? "fixed inset-0 z-50" : "hidden"} ${hienXem ? "lg:sticky lg:top-(--cao-dau) lg:z-auto lg:block lg:h-[calc(100dvh-var(--cao-dau))] lg:self-start lg:border-l lg:border-line" : "lg:hidden"}`}>
             <Suspense fallback={<p className="grid h-full animate-pulse place-items-center bg-the text-sm text-ink-3">Đang mở xem trước...</p>}>
               <KhungXemTruoc
                 url={url}
@@ -323,10 +324,10 @@ function NhomSection({ s, so, mo, dangXem, loc, hep, canToi, doiMo, xemTruoc }: 
         {daMo ? (
           <>
             {hep || xemTruoc ? (
-              <div className={`flex items-start gap-3 px-5 pt-1 pb-2 ${hep ? "" : "sm:hidden"}`}>
+              <div className={`flex items-start gap-3 px-5 pt-1 pb-2 ${hep ? "" : "lg:hidden"}`}>
                 <p className="min-w-0 flex-1 text-xs leading-relaxed text-ink-3">{s.mo}</p>
                 {xemTruoc ? (
-                  <button type="button" className={`${NUT_CONG_CU_NHO} shrink-0 ${dangXem || !hep ? "sm:hidden" : ""}`} onClick={xemTruoc}>
+                  <button type="button" className={`${NUT_CONG_CU_NHO} shrink-0 ${dangXem || !hep ? "lg:hidden" : ""}`} onClick={xemTruoc}>
                     <BieuTuong ten="eye" className="h-3.5 w-3.5" />
                     Xem trước
                   </button>

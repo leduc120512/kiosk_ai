@@ -1,8 +1,24 @@
 import type { Metadata } from "next";
 import { CAU_HINH_SITE } from "@kiosk-ai/shared/data";
-import { laySite } from "@kiosk-ai/shared/utils";
+import { chonUrlGoc, laySite } from "@kiosk-ai/shared/utils";
 
-export const URL_GOC = (process.env.NEXT_PUBLIC_URL_GOC ?? CAU_HINH_SITE.urlGoc).replace(/\/$/, "");
+/** Tên miền chính của project trên Vercel (Vercel tự điền, không có "https://"). Chỗ dựa cuối khi chưa khai gì. */
+const TEN_MIEN_VERCEL = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
+/**
+ * Địa chỉ gốc của web cho canonical, sitemap, robots, link chia sẻ. Gọi SAU `await napChung()`.
+ * Lấy ô "Địa chỉ web" đã xuất bản ở quản trị; ô đó trống hoặc còn là địa chỉ nội bộ (localhost) thì về NEXT_PUBLIC_SITE_URL.
+ * NEXT_PUBLIC_URL_GOC là tên cũ của biến này, vẫn nhận.
+ */
+export function urlGoc(): string {
+  return chonUrlGoc(
+    laySite().urlGoc,
+    process.env.NEXT_PUBLIC_SITE_URL,
+    process.env.NEXT_PUBLIC_URL_GOC,
+    TEN_MIEN_VERCEL ? `https://${TEN_MIEN_VERCEL}` : "",
+    CAU_HINH_SITE.urlGoc,
+  );
+}
 
 interface ThamSoMetadata {
   /** Tiêu đề trang, template tự thêm " | Kiosk AI". Nên 50 đến 60 ký tự. */

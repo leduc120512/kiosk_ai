@@ -22,7 +22,7 @@ interface Props {
 /** Cột "Quản lý website" bên trái: logo (bấm về Bảng tin), ô tìm, các nhóm mục, chân cột mở website và người đang đăng nhập. */
 export function CotQuanLy({ so, tenMien, urlWeb, xuatBanCuoi, nguoi, dangTai = false }: Props) {
   return (
-    <aside data-cot-quan-ly className="hidden w-64 shrink-0 flex-col border-r border-line bg-the sm:flex">
+    <aside id="cot-quan-ly" data-cot-quan-ly className="flex w-64 shrink-0 flex-col border-r border-line bg-the max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:z-50 max-lg:w-72 max-lg:max-w-[85vw] max-lg:shadow-the-noi">
       {/* Logo là ảnh của web khách (cùng địa chỉ). Tệp logo nền sáng có sẵn lề trắng quanh hình, tệp nền tối thì không, nên cỡ khác nhau. */}
       <Link href="/" className="mx-3 mt-3 mb-2 flex h-14 items-center rounded-xl">
         <img src="/images/logo.webp" alt="Kiosk AI, về Bảng tin" className="h-14 w-auto dark:hidden" />

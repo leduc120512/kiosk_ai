@@ -98,7 +98,7 @@ export function SuaViTri({
       ) : null}
       <ThanhLuu webNgay={dangHien || tt.trangThai === "dang-tuyen"} tt={doi ? "chua-luu" : dangHien ? "da-xuat-ban" : null} dang={dang} luu={{ lam: luu, tat: !doi }} />
       {/* Khoá trong lúc lưu: lưu xong form dựng lại theo bản mới, chữ gõ xen vào sẽ mất. */}
-      <fieldset disabled={dang} className="grid min-w-0 items-start gap-5 sm:grid-cols-[minmax(0,1fr)_20rem]">
+      <fieldset disabled={dang} className="grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0">
           <TheMuc icon="tin" ten="Tin tuyển dụng trên web" than="space-y-4 p-5">
             <div>
@@ -178,7 +178,7 @@ export function SuaViTri({
             {dong("diemCong", "Điểm cộng")}
           </TheMuc>
         </div>
-        <div className="sm:row-span-2">
+        <div className="lg:row-span-2">
         <TheMuc icon="xu-ly" ten="Thiết lập" than="space-y-4 p-5">
           <div>
             <label htmlFor="vt-tt" className={NHAN_O}>

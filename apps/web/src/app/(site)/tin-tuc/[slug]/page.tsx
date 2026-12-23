@@ -16,7 +16,7 @@ import { OPhat } from "@/features/video/OPhat";
 import { chu, chuNoi } from "@/lib/chu";
 import { duLieu } from "@/lib/du-lieu";
 import { napChung } from "@/lib/du-lieu-chung";
-import { taoMetadata, URL_GOC } from "@/lib/seo";
+import { taoMetadata, urlGoc } from "@/lib/seo";
 
 /** ISR theo slug, làm mới 10 phút. */
 export const revalidate = 600;
@@ -109,9 +109,9 @@ export default async function ChiTietBaiViet({ params }: ThamSoTrang) {
           headline: b.tieuDe,
           description: b.tomTat,
           datePublished: b.ngayDang,
-          ...(b.anh ? { image: `${URL_GOC}${b.anh}` } : {}),
+          ...(b.anh ? { image: `${urlGoc()}${b.anh}` } : {}),
           author: { "@type": "Organization", name: b.tacGia },
-          mainEntityOfPage: `${URL_GOC}/tin-tuc/${b.slug}`,
+          mainEntityOfPage: `${urlGoc()}/tin-tuc/${b.slug}`,
         }}
       />
     </>

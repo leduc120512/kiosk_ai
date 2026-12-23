@@ -102,8 +102,8 @@ function NhanDem({ d }: { d: Dem }) {
   );
 }
 
-/** Thanh bên của module Quản lý website. ngang = dải cuộn ngang trên điện thoại. */
-export function NavQuanLy({ so, ngang = false }: { so: SoDem | null; ngang?: boolean }) {
+/** Các mục trong thanh bên của module Quản lý website. */
+export function NavQuanLy({ so }: { so: SoDem | null }) {
   const duong = usePathname();
   const sp = useSearchParams();
   const [tim, datTim] = useState("");
@@ -111,20 +111,6 @@ export function NavQuanLy({ so, ngang = false }: { so: SoDem | null; ngang?: boo
   const [xo, datXo] = useState<Record<string, boolean>>({});
   const q = boDau(tim.trim());
   const khopTim = (ten: string) => boDau(ten).includes(q);
-
-  if (ngang)
-    return (
-      <nav aria-label="Mục quản lý website" className="cuon-manh flex gap-1 overflow-x-auto px-3 py-2">
-        {NHOM.flatMap((n) => n.muc).map((m) => {
-          const mo = m.khop(duong, sp);
-          return (
-            <Link key={m.href} href={m.href} aria-current={mo ? "page" : undefined} className={`shrink-0 rounded-lg px-3 py-1.5 text-sm whitespace-nowrap ${mo ? "bg-brand-nhat font-medium text-brand-chu" : "text-ink-2"}`}>
-              {m.ten}
-            </Link>
-          );
-        })}
-      </nav>
-    );
 
   const nhom = NHOM.map((n) => ({ ...n, muc: n.muc.filter((m) => !q || khopTim(n.ten) || khopTim(m.ten) || m.con?.some((c) => khopTim(c.ten))) })).filter((n) => n.muc.length);
 

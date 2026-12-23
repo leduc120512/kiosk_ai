@@ -59,7 +59,7 @@ export default async function YeuCau({ params }: { params: Promise<{ ma: string 
     <>
       <DauTrang muc="Liên hệ" hrefMuc="/lien-he" veLai="/lien-he" tieuDe={y.hoTen} dem={y._id} hanhDong={<NhanTrangThai nhan={TT_YEU_CAU[y.trangThai]} />} />
       <ThanTrang>
-        <div className="grid items-start gap-5 sm:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <section className={`${THE} overflow-hidden`}>
             <DauThe ic="khach" ten="Khách để lại" />
             <div className="border-b border-line px-5 py-5">

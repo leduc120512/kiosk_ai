@@ -19,8 +19,8 @@ export default async function KhungNoiDung({ children }: { children: React.React
     <>
       <DauTrang muc="Trang" hrefMuc="/noi-dung" tieuDe="Trang" dem={`${soO.toLocaleString("vi-VN")} ô chữ`} hanhDong={<ThanhXuatBan soSua={soSua} />} />
       <ThanTrang>
-        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 sm:grid-cols-[16rem_minmax(0,1fr)]">
-          <aside className="space-y-3 sm:sticky sm:top-20">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[16rem_minmax(0,1fr)]">
+          <aside className="space-y-3 lg:sticky lg:top-20">
             <TimTrenWeb />
             <div className="overflow-hidden rounded-xl bg-the shadow-the">
               <p className="border-b border-line px-4 py-3 text-[0.6875rem] font-semibold tracking-wide text-ink-3 uppercase">Trang trên web</p>

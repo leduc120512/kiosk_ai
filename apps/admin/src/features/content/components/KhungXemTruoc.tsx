@@ -219,7 +219,7 @@ export function KhungXemTruoc({ url, cho, neo, phan, seo, doiSoMuc, chon, dong }
     <section aria-label={`Xem trước ${phan.ten}`} className="flex h-full min-h-0 flex-col bg-the">
       <div className="flex items-center gap-2 border-b border-line px-4 py-2">
         <p className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">
-          Xem trước <span className="font-normal text-ink-3 sm:hidden">· {phan.ten}</span>
+          Xem trước <span className="font-normal text-ink-3 lg:hidden">· {phan.ten}</span>
         </p>
         <div role="group" aria-label="Cỡ màn xem trước" className="hidden rounded-lg bg-soft p-0.5 sm:flex">
           {(["may-tinh", "dien-thoai"] as const).map((m) => (

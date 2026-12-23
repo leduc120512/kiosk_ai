@@ -53,7 +53,7 @@ export default async function HoSo({ params }: { params: Promise<{ ma: string }>
         hanhDong={<NhanTrangThai nhan={TT_HO_SO[hs.trangThai]} />}
       />
       <ThanTrang>
-        <div className="grid items-start gap-5 sm:grid-cols-[minmax(0,1fr)_24rem]">
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_24rem]">
           <div className="min-w-0 space-y-5">
             <TheMuc icon="nguoi" ten="Thông tin ứng viên" than="px-5 py-2">
               <DsThongTin>

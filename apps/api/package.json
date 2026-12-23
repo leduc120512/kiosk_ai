@@ -12,7 +12,8 @@
     "db:indexes": "tsx src/db/ensure-indexes.ts",
     "ke-web": "tsx scripts/ke-web.ts",
     "db:seed": "tsx src/db/nap-du-lieu.ts",
-    "tai-khoan": "tsx src/db/tai-khoan.ts"
+    "tai-khoan": "tsx src/db/tai-khoan.ts",
+    "hien-google": "tsx src/db/hien-google.ts"
   },
   "dependencies": {
     "@fastify/cors": "^10.1.0",

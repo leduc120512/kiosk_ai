@@ -6,7 +6,7 @@ export const CAU_HINH_SITE: CauHinhSite = {
   ten: "Kiosk AI",
   tenDayDu: "Kiosk AI, Giải pháp Công nghệ số",
   moTa: "Trợ lý AI gắn vào phần mềm có sẵn, kiosk tự phục vụ và AI đọc chứng từ cho doanh nghiệp.",
-  // Chưa có domain: điền khi chốt. Lúc deploy có thể ghi đè bằng NEXT_PUBLIC_URL_GOC.
+  // Chưa có domain: điền khi chốt. Còn là localhost thì web tự lấy NEXT_PUBLIC_SITE_URL (xem utils/dia-chi-web.ts).
   urlGoc: "http://localhost:3050",
   ngonNgu: "vi",
   menuChinh: [

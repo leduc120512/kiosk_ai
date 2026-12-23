@@ -1,6 +1,6 @@
 import type { Collection } from "mongodb";
 import type { BanGhiNoiDung, NhatKy, CauHinhSite, ChinhSach, GiaiPhap } from "@kiosk-ai/shared/types";
-import { loiBanGhi, saiKhuon, soSanhBanGhi } from "@kiosk-ai/shared/utils";
+import { loiBanGhi, loiUrlGoc, saiKhuon, soSanhBanGhi } from "@kiosk-ai/shared/utils";
 import { bang } from "../website-chung/bang.js";
 import { badRequest, notFound } from "../../lib/http.js";
 import { conNguyen, kiemNen, suaNoiKhac } from "../website-chung/sua-noi-khac.js";
@@ -91,6 +91,9 @@ export async function xuatBan(loai: LoaiBanGhi, slug: string, ai: string, nen?: 
   if (!bg) throw notFound(`Không thấy ${TEN_LOAI[loai]} này.`);
   kiemNen("Bản nháp", bg, nen);
   if (!bg.banNhap) throw badRequest("Không có thay đổi để xuất bản.");
+  // Lưu nháp địa chỉ máy thử thì được, đưa lên web thì phải là tên miền thật (canonical, sitemap lấy từ đây).
+  const loiUrl = loai === "cau-hinh" ? loiUrlGoc((bg.banNhap as CauHinhSite).urlGoc) : null;
+  if (loiUrl) throw badRequest(`Thông tin & SEO, ô Địa chỉ web: ${loiUrl}`);
   const loi = loiBanGhi(bg.banNhap, bg.giaTri);
   if (loi) throw badRequest(loi);
   // Ngày cập nhật theo giờ Việt Nam (toISOString là UTC: xuất bản trước 7 giờ sáng sẽ ghi thành hôm qua).

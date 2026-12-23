@@ -73,8 +73,8 @@ web khách (lib/du-lieu.ts) ◀── backend gọi /api/lam-moi sau mỗi lần
   (`packages/shared/src/utils/chu-web.ts`, dùng chung cho trang quản trị và backend).
 - **Cách viết trong ô** (`docs/CHU-WEB.md`): `**chữ**` là phần tô màu, `{…}` là chỗ web tự điền (giữ đủ), `[[chữ]]` là số liệu chờ chốt
   (web tô vàng, trang chưa cho Google lập chỉ mục).
-- **Ẩn khỏi Google** (bài viết, vị trí tuyển dụng): vẫn xem được trên web, có `noindex`, không vào sitemap. Các bài, vị trí nạp lần đầu
-  đang bật cờ này vì nội dung chưa biên tập xong.
+- **Ẩn khỏi Google** (bài viết, vị trí tuyển dụng): vẫn xem được trên web, có `noindex`, không vào sitemap. Mặc định tắt (hiện
+  trên Google). Cơ sở dữ liệu nạp trước 23/12/2026 còn cờ bật từ bộ dữ liệu gốc cũ: chạy một lần `pnpm --filter @kiosk-ai/api hien-google`.
 - **Vị trí tuyển dụng**: Đang tuyển, Tạm dừng, Đã đóng; tạm dừng, đóng thì bắt buộc lý do. Web chỉ hiện vị trí đang tuyển còn hạn nộp, tuyển gấp lên đầu.
   Quá hạn nộp thì quản trị xếp nhóm riêng, form trên web không nhận hồ sơ. Đóng vị trí còn hồ sơ chưa có kết quả thì hỏi lại.
 - **Hồ sơ**: mở chi tiết là tự "Đã xem"; hẹn phỏng vấn cần ngày giờ và người phỏng vấn (chọn từ thành viên phòng ban); Không đạt cần lý do.

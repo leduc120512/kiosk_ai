@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ThongBao } from "@/components/ui/ThongBao";
 import { chu } from "@/lib/chu";
 import { napChung } from "@/lib/du-lieu-chung";
-import { URL_GOC } from "@/lib/seo";
+import { urlGoc } from "@/lib/seo";
 
 /**
  * Layout các trang công khai (nhóm route "(site)", không hiện trên URL).
@@ -39,8 +39,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           "@context": "https://schema.org",
           "@type": "Organization",
           name: laySite().tenDayDu,
-          url: URL_GOC,
-          logo: `${URL_GOC}/images/logo.webp`,
+          url: urlGoc(),
+          logo: `${urlGoc()}/images/logo.webp`,
         }}
       />
     </>

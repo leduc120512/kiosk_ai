@@ -35,6 +35,8 @@ const envSchema = z
     TRUST_PROXY_HOPS: z.coerce.number().int().nonnegative().default(0),
 
     WEB_URL: z.string().default(""),
+    // Địa chỉ web dự phòng khi WEB_URL và ô "Địa chỉ web" ở quản trị chưa dùng được (cùng tên biến với web khách).
+    NEXT_PUBLIC_SITE_URL: z.string().default(""),
     SMTP_KHOA: z.string().default(""),
     // Khoá gọi route làm mới trang của web (POST <WEB_URL>/api/lam-moi) sau mỗi lần sửa ở quản trị. Hai bên khai cùng giá trị.
     LAM_MOI_KHOA: z.string().default(""),

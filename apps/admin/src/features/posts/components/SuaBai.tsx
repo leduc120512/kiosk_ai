@@ -195,7 +195,7 @@ export function SuaBai({
       ) : null}
 
       {/* Khoá trong lúc lưu: lưu xong form dựng lại theo bản mới, chữ gõ xen vào sẽ mất. */}
-      <fieldset disabled={daXoa || dang} className="grid min-w-0 items-start gap-4 sm:grid-cols-[minmax(0,1fr)_20rem]">
+      <fieldset disabled={daXoa || dang} className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
         {/* Trái: phần soạn */}
         <div className="min-w-0 space-y-4">
           <section className={`${THE} space-y-4 p-5`}>

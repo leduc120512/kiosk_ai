@@ -9,7 +9,7 @@ export function DanhSachTrang({ ds }: { ds: TrangTomTat[] }) {
   const duong = usePathname();
   const loc = useSearchParams().get("loc") === "da-sua" ? "?loc=da-sua" : "";
   return (
-    <ul className="cuon-manh flex gap-1 overflow-x-auto p-2 sm:flex-col sm:overflow-visible">
+    <ul className="cuon-manh flex gap-1 overflow-x-auto p-2 lg:flex-col lg:overflow-visible">
       {ds.map((t) => {
         const dang = duong === `/noi-dung/${t.id}`;
         return (

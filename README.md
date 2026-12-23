@@ -60,7 +60,7 @@ vòng qua web, build web gọi backend ngay trong máy. Mẫu nginx: `deploy/ngi
 2. Biến môi trường (chép từ từng `.env.example`):
    - `apps/api/.env.local`: `JWT_SECRET`, `CORS_ALLOWLIST=https://kiosk.vn`, `TRUST_PROXY_HOPS=1`,
      `WEB_URL=http://127.0.0.1:3050`, `LAM_MOI_KHOA`, `SMTP_KHOA`.
-   - `apps/web/.env.local`: `NEXT_PUBLIC_URL_GOC=https://kiosk.vn`, `NEXT_PUBLIC_API_URL=https://api.kiosk.vn/website/cong`, `LAM_MOI_KHOA` (trùng backend).
+   - `apps/web/.env.local`: `NEXT_PUBLIC_SITE_URL=https://kiosk.vn`, `NEXT_PUBLIC_API_URL=https://api.kiosk.vn/website/cong`, `LAM_MOI_KHOA` (trùng backend).
    - `apps/admin/.env.local`: `BACKEND_URL=http://127.0.0.1:3070`, `WEB_HOST=kiosk.vn`.
 3. Backend trước: `pnpm --filter @kiosk-ai/api build`, `pnpm --filter @kiosk-ai/api db:seed`, rồi chạy `pnpm start:api` (pm2 hoặc systemd).
    Tạo tài khoản quản trị đầu tiên: `pnpm --filter @kiosk-ai/api tai-khoan -- --tai-khoan admin --ho-ten "Họ tên"` (in mật khẩu tạm một lần,
@@ -97,13 +97,13 @@ Dựng lần đầu (code phải đã đẩy lên GitHub):
    Không mở `0.0.0.0/0`. Mở `https://<địa chỉ Render>/health` thấy `{"data":{"ok":true}}` là backend đã vào được Atlas.
 3. **Vercel, quản trị**: Add New > Project, chọn repo, tên `kiosk-ai-admin`, Root Directory `apps/admin`. Biến môi trường:
    `BACKEND_URL` = địa chỉ Render, `WEB_HOST` = host web (vd `kiosk-ai-web.vercel.app`, không có https), `ENABLE_EXPERIMENTAL_COREPACK=1`.
-4. **Vercel, web**: project `kiosk-ai-web`, Root Directory `apps/web`. Biến môi trường: `NEXT_PUBLIC_URL_GOC` = địa chỉ web,
+4. **Vercel, web**: project `kiosk-ai-web`, Root Directory `apps/web`. Biến môi trường: `NEXT_PUBLIC_SITE_URL` = địa chỉ web,
    `NEXT_PUBLIC_API_URL` = `<địa chỉ Render>/website/cong`, `LAM_MOI_KHOA` (trùng Render), `QUAN_TRI_URL` = địa chỉ quản trị ở bước 3,
    `ENABLE_EXPERIMENTAL_COREPACK=1`.
 5. **cron-job.org**: tạo lịch GET `<địa chỉ Render>/health` mỗi 10 phút.
 6. Vào `<địa chỉ web>`, bấm **Đăng nhập** ở đầu trang (hoặc mở `/quan-tri`), đăng nhập bằng tài khoản quản trị trong MongoDB.
 
-Đổi tên miền thật sau này: sửa `WEB_URL`, `CORS_ALLOWLIST` ở Render; `WEB_HOST` ở quản trị; `NEXT_PUBLIC_URL_GOC` ở web.
+Đổi tên miền thật sau này: sửa `WEB_URL`, `CORS_ALLOWLIST` ở Render; `WEB_HOST` ở quản trị; `NEXT_PUBLIC_SITE_URL` ở web.
 Thêm chữ, ảnh giao diện mới trong code: chạy `pnpm --filter @kiosk-ai/api db:seed` trên máy (máy có `apps/api/.env.local` trỏ Atlas).
 
 #### Cấu hình Vercel (web và quản trị)

@@ -1,7 +1,7 @@
 import { ObjectId } from "mongodb";
 import { CAU_HINH_SITE } from "@kiosk-ai/shared/data";
 import type { ChoSua, DongNhatKy } from "@kiosk-ai/shared/types";
-import { demChoChot } from "@kiosk-ai/shared/utils";
+import { chonUrlGoc, demChoChot } from "@kiosk-ai/shared/utils";
 import { env } from "../../config/env.js";
 import { notFound } from "../../lib/http.js";
 import { bang } from "../website-chung/bang.js";
@@ -57,7 +57,7 @@ export async function khung(): Promise<{ tenMien: string; urlWeb: string; xuatBa
     b.cauHinh.findOne({ _id: "site" }, { projection: { "giaTri.urlGoc": 1 } }),
     b.nhatKy.findOne({ viec: { $regex: "^xuất bản" } }, { sort: { luc: -1 }, projection: { luc: 1 } }),
   ]);
-  const url = env.WEB_URL || ch?.giaTri.urlGoc || CAU_HINH_SITE.urlGoc;
+  const url = chonUrlGoc(env.WEB_URL, ch?.giaTri.urlGoc, env.NEXT_PUBLIC_SITE_URL, CAU_HINH_SITE.urlGoc);
   return { tenMien: url.replace(/^https?:\/\//, ""), urlWeb: url, xuatBanCuoi: cuoi?.luc ?? null };
 }
 

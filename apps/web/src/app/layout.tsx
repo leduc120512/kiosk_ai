@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Google_Sans, Nunito_Sans } from "next/font/google";
 import { laySite } from "@kiosk-ai/shared/utils";
-import { URL_GOC } from "@/lib/seo";
+import { urlGoc } from "@/lib/seo";
 import { maNapChung, napChung } from "@/lib/du-lieu-chung";
 import { MA_GIAM_CHUYEN_DONG } from "@/lib/chuyen-dong";
 import { MA_THU_PHONG } from "@/lib/thu-phong";
@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
   await napChung();
   const site = laySite();
   return {
-    metadataBase: new URL(URL_GOC),
+    metadataBase: new URL(urlGoc()),
     title: { default: site.tenDayDu, template: `%s | ${site.ten}` },
     description: site.moTa,
     applicationName: site.ten,
