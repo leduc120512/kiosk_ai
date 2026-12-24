@@ -28,18 +28,6 @@ export const IconLich = ({ className }: { className?: string }) => (
     <path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4" />
   </svg>
 );
-/** Tai nghe: biểu tượng cố định của nút Liên hệ. */
-export const IconTaiNghe = ({ className }: { className?: string }) => (
-  <svg
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-    className={cn("size-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]", className)}
-  >
-    <path d="M4 14v-2a8 8 0 0 1 16 0v2M20 16.5v.5a3 3 0 0 1-3 3h-3" />
-    <rect x="3" y="13" width="4" height="6" rx="1.75" />
-    <rect x="17" y="13" width="4" height="6" rx="1.75" />
-  </svg>
-);
 /** Ba tia sáng: biểu tượng nút Trợ lý Kiosk AI. */
 export const IconAI = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true" className={cn("size-6 fill-current", className)}>

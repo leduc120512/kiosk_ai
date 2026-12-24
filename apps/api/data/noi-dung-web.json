@@ -348,25 +348,25 @@
       {
        "nhan": "Nhãn",
        "chu": "Đặt lịch tư vấn",
-       "dong": 74,
+       "dong": 62,
        "tep": "components/layout/kenh-lien-he.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Gọi {…}",
-       "dong": 78,
+       "dong": 66,
        "tep": "components/layout/kenh-lien-he.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Chat Zalo",
-       "dong": 87,
+       "dong": 75,
        "tep": "components/layout/kenh-lien-he.tsx"
       },
       {
        "nhan": "Nhãn",
        "chu": "Chat Messenger",
-       "dong": 95,
+       "dong": 83,
        "tep": "components/layout/kenh-lien-he.tsx"
       }
      ]
@@ -382,25 +382,25 @@
       {
        "nhan": "Đọc cho người khiếm thị",
        "chu": "Liên hệ nhanh",
-       "dong": 118,
+       "dong": 130,
        "tep": "components/layout/CtaNoi.tsx"
       },
       {
-       "nhan": "Chữ trên trang",
-       "chu": "Đóng",
-       "dong": 270,
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Đóng liên hệ nhanh",
+       "dong": 264,
        "tep": "components/layout/CtaNoi.tsx"
       },
       {
-       "nhan": "Chữ trên trang",
-       "chu": "Liên hệ",
-       "dong": 270,
+       "nhan": "Đọc cho người khiếm thị",
+       "chu": "Mở liên hệ nhanh",
+       "dong": 264,
        "tep": "components/layout/CtaNoi.tsx"
       },
       {
        "nhan": "Đọc cho người khiếm thị",
        "chu": "Lên đầu trang",
-       "dong": 279,
+       "dong": 313,
        "tep": "components/layout/CtaNoi.tsx"
       }
      ]
